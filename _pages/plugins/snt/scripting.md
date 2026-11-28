@@ -63,25 +63,10 @@ The {% include bc path='Scripts' %} menu is divided into sections: _Templates_ (
 
 - **New Script** has two entries: _From Boilerplate..._ opens the Script Editor with boilerplate code in the language of your choice (BeanShell, Groovy or Jython), and _From Clipboard..._ opens it with the code in your clipboard
 - **REPL** opens the [REPL](#repl)
-- **Agentic Scripting** groups the tools for [scripting with an AI agent](#agentic-scripting): _API Lookup_ and _Inspect Session_ run the helper scripts described below, _Download Agent Skill..._ saves SNT's [agent skill](#script-snt-with-an-ai-agent) to disk, and _Agentic Script Help_ opens this documentation
+- **Agentic Scripting** groups the tools for [scripting with an AI agent](#agentic-scripting)
 
 The [Script Recorder](#script-recorder) is listed below these sections as {% include bc path='Scripts|Record... (Experimental)'%}.
 
-## API Lookup
-Lists the public API (*sc.fiji.snt.\**) of the SNT version installed in your Fiji, so that class and method names do not need to be guessed. The *Mode* parameter defines what is listed: *search* (classes and methods matching a keyword), *class* (constructors, methods and fields of a class), *classes* (classes of a package) or *packages*. *Query* is the keyword, class name or package name (case is ignored), and *Output* can be *Console*, *JSON* or *Text window*. Deprecated members are omitted unless *Include deprecated API* is checked. If a class is not found (e.g., it was renamed), similar names are suggested.
-
-## Inspect Session
-Reports the state of the SNT session in which it runs as JSON: SNT and Java versions, the image being traced (dimensions and calibration), and the number of paths and trees (with cable length, branches and tips for each tree). A reconstruction can be loaded first, and the report can be saved to a file. Run from the Script Editor or the menu, it reports on your live session. Run headlessly, it reports on a fresh one.
-
-## Running the Helpers Headless
-Both scripts are bundled in SNT's jar (*script_templates/Neuroanatomy/Develop/*) and can be run from the command line, which is how agents use them:
-
-{% highlight bash %}
-fiji --headless --run API_Lookup.groovy 'mode="class",query="TreeStatistics",output="JSON"'
-fiji --headless --run Inspect_Session.groovy 'reconstruction="/path/to/cell.swc"'
-{% endhighlight %}
-
-Output is always printed to the console unless *Text window* is chosen (and a GUI is available).
 
 # Agentic Scripting
 
@@ -92,12 +77,14 @@ An AI agent can write, run and debug SNT scripts for you, provided it knows SNT'
 3. **State the goal, inputs and outputs.** What data you have, what you want measured or drawn, and where the result should go
 4. **Iterate on test data first.** Ask the agent to try the script on SNT's demo data (e.g., `snt.demoTree()`), then on one of your files, and only then on the whole batch
 
-Things that help: ask for [script parameters](/scripting/parameters) (`#@`) instead of hard-coded paths so the script can be reused; ask it to adapt one of the [bundled templates](#bundled-templates) rather than starting from scratch; and always sanity-check a result you know (e.g., a cell you have measured before). Agents can be confidently wrong, so review a script before running it on irreplaceable data.
 
 ## Example Conversation
+
 The following conversation shows a typical flow for a common task. Note how the agent checks the API instead of relying on memory, tests on demo data, and asks before touching the real files.
 
-{% highlight text %}
+<details markdown="1">
+<summary>Click to expand coversation</summary>
+```
 You:    I have a folder of SWC files. I want a CSV with the cable length, number
         of branches and mean branch length of each cell. Can you write a script?
 
@@ -141,7 +128,37 @@ You:    Great. Add the number of tips as well.
 
 Agent:  Done: added an "N tips" column (TreeStatistics.N_TIPS). The updated
         script and CSV are saved alongside the previous ones.
+```
+</details>
+
+## Beyond the Basics
+
+The {% include bc path='Scripts|Agentic Scripting| ' %} menu includes two helper scripts: _API Lookup_ and _Inspect Session_.
+
+### API Lookup
+Lists the public API (*sc.fiji.snt.\**) of the SNT version installed in your Fiji, so that class and method names do not need to be guessed. The *Mode* parameter defines what is listed: *search* (classes and methods matching a keyword), *class* (constructors, methods and fields of a class), *classes* (classes of a package) or *packages*. *Query* is the keyword, class name or package name (case is ignored), and *Output* can be *Console*, *JSON* or *Text window*. Deprecated members are omitted unless *Include deprecated API* is checked. If a class is not found (e.g., it was renamed), similar names are suggested.
+
+### Inspect Session
+Reports the state of the SNT session in which it runs as JSON: SNT and Java versions, the image being traced (dimensions and calibration), and the number of paths and trees (with cable length, branches and tips for each tree). A reconstruction can be loaded first, and the report can be saved to a file. Run from the Script Editor or the menu, it reports on your live session. Run headlessly, it reports on a fresh one.
+
+### Running the Helpers Headless
+Both scripts are bundled in SNT's jar (*script_templates/Neuroanatomy/Develop/*) and can be run from the command line, which is how agents use them:
+
+{% highlight bash %}
+fiji --headless --run API_Lookup.groovy 'mode="class",query="TreeStatistics",output="JSON"'
+fiji --headless --run Inspect_Session.groovy 'reconstruction="/path/to/cell.swc"'
 {% endhighlight %}
+
+Output is printed to the console unless *Text window* is chosen (and a GUI is available).
+
+{% capture agentic-tips%}
+###### Things That Help
+- Ask for [script parameters](/scripting/parameters) (`#@`) instead of hard-coded paths so the script can be reused
+- Ask it to adapt one of the [bundled templates](#bundled-templates) rather than starting from scratch
+- Always sanity-check a result you know (e.g., a cell you have measured before). Agents can be confidently wrong, so review a script before running it on irreplaceable data.
+{% endcapture %}
+{% include notice icon="tip" content=agentic-tips %}
+
 
 # Script Recorder
 
@@ -235,11 +252,11 @@ As mentioned, SNT's [source code repository](https://github.com/morphonets/SNT) 
 
 # Example
 
-Programmatic control over an open instance of [Reconstruction Viewer](/plugins/snt/reconstruction-viewer) (either called from within SNT or as a standalone application) can be achieved by selecting the {% include bc path='Scripting|Record Script...'%} [command](/plugins/snt/reconstruction-viewer#scripting). It will then open an instance of SNT's script recorder loaded with a boilerplate template containing the most essential imports and [script parameters](/scripting/parameters). The default programming language for this template can be chosen from the Recorder's drop-down menu.
+Programmatic control over an open instance of [Reconstruction Viewer](/plugins/snt/reconstruction-viewer) (either called from within SNT or as a standalone application) can be achieved by selecting the {% include bc path='Scripting|Record Script...'%} [command](/plugins/snt/reconstruction-viewer#scripting). It will then open an instance of SNT's script recorder loaded with a boilerplate template containing the most essential imports and [script parameters](/scripting/parameters). The default programming language for this template can be chosen from the Recorder's drop-down menu. The following script exemplifies how to extend the boilerplate template to control the Viewer in real-time:
 
-The following script exemplifies how to extend the boilerplate template to control the Viewer in real-time.
-
-{% highlight python %}
+<details markdown="1">
+<summary>Expand example script</summary>
+```python
 # Last tested: 2024-07-12, SNTv4.3.0pre
 #@ Context context
 #@ DatasetService ds
@@ -339,8 +356,8 @@ def do_stuff(viewer):
 
 
 do_stuff(viewer)
-
-{% endhighlight %}
+```
+</details>
 
 # Generating *Filtered Images* in Bulk
 
