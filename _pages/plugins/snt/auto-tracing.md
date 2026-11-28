@@ -23,7 +23,6 @@ Fully automated tracing routines can be accessed through the _Auto-trace_ menu i
 
 Tracing can also be driven by [seeds](./seeds#auto-tracing-from-seeds).
 
-<span id="guided-auto-trace"></span>
 # Guided Auto-trace
 
 {% include bc path='Auto-trace|Guided Auto-trace...' %} opens a wizard that walks through the steps required to auto-trace a neuron. The wizard does not trace on its own: it learns parameters and opens the tracing prompt with the learned values already filled in. Its steps are:
