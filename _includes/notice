@@ -5,17 +5,8 @@ Adds a stylized notice.
 {%- assign message = include.content | markdownify -%}
 {%- assign notice-size = include.size -%}
 {%- assign icon = include.icon -%}
-{%- assign glyph = include.glyph -%}
+{%- assign glyph = include.glyph | default: "" -%}
 {%- assign glyph-classes = include.class | default: "" -%}
-
-{%- comment -%} Infer glyph from common icons. {%- endcomment -%}
-{%- unless glyph -%}
-  {%- capture glyph -%}
-    {%- case icon -%}
-      {%- when "tip"     -%} &#128161;
-    {%- endcase -%}
-  {%- endcapture -%}
-{%- endunless -%}
 
 {%- comment -%}
   Background and border colors are handled by CSS via the notice-{{icon}} class.
