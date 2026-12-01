@@ -255,7 +255,7 @@ The prompt exposes three bias controls:
 {% capture wpnote %}
 The bias is a _hint_, not a hard constraint. If the surrounding terrain provides a much cheaper path that bypasses the waypoint, the trace can still detour around it. For stricter "must visit this point" semantics, use the [Tips](#seeds-as-endpoints--tips) command instead.
 {% endcapture %}
-{% include notice icon="info" content=wpnote %}
+{% include notice icon="note" content=wpnote %}
 
 <span id="seeds-as-a-review-tool"></span>
 ## Reviewing Seeds

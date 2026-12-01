@@ -67,7 +67,7 @@ Choose _Big Data..._ from the [Shortcuts Window](./manual#snt-commands). In the 
 
 
 
-{% include notice icon="info" content="**All inputs can be local paths or remote URLs. Only _Main volume_ is mandatory**." %}
+{% include notice icon="tip" content="**All inputs can be local paths or remote URLs. Only _Main volume_ is mandatory**." %}
 
 
 ## Limitations and Idiosyncrasies
