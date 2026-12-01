@@ -215,8 +215,8 @@ The naming convention pairs the algorithmic role with its biological interpretat
 | Role (Biological interpretation) | Intensity image                                         | Binary/skeleton image                               | Output                                          |
 |----------------------------------|---------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------|
 | [Roots](#seeds-as-roots--somata) (Somata)        | _Intensity Image (One Tree per Seed)..._      | _Binary/Skeleton Image (One Tree per Seed)..._      | One tree per seed                               |
-| [Endpoints](#seeds-as-endpoints--tips) (Tips)    | _Intensity Image (Single Cell)..._            | _Binary/Skeleton Image (Single Cell)..._            | One tree connecting the soma to every tip       |
-| [Waypoints](#seeds-as-waypoints--path-attractors) (Path attractors) | _Intensity Image (Single Cell, Constrained)..._ | n/a                                     | One tree biased to route through the seeds      |
+| [Endpoints](#seeds-as-endpoints--tips) (Tips)    | _Intensity Image (Single Cell, Seeds as Tips)..._            | _Binary/Skeleton Image (Single Cell, Seeds as Tips)..._            | One tree connecting the soma to every tip       |
+| [Waypoints](#seeds-as-waypoints--path-attractors) (Path attractors) | _Intensity Image (Single Cell, Seeds as Waypoints)..._ | n/a                                     | One tree biased to route through the seeds      |
 
 Soma seeds are natural roots, and tip seeds natural endpoints. Seeds from path-based detectors (tufts, roots, swellings, maxima) are typically used for [review](#reviewing-seeds) and annotation instead.
 
@@ -231,7 +231,7 @@ When invoked from rows selected, the source filter is pre-targeted to _Selection
 
 ### Seeds as Endpoints / Tips
 
-{% include bc path='Auto-trace Menu|Intensity Image (Single Cell)...' %}<br>{% include bc path='Auto-trace Menu|Binary/Skeleton Image (Single Cell)...' %}
+{% include bc path='Auto-trace Menu|Intensity Image (Single Cell, Seeds as Tips)...' %}<br>{% include bc path='Auto-trace Menu|Binary/Skeleton Image (Single Cell, Seeds as Tips)...' %}
 
 In this modality filtered seeds become tip targets. The autotracer runs detection from the soma exactly once, then extracts the shortest path from each tip back to the root via the parent-pointer field. This is equivalent to the A* shortest-path tracing that SNT uses for interactive endpoint clicking, but batched over the entire seed set.
 The soma ROI on the canvas (or its automatic detection) defines the root. The output is **one tree** connecting the soma to every reachable tip; tips that fall outside the foreground or outside the image bounds are logged and skipped. With the _Binary/Skeleton Image_ variant, the full skeleton tree is traced and then pruned to keep only paths on a root-to-tip route: tips whose nearest skeleton node lies in a different connected component than the soma are reported as unreachable.
@@ -240,7 +240,7 @@ Since seeded tips are by definition the desired endpoints, auto-traces do not pe
 
 ### Seeds as Waypoints / Path Attractors
 
-{% include bc path='Auto-trace Menu|Intensity Image (Single Cell, Constrained)...' %}
+{% include bc path='Auto-trace Menu|Intensity Image (Single Cell, Seeds as Waypoints)...' %}
 
 In this modality filtered seeds act as _soft attractors_: the cost map used by the auto-tracer is locally biased toward each waypoint voxel, so the resulting tree preferentially routes paths through (or near) the seeds. The root-to-waypoint paths are then protected from the standard pruning passes, ensuring the biased branches survive into the final tree.
 
@@ -255,7 +255,7 @@ The prompt exposes three bias controls:
 {% capture wpnote %}
 The bias is a _hint_, not a hard constraint. If the surrounding terrain provides a much cheaper path that bypasses the waypoint, the trace can still detour around it. For stricter "must visit this point" semantics, use the [Tips](#seeds-as-endpoints--tips) command instead.
 {% endcapture %}
-{% include notice icon="info" content=wpnote %}
+{% include notice icon="note" content=wpnote %}
 
 <span id="seeds-as-a-review-tool"></span>
 ## Reviewing Seeds

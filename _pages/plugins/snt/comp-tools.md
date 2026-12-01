@@ -33,11 +33,11 @@ Described in [Seeded Tracing](./seeds).
 
 | Tool | Description |
 |------|-------------|
-| [HortaCloud](https://hortacloud.org/) | Cloud-based, open-source platform for collaborative reconstruction of long-range projection neurons from whole-brain light microscopy data. This is SNT's development team recommended tool for tracing [Terabyte-size datasets](./big-data) |
+| [HortaCloud](https://hortacloud.org/) | Cloud-based, open-source platform for collaborative reconstruction of long-range projection neurons from whole-brain light microscopy data. This is SNT's development team recommended tool for collaborative tracing of [Terabyte-size datasets](./big-data) |
 | | |
 | [BICCN Tools](https://biccn.org/tools) | List of tools supporting NIH's Brain Research through Advancing Innovative Neurotechnologies (BRAIN) Initiative - Cell Census Network (BICCN) |
 | [Blue Brain's Morphology Suite](https://github.com/BlueBrain/morphology-suite) | Blue brain's collection of tools (mostly Python) to build, analyze and visualize morphologies. Currently supported by the [Open Brain Institute](https://www.openbraininstitute.org/) |
-| [Cajal](https://cajal.readthedocs.io/en/latest/index.html#) | A Python package for the analysis of single-cell morphological data using  Gromov-Wasserstein (GW) distances |
+| [Cajal](https://cajal.readthedocs.io/en/latest/index.html#) | A Python package for the analysis of single-cell morphological data using Gromov-Wasserstein (GW) distances |
 | [HBP Morphology Viewer](https://neuroinformatics.nl/HBP/morphology-viewer/)| WebGL-based viewer with Allen Cell Types and Neuromorpho.org integration |
 | [L-measure](http://cng.gmu.edu:8080/Lm/) | Classic toolkit for quantitative analyses of neuronal reconstructions of neurons (cf. [metrics](metrics)) |
 | [natverse](https://natverse.org/) | Complete neuroanatomical data analysis in R |

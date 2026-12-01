@@ -17,7 +17,7 @@ tags: snt,tracing,neuroanatomy,big-data
 Fully automated tracing routines can be accessed through the _Auto-trace_ menu in the main dialog. Its commands are grouped into four sections:
 
 - **Guided** A [wizard](#guided-auto-trace) for tracing neurons, and another for [detecting features](./seeds#detecting-features) (somas, tips, tufts, roots, swellings, maxima) as seeds
-- **Interactive Tracing** Commands that trace an image already open in SNT: [Intensity Image...](#intensity-images), [Intensity Image (Multiple Cells)...](#multiple-cells), {% include bc path='Auto-trace|Region (Select in Viewer)...' %} ([SNT Stream](./snt-stream) only), and [Segmented Image...](#segmented-images)
+- **Interactive Tracing** Commands that trace an image already open in SNT: [Intensity Image (Single Cell)...](#intensity-images), [Intensity Image (Multiple Cells)...](#multiple-cells), {% include bc path='Auto-trace|Region (Select in Viewer)...' %} ([SNT Stream](./snt-stream) only), and [Segmented Image...](#segmented-images)
 - **Interactive Detection** [Detect Soma(s)...](#soma-detection) and _Detect Features (Advanced)..._, which opens the [Seeds tab](./seeds)
 - **Batch Processing** File-based variants of the tracing commands: see [Batch Processing](#batch-processing)
 
@@ -36,7 +36,7 @@ Tracing can also be driven by [seeds](./seeds#auto-tracing-from-seeds).
 <span id="grayscale-images"></span>
 # Intensity Images
 
-Intensity (grayscale) images are processed using the {% include bc path='Auto-trace|Intensity Image...' %} command for single-cell tracing of images already loaded, or {% include bc path='Auto-trace|Intensity Image (Multiple Cells)...' %} when the image contains multiple cells (see [Multiple Cells](#multiple-cells)). In [SNT Stream](./snt-stream), {% include bc path='Auto-trace|Region (Select in Viewer)...' %} loads a region drawn in the viewer into memory, and opens the tracing prompt for it. File-based variants are available in the _Batch Processing_ section of the menu ([Batch Processing](#batch-processing)).
+Intensity (grayscale) images are processed using the {% include bc path='Auto-trace|Intensity Image (Single Cell)...' %} command for single-cell tracing of images already loaded, or {% include bc path='Auto-trace|Intensity Image (Multiple Cells)...' %} when the image contains multiple cells (see [Multiple Cells](#multiple-cells)). In [SNT Stream](./snt-stream), {% include bc path='Auto-trace|Region (Select in Viewer)...' %} loads a region drawn in the viewer into memory, and opens the tracing prompt for it. File-based variants are available in the _Batch Processing_ section of the menu ([Batch Processing](#batch-processing)).
 
 This command reconstructs neuronal structures directly from intensity images without requiring binarization. The method is particularly effective for fluorescence microscopy images with bright foreground structures on dark backgrounds. It builds on two foundational algorithms: [APP2](https://pubmed.ncbi.nlm.nih.gov/23603332/) (Gray-Weighted Distance Transform with Fast Marching and hierarchical pruning) and [neuTube](https://pubmed.ncbi.nlm.nih.gov/26464967/) (several of the [post-processing](#post-processing) refinements described below). SNT extends these with its own capabilities:
 
@@ -72,19 +72,23 @@ You can follow these instructions using {% include bc path='File|Load Demo Datas
 
 The algorithm requires a starting point (seed) to begin tracing. Several strategies are available:
 
-- **None. Use auto-detection** Automatically detects the soma/root at the thickest and brightest region as per [Soma Detection](#soma-detection), and creates a single tree rooted at its centroid. No ROI is required, and any ROI is ignored
+- **Auto-detect soma: single tree** Automatically detects the soma/root at the thickest and brightest region as per [Soma Detection](#soma-detection), and creates a single tree rooted at its centroid. No ROI is required, and any ROI is ignored
 
-- **None. Auto-detect soma: One tree per primary neurite** Automatically detects the soma contour, and creates separate trees for each neurite exiting it. No ROI is required
+- **Auto-detect soma: one tree per primary neurite** Automatically detects the soma contour, and creates separate trees for each neurite exiting it. No ROI is required
 
-- **Area ROI around soma: One tree per primary neurite** An area ROI delineates the soma boundary. Creates separate trees for each neurite exiting the soma, rooting them at the soma perimeter. Best for complex morphologies where multiple primary branches emerge from the cell body and individual neurites need to be analyzed separately
+- **Area ROI: one tree per primary neurite** An area ROI delineates the soma boundary. Creates separate trees for each neurite exiting the soma, rooting them at the soma perimeter. Best for complex morphologies where multiple primary branches emerge from the cell body and individual neurites need to be analyzed separately
 
-- **Single tree rooted at ROI centroid** The ROI marks the soma location. Creates a single tree rooted at the geometric centroid of the ROI. Suitable for simple morphologies or when the entire arbor should be represented as one connected structure
+- **ROI centroid: single tree** The ROI marks the soma location. Creates a single tree rooted at the geometric centroid of the ROI. Suitable for simple morphologies or when the entire arbor should be represented as one connected structure
 
-- **Single tree rooted at ROI weighted centroid** Similar to the above, but roots the tree at the intensity-weighted centroid of nodes traced within the soma region, rather than the ROI's geometric center. More accurate when the ROI encompasses the entire soma but may not be precisely centered
+- **ROI weighted centroid: single tree** Similar to the above, but roots the tree at the intensity-weighted centroid of nodes traced within the soma region, rather than the ROI's geometric center. More accurate when the ROI encompasses the entire soma but may not be precisely centered
 
-In [SNT Stream](./snt-stream), which does not support ROIs, **Selected Bookmarks/markers define somata** is offered instead: somata are defined by the markers placed in BDV/BVV.
+- **Selected seed: single tree** The selected seed of the [Seeds tab](./seeds) marks the soma location. Creates a single tree rooted at the seed. Only the location is used, so the seed may have been detected on another channel (e.g., DAPI) with {% include bc path='Auto-trace|Detect Soma(s)...' %}. Exactly one seed must be selected (or visible)
 
-When working with 3D images, the _Active plane only_ option restricts the ROI to its specific Z-slice, preventing the algorithm from considering roots at other depths.
+- **Selected bookmark/marker: single tree** The selected bookmark (or marker, in [SNT Stream](./snt-stream)) marks the soma location. Creates a single tree rooted at it, as with seeds. Exactly one entry must be selected. ROIs can be imported as bookmarks from the Bookmark Manager
+
+In [SNT Stream](./snt-stream), which does not support ROIs, only the auto-detection, seed, and bookmark/marker options are offered.
+
+When working with 3D images, the _Restrict ROI to active plane_ option restricts the ROI to its specific Z-slice, preventing the algorithm from considering roots at other depths.
 
 <div align="center">
   <img src="/media/plugins/snt/snt-gwdt-autotracing.png" alt="Gwdt autotracing" title="Fully automated reconstructions: Intensity images (OP1 demo dataset)" width="700" />
@@ -126,7 +130,7 @@ After the initial tree extraction and branch filtering, several post-processing 
 
 **Tip extension distance (voxels)** Maximum distance (in voxels) for A*-based tip extension (experimental feature). After pruning, each leaf tip is scanned along its tangent direction for bright signal beyond the Fast Marching frontier. If a foreground target is found within this distance, an A* path is traced through the gap and grafted onto the tree. Each candidate bridge is validated against geometric and intensity criteria (contraction ratio, direction compatibility, mean intensity). Disconnected components that cannot be bridged are discarded. Set to 0 to disable. Default: 0 (disabled)
 
-**Remove zigzags** When enabled (default), iteratively detects and collapses zigzag artifacts: consecutive nodes that both form sharp turns (angles of 90° to 270°). The inner node is merged into its parent. The process repeats until no more zigzags are found, producing smoother paths at junctions
+**Smooth zigzags** When enabled (default), iteratively detects and collapses zigzag artifacts: consecutive nodes that both form sharp turns (angles of 90° to 270°). The inner node is merged into its parent. The process repeats until no more zigzags are found, producing smoother paths at junctions
 
 **Remove overshoots** When enabled (default), detects and removes overshoot nodes in a single pass. A node is an overshoot if it forms a sharp turn and exactly one of its neighbors (parent or child) is a branch point. Such nodes likely represent tracing artifacts where a path extends slightly past a junction before turning back
 
@@ -146,7 +150,7 @@ The _Learn Parameters..._ button (located in the autotracing prompt, and also in
 
 1. **Trace one or more representative paths** manually (or load existing reconstructions). Select them in Path Manager
 
-2. **Click** _Learn Parameters..._ in the {% include bc path='Auto-trace|Intensity Image...' %} prompt. A window opens, and learns from the paths selected in the Path Manager (if any)
+2. **Click** _Learn Parameters..._ in the {% include bc path='Auto-trace|Intensity Image (Single Cell)...' %} prompt. A window opens, and learns from the paths selected in the Path Manager (if any)
 
 3. **Choose the examples**, if needed. The _Learn From Existing Data_ menu offers _Learn From Selected Paths_, _Learn From All Paths_ (only recommended if all of them are representative), and _Learn From Reconstruction File(s)..._ (SWC, TRACES, JSON, etc.). Reconstruction files can also be dropped onto the window. Each of these actions replaces the current examples
 
@@ -267,7 +271,7 @@ Results can be exported in several formats. When detecting all somata, the outpu
 
 ## Multiple Cells
 
-The {% include bc path='Auto-trace|Intensity Image (Multiple Cells)...' %} command traces all cells in an intensity image in a single run. It automatically detects all soma locations, then traces each cell independently using the GWDT + Fast Marching pipeline with exclusion masks that prevent territory overlap between cells.
+The {% include bc path='Auto-trace|Intensity Image (Multiple Cells)...' %} command traces all cells in an intensity image in a single run. It detects all soma locations (or takes them from seeds or bookmarks), then traces each cell independently using the GWDT + Fast Marching pipeline with exclusion masks that prevent territory overlap between cells.
 
 <div align="center">
   <img src="/media/plugins/snt/snt-autotracing-multiple-somata.webp" alt="Autotracing of multiple cells" title="Fully automated reconstructions: Intensity images | Multiple cells in the same field of view (Microglia cells demo dataset)" width="700" />
@@ -287,17 +291,17 @@ The command shares the same tracing parameters as the single-cell variant (thres
 
 ### Soma Detection
 
-_Min. soma radius_ and _Min. inter-soma distance_ filter soma detections as [described earlier](#multi-soma-filtering-parameters).
+**Soma source** defines where cells are located: _Auto-detect somata_ detects them in the image, _Seeds_ uses the selected seeds of the Seeds tab (or all visible seeds if none is selected), and _Bookmarks/markers_ uses the selected bookmarks/markers (or all of them if none is selected). Only the location of seeds and bookmarks is used, so they may have been created on another channel (e.g., DAPI). The command stops with an error if the chosen strategy has no input.
+
+The remaining parameters only apply to _Auto-detect somata_: _Soma threshold_ (-1: Otsu), _Min. soma radius_ and _Min. inter-soma distance_ (0: auto, -1: disabled) filter soma detections as [described earlier](#multi-soma-filtering-parameters). When tracing an open image, these are set from the **Interactive Setup...** menu at the top of the prompt: _Soma Detection..._ previews detection on the image being traced (on the plane chosen in the preview), and _Neurite Parameters..._ learns tracing parameters from example paths. Otherwise (files and SNT Stream) the parameters are listed in the prompt.
 
 ### Territory Control
 
 **Territory reach** Controls how far each cell's tracing can extend toward its nearest neighbor, expressed as a fraction of the inter-soma distance. At 0.5 (default), each cell traces up to the midpoint between somas, so territories just touch. Values above 0.5 allow territories to overlap (the exclusion mask still prevents actual re-tracing). Set to -1 to disable territory limits (unlimited spread)
 
-### Multi-Cell Options
-
 **Exclusion buffer (voxels)** After tracing from one soma, the traced voxels are dilated by this buffer before being masked out in subsequent Fast Marching runs. Larger values create wider exclusion zones, preventing re-tracing of neurites already claimed by another cell. Default: 5 (set to 0 to disable)
 
-**Min. paths per cell** Minimum number of paths a traced cell must have to be retained. Cells producing fewer paths (e.g., soma-only traces with no neurites) are discarded. Default: 2
+**Min. paths per cell** Minimum number of paths a traced cell must have to be retained. Cells producing fewer paths (e.g., soma-only traces with no neurites) are discarded. Default: 2 (listed with the post-processing settings)
 
 A batch variant is available under {% include bc path='Auto-trace|Batch Processing' %} for processing directories of images. Each image is processed independently with automatic soma detection, and results are exported as SWC files (one per detected cell).
 
@@ -405,7 +409,7 @@ Root detection typically uses an area ROI to mark the root of the arbor on the i
 
 - **ROI marks a single root** Assumes a polarized morphology (e.g., apical dendrites of a pyramidal neuron), in which the arbor being reconstructed has a single primary branch at the root. Under this option, the 'closest' end-point (or junction point) contained by the ROI becomes the root node. In this case the ROI does not need to reflect an accurate contour of the soma
 
-When parsing 3D images, toggling the _Active plane only_ checkbox clarifies that the root(s) marked by the ROI occurs at the active ROI's Z-plane. This ensures that other possible roots above or below the ROI will not be considered.
+When parsing 3D images, toggling the _Restrict ROI to active plane_ checkbox clarifies that the root(s) marked by the ROI occurs at the active ROI's Z-plane. This ensures that other possible roots above or below the ROI will not be considered.
 
 ## Loop Resolution
 Skeletonized images often contain spurious loops (cycles) that must be broken to produce valid tree structures. Several strategies are available:
@@ -453,7 +457,7 @@ Additional processing options are available in the dialog:
 
 The tracing commands described above have file-based variants that process entire directories of images, or single files that are too large to fit into memory. They are listed in the _Batch Processing_ section of the {% include bc path='Auto-trace' %} menu:
 
-- {% include bc path='Auto-trace|Intensity Image File(s)...' %} traces a single cell per image (see [Intensity Images](#intensity-images))
+- {% include bc path='Auto-trace|Intensity Image File(s) (Single Cell)...' %} traces a single cell per image (see [Intensity Images](#intensity-images))
 - {% include bc path='Auto-trace|Intensity Image File(s) (Multiple Cells)...' %} detects all somata, and traces each cell (see [Multiple Cells](#multiple-cells))
 - {% include bc path='Auto-trace|Segmented Image File(s)...' %} traces segmented images (see [Segmented Images](#segmented-images))
 

@@ -274,7 +274,7 @@ The distribution allows you to gauge suitable thresholds for your own data, usin
 
 {% capture accuracy %}
 Histograms are diagnostic aids that can help you decide whether a threshold sits in a sensible region of your data's actual distribution. They do not certify a reconstruction's correctness: A clean distribution with nothing past the threshold only means the configured check found nothing to flag, not that the reconstruction is accurate.{% endcapture %}
-{% include notice icon="info" content=accuracy %}
+{% include notice icon="note" content=accuracy %}
 
 
 <span id="seed-review"></span>

@@ -32,7 +32,7 @@ The [Command Palette](manual#command-palette) ({% include key keys='ctlcmd|Shift
 {% capture legend %}
 Unless marked, shortcuts work in all tracing canvases: the classic XY/ZY/XZ views and [SNT Stream](./snt-stream) (BDV/BVV). Marked shortcuts are limited to one of them:
 
-{{ crop }} → Requires an image fully loaded into memory: A traditional image or a [materialized regions](./manual#materialized-regions) in Stream mode<br>
+{{ crop }} → Requires an image fully loaded into memory: A traditional image or a [materialized region](./snt-stream#materialized-regions) in Stream mode<br>
 {{ stream }} → Stream Mode only
 
 In Stream Mode, BDV/BVV's own shortcuts are retained unless noted otherwise.
