@@ -73,7 +73,7 @@ The [Script Recorder](#script-recorder) is listed below these sections as {% inc
 An AI agent can write, run and debug SNT scripts for you, provided it knows SNT's conventions and can check its work against the Fiji you have installed. Getting there takes four steps:
 
 1. **Give the agent the skill.** Paste the one-line prompt from [above](#script-snt-with-an-ai-agent), or save the skill with {% include bc path='Scripts|Agentic Scripting|Download Agent Skill...' %} into your agent's skills directory
-2. **Let it reach your Fiji.** Agents with a shell (e.g., Claude Code, Codex) can run Fiji headless and use the [helper scripts](#develop-menu) to verify class names and inspect results. Chat-only agents cannot: paste their script into the Script Editor, run it, and paste back any error
+2. **Let it reach your Fiji.** Agents with a shell (e.g., Claude Code, Codex) can run Fiji headless and use the [helper scripts](#beyond-the-basics) to verify class names and inspect results. Chat-only agents cannot: paste their script into the Script Editor, run it, and paste back any error
 3. **State the goal, inputs and outputs.** What data you have, what you want measured or drawn, and where the result should go
 4. **Iterate on test data first.** Ask the agent to try the script on SNT's demo data (e.g., `snt.demoTree()`), then on one of your files, and only then on the whole batch
 

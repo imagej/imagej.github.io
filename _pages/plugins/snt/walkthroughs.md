@@ -21,7 +21,7 @@ Please help us to keep these walkthroughs up-to-date by [editing](https://github
 {% capture tutorial %}
 **In a rush?** Run {% include bc path='File|Load Demo Dataset/Tutorial...|Guided Tracing (Interactive)' %} for a 1-minute interactive tutorial. It runs completely offline.
 {% endcapture %}
-{% include notice icon="info" content=tutorial %}
+{% include notice icon="tip" content=tutorial %}
 
 {% capture op1-demo-incomplete%}
 You can follow these instructions using {% include bc path='File|Load Demo Dataset/Tutorial...' %} and choosing the _Drosophila OP neuron (Complete 3D reconstruction)_ dataset. All the neuronal processes are traced in this dataset, so you may want to delete some of the existing paths beforehand.
@@ -418,7 +418,7 @@ If the search is still active, you might as well click "Pause" so halt explorati
 {% capture text%}
 Currently, only the output images/CSV summary of fills are exported. TRACES files contain only the search parameters of fill operations which allows SNT to recapitulate the search when files are reopened. No information on fills is stored in [SWC files](/plugins/snt/faq#in-which-format-should-i-save-my-tracings-traces-or-swc).
 {% endcapture %}
-{% include notice icon="info" content=text %}
+{% include notice icon="note" content=text %}
 
 # Tracing in Multichannel (Brainbow) Images
 
@@ -446,7 +446,7 @@ The idea is to produce a scalar image where voxels matching the target neuron's 
 {% capture spectral-tip%}
 You can ping-pong between the original and secondary layer by pressing {% include key key='L' %} at any time. This is useful when the similarity map works well for some parts of the neuron but not others (e.g., dim regions where the color signal is weak).
 {% endcapture %}
-{% include notice icon="info" content=spectral-tip %}
+{% include notice icon="tip" content=spectral-tip %}
 
 ## Step 2: Refining Traced Paths with Multispectral Refinement
 

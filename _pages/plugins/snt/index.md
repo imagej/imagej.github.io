@@ -77,7 +77,7 @@ SNT requires **the latest Fiji version** and is distributed through [Fiji](/soft
 {% capture java8-notice %}
 **Upgrading from an older Fiji (Java 8)?** SNT no longer supports Java 8. If you are running a legacy Fiji installation, you will see a startup dialog guiding you through the transition. Your existing data and traces are not affected. See the [release notes](https://github.com/morphonets/SNT/releases) for details on what's new.
 {% endcapture %}
-{% include notice icon="info" content=java8-notice %}
+{% include notice icon="note" content=java8-notice %}
 
 
 ## Documentation
