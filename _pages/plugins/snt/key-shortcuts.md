@@ -97,10 +97,15 @@ These shortcuts are available when running SNT in *Tracing Mode*:
 | {% include key key='Ctrl|Alt|O' %} / {% include key keys='Command|Alt|O' %} | {{ crop }} Save tracings & Open Previous Image |
 
 
-### Bookmarks and Analysis
+### Bookmarks and Seeds
 
 | {% include key keys='Shift|B' %} | {{ crop }} <u>B</u>ookmarks cursor location. Not used in Stream Mode because it collides with BDV/BVV native bookmark support |
 | {% include key key='M' %}        | {{ stream }} <u>M</u>arks cursor location |
+| {% include key key='Backspace' %} / {% include key key='Delete' %} | Deletes selected seed(s) (and, in Stream Mode, the last picked marker) |
+| {% include key keys='Ctrl|Z' %} / {% include key keys='Command|Z' %}  | Undoes the last seed deletion. Not available while SNT is paused in traditional images |
+
+## Analysis
+
 | {% include key keys='Shift|Alt|A' %} | Sholl analysis at nearest node |
 | {% include key key='K' %}        | {{ stream }} Records a <u>K</u>ey frame ({% include key keys='Shift|K' %} clears the frames recorded so far) |
 | {% include key keys='Shift|S' %} | {{ stream }} Saves a <u>S</u>creenshot (BVV only) |
