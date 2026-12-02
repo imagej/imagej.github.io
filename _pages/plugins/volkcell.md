@@ -11,7 +11,7 @@ categories: [Segmentation]
 ## Installation
 
 1. In Fiji, open {% include bc path='Help|Update...' %} and click **Manage update sites**.
-2. Click **Add unlisted site**. Name it `VolkCell` and enter the URL `https://www.volkcell.com/fiji/`.
+2. Tick **VolkCell** in the list. (If it is missing, click **Add unlisted site**, name it `VolkCell` and enter the URL `https://www.volkcell.com/fiji/`.)
 3. Click **Apply and Close**, then **Apply changes**, and restart Fiji.
 
 The plugin is a single Jython script and needs nothing else.
