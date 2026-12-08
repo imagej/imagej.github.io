@@ -5,8 +5,15 @@
 {%- assign c = include.c -%}
 {%- assign label = include.label -%}
 
+{%- comment -%} Note: Nexus v3 search does not filter by packaging/classifier. {%- endcomment -%}
+{%- capture query -%}
+  {%- if g -%} %20AND%20group.raw%3D{{g}} {%- endif -%}
+  {%- if a -%} %20AND%20name.raw%3D{{a}} {%- endif -%}
+  {%- if v -%} %20AND%20version%3D{{v}} {%- endif -%}
+{%- endcapture -%}
+{%- assign query = query | remove_first: "%20AND%20" -%}
 {%- capture link -%}
-  https://maven.scijava.org/#nexus-search;gav~{{g}}~{{a}}~{{v}}~{{p}}~{{c}}~kw,versionexpand
+  https://maven.scijava.org/#browse/search/generic={{query}}
 {%- endcapture -%}
 
 {%- unless label -%}

@@ -72,8 +72,13 @@ function link(url, label) {
   return url ? `<a href=\"${url}\">${label}</a>` : label;
 }
 
+/* Build a Nexus Repository Manager v3 search URL for the given GAV. */
 function releaseURL(g, a, v) {
-  return `https://maven.scijava.org/index.html#nexus-search;gav~${g}~${a}~${v}~~~kw,versionexpand`;
+  var terms = [];
+  if (g) terms.push(`group.raw=${g}`);
+  if (a) terms.push(`name.raw=${a}`);
+  if (v) terms.push(`version=${v}`);
+  return `https://maven.scijava.org/#browse/search/generic=${encodeURIComponent(terms.join(' AND '))}`;
 }
 
 function fill(id, value) {

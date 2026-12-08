@@ -18,8 +18,8 @@ a canonical source using JavaScript:
   recent release version of the component, and subsequently the corresponding
   Maven POM file containing the information. If needed, a `repository` URL can
   be given to control which Maven repository to query -- the default is
-  https://maven.scijava.org/content/groups/public, which includes Maven Central
-  and many other sources. Alternately, giving a `pom-url` (e.g. a link to a raw
+  https://maven.scijava.org/content/groups/public, which includes a targeted
+  proxy of Maven Central (for allowlisted groupIds) and many other sources. Alternately, giving a `pom-url` (e.g. a link to a raw
   `pom.xml` in a GitHub repository) will fill the sidebar with that POM's info.
 
 - For people, there is no smart metadata scraping yet. But it could be added.
