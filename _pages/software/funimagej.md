@@ -1,5 +1,4 @@
 ---
-mediawiki: FunImageJ
 title: FunImageJ
 section: Explore:Software
 artifact: fun.imagej:fun.imagej
@@ -17,7 +16,7 @@ FunImageJ provides a natural Lisp interface for ImageJ, written using the Clojur
 
 ## Usage within ImageJ
 
-Add the FunImageJ update site [like you would usually](/update-sites/following).
+Enable the FunImageJ update site [as usual](/update-sites/following).
 
 ## Further reading
 

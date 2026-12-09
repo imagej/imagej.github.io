@@ -1,10 +1,9 @@
 ---
-mediawiki: Bio7
 name: "Bio7"
 title: Bio7
 section: Explore:Software
 doi: 10.18637/jss.v049.i04
-website: "http://bio7.org/"
+website: "https://bio7.org/"
 dev-status: "Active"
 icon: /media/icons/bio7.png
 source-url: https://github.com/Bio7/bio7

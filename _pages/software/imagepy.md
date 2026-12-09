@@ -1,10 +1,7 @@
 ---
-mediawiki: ImagePy
 title: ImagePy
 name: ImagePy
 doi: 10.1093/bioinformatics/bty313
-website: "https://www.imagepy.org/"
-dev-status: "active"
 icon: /media/logos/imagepy.png
 team-founder: "@yxdragon"
 team-maintainer: "@yxdragon"

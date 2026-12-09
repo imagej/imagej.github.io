@@ -1,5 +1,4 @@
 ---
-mediawiki: ImageJ2_grant_proposal
 title: ImageJ2 grant proposal
 ---
 

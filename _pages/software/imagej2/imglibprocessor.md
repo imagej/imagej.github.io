@@ -1,5 +1,4 @@
 ---
-mediawiki: ImgLibProcessor
 title: ImgLibProcessor
 ---
 

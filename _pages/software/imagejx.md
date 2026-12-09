@@ -1,5 +1,4 @@
 ---
-mediawiki: ImageJX
 title: ImageJX
 section: Explore:Software
 ---

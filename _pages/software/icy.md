@@ -1,5 +1,4 @@
 ---
-mediawiki: Icy
 name: "Icy"
 title: Icy
 section: Explore:Software

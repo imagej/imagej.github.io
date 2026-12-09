@@ -1,11 +1,10 @@
 ---
-mediawiki: Downloading_and_Building_Fiji_From_Source
 title: Downloading and Building Fiji From Source
 section: Explore:Software:Fiji
 ---
 
 
-The complete Fiji distribution of ImageJ consists of over a hundred individual components. Most of these components are ImageJ [plugins](/plugins); the rest are core libraries, [scripts](/scripting) and several other resources (such as the [Fiji logo](_File_Fiji-icon.png) and the README).
+The complete Fiji distribution of ImageJ consists of over a hundred individual components. Most of these components are ImageJ [plugins](/plugins); the rest are core libraries, [scripts](/scripting) and several other resources (such as the Fiji logo and the README).
 
 In the past, Fiji used to be built from one monolithic source code repository, which became unmanageable over time. These days, therefore, developers start from a fully-populated *Fiji/* directory and build only the parts they would like to change.
 
@@ -25,7 +24,7 @@ Each individual component is maintained in its own repository in the [*fiji* org
 
 If in doubt about the location of the repository, just call {% include bc path='Plugins | Debug | System Information'%} and find the section corresponding to the file in question.
 
-Once the developer has identified which plugin or library she wants to modify or develop further, it is very easy to build and contribute by following [this tutorial](/develop/improving-the-code).
+Once the developer has identified which plugin or library they want to modify or develop further, it is very easy to build and contribute by following [this tutorial](/develop/improving-the-code).
 
 ## Example
 
@@ -42,7 +41,7 @@ Resolving deltas: 100% (46/46), done.
 Checking connectivity... done.
 ```
 
-You only need to type the part after the *$* prompt, i.e you would type `git clone `[`https://github.com/fiji/Skeletonize3D`](https://github.com/fiji/Skeletonize3D). The rest is shown only for reference, so that you know what to expect.
+You only need to type the part after the *$* prompt, i.e. you would type `git clone https://github.com/fiji/Skeletonize3D`. The rest is shown only for reference, so that you know what to expect.
 
 Then let's use the command-line Maven to build the project:
 
