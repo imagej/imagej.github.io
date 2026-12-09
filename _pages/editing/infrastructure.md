@@ -60,4 +60,4 @@ Three different tools are called "search". Knowing which is which avoids editing
 
 ## Hosting and monitoring
 
-imagej.net and search.imagej.net are served by GitHub Pages. `sites.imagej.net` and `search.image.sc` are hosted by LOCI. [uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily tests against these endpoints, alongside the SciJava services described in the [SciJava hosting overview](https://scijava.org/infrastructure/hosting-overview/).
+imagej.net and search.imagej.net are served by GitHub Pages. `sites.imagej.net` and `search.image.sc` are hosted by LOCI. [uw-loci/website-tests](https://github.com/uw-loci/website-tests) runs daily tests against these endpoints, alongside the SciJava services described in the [SciJava hosting overview](https://scijava.org/build/hosting/).

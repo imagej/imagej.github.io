@@ -6,7 +6,7 @@ title: Docker
 
 [Docker](https://www.docker.com/whatisdocker/) provides a platform for
 distribution of application state. This facilitates the highest level of
-scientific [reproducibility](https://scijava.org/libraries/architecture/#reproducible-builds):
+scientific [reproducibility](https://scijava.org/build/reproducible-builds/):
 a Docker image can bundle operating system, Java version, update site and
 plugin state, and even sample data. These Docker images can then be reused
 by remote users and scientists worldwide, with no dependency concerns

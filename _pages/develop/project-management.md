@@ -7,6 +7,6 @@ Many parts of the ImageJ ecosystem, including the core [ImageJ2](/software/image
 
 - [Issues and milestones](https://scijava.org/team/issues-and-milestones/)
 - [Working together](https://scijava.org/team/working-together/)
-- [Maven repositories](https://scijava.org/libraries/maven-and-repos/)
-- [CI and release scripts](https://scijava.org/libraries/ci-and-releasing/)
-- [Release lifecycle](https://scijava.org/libraries/lifecycle/)
+- [Maven repositories](https://scijava.org/build/maven-and-repos/)
+- [CI and release scripts](https://scijava.org/build/ci-and-releasing/)
+- [Release lifecycle](https://scijava.org/build/lifecycle/)

@@ -5,7 +5,7 @@ project: /software/imagej2
 ---
 
 This article explains how to install, configure and use Eclipse to develop
-[ImageJ2](/software/imagej2) [components](https://scijava.org/libraries/architecture/#terms) and
+[ImageJ2](/software/imagej2) [components](https://scijava.org/components/stack/#terms) and
 [plugins](/plugins). Directions correspond to Eclipse 4.4 Luna, and may need
 adjustment for other versions.
 
@@ -115,7 +115,7 @@ If you're having trouble, how to import and build your Maven + Eclipse project, 
       <td style="text-align: right">{% include key key='F3' %}</td>
       <td>
         Jump to selected class<br>
-        (to edit the code, see <a href="https://scijava.org/libraries/architecture/#snapshot-couplings-during-development">snapshot coupling</a>)
+        (to edit the code, see <a href="https://scijava.org/build/reproducible-builds/#snapshot-couplings-during-development">snapshot coupling</a>)
       </td>
     </tr>
     <tr>
@@ -286,7 +286,7 @@ The format of such a `pom.xml` is described briefly on the
 Most importantly, you will need to adjust the `artifactId` and the
 `dependencies` section. Should you require a dependency that is not used in
 Fiji yet, you might want to search for the appropriate `groupId` and `version`
-in the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/).
+in the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 
 Next, you will put your Java sources into `src/main/java/`
 and adjust `src/main/resources/plugins.config`.
@@ -341,7 +341,7 @@ to retrieve the sources.
 
 Note that doing this only allows you to view the source code, it does **not**
 allow you to edit it. If you need to edit these files, see the
-[snapshot coupling](https://scijava.org/libraries/architecture/#snapshot-couplings-during-development)
+[snapshot coupling](https://scijava.org/build/reproducible-builds/#snapshot-couplings-during-development)
 section for more information.
 
 ## See also

@@ -47,7 +47,7 @@ The following criteria apply to projects hosted in the [fiji organization](https
 -   Components use [Maven](/develop/maven) to build:
     -   As single-module projects
     -   With the standard Maven directory layout
-    -   Extending the [pom-scijava parent POM](https://scijava.org/libraries/architecture/#organizations)
+    -   Extending the [pom-scijava parent POM](https://scijava.org/components/stack/#organizations)
 -   Components use the groupId `sc.fiji`.
 -   Components are [versioned according to SemVer](/develop/versioning).
 -   The project uses [GitHub Issues](https://scijava.org/team/issues-and-milestones/) for issue tracking.
@@ -81,7 +81,7 @@ In general, if the rest of the Fiji distribution upgrades to a new major version
 
 Many plugins in Fiji contain explicit version constants. Without [Maven](/develop/maven), in-code constants may make sense as a way to track compatibility. But by Mavenizing for contribution to Fiji, the pom.xml provides a standard mechanism for versioning, allowing migration away from constants in the source code.
 
-Versioning through the pom.xml has several advantages to facilitate [reproducible builds](https://scijava.org/libraries/architecture/#reproducible-builds), including:
+Versioning through the pom.xml has several advantages to facilitate [reproducible builds](https://scijava.org/build/reproducible-builds/), including:
 
 -   Standardized scripts to increment versions appropriately.
 -   No risk of accidentally double-releasing a given version.
@@ -94,12 +94,12 @@ Furthermore, for backwards-compatibility a version can be automatically deduced:
 
 ## Maven artifacts
 
-[Fiji](/software/fiji) and related [SciJava](/libs/scijava) software uses [Maven](/develop/maven), an industry standard to declare metadata about a project, to build projects using said metadata, and to *deploy* the resulting artifacts to a [Maven repository](https://scijava.org/libraries/maven-and-repos/). Such repositories are essentially for developers what [update sites](/update-sites) are for users.
+[Fiji](/software/fiji) and related [SciJava](/libs/scijava) software uses [Maven](/develop/maven), an industry standard to declare metadata about a project, to build projects using said metadata, and to *deploy* the resulting artifacts to a [Maven repository](https://scijava.org/build/maven-and-repos/). Such repositories are essentially for developers what [update sites](/update-sites) are for users.
 
--   The minimum requirement for core Fiji projects is to use a build system (e.g., [Maven](/develop/maven) or Gradle) that automatically deploys required artifacts to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/), such that they can be consumed by downstream code, including other Fiji projects. Required artifacts to deploy include the main JAR and POM files, `-tests` JAR, `-sources` JAR and `-javadoc` JAR.
--   To facilitate this, most Fiji projects inherit a common Maven configuration from the [pom-fiji](https://github.com/fiji/pom-fiji) parent project. This configuration ensures that not only the compiled *.jar* files are deployed, but also the Javadocs and the sources. Therefore, it is strongly encouraged to extend this parent; see the [Maven component structure](https://scijava.org/libraries/architecture/#organizations) section for details.
--   All of Fiji's components are deployed by [CI/CD](/develop/ci) to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/) or to [OSS Sonatype](http://oss.sonatype.org/). That way, all Fiji components can be added easily as dependencies to downstream projects.
--   All Fiji components are declared in the toplevel [fiji](https://github.com/fiji/fiji) project's POM as dependencies, and declared in the [pom-fiji](https://github.com/fiji/pom-fiji) parent as *managed dependencies*, as part of Fiji's [Bill of Materials](https://scijava.org/libraries/parent-poms/).
+-   The minimum requirement for core Fiji projects is to use a build system (e.g., [Maven](/develop/maven) or Gradle) that automatically deploys required artifacts to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/), such that they can be consumed by downstream code, including other Fiji projects. Required artifacts to deploy include the main JAR and POM files, `-tests` JAR, `-sources` JAR and `-javadoc` JAR.
+-   To facilitate this, most Fiji projects inherit a common Maven configuration from the [pom-fiji](https://github.com/fiji/pom-fiji) parent project. This configuration ensures that not only the compiled *.jar* files are deployed, but also the Javadocs and the sources. Therefore, it is strongly encouraged to extend this parent; see the [Maven component structure](https://scijava.org/components/stack/#organizations) section for details.
+-   All of Fiji's components are deployed by [CI/CD](/develop/ci) to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/) or to [OSS Sonatype](http://oss.sonatype.org/). That way, all Fiji components can be added easily as dependencies to downstream projects.
+-   All Fiji components are declared in the toplevel [fiji](https://github.com/fiji/fiji) project's POM as dependencies, and declared in the [pom-fiji](https://github.com/fiji/pom-fiji) parent as *managed dependencies*, as part of Fiji's [Bill of Materials](https://scijava.org/build/parent-poms/).
 
 # Guidelines
 

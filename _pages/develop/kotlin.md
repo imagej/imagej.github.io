@@ -9,7 +9,7 @@ them to its menus. In Kotlin, annotation processing is done by `kapt`.
 
 ## Maven
 
-If your project inherits from [pom-scijava](/develop/architecture#bill-of-materials), Kotlin
+If your project inherits from [pom-scijava](https://scijava.org/build/parent-poms/), Kotlin
 support (including `kapt`) is enabled automatically when your project has a
 `src/main/kotlin` directory: no extra configuration is needed.
 

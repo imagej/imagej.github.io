@@ -6,7 +6,7 @@ nav-links: true
 ---
 
 
-Thanks to ImageJ's [extensibility](https://scijava.org/libraries/architecture/#design-principles) via [plugins](/plugins), it supports a lot of image formats!
+Thanks to ImageJ's [extensibility](https://scijava.org/components/stack/#design-principles) via [plugins](/plugins), it supports a lot of image formats!
 
 ## File formats
 

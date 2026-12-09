@@ -202,7 +202,7 @@ Doing this is not recommended:
 
 -   Fiji plugin authors test their plugins in Fiji, not plain [ImageJ](/software/imagej).
 -   An increasing number of plugins use features of [ImageJ2](/software/imagej2), which are not available in the original [ImageJ](/software/imagej).
--   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](https://scijava.org/libraries/versioning/) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](/contribute/governance) have already solved this problem for the [Fiji](/software/fiji) distribution.
+-   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](https://scijava.org/build/versioning/) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](/contribute/governance) have already solved this problem for the [Fiji](/software/fiji) distribution.
 
 So you could save yourself a lot of pain by using Fiji instead.
 

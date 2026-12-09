@@ -7,7 +7,7 @@ nav-links: true
 
 This page is for maintainers of the update site infrastructure. To use or create an update site, see [Update Sites](/update-sites) instead.
 
-ImageJ and Fiji distribute plugins through plain HTTPS file stores, paired with a curated registry in [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites). Release JARs come from the Maven repositories described in the [SciJava release lifecycle](https://scijava.org/libraries/lifecycle/).
+ImageJ and Fiji distribute plugins through plain HTTPS file stores, paired with a curated registry in [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites). Release JARs come from the Maven repositories described in the [SciJava release lifecycle](https://scijava.org/build/lifecycle/).
 
 - Plugin maintainers upload files to an update site, such as one hosted on `sites.imagej.net`, via WebDAV or SSH.
 - Contributors add update sites to the registry by pull request against `sites.yml`. CI publishes `sites.xml`.

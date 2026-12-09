@@ -11,7 +11,7 @@ The source code of the original [ImageJ](/software/imagej) is available at:
 
 # ImageJ2
 
-The source code of [ImageJ2](/software/imagej2) is very modular; i.e., it is organized into [well-separated](https://scijava.org/libraries/architecture/#design-principles) projects. This separation offers many advantages for efficient software development and it is well worth investing a little bit of time to understand.
+The source code of [ImageJ2](/software/imagej2) is very modular; i.e., it is organized into [well-separated](https://scijava.org/components/stack/#design-principles) projects. This separation offers many advantages for efficient software development and it is well worth investing a little bit of time to understand.
 
 ## Where is the code?
 

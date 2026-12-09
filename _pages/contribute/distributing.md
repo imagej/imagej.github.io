@@ -13,7 +13,7 @@ If you create a useful extension of ImageJ—e.g., a [plugin](/plugins), [script
     -   Make your project [open source](/licensing/open-source).
     -   Host it on [GitHub](/develop/github).
     -   Use [Maven](/develop/maven) to build and SemVer for [versioning](/develop/versioning).
-    -   Use [GitHub Actions](/develop/github-actions) for continuous integration and artifact deployment to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/).
+    -   Use [GitHub Actions](/develop/github-actions) for continuous integration and artifact deployment to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 3.  **Documenting** how the extension works:
     -   Create a page here on the [ImageJ Wiki](/).
 
@@ -59,9 +59,9 @@ Tag the `@fiji` team in an [ImageJ Forum](/discuss) post to initiate a request.
 **Benefits:**
 * Your extension is available with Fiji out of the box.
 * A [Fiji maintainer](/contribute/governance) will help you to manage your project.
-* You can lean on existing tools and documentation to maintain [reproducibility](https://scijava.org/libraries/architecture/#reproducible-builds) of your project.
+* You can lean on existing tools and documentation to maintain [reproducibility](https://scijava.org/build/reproducible-builds/) of your project.
 * Your project will always be compatible with the latest Fiji distribution.
-* [GitHub Actions](/develop/github-actions) automatically tests your project for errors, deploying successful builds to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/).
+* [GitHub Actions](/develop/github-actions) automatically tests your project for errors, deploying successful builds to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 
 **Caveats:**
 You must abide by the [Fiji contribution requirements](/contribute/fiji), and rely on a Fiji maintainer (for now) to upload new versions for you.

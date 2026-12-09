@@ -19,7 +19,7 @@ The typical workflow is:
 
 ## Responsibility of uploaders
 
-To facilitate [reproducibility](https://scijava.org/libraries/architecture/#reproducible-builds) and present a unified application to both users and developers, uploaders should strive to keep the core update site synchronized with its corresponding source code.
+To facilitate [reproducibility](https://scijava.org/build/reproducible-builds/) and present a unified application to both users and developers, uploaders should strive to keep the core update site synchronized with its corresponding source code.
 
 Because releases are tied to the source code, the order of update should always be:
 

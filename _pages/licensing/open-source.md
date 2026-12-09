@@ -6,7 +6,7 @@ section: Contribute:Licensing:Open Source
 
 The [SciJava](/libs/scijava) ecosystem is strongly committed to open-source software development. This software is not an open source software *product*—it is an open-source software *project* following an open-source development *process*. There are public [source code repositories](/develop/source), public [communication](/discuss/#ways-to-get-help) channels, public [project management](/develop/project-management) resources, and of course, this [community editable website](/editing). See the [Philosophy](/develop/philosophy) page for more information.
 
-One core principle of the {% include wikipedia title='Scientific method' text='scientific method'%} is repeatability: the ability to continually retest and refine hypotheses. As computer software plays an increasingly large role in science, it is vital that that software be fully transparent and available to researchers: software is simply too complex to be easily [reproduced](https://scijava.org/libraries/architecture/#reproducible-builds) from scratch by every research group. In contrast, closed source software presents a barrier to {% include wikipedia title='Open research computation#Reproducibility_and_open_research_computing' text='open research'%}, because the implementation details of algorithms cannot be freely modified or even necessarily verified.
+One core principle of the {% include wikipedia title='Scientific method' text='scientific method'%} is repeatability: the ability to continually retest and refine hypotheses. As computer software plays an increasingly large role in science, it is vital that that software be fully transparent and available to researchers: software is simply too complex to be easily [reproduced](https://scijava.org/build/reproducible-builds/) from scratch by every research group. In contrast, closed source software presents a barrier to {% include wikipedia title='Open research computation#Reproducibility_and_open_research_computing' text='open research'%}, because the implementation details of algorithms cannot be freely modified or even necessarily verified.
 
 The [Science Code Manifesto](https://web.archive.org/web/20201112032938/http://sciencecodemanifesto.org/) provides a clear and succinct list of five principles surrounding scientific software. There have also been a number of publications in recent years discussing these issues and ideas:
 
@@ -23,7 +23,7 @@ Further, we strive for ImageJ to be a community driven project. It is not merely
 -   Public [communication channels](/discuss/#ways-to-get-help) for open discussion.
 -   Public [wiki](/) for community contributed content.
 -   Public [CI/CD](/develop/ci) for automated QA and deployment of binary builds.
--   Public [Maven repository](https://scijava.org/libraries/maven-and-repos/) for serving binaries.
+-   Public [Maven repository](https://scijava.org/build/maven-and-repos/) for serving binaries.
 
 Using these resources, you can always observe the latest progress of the project, get an idea of where the project is heading, contribute code to the project yourself using GitHub, or write documentation, tutorials and other information on the wiki.
 

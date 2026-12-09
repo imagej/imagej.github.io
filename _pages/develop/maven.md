@@ -16,7 +16,7 @@ section: Extend:Development:Tools
 
 [ImageJ](/software/imagej), [ImageJ2](/software/imagej2), [Fiji](/software/fiji), and other [SciJava](/libs/scijava)-based projects use [Maven](https://maven.apache.org/) for their project infrastructure.
 
-Maven artifacts are published to [Maven Central](https://search.maven.org/) or to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/).
+Maven artifacts are published to [Maven Central](https://search.maven.org/) or to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 
 # Why do we use Maven?
 
@@ -94,9 +94,9 @@ As you can see, dependencies are referenced using the same `groupId`, `artifactI
 
 Once your dependencies are declared, Maven will download them on demand from the Internet. However, for Maven to find the dependencies, it has to know where to look.
 
-Out of the box, Maven will look in the so-called [Maven Central repository](https://search.maven.org/). Some ImageJ and SciJava components are deployed there, including the [pom-scijava parent POM](https://scijava.org/libraries/architecture/#organizations) which declares important metadata, such as the [Bill of Materials](https://scijava.org/libraries/parent-poms/): current artifact versions intended to work together.
+Out of the box, Maven will look in the so-called [Maven Central repository](https://search.maven.org/). Some ImageJ and SciJava components are deployed there, including the [pom-scijava parent POM](https://scijava.org/components/stack/#organizations) which declares important metadata, such as the [Bill of Materials](https://scijava.org/build/parent-poms/): current artifact versions intended to work together.
 
-However, many other SciJava and ImageJ components are not yet deployed to Maven Central, but instead to the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/). To gain access to this repository from your project, add the following configuration block to your `pom.xml`:
+However, many other SciJava and ImageJ components are not yet deployed to Maven Central, but instead to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/). To gain access to this repository from your project, add the following configuration block to your `pom.xml`:
 
 ```xml
 <repositories>
@@ -129,7 +129,7 @@ In the context of [SciJava](/libs/scijava), you will most likely never write a `
 
 # How to find a dependency's groupId/artifactId/version (GAV)?
 
-Most popular open source libraries upon which you might want to depend are stored in the [Maven Central repository](https://search.maven.org/). However, the ImageJ and Fiji JARs are not yet stored there, but in the [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/). Fortunately, you can search both at once, by visiting:
+Most popular open source libraries upon which you might want to depend are stored in the [Maven Central repository](https://search.maven.org/). However, the ImageJ and Fiji JARs are not yet stored there, but in the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/). Fortunately, you can search both at once, by visiting:
 
 [https://maven.scijava.org/](https://maven.scijava.org/)
 

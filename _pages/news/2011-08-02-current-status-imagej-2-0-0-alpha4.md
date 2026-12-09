@@ -16,7 +16,7 @@ We have also expanded support for ROIs and overlays. Rather than allowing only a
 
 ### ImageJ2 plugins
 
-{% include img align="right" src="/media/news/math-plugins.png" caption="**Math plugins**: ImageJ2 math plugins." width="326px" %} We have reimplemented many ImageJ 1.x plugins within the ImageJ2 [extensibility framework](https://scijava.org/libraries/architecture/#design-principles). These plugins illustrate some of the features of ImageJ2, and serve as examples for how to bring legacy plugins up to date.
+{% include img align="right" src="/media/news/math-plugins.png" caption="**Math plugins**: ImageJ2 math plugins." width="326px" %} We have reimplemented many ImageJ 1.x plugins within the ImageJ2 [extensibility framework](https://scijava.org/components/stack/#design-principles). These plugins illustrate some of the features of ImageJ2, and serve as examples for how to bring legacy plugins up to date.
 
 ImageJ2 supports several types of plugins depending on what you are trying to do. The most straightforward is the `ImageJPlugin`, which is as simple to implement as IJ1's `Plugin` interface—there is a single method, `run()`, that executes the plugin command. The difference is that the plugin's inputs and outputs are explicitly declared using instance fields annotated with `@Parameter`. This eliminates the need to write UI-centric `GenericDialog` code as was needed in IJ1, and provides automatic scripting capabilities for all such plugins.
 
