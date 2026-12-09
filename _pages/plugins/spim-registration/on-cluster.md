@@ -248,7 +248,7 @@ do
         echo "#!/bin/bash" > "$job"
         echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
              -Ddir=$dir -Dtimepoint=$i -Dangle=280 \
-             -- --no-splash ${jobs}/resaving.bsh" >> "$job"
+             --no-splash -- ${jobs}/resaving.bsh" >> "$job"
         chmod a+x "$job"
 done
 
@@ -273,7 +273,7 @@ each one of those files looks like this
 #!/bin/bash
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64
 -Ddir=/projects/tomancak_lightsheet/Tassos
--Dtimepoint=38 -Dangle=280 -- --no-splash
+-Dtimepoint=38 -Dangle=280 --no-splash --
  /projects/tomancak_lightsheet/Tassos/jobs/resaving/resaving.bsh
 
 {% endhighlight %}
@@ -414,7 +414,7 @@ do
         echo "#!/bin/bash" > "$job"
         echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Ddir=$dir -Dtimepoint=$i -Dangles=325,280,235 \
-              -- --no-splash ${jobs}/registration.bsh$
+              --no-splash -- ${jobs}/registration.bsh$
         chmod a+x "$job"
 done
 
@@ -425,7 +425,7 @@ Run it to create 240 `registration-<number>.job` bash scripts
 #!/bin/bash
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64
 -Ddir=/projects/tomancak_lightsheet/Tassos -Dtimepoint=603
--Dangles=325,280,235,10,190 -- --no-splash
+-Dangles=325,280,235,10,190 --no-splash --
 /projects/tomancak_lightsheet/Tassos/jobs/registration_integral_img/registration.bsh
 
 {% endhighlight %}
@@ -505,7 +505,7 @@ We create a bash script `timelapse.interactive`
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
          -Ddir=/projects/tomancak_lightsheet/Tassos/ -Dtimepoint=1-240 \
          -Dangles=325,280,235 \
-          -- --no-splash ./time-lapse.bsh
+          --no-splash -- ./time-lapse.bsh
 
 {% endhighlight %}
 It calls `time-lapse.bsh` that will run fiji with the appropriate parameters for timelapse registration plug-in
@@ -596,7 +596,7 @@ do
         echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i -Dangles=325,280,235 \
               -Dreference=120 -Dx=0 -Dy=0 -Dz=0 -Dw=1936 -Dh=1860 -Dd=1868 \
-              -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/fusion/fusion.bsh" \
+              --no-splash -- /projects/tomancak_lightsheet/Tassos/jobs/fusion/fusion.bsh" \
               >> "$job"
         chmod a+x "$job"
 done
@@ -608,7 +608,7 @@ that will generate many `fusion-<number>.job` scripts
 #!/bin/bash
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms100g -Xmx100g
 -Ddir=/projects/tomancak_lightsheet/Tassos/ -Dtimepoint=10 -Dangles=325,280,235
--Dreference=120 -Dx=0 -Dy=0 -Dz=0 -Dw=1936 -Dh=1860 -Dd=1868 -- --no-splash
+-Dreference=120 -Dx=0 -Dy=0 -Dz=0 -Dw=1936 -Dh=1860 -Dd=1868 --no-splash --
 /projects/tomancak_lightsheet/Tassos/jobs/fusion/fusion.bsh
 
 {% endhighlight %}
@@ -746,7 +746,7 @@ do
         echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
       -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i -Dangles=1-6 -Dreference=714 \
       -Dx=36 -Dy=168 -Dz=282 -Dw=1824 -Dh=834 -Dd=810 -Diter=10 \
-      -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/deconvolution/deconvolution.bsh" \
+      --no-splash -- /projects/tomancak_lightsheet/Tassos/jobs/deconvolution/deconvolution.bsh" \
       >> "$job"
         chmod a+x "$job"
 done
@@ -758,7 +758,7 @@ that will generate many `deconvolution-<number>.job` scripts
 #!/bin/bash
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms100g -Xmx100g
 -Ddir=/projects/tomancak_lightsheet/Valia/Valia -Dtimepoint=1 -Dangles=1-6 -Dreference=714
--Dx=36 -Dy=168 -Dz=282 -Dw=1824 -Dh=834 -Dd=810 -Diter=10 -- --no-splash
+-Dx=36 -Dy=168 -Dz=282 -Dw=1824 -Dh=834 -Dd=810 -Diter=10 --no-splash --
 /projects/tomancak_lightsheet/Tassos/jobs/deconvolution/deconvolution.bsh
 
 {% endhighlight %}
@@ -907,7 +907,7 @@ do
     echo "xvfb-run -as\"-screen 0 1280x1024x24\" \
              /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
              -Xms20g -Xmx20g -Ddir=$dir -Dtimepoint=$i -Dangle=1  \
-             -- --no-splash $dir/jobs/3d_rendering/render.bsh" >> "$job"
+             --no-splash -- $dir/jobs/3d_rendering/render.bsh" >> "$job"
     chmod a+x "$job"
 done
 
@@ -917,7 +917,7 @@ who will create `render-<number>.job`
 {% highlight shell %}
 #!/bin/bash
 xvfb-run -as"-screen 0 1280x1024x24" /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms20g -Xmx20g -Ddir=/projects/tomancak_lightsheet/Tassos \
-  -Dtimepoint=1 -Dangle=1  -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/3d_rendering/render.bsh
+  -Dtimepoint=1 -Dangle=1  --no-splash -- /projects/tomancak_lightsheet/Tassos/jobs/3d_rendering/render.bsh
 
 {% endhighlight %}
 Each bash script is passing a *directory*, *timepoint* and rendering *angle* parameters to `render.bsh` BeanShell script. The script is little more complicated than before. It combines Saalfeld's BeanShell magic with my clumsy macro programming. It is necessary to change the parameters inside the script according to the recipe above for each individual rendering run.
@@ -1178,7 +1178,7 @@ do
                 echo "#!/bin/bash" > "$job"
                 echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
                      -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
-                     -- --no-splash ${jobs}/split.bsh" >> "$job"
+                     --no-splash -- ${jobs}/split.bsh" >> "$job"
                 chmod a+x "$job"
         done
 done
@@ -1298,7 +1298,7 @@ do
 #modify -Dangles
     echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Ddir=$dir -Dtimepoint=$i -Dangles=32,104,176,248,320 \
-              -- --no-splash ${jobs}/registration.bsh" >> "$job"
+              --no-splash -- ${jobs}/registration.bsh" >> "$job"
     chmod a+x "$job"
 done
 
@@ -1383,7 +1383,7 @@ In the script `timelapse.interactive` modify `-Ddir=`, `-Dtimepoint=`, `-Drefere
 xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
 -Ddir=/projects/tomancak_lightsheet/Christopher/29072013_HisRuby_Stock1/split/ \
 -Dtimepoint=1-72 -Dreferencetp=1 -Dangles=32,104,176,248,320 \
--- --no-splash ./time-lapse.bsh
+--no-splash -- ./time-lapse.bsh
 
 {% endhighlight %}
 Analog to the Multi-view registration add the channel information to the name of the file in the `pattern_of_spim` part of the script.
@@ -1533,7 +1533,7 @@ do
              -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i \
              -Dangles=32,104,176,248,320 -Dchannels=0,1 -Dreference=0 \
              -Dx=68 -Dy=250 -Dz=404 -Dw=1746 -Dh=846 -Dd=654 \
-             -- --no-splash $jobs/fusion.bsh" >> "$job"
+             --no-splash -- $jobs/fusion.bsh" >> "$job"
     chmod a+x "$job"
 done
 
@@ -2137,7 +2137,7 @@ do
         job="$jobs_resaving/resave-$i-$a.job"
         echo $job
         echo "$XVFB_RUN -a $Fiji -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
-            -Dpad=$pad_resave -- --no-splash $resaving" >> "$job"
+            -Dpad=$pad_resave --no-splash -- $resaving" >> "$job"
         chmod a+x "$job"
     done
 done
@@ -2319,7 +2319,7 @@ do
         job="$jobs_resaving/resave-$i-$a.job"
         echo $job
         echo "$XVFB_RUN -a $Fiji -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
-            -Dpad=$pad_resave -- --no-splash $resaving" >> "$job"
+            -Dpad=$pad_resave --no-splash -- $resaving" >> "$job"
         chmod a+x "$job"
     done
 done
@@ -2356,7 +2356,7 @@ Each job file should contain the relevant parameters for the job, where to find 
 cd /projects/tomancak_lightsheet/Christopher/pipeline/jobs_master_beta_2.0/czi_resave/
 cat resave-1-1.job
 /sw/bin/xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Ddir=/projects/tomancak_lightsheet/Christopher/Test_scripts/single-channel/ -Dtimepoint=1 -Dangle=1            
--Dpad=2 -- --no-splash /projects/tomancak_lightsheet/Christopher/pipeline/jobs_master_beta_2.0/czi_resave/resaving.bsh
+-Dpad=2 --no-splash -- /projects/tomancak_lightsheet/Christopher/pipeline/jobs_master_beta_2.0/czi_resave/resaving.bsh
 
 {% endhighlight %}
 The necessary parameters are passed from the jobs file to the `resaving.bsh` script upon processing the job. The script `resaving.bsh` looks as follows:
@@ -2487,7 +2487,7 @@ do
         job="$jobs_resaving_ometiff/resave-$i-$a.job"
         echo $job
         echo "$XVFB_RUN -a $Fiji -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
-            -Dpad=$pad_resave -- --no-splash $resaving_ometiff" >> "$job"
+            -Dpad=$pad_resave --no-splash -- $resaving_ometiff" >> "$job"
         chmod a+x "$job"
     done
 done
@@ -2574,7 +2574,7 @@ do
         -Dimglib_container=$imglib_container -Dradius1=$radius1 -Dradius2=$radius2 \
                 -Dthreshold=$threshold -Dinitial_sigma=$initial_sigma \
                 -Dthreshold_gaussian=$threshold_gaussian \
-        -- --no-splash $registration" >> "$job"
+        --no-splash -- $registration" >> "$job"
     chmod a+x "$job"
 done
 
@@ -2695,7 +2695,7 @@ mkdir -p $jobs_timelapse
         -Dz_scaling=$z_scaling -Dtransformation_model=$transformation_model -Dimglib_container=$imglib_container \
         -Dradius1=$radius1 -Dradius2=$radius2 -Dthreshold=$threshold \
             -Dinitial_sigma=$initial_sigma -Dthreshold_gaussian=$threshold_gaussian \
-            -Dreferencetp=$referencetp -- --no-splash $timelapse_registration" >> "$job"   
+            -Dreferencetp=$referencetp --no-splash -- $timelapse_registration" >> "$job"   
     chmod a+x "$job"
 
 {% endhighlight %}
@@ -2837,7 +2837,7 @@ do
         -Dfusion_method=$fusion_method -Dprocess_views_in_paralell=$process_views_in_paralell \
         -Dblending=$blending -Dweights=$weights -Ddownsample_output=$downsample_output \
         -Dx=$x -Dy=$y -Dz=$z -Dw=$w -Dh=$h -Dd=$d -Dfused_image_output=$fused_image_output\
-        -- --no-splash $fusion" >> "$job"
+        --no-splash -- $fusion" >> "$job"
     chmod a+x "$job"
 done
 
@@ -2960,7 +2960,7 @@ mkdir -p $jobs_external_transformation
     echo "#!/bin/bash" > "$job"
     echo "$XVFB_RUN -a $Fiji -Xms40g -Xmx40g -Ddir=$dir -Dpattern_of_spim=$pattern_extrans \
         -Dtimepoint=$external_transformation_timepoint -Dangles=$angles -Dreferencetp=$referencetp \
-        -Dm00=$m00 -Dm11=$m11 -Dm22=$m22 -- --no-splash $external_transformation" >> "$job"
+        -Dm00=$m00 -Dm11=$m11 -Dm22=$m22 --no-splash -- $external_transformation" >> "$job"
     chmod a+x "$job"
 
 {% endhighlight %}
@@ -3067,7 +3067,7 @@ do
     -Dcompute=$compute -Dcompute_on=$compute_on -Dpsf_estimation=$psf_estimation \
     -Dpsf_display=$psf_display -Dload_input_images_sequentially=$load_input_images_sequentially \
     -Dfused_image_output=$fused_image_output -Diter=$iter \
-    -- --no-splash $deconvolution" >> "$job"
+    --no-splash -- $deconvolution" >> "$job"
     chmod a+x "$job"
 done
 
@@ -3236,7 +3236,7 @@ do
         -Dtimepoint=$i -Dnframes=$nframes -Dtarget_rendering=$target_rendering\
         -Dminimum_rendering=$minimum_rendering -Dmaximum_rendering=$maximum_rendering \
         -Dmin_ch0=$min_ch0 -Dmax_ch0=$max_ch0 -Dmin_ch1=$min_ch1 -Dmax_ch1=$max_ch1 \
-        -DzSlices=$zSlices -- --no-splash $rendering" >> "$job"
+        -DzSlices=$zSlices --no-splash -- $rendering" >> "$job"
     chmod a+x "$job"
 done
 
@@ -3454,7 +3454,7 @@ job="$jobs_export/getnumjobs"
                 -Dfusionsubdivisions=$fusionsubdivisions -Dfilepath=$filepath -Dfilepattern=$filepattern \
                 -DnumSlices=$export_numSlices -DsliceValueMin=$sliceValueMin -DsliceValueMax=$sliceValueMax \
                 -DcropOffsetX=$cropOffsetX -DcropOffsetY=$cropOffsetY -DcropOffsetZ=$cropOffsetZ -Dscale=$scale \
-                -- --no-splash $export" >> "$job"
+                --no-splash -- $export" >> "$job"
 
 chmod a+x "$job"
 
@@ -3476,7 +3476,7 @@ This script will write a job file `getnumjobs` which will be send directly to th
 -Dfilepattern="%1\$d/img_tl%1\$d_ch%2\$d_z%3\$03d.tif" -DnumSlices=376
 -DsliceValueMin=0 -DsliceValueMax=60000 -DcropOffsetX=100 -DcropOffsetY=226
 -DcropOffsetZ=226 -Dscale=355
--- --no-splash /projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/export.bsh
+--no-splash -- /projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/export.bsh
 
 {% endhighlight %}
 The output of this job will be the `numjobsout` file:
@@ -3590,7 +3590,7 @@ do
         -Dfusionsubdivisions=$fusionsubdivisions -Dfilepath=$filepath -Dfilepattern=$filepattern \
         -DnumSlices=$export_numSlices -DsliceValueMin=$sliceValueMin -DsliceValueMax=$sliceValueMax \
         -DcropOffsetX=$cropOffsetX -DcropOffsetY=$cropOffsetY -DcropOffsetZ=$cropOffsetZ -Dscale=$scale \
-        -- --no-splash $export" >> "$job"
+        --no-splash -- $export" >> "$job"
         chmod a+x "$job"
 done
 
@@ -3939,7 +3939,7 @@ do
                 echo $job
                 echo "#!/bin/bash" > "$job"
                 echo "$XVFB_RUN -a $Fiji -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
-        -Dpad=$pad_resave -Dtarget_split=$target_split -- --no-splash $split" >> "$job"
+        -Dpad=$pad_resave -Dtarget_split=$target_split --no-splash -- $split" >> "$job"
                 chmod a+x "$job"
         done
 done
@@ -4310,7 +4310,7 @@ do
         -Dtimepoint=$i -Dnframes=$nframes -Dtarget_rendering=$target_rendering\
         -Dminimum_rendering=$minimum_rendering -Dmaximum_rendering=$maximum_rendering \
         -Dmin_ch0=$min_ch0 -Dmax_ch0=$max_ch0 -Dmin_ch1=$min_ch1 -Dmax_ch1=$max_ch1 \
-        -DzSlices=$zSlices -- --no-splash $rendering" >> "$job"
+        -DzSlices=$zSlices --no-splash -- $rendering" >> "$job"
     chmod a+x "$job"
 done
 
@@ -4600,7 +4600,7 @@ The `getnumjobs` file:
 -Dfilepath="/output_fusion/" -Dfilepattern="%1\$d/img_tl%1\$d_ch%2\$d_z%3\$03d.tif"             
 -DnumSlices=369 -DsliceValueMin=0 -DsliceValueMax=60000             
 -DcropOffsetX=0 -DcropOffsetY=314 -DcropOffsetZ=320 -Dscale=2       
--- --no-splash /projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/export.bsh
+--no-splash -- /projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/export.bsh
 
 {% endhighlight %}
 The output of the `getnumjobs`:
@@ -4740,7 +4740,7 @@ echo "$XVFB_RUN -a $Fiji \
     -Dmultiple_channels=$multiple_channels \
     -Dmultiple_illumination_directions=$multiple_illumination_directions \
     -Dmultiple_angles=$multiple_angles \
-        -- --no-splash $define_xml" >> "$job"
+        --no-splash -- $define_xml" >> "$job"
 chmod a+x "$job"
 
 {% endhighlight %}
@@ -4893,7 +4893,7 @@ echo "$XVFB_RUN -a $Fiji_export -Xmx10g \
         -Dtimepoints_per_partition=$timepoints_per_partition \
         -Dsetups_per_partition=$setups_per_partition \
         -Drun_only_job_number=0 \
-                 -- --no-splash $export" >> "$job"
+                 --no-splash -- $export" >> "$job"
 chmod a+x "$job"
 
 for i in $timepoint
@@ -4913,7 +4913,7 @@ do
         -Dtimepoints_per_partition=$timepoints_per_partition \
         -Dsetups_per_partition=$setups_per_partition \
         -Drun_only_job_number=$i \
-            -- --no-splash $export" >> "$job"
+            --no-splash -- $export" >> "$job"
     chmod a+x "$job"
 done
 
@@ -5119,7 +5119,7 @@ do
     -Dmodel_to_regularize_with=$model_to_regularize_with \
     -Dlambda=$lambda \
     -Dallowed_error_for_ransac=$allowed_error_for_ransac \
-            -- --no-splash $registration" >> "$job"
+            --no-splash -- $registration" >> "$job"
     chmod a+x "$job"
 done
 
@@ -5311,7 +5311,7 @@ echo "#!/bin/bash" > "$job"
 echo "$XVFB_RUN -a $Fiji \
     -Dxml_path=$dir \
     -Dxml_filename=$xml_filename \
-        -- --no-splash $merge_xml" >> "$job"
+        --no-splash -- $merge_xml" >> "$job"
 chmod a+x "$job"
 ```
 

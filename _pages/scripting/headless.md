@@ -78,7 +78,7 @@ fiji --headless --run hello.py 'name1="Mr",name2="Mrs Kraken"'
 To prevent unnecessary server connections to update sites in headless mode you can set the `imagej.updater.disableAutocheck` java parameter `true`:
 
 ```ssh
-fiji -Dimagej.updater.disableAutocheck=true -- --headless --run hello.py 'name="Mr Kraken"'
+fiji --headless -Dimagej.updater.disableAutocheck=true -- --run hello.py 'name="Mr Kraken"'
 ```
 
 Often headless mode is used to run many scripts in parallel that could result in huge numbers of server connections. Setting this parameter will prevent this issue. This parameter does not persist between launches and must be included every time server connections to update sites should be prevented.
