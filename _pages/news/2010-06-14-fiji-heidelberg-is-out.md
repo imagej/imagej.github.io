@@ -202,11 +202,11 @@ Fiji no longer starts after an update). If you have not updated between April 8,
 
 -   There is an easy way to add a screenshot to be shown on the front page of the Fiji Wiki: {% include bc path='Plugins | Utilities | Fiji | New Fiji Wiki Screenshot'%}.
 
--   The new [versatile and most generic image processing library](/libs/imglib1) -- fully Open Source! -- was added (thanks Stephan Saalfeld and Stephan Preibisch).
+-   The new [versatile and most generic image processing library](https://imglib2.net/imglib1/) -- fully Open Source! -- was added (thanks Stephan Saalfeld and Stephan Preibisch).
 
--   [imglib](/libs/imglib1) was improved dramatically (thanks to Stephan Saalfeld, Stephan Preibisch, Larry Lindsey and Curtis Rueden).
+-   [imglib](https://imglib2.net/imglib1/) was improved dramatically (thanks to Stephan Saalfeld, Stephan Preibisch, Larry Lindsey and Curtis Rueden).
 
--   To use the [imglib](/libs/imglib1), just select the Imglib Plugin item of [Script Editor's](/scripting/script-editor) *Templates* menu.
+-   To use the [imglib](https://imglib2.net/imglib1/), just select the Imglib Plugin item of [Script Editor's](/scripting/script-editor) *Templates* menu.
 
 -   The [Script Editor](/scripting/script-editor) learnt quite a number of functions that are useful when developing plugins written in Java (e.g. opening the sources for a menu item, or opening the directory of the current file upon {% include bc path='File | Open'%}/, or offering to search for the sources of a class).
 

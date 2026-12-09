@@ -30,12 +30,12 @@ Here is the list of participants together with their primary affiliation:
 | Josh Moore             | [OMERO](/software/omero)                                     |
 | Jean-Marie Burel       | [OMERO](/software/omero)                                     |
 | Jurgen Mayer           | CRG Barcelona                                                |
-| Stephan Preibisch      | [Fiji](/software/fiji)/[ImgLib](/libs/imglib1)               |
+| Stephan Preibisch      | [Fiji](/software/fiji)/[ImgLib](https://imglib2.net/imglib1/)               |
 | Benjamin Schmid        | [Fiji](/software/fiji)/[3D Viewer](/plugins/3d-viewer)       |
 | Pavel Tomancak         | [Fiji](/software/fiji)                                       |
 | Daniel James White     | [Fiji](/software/fiji)/[Coloc 2](/plugins/coloc-2)/SPIM      |
 | Michael Doube          | [Fiji](/software/fiji)/[BoneJ](/plugins/bonej)               |
-| Tobias Pietzsch        | [Fiji](/software/fiji)/[ImgLib](/libs/imglib1)               |
+| Tobias Pietzsch        | [Fiji](/software/fiji)/[ImgLib](https://imglib2.net/imglib1/)               |
 | Peter Pitrone          | SPIM                                                         |
 | Fernando Carrillo      | [Fiji](/software/fiji)                                       |
 | Fabrice de Chaumont    | [Icy](/software/icy)                                         |

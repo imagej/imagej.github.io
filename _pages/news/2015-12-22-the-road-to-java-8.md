@@ -110,7 +110,7 @@ The following ImageJ and Fiji components now require a minimum Java version of J
     </tr>
     <tr>
       <td>
-        <p><a href="/libs/imglib1">legacy-imglib1</a></p>
+        <p><a href="https://imglib2.net/imglib1/">legacy-imglib1</a></p>
       </td>
       <td>
         <p>Java 7</p>

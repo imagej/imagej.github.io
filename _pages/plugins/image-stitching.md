@@ -19,7 +19,7 @@ There is an increasing demand to image large biological specimen at high resolut
 
 The Stitching Plugin (2d-5d) is able to reconstruct big images/stacks from an arbitrary number of tiled input images/stacks, making use of the Fourier Shift Theorem that computes all possible translations (x, y[, z]) between two 2d/3d images at once, yielding the best overlap in terms of the cross correlation measure. If more than two input images/stacks are used the correct placement of all tiles is determined using a global optimization. The stitching is able to align an arbitrary amount of channels and supports timelapse registration. To remove brightness differences at the tile borders, non-linear intensity blending can be applied.
 
-Plase note: this is the new implementation of the Stitching plugin which is finally based on [Imglib](/libs/imglib1) and supports a lot of new features:
+Please note: this is the new implementation of the Stitching plugin which is finally based on [Imglib](https://imglib2.net/imglib1/) and supports a lot of new features:
 
 -   composite images and hyperstacks now
 -   write the stitched image slice-by-slice directly to disk (significantly reduces the RAM requirements)
@@ -279,7 +279,7 @@ The Stitching depends on quite a few libraries. I want to thank all the authors 
 
 -   [Mines Java Toolkit (JTK)](https://inside.mines.edu/~dhale/jtk/): Efficient 1-dimensional FFT implementation by Dave Hale.
 -   [MPI-CBG Transformation Package](https://github.com/axtimwalde/mpicbg) by {% include person id='axtimwalde' %}.
--   [Imglib](/libs/imglib1): N-dimensional image processing library for Java by {% include person id='StephanPreibisch' %} and {% include person id='axtimwalde' %} (now superseded by [ImgLib2](/libs/imglib2)).
+-   [Imglib](https://imglib2.net/imglib1/): N-dimensional image processing library for Java by {% include person id='StephanPreibisch' %} and {% include person id='axtimwalde' %} (now superseded by [ImgLib2](/libs/imglib2)).
 -   [fiji-lib](https://github.com/fiji/fiji-lib) and [Fiji_Plugins](https://github.com/fiji/Fiji_Plugins): Fiji libraries by {% include person id='dscho' %}.
 -   [Bio-Formats](/formats/bio-formats) Java library for reading and writing life sciences image file formats. I want to especially thank {% include person id='ctrueden' %} and {% include person id='melissalinkert' %}.
 
