@@ -15,7 +15,7 @@ The first step is the same for developers as it is for users: [Download](/downlo
 
 # Install Java
 
-The next step is to install [OpenJDK 8](https://adoptopenjdk.net/). You will need a JDK in order to develop Java code.
+The next step is to install [OpenJDK 21](https://www.azul.com/downloads/?version=java-21-lts&package=jdk). You will need a JDK in order to develop Java code.
 
 # Check out and build individual plugins/libraries
 
@@ -63,11 +63,11 @@ $ mvn
 And finally, let's build the project and install it into the *Fiji/* directory:
 
 ```shell
-$ mvn -Dimagej.app.directory=$HOME/Desktop/Fiji/ -Ddelete.other.versions=true
+$ mvn -Dscijava.app.directory=$HOME/Desktop/Fiji/
 [INFO] Scanning for projects...
 [... lots and lots of interesting and useful information ...]
 [INFO]
-[INFO] --- imagej-maven-plugin:0.5.4:copy-jars (copy-jars) @ Skeletonize3D_ ---
+[INFO] --- scijava-maven-plugin:3.0.1:populate-app (populate-app) @ Skeletonize3D_ ---
 [INFO] Copying Skeletonize3D_-1.0.2-SNAPSHOT.jar to $HOME/Desktop/Fiji/plugins
 [INFO] Deleted overridden Skeletonize3D_-1.0.1.jar
 [INFO] Copying ij-1.49j.jar to $HOME/Desktop/Fiji/jars

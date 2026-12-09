@@ -2031,7 +2031,7 @@ Then download a zip of this [Github repository](https://github.com/m-entrup/imag
 -   eventually modify the pom file according to your dependencies (see [Building a POM](/develop/building-a-pom)
 -   then open a command line in the folder and type `mvn package`.
 
-Eventually you can also type `mvn -Dimagej.app.directory=/path/to/your/Fiji -Dimagej.deleteOtherVersions=older` to have the dependencies automatically coped to an ImageJ installation : handy to test your package on a fresh installation.
+Eventually you can also type `mvn -Dscijava.app.directory=/path/to/your/Fiji -Dscijava.deleteOtherVersions=older` to have the dependencies automatically coped to an ImageJ installation : handy to test your package on a fresh installation.
 
 NB : This latter command with the dependencies was [reported not to function with windows Powershell](http://forum.imagej.net/t/use-opencv-within-jython-macro/10320/18?u=lthomas), although the normal packaging works. Use a different command line tool in this case.
 

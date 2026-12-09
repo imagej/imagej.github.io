@@ -57,7 +57,7 @@ jobs:
           unzip fiji-latest-linux64-jdk.zip
           ./Fiji/fiji-linux-x64 --headless --update edit-update-site ${UPDATE_SITE} https://sites.imagej.net/${UPDATE_SITE}/ "webdav:${WIKI_USER}:${UPDATE_PASS}" .
       - name: Install in ImageJ/Fiji (with Maven)
-        run: mvn -B install -Dscijava.app.directory=./Fiji -Ddelete.other.versions=true -Dscijava.ignoreDependencies=true
+        run: mvn -B install -Dscijava.app.directory=./Fiji -Dscijava.ignoreDependencies=true
       - name: Release to ImageJ update site
         run: |
           ./Fiji/fiji-linux-x64 --headless --update upload-complete-site --force ${UPDATE_SITE}
@@ -75,7 +75,7 @@ To upload to your wiki update site, you will need to provide GitHub Actions with
 GitHub Actions is capable of building many languages besides Java. If you cannot use Maven with a `scijava.app.directory` then you need to replace the following line of your `.github/workflows/release.yml`:
 
 ```shell
-mvn -B install -Dscijava.app.directory=./Fiji -Ddelete.other.versions=true -Dscijava.ignoreDependencies=true
+mvn -B install -Dscijava.app.directory=./Fiji -Dscijava.ignoreDependencies=true
 ```
 
 with a sequence of commands that will move your build artifacts to the appropriate `./Fiji/jars` or `./Fiji/plugins` directory, as appropriate for your update site.
