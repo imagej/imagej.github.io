@@ -35,9 +35,9 @@ Projects in the [SciJava component collection](/develop/architecture) define eac
 | Founder     | Created the project. Does not imply any current participation or responsibility.                                                   |
 | Lead        | Has decision-making authority: timing of [releases](/develop/releasing), inclusion of features, etc.                              |
 | Developer   | Adds new features or enhancements. Can be assigned to address feature requests.                                                    |
-| Debugger    | Fixes [bugs](/develop/project-management#issue-tracking). Can be assigned open [issues](/develop/project-management#issue-tracking) to solve.                                        |
+| Debugger    | Fixes [bugs](https://scijava.org/team/issues-and-milestones/). Can be assigned open [issues](https://scijava.org/team/issues-and-milestones/) to solve.                                        |
 | Reviewer    | Reviews [patch submissions](/contribute).                                                                              |
-| Support     | Responds to [community questions](/discuss) and [issue reports](/develop/project-management#issue-tracking). Keeps the issue tracker organized. |
+| Support     | Responds to [community questions](/discuss) and [issue reports](https://scijava.org/team/issues-and-milestones/). Keeps the issue tracker organized. |
 | Maintainer  | Merges [patch submissions](/contribute). Cuts releases.                                                                |
 | Contributor | Contributed code to the project. Does not imply any current participation or responsibility.                                       |
 
@@ -45,7 +45,7 @@ Individuals often fill more than one role.
 
 ## Component status
 
-This website documents lots of software [components](/develop/architecture#definitions)—and in particular, many ImageJ [plugins](/plugins). Components in the ecosystem each have a distinct development path, with varying levels of maturity and activity, which is ultimately determined by the people who participate in developing it.
+This website documents lots of software [components](https://scijava.org/libraries/architecture/#terms)—and in particular, many ImageJ [plugins](/plugins). Components in the ecosystem each have a distinct development path, with varying levels of maturity and activity, which is ultimately determined by the people who participate in developing it.
 
 Each component's page features an informational sidebar with a status report derived from the component's declared *team*. This sidebar is intended to help users understand what level to expect when seeking help, reporting issues, and submitting feature requests.
 

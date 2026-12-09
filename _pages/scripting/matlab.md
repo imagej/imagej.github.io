@@ -15,7 +15,7 @@ If you run MATLAB R2017b and later, you don't need to do this, as it ships and u
 -   Translates data between ImageJ2 images and MATLAB matrices.
 -   Enables execution of MATLAB scripts from inside ImageJ2's [Script Editor](/scripting/script-editor).
 -   Lets you launch ImageJ2 and interact with it from inside MATLAB.
--   Allows developers to write additional [plugins](/plugins) which [extend](/develop/architecture#extensibility) these capabilities in new directions.
+-   Allows developers to write additional [plugins](/plugins) which [extend](https://scijava.org/libraries/architecture/#design-principles) these capabilities in new directions.
 
 # MATLAB tutorial for ImageJ2
 

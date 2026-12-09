@@ -202,7 +202,7 @@ Doing this is not recommended:
 
 -   Fiji plugin authors test their plugins in Fiji, not plain [ImageJ](/software/imagej).
 -   An increasing number of plugins use features of [ImageJ2](/software/imagej2), which are not available in the original [ImageJ](/software/imagej).
--   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](/develop/architecture#versioning) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](/contribute/governance) have already solved this problem for the [Fiji](/software/fiji) distribution.
+-   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](https://scijava.org/libraries/versioning/) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](/contribute/governance) have already solved this problem for the [Fiji](/software/fiji) distribution.
 
 So you could save yourself a lot of pain by using Fiji instead.
 
@@ -433,7 +433,7 @@ See the [Contributing](/contribute) page!
 
 ## Why do you program in Java? Is C++ not much faster?
 
-See the [Philosophy](/develop/philosophy#why-java) page!
+See the [Philosophy](https://scijava.org/team/philosophy/#why-java) page!
 
 ## With Oracle buying Sun and Apple deprecating Java, does Java have a future?
 
@@ -449,7 +449,7 @@ See [this mailing list thread](https://list.nih.gov/cgi-bin/wa.exe?A2=IMAGEJ;296
 
 ## How are you addressing the fact that with increased modularity comes increased complexity?
 
-See the [Philosophy](/develop/philosophy#convention-over-configuration) page!
+See the [Philosophy](https://scijava.org/team/philosophy/#convention-over-configuration) page!
 
 ## How about a version of ImageJ for the web browser, mobile devices, etc.?
 

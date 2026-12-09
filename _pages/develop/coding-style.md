@@ -12,7 +12,7 @@ SciJava projects use an [interface-driven design](https://msdn.microsoft.com/en-
 
 ## Versioning
 
-SciJava projects use [Semantic Versioning](http://semver.org/). As of this writing, the project is still in beta, so the API is not finalized yet. But once we make the final 2.0.0 release, future versions will be fully compliant. See the [Architecture](/develop/architecture#versioning) page for further details.
+SciJava projects use [Semantic Versioning](http://semver.org/). As of this writing, the project is still in beta, so the API is not finalized yet. But once we make the final 2.0.0 release, future versions will be fully compliant. See the [Architecture](https://scijava.org/libraries/versioning/) page for further details.
 
 ## Naming
 

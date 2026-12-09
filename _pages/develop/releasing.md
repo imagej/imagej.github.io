@@ -9,7 +9,7 @@ project: /libs/scijava
 -   For an overview of *distribution methods*, see [Distribution](/contribute/distributing).
 -   To *download* software releases, see [Downloads](/downloads).' %}
 
-The SciJava [philosophy](/develop/philosophy) is to [release early, release often](/develop/philosophy#release-early-release-often). At the same time, we always want to preserve [scientific reproducibility](/develop/architecture#reproducible-builds). To make this possible we lean on several [project management](/develop/project-management) tools. The purpose of this guide is to take you through the process of using these tools with the goal of releasing new versions of your software, and then providing those releases to users.
+The SciJava [philosophy](/develop/philosophy) is to [release early, release often](https://scijava.org/team/philosophy/#release-early-release-often). At the same time, we always want to preserve [scientific reproducibility](https://scijava.org/libraries/architecture/#reproducible-builds). To make this possible we lean on several [project management](/develop/project-management) tools. The purpose of this guide is to take you through the process of using these tools with the goal of releasing new versions of your software, and then providing those releases to users.
 
 # Phases of development
 
@@ -33,7 +33,7 @@ Other files that may be produced as artifacts include:
 1.  **In development.** The source code is modified to add new features, fix bugs, etc... these modifications are expressed as *commits* by [Git](/develop/git), whether on your local filesystem, a topic branch, or a repository fork.
 2.  **On main.** When you have a set of one or more *commits* that you are happy with (i.e. the feature is complete, or the bug is fixed) they are moved to the `main` branch of the project's repository on GitHub. This ensures the `main` branch is always *release ready*.
 3.  **Released.** When there is a need to make the current `main` branch public (i.e. it has a critical bug fix or cool new feature that users have requested) [Maven](/develop/maven) is used to *cut a release*, which is then *deployed as an artifact* to the [SciJava Maven repository](https://maven.scijava.org/). Developers can now use the new version in their own projects.
-4.  **Managed.** The new release artifact must be verified to work in the combined runtime environment with other SciJava components. Once it has been tested to work, the version listed in the SciJava component collection [Bill of Materials (BOM)](/develop/architecture#bill-of-materials) can be updated accordingly.
+4.  **Managed.** The new release artifact must be verified to work in the combined runtime environment with other SciJava components. Once it has been tested to work, the version listed in the SciJava component collection [Bill of Materials (BOM)](https://scijava.org/libraries/parent-poms/) can be updated accordingly.
 5.  **Uploaded.** Finally, the new release artifact can be uploaded to its associated ImageJ [update site](/update-sites), making it available to end users.
 
 The following sections will discuss these phases, and their associated tools and workflows, in more depth.
@@ -68,7 +68,7 @@ quickly has many advantages:
   branches.
 - **SNAPSHOT builds.** [GitHub Actions](/develop/github-actions) builds the
   change into the latest SNAPSHOT build, making it available from the
-  [SciJava Maven repository](/develop/project-management#maven).
+  [SciJava Maven repository](https://scijava.org/libraries/maven-and-repos/).
 - **Faster support.** Supporting the community is less convoluted, with changes
   released to users more rapidly. Yes, you can link to changes on a topic
   branch. And yes, you can upload binary builds from that branch. But each
@@ -108,7 +108,7 @@ Conversely, some situations to push directly to main:
   guarantee of backwards compatibility.
 
 Lastly, keep in mind that SciJava favors the
-[release early, release often](/develop/philosophy#release-early-release-often)
+[release early, release often](https://scijava.org/team/philosophy/#release-early-release-often)
 style of development, to maximize iterations of community feedback. Just
 because a change makes it to the main branch, does not mean it is set in stone:
 if a problem is later found, the change can be amended or reverted as quickly
@@ -136,7 +136,7 @@ Once a feature or fix is complete it can move to the `main` branch of the reposi
 
 ## Phase 3: Released
 
-Once the `main` branch of a component has your desired new functionality, the next step is to cut a *release* version of the component. Normally, the Maven version (in the [pom.xml](https://maven.apache.org/pom.html#Introduction)) on main is a [*SNAPSHOT* version](http://stackoverflow.com/q/5901378), meaning it is [unstable](/develop/architecture#reproducible-builds) and not yet released. However, a [stable](/develop/architecture#reproducible-builds) *release* artifact can be deployed to the appropriate remote Maven repository.
+Once the `main` branch of a component has your desired new functionality, the next step is to cut a *release* version of the component. Normally, the Maven version (in the [pom.xml](https://maven.apache.org/pom.html#Introduction)) on main is a [*SNAPSHOT* version](http://stackoverflow.com/q/5901378), meaning it is [unstable](https://scijava.org/libraries/architecture/#reproducible-builds) and not yet released. However, a [stable](https://scijava.org/libraries/architecture/#reproducible-builds) *release* artifact can be deployed to the appropriate remote Maven repository.
 
 The [release-version.sh](https://github.com/scijava/scijava-scripts/blob/-/release-version.sh) script automates the steps to performing a release. It relies on the [Maven Release plugin](http://maven.apache.org/maven-release/maven-release-plugin/) to do most of the heavy lifting, but also does some extra work (e.g., to ensure releases are deployed to the correct repository).
 
@@ -167,7 +167,7 @@ The script will verify that your main branch is ready to go, then create and pus
 
 ## Phase 4: Managed
 
-For core projects, there is an intermediate layer tying User-facing and Developer-facing components together: the [Bill of Materials](/develop/architecture#bill-of-materials) (BOM). To ensure users and developers see the same functionality, components should only be [uploaded to the core update site](/update-sites/core-uploads) when their version is also updated in the {% include github org='scijava' repo='pom-scijava' label='pom-scijava' %} BOM.
+For core projects, there is an intermediate layer tying User-facing and Developer-facing components together: the [Bill of Materials](https://scijava.org/libraries/parent-poms/) (BOM). To ensure users and developers see the same functionality, components should only be [uploaded to the core update site](/update-sites/core-uploads) when their version is also updated in the {% include github org='scijava' repo='pom-scijava' label='pom-scijava' %} BOM.
 
 To update the version of your component listed in the {% include github org='scijava' repo='pom-scijava' label='pom-scijava' %} BOM, you should follow the [External developer](#Phase_1:_In_development) instructions for contributing to {% include github org='scijava' repo='pom-scijava' label='pom-scijava' %}. By [submitting a pull request](https://help.github.com/articles/using-pull-requests/) that simply modifies the managed version of your component, you will signal to the core SciJava developers that your project is ready for upload. For example, {% include github org='scijava' repo='pom-scijava' pr='40' label='this PR' %} updates the managed version of [Bio-Formats](/formats/bio-formats) to 5.5.0.
 
@@ -207,6 +207,6 @@ See the [documentation on update sites](/update-sites) for further instructions.
 
 # Further reading
 
--   The SciJava [versioning guidelines](/develop/architecture#versioning) will help you choose appropriate version numbers for your software when performing Maven releases.
+-   The SciJava [versioning guidelines](https://scijava.org/libraries/versioning/) will help you choose appropriate version numbers for your software when performing Maven releases.
 
  

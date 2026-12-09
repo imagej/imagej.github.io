@@ -25,7 +25,7 @@ nav-title: Introduction
 | [Scripting](/scripting)                    | Automated, reproducible workflows via [scripts](/scripting) and [macros](/scripting/macro). |
 | [Forum](https://forum.image.sc/tag/imagej) | A vibrant, diverse, and helpful user [community](/discuss). |
 
-ImageJ's [extensibility](/develop/architecture#extensibility) is the root of its effectiveness: many advanced image-processing methods are not provided by the core application, but rather are [plugins](/plugins) written by specialists in specific fields, made available via [ImageJ2 update sites](/update-sites).
+ImageJ's [extensibility](https://scijava.org/libraries/architecture/#design-principles) is the root of its effectiveness: many advanced image-processing methods are not provided by the core application, but rather are [plugins](/plugins) written by specialists in specific fields, made available via [ImageJ2 update sites](/update-sites).
 
 # How do I get started?
 

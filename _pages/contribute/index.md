@@ -17,7 +17,7 @@ Everybody is welcome to [contribute](/contribute) with [plugins](/plugins),
 
 The community encourages discussion about proposed changes on ImageJ's [communication channels](/discuss). Submit your ideas!
 
-Start on the [Image.sc Forum](https://forum.image.sc/), searching for discussions related to your contribution to get some context & background. It can also be helpful to [search](/discuss#searching-imagej-resources) for applicable issues and plans across the spectrum of ImageJ resources. The ImageJ community believes that [public discussion is important](/develop/philosophy#open-source) so that ideas are exposed to healthy alternate points of view rather than lost.
+Start on the [Image.sc Forum](https://forum.image.sc/), searching for discussions related to your contribution to get some context & background. It can also be helpful to [search](/discuss#searching-imagej-resources) for applicable issues and plans across the spectrum of ImageJ resources. The ImageJ community believes that [public discussion is important](https://scijava.org/team/philosophy/#open-source-open-process) so that ideas are exposed to healthy alternate points of view rather than lost.
 
 ## Ways to contribute
 
