@@ -1,5 +1,4 @@
 ---
-mediawiki: Segmentation
 title: Segmentation
 section: Learn:Scientific Imaging
 nav-links: true
@@ -57,12 +56,6 @@ One plugin which is designed to be very powerful, yet easy to use for non-expert
       <td>
         <p><img src="/media/tws-gui-after-training.png" alt="Trainable Weka Segmentation GUI after training" width="500"></p>
       </td>
-    </tr>
-    <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
   </tbody>
 </table>

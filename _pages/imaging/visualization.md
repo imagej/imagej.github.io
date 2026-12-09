@@ -1,5 +1,4 @@
 ---
-mediawiki: Visualization
 title: Visualization
 section: Learn:Scientific Imaging
 nav-links: true
@@ -39,7 +38,7 @@ Here's a list of recommended options to choose a LUT:
       <td>
         <ul>
           <li>
-            <em>Perceptually uniform</em><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+            <a href="https://bids.github.io/colormap/"><em>Perceptually uniform</em></a>
           </li>
           <li>Dark-to-Bright mapping</li>
         </ul>
@@ -94,9 +93,7 @@ Here's a list of recommended options to choose a LUT:
   </tbody>
 </table>
 {:/}
-<section class="footnotes" role="doc-endnotes"><hr /><ol><li id="fn1" role="doc-endnote"><a href="https://bids.github.io/colormap/">https://bids.github.io/colormap/</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li></ol></section>
-
-For further reading about color maps, see [1] and [2]
+For further reading about color maps, see [Peter Kovesi's colour maps](https://peterkovesi.com/projects/colourmaps/) and [Kenneth Moreland's color maps](https://www.kennethmoreland.com/color-maps/).
 
 ### Adjusting your Image in ImageJ
 
@@ -162,7 +159,7 @@ Here we summarize some of the 3D visualization plugins in ImageJ.
         <ul>
           <li>Non-hardware accelerated volume rendering in different modalities.</li>
           <li>
-            <a href="/plugins/volume-viewer.html">Documentation</a>
+            <a href="/plugins/volume-viewer">Documentation</a>
           </li>
         </ul>
       </td>
@@ -175,7 +172,7 @@ Here we summarize some of the 3D visualization plugins in ImageJ.
       <td>A tool for 3D visualization capabilities for images and meshes.</td>
       <td>
         <ul>
-          <li>Uses the <a href="https://github.com/ClearVolume/scenery">scenery</a> and <a href="/plugins/clearvolume">ClearVolume</a> infrastructure
+          <li>Uses the <a href="https://github.com/scenerygraphics/scenery">scenery</a> and <a href="/plugins/clearvolume">ClearVolume</a> infrastructure
           </li>
           <li>Integrates <a href="/software/imagej2">ImageJ2</a> functionality, including <a href="/libs/imagej-ops">ImageJ Ops</a>
           </li>
@@ -204,15 +201,15 @@ Here we summarize some of the 3D visualization plugins in ImageJ.
 ### Plotting tools available via scripting...
 
 1.  JFreeChart (used by [Directionality](/plugins/directionality))
-2.  [Matplotlib](http://matplotlib.org/)
+2.  [Matplotlib](https://matplotlib.org/)
 
 ## Making Figures in ImageJ
 
 ### Available Plugins for Making Figures in ImageJ
 
-1.  [Magic Montage](http://imagejdocu.list.lu/doku.php?id=video:utilities:creating_montages_with_magic_montage)
-2.  [FigureJ](http://imagejdocu.list.lu/doku.php?id=plugin:utilities:figurej:start)
-3.  [ScientiFig](https://grr.gred-clermont.fr/labmirouse/software/)
+1.  [Magic Montage](https://imagej.net/ij/macros/toolsets/Magic%20Montage.txt) (macro toolset)
+2.  [FigureJ](/plugins/figurej)
+3.  [ScientiFig](https://github.com/baigouy/ScientiFig)
 4.  [Figure Maker](https://github.com/quantixed/imagej-macros#figure-maker)
 
 ## Recommended ImageJ Plugins for 'Big Data' Visualization
@@ -286,7 +283,7 @@ Here we summarize the more advanced analysis plugins in ImageJ using the above '
           <li>Allows browsing, annotating, and curating annotations for large image data</li>
           <li>Combines <a href="/plugins/bdv">BigDataViewer</a> and <a href="/plugins/trackmate">TrackMate</a>
           </li>
-          <li>Ships <a href="/plugins/trackmate/trackscheme">TrackScheme</a>, the lineage browser taken from <a href="/plugins/trackmate">TrackMate</a>
+          <li>Ships <a href="/plugins/trackmate/views/trackscheme">TrackScheme</a>, the lineage browser taken from <a href="/plugins/trackmate">TrackMate</a>
           </li>
         </ul>
       </td>
@@ -310,7 +307,3 @@ Here we summarize the more advanced analysis plugins in ImageJ using the above '
   </tbody>
 </table>
 {:/}
-
-[1] http://peterkovesi.com/projects/colourmaps/
-
-[2] http://www.kennethmoreland.com/color-maps/

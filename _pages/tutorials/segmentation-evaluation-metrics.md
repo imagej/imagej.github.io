@@ -1,5 +1,4 @@
 ---
-mediawiki: Segmentation_evaluation_metrics_-_Script
 title: Segmentation evaluation metrics - Script
 ---
 

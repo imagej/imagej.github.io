@@ -1,5 +1,4 @@
 ---
-mediawiki: T-functions
 title: T-functions
 section: Learn:Scientific Imaging
 nav-links: true
@@ -25,7 +24,7 @@ Bleach corrected time course
 
 The k value can be calculated in ImageJ by:
 
-1.  Make sure the {% include bc path="Edit|Options|Profile Plot Options" %} setting "Do not save x-values" is off.
+1.  Make sure the {% include bc path="Edit|Options|Plots..." %} setting "Do not save x-values" is off.
 2.  Select a region of the cell or the whole image and plot the decay using the menu command {% include bc path="Image|Stacks|Plot Z-axis Profile" %}.
 3.  Click the *Copy* button of the plot window.
 4.  Open the curve fitting dialog {% include bc path="Analyze|Tools|Curve Fitting" %}.
@@ -49,7 +48,7 @@ There are several drawbacks with the use of single wavelength fluorescent probes
 
 First ensure the image is properly background corrected:
 
-1.  Generate an "F0" image by averaging the first few frames of the stack. This can be done with the {% include bc path="Image|Stacks|Z-project" %} menu item (Fiji assumes stacks to be z-series rather than t-series), using the "*Average Intensity*" drop-down box option. Select "Start slice" as 1 and "Stop slice" as 5-10 depending on how many frames you wish to average. Rename the new z-projected image ({% include bc path="Image|Rename" %}) "Fzero".
+1.  Generate an "F0" image by averaging the first few frames of the stack. This can be done with the {% include bc path="Image|Stacks|Z Project..." %} menu item (Fiji assumes stacks to be z-series rather than t-series), using the "*Average Intensity*" drop-down box option. Select "Start slice" as 1 and "Stop slice" as 5-10 depending on how many frames you wish to average. Rename the new z-projected image ({% include bc path="Image|Rename" %}) "Fzero".
 2.  Open the "Image Calculator" via {% include bc path="Process|Image Calculator" %}. Set Image 1 as the original stack, image 2 as "Fzero", and the operation as divide. Select "32-bit Result" and "Create New Window".
 3.  Rename this result window ({% include bc path="Image|Rename" %}) FdivF0.
 4.  The maximum and minimum intensity in the stack can be determined with the Analyze Histogram plugin, using the stack histogram option.
@@ -71,11 +70,11 @@ The F divided by F0 steps are automated in the *"F\_div\_F0"* macro. This will r
 
 **Delta-F up**
 
-Rapid frame-to-frame changes in intensity (e.g. calcium "puffs" or TMRE "depolarizations") can best be illustrated by subtracting each frame from the previous/next. Use the plugin "*Delta F up*".
+Rapid frame-to-frame changes in intensity (e.g. calcium "puffs" or TMRE "depolarizations") can best be illustrated by subtracting each frame from the previous/next.
 
-For increases in intensity (e.g. a calcium "puff") the calculation is \[Frame<sub>(n+1)</sub>-Frame<sub>n</sub>\]. Use the plugin "*Delta F down*".
+For increases in intensity (e.g. a calcium "puff") use the plugin "*Delta F up*"; the calculation is \[Frame<sub>(n+1)</sub>-Frame<sub>n</sub>\].
 
-For drops in intensity (e.g. TMRE plus irradiation induced mitochondrial depolarisations) the calculation is \[Frame<sub>n</sub> - Frame<sub>(n+1)</sub>\].
+For drops in intensity (e.g. TMRE plus irradiation induced mitochondrial depolarisations) use the plugin "*Delta F down*"; the calculation is \[Frame<sub>n</sub> - Frame<sub>(n+1)</sub>\].
 
 Note: The plugin generates a second result stack. For large memory consuming stacks, run the plugin with the {% include key key='Alt' %} key down. If the plugin is run with the {% include key key='Alt' %} key down, the calculation is made on the original stack. This plugin may also be useful to clean up time courses prior to motion tracking.
 
@@ -83,9 +82,9 @@ Note: The plugin generates a second result stack. For large memory consuming sta
 
 ![Surface plot compare](/media/imaging/surface-plot-compare.png)
 
-Surface plots can be generated in many ways: notably via the menu command {% include bc path="Analyze|Surface plot" %} or via the plugins "*SurfaceJ*" and *"Interactive 3D Surface Plot*". These functions will surface-plot movies as well as single frame images. Ensure the features you're interested in are "Contrast stretched" optimally. This can be done using a "Max intensity projection" on the stack. Get the max and min pixel intensities and apply these to the stack. Remember, do not perform intensity analysis on images that have had their contrast stretched.
+Surface plots can be generated in many ways: notably via the menu command {% include bc path="Analyze|Surface Plot..." %} or via the plugins "*SurfaceJ*" and [Interactive 3D Surface Plot](/plugins/3d-surface-plot) ({% include bc path="Analyze|3D Surface Plot" %}). These functions will surface-plot movies as well as single frame images. Ensure the features you're interested in are "Contrast stretched" optimally. This can be done using a "Max intensity projection" on the stack. Get the max and min pixel intensities and apply these to the stack. Remember, do not perform intensity analysis on images that have had their contrast stretched.
 
-### {% include bc path="Analyze|Surface plot" %} settings
+### Surface Plot settings
 
 When this function is selected, a dialog will appear. Try the settings below first and play with them to optimize the surface plot. The LUT of the final surface plot is taken from the LUT of the image.
 

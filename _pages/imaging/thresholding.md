@@ -1,5 +1,4 @@
 ---
-mediawiki: Thresholding
 title: Thresholding
 section: Imaging
 nav-links: true
@@ -14,12 +13,12 @@ Global thresholding works by choosing a value cutoff, such that every pixel less
 
 [ImageJ](/software/imagej) provides several built-in methods for automatically computing a global threshold. For details, see:
 
--   Documentation for the [threshold](https://imagej.net/ij/docs/guide/146-28.html#sub:Threshold...[T]) command.
+-   Documentation for the [threshold](https://imagej.net/ij/docs/guide/146-28.html#sub:Threshold...%5BT%5D) command.
 -   The [Auto Threshold](/plugins/auto-threshold) plugin page
 
 ## Local thresholding
 
-Local thresholding techniques adapt the threshold value on each pixel to the local image characteristics.
+Local thresholding techniques adapt the threshold value on each pixel to the local image characteristics. See the [Auto Local Threshold](/plugins/auto-local-threshold) plugin page for the methods available in Fiji.
 
 ## ImageJ Ops
 

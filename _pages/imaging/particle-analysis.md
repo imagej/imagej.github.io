@@ -1,5 +1,4 @@
 ---
-mediawiki: Particle_Analysis
 title: Particle Analysis
 section: Learn:Scientific Imaging
 nav-links: true
@@ -15,7 +14,7 @@ Automatic particle counting can be done if the image does not have too many indi
 
 ### Setting a threshold
 
-**5.1.1.1 Manual thresholding**
+#### Manual thresholding
 
 Automatic particle analysis requires a "binary", black and white, image. A threshold range is set to tell the objects of interest apart from the background. All pixels in the image whose values lie under the threshold are converted to black and all pixels with values above the threshold are converted to white, or vice-versa.
 
@@ -27,13 +26,13 @@ There are several ways to set thresholds. Monochrome images are most simply thre
 
 For color images, setting the threshold is done with the command sequence {% include bc path='Image | Adjust | Color Threshold...'%}. The *Thresholding method* option allows you to choose a thresholding techniqe other than the default. The *Threshold color* option allows you to choose between Red, White, Black, or B&W as the thresholding color. The *Color space* option allows you to choose between HSB, RGB, Lab, and YUV. The background of the thresholded image can be made light or dark. The image can be converted to a binary image via the menu command {% include bc path='Image | Type | 8-bit'%}.
 
-**Automatic thresholding**
+#### Automatic thresholding
 
 There are many algorithms you can use to calculate the threshold without introducing user-bias. An evaluation of over 40 of these can be found in this paper:
 
 {% include citation doi='10.1117/1.1631315' %}
 
-Fiji has several plugins found in the menu {% include bc path='Image | Adjust | Threshold'%} for automatic calculation of an image threshold. These include Otsu's thresholding, maximum entropy threshold, and mixture modelling thresholding. For a complete list of the methods available with Fiji see the Plugins section located in the Documentation section under the Content tab at the top of this page.
+Fiji offers many methods for automatic calculation of an image threshold, both in {% include bc path='Image | Adjust | Threshold'%} and in the [Auto Threshold](/plugins/auto-threshold) plugin ({% include bc path='Image | Adjust | Auto Threshold'%}). These include Otsu's thresholding, maximum entropy threshold, and mixture modelling thresholding. See the [Auto Threshold](/plugins/auto-threshold) page for a complete list of the methods.
 
 ![Automatic thresholding 5.1.1.2](/media/imaging/automatic-thresholding-5.1.1.2.jpg)
 
@@ -55,9 +54,9 @@ The particle analysis can be automated via plugins or macros once the correct th
 
 ### Nucleus Counter
 
-This plugin automates many of the steps discussed above.
+The [Nucleus Counter](/plugins/nucleus-counter) plugin (part of the [MBF ImageJ](/software/mbf-imagej) bundle; not included in Fiji) automates many of the steps discussed above.
 
-![Nucleus counter 1](/media/imaging/nucleus-counter-1.jpg).
+![Nucleus counter 1](/media/imaging/nucleus-counter-1.jpg)
 
 1.  Enter the size range to be counted
 2.  Select the automatic thresholding method. This can be either *Current*, *Otsu*, *Maximum Entropy*, *Mixture Modelling* or *k-means* clustering. *Current* uses the threshold that has been set manually, see above.
@@ -79,10 +78,12 @@ You can use the built-in [Multi-point Tool](https://imagej.net/ij/docs/guide/146
 
 ## Particle tracking
 
-**Particle Tracker** Particle Tracker is a 2D feature point-tracking plugin for the automated detection and analysis of particle trajectories as recorded by video imaging in cell biology. The algorithm is decsribed in Sbalzarini and Koumoutsakos (2005\[1\]).
+**[Particle Tracker](/plugins/particle-tracker)** is a 2D feature point-tracking plugin for the automated detection and analysis of particle trajectories as recorded by video imaging in cell biology. The algorithm is described in Sbalzarini and Koumoutsakos (2005)[^1]. It is available from the MOSAIC ToolSuite [update site](/update-sites).
 
 **TrackMate** Use the menu command {% include bc path='Plugins | Tracking | TrackMate'%}. This plugin allows you to perform single particle tracking of spot-like structures. For more in-depth information, see the [TrackMate tutorial and explanation](/plugins/trackmate).
 
-**Manual Tracking** Use the menu command {% include bc path='Plugins | Tracking | Manual Tracking'%}. This tool allows you to keep track of the movement of a cell.
+**[Manual Tracking](/plugins/manual-tracking)** Use the menu command {% include bc path='Plugins | Tracking | Manual Tracking'%}. This tool allows you to keep track of the movement of a cell.
 
- 
+## References
+
+[^1]: I. F. Sbalzarini and P. Koumoutsakos. [Feature point tracking and trajectory analysis for video imaging in cell biology](https://doi.org/10.1016/j.jsb.2005.06.002), J. Struct. Biol., 151(2):182-195, 2005.

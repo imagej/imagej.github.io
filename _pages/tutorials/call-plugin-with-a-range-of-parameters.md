@@ -1,5 +1,4 @@
 ---
-mediawiki: How_to_call_a_plugin_with_a_range_of_parameters
 title: How to call a plugin with a range of parameters
 ---
 

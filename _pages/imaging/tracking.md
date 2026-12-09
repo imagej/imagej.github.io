@@ -1,5 +1,4 @@
 ---
-mediawiki: Tracking
 title: Tracking
 section: Learn:Scientific Imaging
 nav-links: true

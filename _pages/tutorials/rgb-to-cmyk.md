@@ -1,14 +1,14 @@
 ---
-mediawiki: RGB_to_CMYK
 title: RGB to CMYK
 ---
 
-<img src="/media/cmyk.jpg" title="fig:Trivial RGB to CMYK conversion. The left panel shows the individual CMYK channels as intensities in range [0(black)...1(white)], the right panel visualizes the individual CMYK channels as printed with the respective ink color on white paper." width="300" alt="Trivial RGB to CMYK conversion. The left panel shows the individual CMYK channels as intensities in range [0(black)...1(white)], the right panel visualizes the individual CMYK channels as printed with the respective ink color on white paper." /> Natively, ImageJ supports RGB and HSL color spaces. There is no effort spent to support {% include wikipedia title='Color management' text='color management'%} because the application is targeted at scientific image processing rather than image preparation for screen or print. For pure educational purposes, we show here how to do a trivial transformation between uncalibrated linear {% include wikipedia title='Rgb' text='RGB'%} to uncalibrated linear {% include wikipedia title='Cmyk' text='CMYK'%} where, in RGB, the grey intensity is just (R+G+B)/3.
+<img src="/media/cmyk.jpg" title="Trivial RGB to CMYK conversion. The left panel shows the individual CMYK channels as intensities in range [0(black)...1(white)], the right panel visualizes the individual CMYK channels as printed with the respective ink color on white paper." width="300" alt="Trivial RGB to CMYK conversion. The left panel shows the individual CMYK channels as intensities in range [0(black)...1(white)], the right panel visualizes the individual CMYK channels as printed with the respective ink color on white paper." /> Natively, ImageJ supports RGB and HSL color spaces. There is no effort spent to support {% include wikipedia title='Color management' text='color management'%} because the application is targeted at scientific image processing rather than image preparation for screen or print. For pure educational purposes, we show here how to do a trivial transformation between uncalibrated linear {% include wikipedia title='Rgb' text='RGB'%} to uncalibrated linear {% include wikipedia title='Cmyk' text='CMYK'%} where, in RGB, the grey intensity is just (R+G+B)/3.
 
 ## Description
 
 CMYK is a {% include wikipedia title='Subtractive color' text='subtractive'%} color space with a redundant gray channel to save color ink. The pure Cyan, Yellow and Magenta components are calculated by linearly combining the RGB components (in unsigned byte range [0...255]):
-```javascript
+
+```
 c = 1 - r / 255  
 m = 1 - g / 255  
 y = 1 - b / 255
@@ -16,8 +16,8 @@ y = 1 - b / 255
 
 and later separating the pure gray component:
 
-```javascipt
-k = min( c, y, k )  
+```
+k = min( c, m, y )  
 if ( k == 1 )  
   c = m = y = 0  
 else  
@@ -112,5 +112,5 @@ new ImagePlus( "K visualized", ipKVis ).show();
 ## See also
 
 -   [Scripting Help](/scripting)
--   [Scripting_comparisons](/scripting/comparisons)
+-   [Scripting comparisons](/scripting/comparisons)
 -   [Script Editor](/scripting/script-editor)

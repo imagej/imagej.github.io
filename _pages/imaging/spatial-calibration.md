@@ -1,5 +1,4 @@
 ---
-mediawiki: Spatial_Calibration
 title: Spatial Calibration
 section: Imaging
 nav-links: true
@@ -15,9 +14,9 @@ The process of spatial calibration involves calibrating a single image against k
 
 2.  Use the Line Selection tool to draw a selection line of a known length on the stage micrometer image.
 
-3.  Go to menu "Analyze - Set Scale"
+3.  Go to menu {% include bc path='Analyze | Set Scale...'%}
 
-4.  Set the known distance of the line you drew in the "Know Distance" Field. The tool knows how many pixels long the line you drew was!
+4.  Set the known distance of the line you drew in the "Known distance" field. The tool knows how many pixels long the line you drew was!
 
 5.  Set the units of the measurement (um, mm, whatever)
 
@@ -31,7 +30,7 @@ The process of spatial calibration involves calibrating a single image against k
 
     {% include img src="spatialcalibrationss2" %}
 
-If you want to see the spatial calibration of an image, or even change it manually, you can use the "Image-Properties" menu function to view and change the xyz voxel sizes, time calibration, number of z slices, (colour) channels, and time point interval. This is handy if you need to rearrange the dimensionality of a stack of images (also, use the "Image-Hyperstacks" menu item functions for that).
+If you want to see the spatial calibration of an image, or even change it manually, you can use the {% include bc path='Image | Properties...'%} menu function to view and change the xyz voxel sizes, time calibration, number of z slices, (colour) channels, and time point interval. This is handy if you need to rearrange the dimensionality of a stack of images (also, use the {% include bc path='Image | Hyperstacks'%} menu item functions for that).
 
 {% include img src="imageproperties" %}
 

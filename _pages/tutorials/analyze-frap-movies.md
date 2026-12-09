@@ -1,5 +1,4 @@
 ---
-mediawiki: Analyze_FRAP_movies_with_a_Jython_script
 title: Analyze FRAP movies with a Jython script
 ---
 
@@ -15,7 +14,7 @@ Then load this script in the [Script Editor](/scripting/script-editor), choose {
 
 This script uses only ImageJ functions for everything, but could be tuned to use more fancy Fiji-included plotting library, such as JFreeChart.
 
-```java
+```python
 import java.awt.Color as Color
 from ij import WindowManager as WindowManager
 from ij.plugin.frame import RoiManager as RoiManager

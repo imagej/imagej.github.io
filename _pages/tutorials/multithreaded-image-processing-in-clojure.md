@@ -1,5 +1,4 @@
 ---
-mediawiki: Multithreaded_Image_Processing_in_Clojure
 title: Multithreaded Image Processing in Clojure
 section: Extend:Scripting
 ---
@@ -8,7 +7,7 @@ section: Extend:Scripting
 
 An example [Clojure](/scripting/clojure) script illustrating how to run concurrent threads that perform independent tasks, and how to combine their results afterwards.
 
-The same result could be obtained using the built-in clojure <i>pmap</i> function. This script illustrates how to instantiate java Thread directly from Clojure, and how to launch and join threads for concurrent execution.
+The same result could be obtained using the built-in Clojure `pmap` function. This script illustrates how to instantiate java Thread directly from Clojure, and how to launch and join threads for concurrent execution.
 
 ## Code
 
@@ -52,10 +51,10 @@ The same result could be obtained using the built-in clojure <i>pmap</i> functio
 ; (such as by lines) and apply to each subdivision your function, in a
 ; multithreaded way, with the "multithreader" macro.
 ;
-; See http://clojure.org for general documentation on Clojure
-; See [[Clojure_Scripting]] for help on
+; See https://clojure.org for general documentation on Clojure
+; See https://imagej.net/scripting/clojure for help on
 ; using Clojure with ImageJ
-; See [[Scripting_Help]] for how to use fiji's built-in scripting languages and how to create scripts for ImageJ.
+; See https://imagej.net/scripting for how to use fiji's built-in scripting languages and how to create scripts for ImageJ.
 ;
 ; As a final note: Clojure runs native. There is no such thing as a clojure
 ; interpreter: all clojure code compiles to java byte code, which runs native

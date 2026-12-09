@@ -1,17 +1,13 @@
 ---
-mediawiki: Edit_LUT_As_Text
 name: "Edit LUT As Text"
 title: Edit LUT As Text
-dev-status: "stable"
-team-founder: '@dscho'
-team-maintainer: '@dscho'
+dev-status: Stable
+categories: [Color Processing]
+team-founders: ['@dscho']
+team-maintainers: ['@dscho']
+source-url: https://github.com/fiji/fiji/blob/main/plugins/Examples/Edit_LUT_As_Text.py
+source-label: Edit_LUT_As_Text.py
 ---
-
-
-{% capture source%}
-{% include github repo='fiji' branch='master' path='plugins/Examples/Edit_LUT_As_Text.py' %}
-{% endcapture %}
-{% include info-box source=source %}
 
 # Purpose
 

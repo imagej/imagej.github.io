@@ -1,5 +1,4 @@
 ---
-mediawiki: Stack-slice_Manipulations
 title: Stack-slice Manipulations
 section: Learn:Scientific Imaging
 nav-links: true
@@ -13,25 +12,25 @@ Deleting a single slice: {% include bc path="Image|Stacks|Delete Slice" %}
 
 -   Deletes the currently displayed slice in a stack.
 
-Deleting a number of slices: {% include bc path="Image|Stacks|Tools|Slice remover" %}
+Deleting a number of slices: {% include bc path="Image|Stacks|Tools|Slice Remover" %}
 
 -   Indicate the first and last slices in the range to remove, as well as the increment of slices to remove between the first and last slices.
 
-Select the slices to remove: {% include bc path="Image|Stacks|Tools|Make substack" %}
+Select the slices to remove: {% include bc path="Image|Stacks|Tools|Make Substack..." %}
 
 -   Indicate a range or list of slices to include in new substack; increments are possible.
 -   Option to delete the slices from the original stack.
 
-Stack to images/Images to stack: {% include bc path="Image|Stacks|Stack to images" %} (Images to Stack...).
+Stack to images/Images to stack: {% include bc path="Image|Stacks|Stack to Images" %} and {% include bc path="Image|Stacks|Images to Stack..." %}
 
 -   "*Images to Stack*" requires images to be the same size. If different sized images are used, you will be presented with options to make the size uniform.
 -   When using "Images to Stack", the original images will close once the stack is formed.
 
-Montage: {% include bc path="Image|Stack|Make Montage..." %}
+Montage: {% include bc path="Image|Stacks|Make Montage..." %}
 
 -   Many settings are self explanatory.
 -   Ideal for generating a montage of a stack for a lab book.
--   Can do reverse operation with {% include bc path="Image|Stack|Tools|Montage to Stack" %}, but will need to specify the number of rows and columns to ensure the correct number of slices.
+-   Can do reverse operation with {% include bc path="Image|Stacks|Tools|Montage to Stack..." %}, but will need to specify the number of rows and columns to ensure the correct number of slices.
 
 Reversing stack: {% include bc path="Image|Stacks|Tools|Reverse" %}
 
@@ -45,7 +44,7 @@ Stack Combine: {% include bc path="Image|Stacks|Tools|Combine" %}
 -   Can choose which stack comes first
 -   If the two stacks contain a different number of slices, the shorter will have blank slices appended to the end so they are the same length.
 
-(De)Interleave: {% include bc path="Image|Stacks|Tools|DeInterleave" %} and {% include bc path="Interleave" %}
+(De)Interleave: {% include bc path="Image|Stacks|Tools|Deinterleave" %} and {% include bc path="Image|Stacks|Tools|Interleave" %}
 
 -   Deinterleave will distribute slices between new stacks as indicated by the specified number of channels.
 -   Interleave is the reverse process and may be applied to two stacks at a time.
@@ -65,7 +64,7 @@ Stack Sorter: {% include bc path="Image|Stacks|Tools|Stack Sorter" %}.
 
 ## Stack dimension manipulations
 
-Images and stacks can be resized and rotated with native functions or with the more sophisticated TransformJ set of plugins from Erik Meijering. More details about each TransformJ plugin can be found on [this website.](http://www.imagescience.org/meijering/software/transformj/)
+Images and stacks can be resized and rotated with native functions or with the more sophisticated [TransformJ](/plugins/transformj) set of plugins from Erik Meijering. More details about each TransformJ plugin can be found on [this website.](http://www.imagescience.org/meijering/software/transformj/)
 
 E. H. W. Meijering, W. J. Niessen, M. A. Viergever, [Quantitative Evaluation of Convolution-Based Methods for Medical Image Interpolation](http://www.ncbi.nlm.nih.gov/pubmed/11516706), *Medical Image Analysis*, vol. 5, no. 2, June 2001, pp. 111-126.
 
@@ -91,7 +90,7 @@ Series generated with zoomify
 
 ## Align slices in stack
 
-The plugins StackReg (to align a stack) and TurboReg (to align more than one image or stack) can be used for alignment and are found at {% include bc path="Plugins|Registration|StackReg or TurboReg" %}. StackReg takes a stack with misaligned slices and aligns the slices with respect to the current slice. Open the stack, scroll to the most centered slice and run the plugin. The "Rigid body" method typically produces the best results for microscopy images. The TurboReg plugin must be installed before using StackReg.
+The plugins [StackReg](/plugins/stackreg) (to align a stack) and [TurboReg](/plugins/turboreg) (to align more than one image or stack) can be used for alignment. They are available from the [BIG-EPFL update site](/update-sites/big-epfl); once installed, they are found at {% include bc path="Plugins|Registration|StackReg or TurboReg" %}. StackReg takes a stack with misaligned slices and aligns the slices with respect to the current slice. Open the stack, scroll to the most centered slice and run the plugin. The "Rigid body" method typically produces the best results for microscopy images. The TurboReg plugin must be installed before using StackReg.
 
 Based on:
 

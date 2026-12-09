@@ -1,5 +1,4 @@
 ---
-mediawiki: Plasma_Cloud
 title: Plasma Cloud
 ---
 

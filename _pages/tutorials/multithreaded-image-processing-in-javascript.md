@@ -1,5 +1,4 @@
 ---
-mediawiki: Multithreaded_Image_Processing_in_JavaScript
 title: Multithreaded Image Processing in JavaScript
 section: Extend:Scripting
 ---
@@ -12,7 +11,7 @@ The example illustrates as well the use of functions with variable arguments.
 
 ## Code
 
-```java
+```javascript
 // Albert Cardona 20081109
 // This code is released under the public domain
 //
@@ -174,6 +173,6 @@ imp.show();
 ## See also
 
 -   [Javascript Scripting](/scripting/javascript)
--   [Multithreaded Image Processing in Clojure](/scripting/multithreaded-image-processing-in-clojure)
+-   [Multithreaded Image Processing in Clojure](/tutorials/multithreaded-image-processing-in-clojure)
 
   

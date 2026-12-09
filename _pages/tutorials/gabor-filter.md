@@ -1,5 +1,4 @@
 ---
-mediawiki: Gabor_Filter_script
 title: Gabor Filter script
 ---
 

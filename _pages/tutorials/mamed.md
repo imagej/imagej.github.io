@@ -1,5 +1,4 @@
 ---
-mediawiki: Mamed
 title: Mamed
 ---
 
@@ -11,8 +10,7 @@ title: Mamed
 
 ### Update Fiji
 
-  
-"ch Fiji and it should ask you if you want to update. Say yes.
+Launch Fiji and it should ask you if you want to update. Say yes.
 
 *If it says that there is an update for an updater say OK to that as well.*
 
@@ -21,6 +19,8 @@ The Fiji packages are re-built whenever something has been uploaded to the updat
 ![Mamed 1](/media/mamed-1.jpg)
 
 Now we need to get a special plugin called BigDataViewer. Its a bit involved, but its WORTH IT. BigDataVIewer is not yet published, but we can get it from a specific update site. Click **Advanced mode**.
+
+{% include notice icon="note" content="[BigDataViewer](/plugins/bdv) is now included in Fiji, so the update site steps below are no longer needed. The *Pietzsch* update site no longer exists." %}
 
 ![Mamed 2](/media/mamed-2.jpg)
 
@@ -32,7 +32,7 @@ Now we need to add an update site by clicking **Add**
 
 ![Pietzsch update site](/media/pietzsch-update-site.png)
 
-In the field **URL** type *http://sites.imagej.net/Pietzsch*
+In the field **URL** type *https://sites.imagej.net/Pietzsch*
 
 *Copy and paste it, the name is rather impossible to spell ;-).*
 

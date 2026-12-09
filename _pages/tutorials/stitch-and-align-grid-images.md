@@ -1,11 +1,10 @@
 ---
-mediawiki: Stitch_and_Align_a_sequence_of_grid_images_Tutorial
 title: Stitch and Align a sequence of grid images Tutorial
 ---
 
 ## Introduction
 
-This tutorial describes*' how to produce an image stack (or 3D image) from an input sequence of tiles*' using the Fiji plugins for [stitching](/plugins/image-stitching) and [registration](/plugins/register-virtual-stack-slices).
+This tutorial describes **how to produce an image stack (or 3D image) from an input sequence of tiles** using the Fiji plugins for [stitching](/plugins/image-stitching) and [registration](/plugins/register-virtual-stack-slices).
 
 Given the origin of the images used in this tutorial, the transformation between tiles can be modeled as a pure translation to generate the mosaic (of a slice). The transformation between slices can also be modeled as pure translation.
 
@@ -20,7 +19,9 @@ In our test case, we have 19,600 images, i.e. 140 sections of 10x14 tiles:
 
 ## Stitching
 
-As a first step, we start Fiji and go to {% include bc path='Plugins | Stitching | Stitch Sequence of Grids of Images'%}:
+{% include notice icon="note" content="This tutorial uses the deprecated *Stitch Sequence of Grids of Images* command. Newer versions of the [Stitching](/plugins/image-stitching) plugin offer the *Grid/Collection stitching* command instead, and [BigStitcher](/plugins/bigstitcher) handles large datasets." %}
+
+As a first step, we start Fiji and go to {% include bc path='Plugins | Stitching | deprecated | Stitch Sequence of Grids of Images'%}:
 
 ![Stitching menu grid sequence](/media/tutorials/stitching-menu-grid-sequence.png)
 
@@ -51,7 +52,7 @@ As result, the stitched images are stored in the output folder:
 
 ## Alignment
 
-For the alignment of the stitched slices we will use the plugin *Register Virtual Stack Slices*, under {% include bc path='Plugins | Registration'%}:
+For the alignment of the stitched slices we will use the plugin *Register Virtual Stack Slices*, under {% include bc path='Plugins | Registration | Register Virtual Stack Slices'%}:
 
 ![Screenshot rvss menu](/media/tutorials/screenshot-rvss-menu.png)
 

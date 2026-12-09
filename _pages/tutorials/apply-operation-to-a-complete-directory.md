@@ -1,11 +1,10 @@
 ---
-mediawiki: How_to_apply_a_common_operation_to_a_complete_directory
 title: How to apply a common operation to a complete directory
 ---
 
 ## How to apply a common operation to a complete directory
 
-Often you want to apply a common operation to all images in a given directory. This tutorial tries to help you doing this. In addition, the [Script Editor](/scripting/script-editor) provides a template via {% include bc path='Templates | ImageJ Macro | Process Folder'%} that helps getting started quickly.
+Often you want to apply a common operation to all images in a given directory. This tutorial tries to help you doing this. In addition, the [Script Editor](/scripting/script-editor) provides a template via {% include bc path='Templates | ImageJ 1.x | Batch | Process Folder (ImageJ Macro)'%} that helps getting started quickly.
 
 ## Step 1: record a macro
 
@@ -19,7 +18,7 @@ This will open the Macro Recorder window:
 
 Now perform the operation on a single image. Make sure that you save the image at the end.
 
-Exmaple: cropping the image. First, select a rectangle:
+Example: cropping the image. First, select a rectangle:
 
 ![How to apply a common operation to a complete directory 3](/media/tutorials/how-to-apply-a-common-operation-to-a-complete-directory-3.jpg)
 
@@ -37,7 +36,7 @@ Click on the **Create** button, and you will get this:
 
 ## Step 2: Make the macro generic
 
-The problem now is that this macro contains the verbatim name of the file you saved, but of course, you do not want to save *all* the files in the direcotry as *clown.jpg*!
+The problem now is that this macro contains the verbatim name of the file you saved, but of course, you do not want to save *all* the files in the directory as *clown.jpg*!
 
 The solution is to wrap the macro in a function which takes a *placeholder* for the file name. Let's call that function *action*:
 
@@ -75,12 +74,10 @@ The function takes three parameters now: the input and output directories and th
 
 After defining the generic *action* function, you can call it on each image in an input directory:
 
-```Fjavascript
+```javascript
 input = "/home/fiji/input/";
 output = "/home/fiji/images/";
-```
-  
-```javascript
+
 list = getFileList(input);
 for (i = 0; i < list.length; i++){
         action(input, output, list[i]);
@@ -102,9 +99,7 @@ Sometimes, ImageJ can get confused when it has to open or close windows and perf
 ```javascript
 input = "/home/fiji/input/";
 output = "/home/fiji/images/";
-```
-  
-```javascript
+
 setBatchMode(true); 
 list = getFileList(input);
 for (i = 0; i < list.length; i++){
@@ -115,7 +110,7 @@ setBatchMode(false);
 
 ## Alternative: Multiple Image Processor
 
-If your macro does not use the actual name of the image (as e.g. the Image Calculator does), you can use the *Multiple Image Processor* plugin.
+If your macro does not use the actual name of the image (as e.g. the Image Calculator does), you can use the [Multiple Image Processor](/plugins/multiple-image-processor) plugin.
 
 To be able to use this plugin, you need to save the macro into a file; this macro needs to perform the actions directly, i.e. there can be a function in the file, but it must be called after being defined. However, it is usually easier to adjust the output of the Macro Recorder just a little.
 
@@ -126,7 +121,7 @@ makeRectangle(10, 10, 300, 180);
 run("Crop");
 ```
 
-Find the *Multiple ImageProcessor* plugin in the *Process* menu:
+Find the *Multiple Image Processor* plugin in the *Process* menu ({% include bc path='Process | Multiple Image Processor'%}):
 
 ![How to apply a common operation to a complete directory 8](/media/tutorials/how-to-apply-a-common-operation-to-a-complete-directory-8.jpg)
 

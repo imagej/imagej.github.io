@@ -1,5 +1,4 @@
 ---
-mediawiki: Z-functions
 title: Z-functions
 section: Learn:Scientific Imaging
 nav-links: true
@@ -45,7 +44,7 @@ Result of the Stack Focuser plugin with '3' as the kernel value.
 
 Authors: Daniel Sage, Jesse Berent, Brigitte Forster, Dimitri Van De Ville, Biomedical Imaging Group, Swiss Federal Institute of Technology Lausanne (EPFL), Switzerland, [https://bigwww.epfl.ch/demo/edf/index.html](https://bigwww.epfl.ch/demo/edf/index.html).
 
-This is a superior but slower, algorithm compared to the Sobel-filter focusing. The "*Extended Depth of Field*" plugin uses a wavelet transform (a more sophisticated transform compared to the Fourier transform) to calculate "best focus". Run the plugin and check "Show 3D View". This plugin will work with RGB images. A more detailed description of the wavelet transform extended depth of field plugin can be found at the authors' website. A topology image is also generated. Please cite the authors' papers below if you publish work using this plugin.
+This is a superior but slower, algorithm compared to the Sobel-filter focusing. The "[Extended Depth of Field](/plugins/extended-depth-of-field)" plugin uses a wavelet transform (a more sophisticated transform compared to the Fourier transform) to calculate "best focus". Run the plugin and check "Show 3D View". This plugin will work with RGB images. A more detailed description of the wavelet transform extended depth of field plugin can be found at the authors' website. A topology image is also generated. Please cite the authors' papers below if you publish work using this plugin.
 
 ![Extended depth of field](/media/extended-depth-of-field.png)
 
@@ -75,7 +74,7 @@ Maximum Intensity Projections of each:
 
 ## 3D Project
 
-3D project ({% include bc path="Image|Stacks|3D Project" %}) creates a 3D rendering from a stack and rotates the resulting object through a range of angles. When using this plugin, you will be prompted for a variety of initial specifications. Based on these values, the program will generate a stack depicting a 360 degree rotation of the 3D projection. There are three projection methods available: nearest point, brightest point, and mean value.
+3D project ({% include bc path="Image|Stacks|3D Project..." %}) creates a 3D rendering from a stack and rotates the resulting object through a range of angles. When using this plugin, you will be prompted for a variety of initial specifications. Based on these values, the program will generate a stack depicting a 360 degree rotation of the 3D projection. There are three projection methods available: nearest point, brightest point, and mean value.
 
 <figure><img src="/media/imaging/3d-project-window.png" title="3d_project_window.png" width="225" height="293" alt="3d_project_window.png" /><figcaption aria-hidden="true">3d_project_window.png</figcaption></figure>
 
@@ -101,7 +100,7 @@ Try these initial settings:
 
 ## Volume Viewer
 
-The Volume Viewer (in the plugins menu) provides 3D rendering of a stack as well as slices of the XY, YZ, and XZ planes. Volume Viewer also offers more detailed interpolation and viewing methods than some of the other 3D rendering techniques.
+The [Volume Viewer](/plugins/volume-viewer) ({% include bc path="Plugins|Volume Viewer" %}) provides 3D rendering of a stack as well as slices of the XY, YZ, and XZ planes. Volume Viewer also offers more detailed interpolation and viewing methods than some of the other 3D rendering techniques.
 
 The different display modes contain many options with which you can view the rendering: 'Slice', 'Slice & Borders', 'Max Projection', 'Projection', and 'Volume'.
 
@@ -121,7 +120,7 @@ The z-Aspect may be used to either stretch or compress data along the Z-axis whi
 
 ## 3D Viewer
 
-This plugin is found in the plugins folder. The 3D Viewer uses a stack of images to visualize it in 3D space as a volume, a surface, or orthoslices. When the plugin is run, you will have the option to choose a name for the new image as well as the display method: volume, orthoslice, surface, surface plot 2D, or multiorthoslices. Color, threshold, sampling factor, channels, and starting time point may also be selected. The starting time point is used when inserting the rendering into a movie: the rendering will be present starting at the time point specified. At this time point, modification of the image is possible within the viewer. Many of these variables may be updated in the viewer once the rendering is generated.
+The [3D Viewer](/plugins/3d-viewer) plugin is found at {% include bc path="Plugins|3D Viewer" %}. It uses a stack of images to visualize it in 3D space as a volume, a surface, or orthoslices. When the plugin is run, you will have the option to choose a name for the new image as well as the display method: volume, orthoslice, surface, surface plot 2D, or multiorthoslices. Color, threshold, sampling factor, channels, and starting time point may also be selected. The starting time point is used when inserting the rendering into a movie: the rendering will be present starting at the time point specified. At this time point, modification of the image is possible within the viewer. Many of these variables may be updated in the viewer once the rendering is generated.
 
 <figure><img src="/media/imaging/3d-viewer-window.png" title="3d_viewer_window.png" width="201" height="247" alt="3d_viewer_window.png" /><figcaption aria-hidden="true">3d_viewer_window.png</figcaption></figure>
 
@@ -145,7 +144,7 @@ The {% include bc path="Edit" %} menu supplies some more options to change the c
 
 ## Surface Render
 
-VolumeJ is a 3D reconstruction method where the object surface will appear opaque, giving a more "solid" look to the object.
+VolumeJ ({% include bc path="Plugins|BIJ|VolumeJ" %}) is a 3D reconstruction method where the object surface will appear opaque, giving a more "solid" look to the object.
 
 {% include notice icon="warning" content="VolumeJ's interactive rendering option is currently not working. Other modes should work." %}
 
@@ -163,7 +162,7 @@ VolumeJ is a 3D reconstruction method where the object surface will appear opaqu
 
 ## Stack Reslice
 
-This generates a "side-view" of a stack along a user defined line. Select part of a stack to be axially sectioned using the line ROI tool from the toolbar. Select the menu item {% include bc path="Image|Stacks|Reslice" %} after drawing a straight line or rectangle onto an open stack.
+This generates a "side-view" of a stack along a user defined line. Select part of a stack to be axially sectioned using the line ROI tool from the toolbar. Select the menu item {% include bc path="Image|Stacks|Reslice..." %} after drawing a straight line or rectangle onto an open stack.
 
 ![Stack reslice example](/media/imaging/stack-reslice-example.png)
 
@@ -171,7 +170,7 @@ Stack resliced along a vertical axis.
 
 From this point, you can generate a new stack by reconstructing the slices along the selection. If you drew a line, the new stack will be from the angle of this new line, as if it "cut" through the stack. You'll also be able to specify the number of slices to include in the stack and the spacing between the slices. Since you will be specifying both values, it is up to you to determine how many slices are needed to represent the region of interest in a substack. If you drew a rectangle over the initial stack, you won't be able to specify the number of slices, though you can still control the spacing. The application will then create a new stack depicting the region of interest chosen with the rectangle.
 
-The *Dynamic Reslice* plugin is used the same way as {% include bc path="Image|Stacks|Reslice" %}. This plugin will dynamically update the slice generated as the ROI is changed on the original image.
+The [Dynamic Reslice](/plugins/dynamic-reslice) plugin ({% include bc path="Image|Stacks|Dynamic Reslice" %}) is used the same way as {% include bc path="Image|Stacks|Reslice" %}. This plugin will dynamically update the slice generated as the ROI is changed on the original image.
 
 ## Orthogonal Views
 
@@ -209,7 +208,7 @@ Red-green anaglyph at left, red-cyan anaglyph on the right.
 
 Surface stereo pairs for a stack are simply made with VolumeJ's stereo pair button. This generates a stereo pair with a 5° difference.
 
-These two images can be merged to form an anaglyph using either the menu command {% include bc path="Image|Color|Merge channels" %} or the plugin *"Colour merge"*.
+These two images can be merged to form an anaglyph using either the menu command {% include bc path="Image|Color|Merge Channels..." %} or the plugin *"Colour merge"*.
 
 The "left eye" needs to be red; the "right eye" green or cyan.
 
@@ -219,7 +218,7 @@ Surface rendered anaglyph movies can be constructed using VolumeJ following an a
 2.  Duplicate the surface rendered movie.
 3.  Delete the top slice from the original movie.
 4.  Delete the last slice from the duplicate movie.
-5.  Merge the stacks using the menu command {% include bc path="Image|Color|RGB merge" %}.
+5.  Merge the stacks using the menu command {% include bc path="Image|Color|Merge Channels..." %}.
 6.  Assign the duplicate stack as red and the original stack as green. For Red-Green anaglyphs, set blue to be none. For red-cyan anaglyphs, set the blue channel to be the same as green.
 
  
