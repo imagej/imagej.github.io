@@ -35,7 +35,7 @@ If the update site you want to follow is listed, just click the checkbox next to
 
 To add follow an update site that is not listed, click the **Add Unlisted Site** button and fill in the name of your choice for the site and the URL, which would be provided by the plugin's author or distributor.
 
-{% include notice icon="note" content="The list of update sites shown by default is generated from a special page, which you can [view and edit here](/list-of-update-sites). Update site maintainers are encouraged to add their update site to this list, as it both helps the community and the developers." %}
+{% include notice icon="note" content="The list of update sites shown by default is generated from the [list of update sites](/list-of-update-sites), which is maintained in the [imagej/list-of-update-sites](https://github.com/imagej/list-of-update-sites) repository. Update site maintainers are encouraged to add their update site to this list via pull request, as it both helps the community and the developers." %}
 
 ### Verify new files
 

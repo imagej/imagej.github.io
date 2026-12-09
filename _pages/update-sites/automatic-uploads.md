@@ -1,5 +1,4 @@
 ---
-mediawiki: Automatic_Update_Site_Uploads
 title: Automatic Update Site Uploads
 section: Extend:Update Sites
 project: /software/imagej2
@@ -26,7 +25,7 @@ GitHub Actions can be used to automatically build a repository in response to co
 
 1.  Create a fresh Fiji installation
 2.  Build the update site's repository and move the required artifacts (e.g. `.jars`) to their intended locations in the Fiji installation
-3.  Upload the local update site state to your Wiki update site
+3.  Upload the local update site state to your update site
 
 As a starting point you can copy the following `.github/workflows/release.yml` :
 
@@ -35,27 +34,27 @@ As a starting point you can copy the following `.github/workflows/release.yml` :
 name: Release to Update Site
 
 on:
-  push:
-    branches: [master]  # Trigger the workflow on push to the master branch
+  release:
+    types: [published]  # Trigger the workflow when a GitHub release is published
 
 jobs:
   build_release:
     runs-on: ubuntu-latest
     env:
       IJ_DOWNLOAD_URL: https://downloads.imagej.net/fiji/latest/fiji-latest-linux64-jdk.zip
-      WIKI_USER: YOUR_USER_NAME
+      UPLOAD_USER: YOUR_USER_NAME
       UPDATE_PASS: ${{ secrets.UPDATE_PASS }}  # DO NOT WRITE your password here
       UPDATE_SITE: YOUR_UPDATE_SITE_NAME
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Build with Maven
         run: mvn -B package
       - name: Install ImageJ/Fiji
         run: |
           curl --silent -O ${IJ_DOWNLOAD_URL}
           unzip fiji-latest-linux64-jdk.zip
-          ./Fiji/fiji-linux-x64 --headless --update edit-update-site ${UPDATE_SITE} https://sites.imagej.net/${UPDATE_SITE}/ "webdav:${WIKI_USER}:${UPDATE_PASS}" .
+          ./Fiji/fiji-linux-x64 --headless --update edit-update-site ${UPDATE_SITE} https://sites.imagej.net/${UPDATE_SITE}/ "webdav:${UPLOAD_USER}:${UPDATE_PASS}" .
       - name: Install in ImageJ/Fiji (with Maven)
         run: mvn -B install -Dscijava.app.directory=./Fiji -Dscijava.ignoreDependencies=true
       - name: Release to ImageJ update site
@@ -64,11 +63,11 @@ jobs:
 {% endraw %}
 ```
 
-Don't forget to replace the `WIKI_USER` and `UPDATE_SITE` variables by your informations.
+Don't forget to replace the values of the `UPLOAD_USER` and `UPDATE_SITE` variables with your own.
 
 ### Encrypting your password
 
-To upload to your wiki update site, you will need to provide GitHub Actions with a `UPDATE_PASS` environment variable, which should evaluate to the [upload password](/update-sites/setup#creating-a-hosted-update-site) of the Wiki account performing the upload. To do so securely, follow the instructions on [creating encrypted secrets for a repository](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository).
+To upload to your wiki update site, you will need to provide GitHub Actions with a `UPDATE_PASS` environment variable, which should evaluate to the [upload password](/update-sites/setup#creating-a-hosted-update-site) of the account performing the upload. To do so securely, follow the instructions on [creating encrypted secrets for a repository](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository).
 
 ### Non-Mavenized Files
 
@@ -87,5 +86,5 @@ This is also true if you have custom scripts, macros, etc... if these files are 
 {% include notice icon="warning" content="**USE CAUTION HERE**
 
 1.  You are configuring GitHub Actions to upload the state of an ImageJ installation to your update site. The installation that will be uploaded is located at `./Fiji` with respect to the current working directory of the virtual machine GitHub Actions is running on. If your build artifacts are not located in the `./Fiji/jars` or `./Fiji/plugins` directory, or you don't manually copy scripts to the correct location, ImageJ will see these items as having been deleted—**effectively removing all content from your update site.** You can mitigate this danger by customizing your `release.yml` to download your own update site into the base Fiji installation; only changes to the update site state will be uploaded.
-2.  By default—building the master branch of your repository—your update site will be updated with **every change** to the source code. Although we encourage the master branch to be \"[release ready](/develop/releasing#phase-2-on-master)\", a safer practice would be to configure GitHub Actions to [only build specific events](https://docs.github.com/en/actions/reference/events-that-trigger-workflows)—and set it to build [release versions](/develop/architecture#reproducible-builds) only—e.g. with a release version integration branch.
+2.  The example above uploads only when you publish a GitHub release. Avoid triggering uploads on every push to your main branch: blind uploads of every change have broken update sites in the past. Ideally, each upload should correspond to a [release version](/develop/architecture#reproducible-builds) of your code. See [events that trigger workflows](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) for other options.
 3.  Using the Maven-based `release.yml` as suggested implies that you are conforming to the managed dependencies of the parent pom.xml. If you are not staying up-to-date with the ImageJ and Fiji update sites (by using the latest ImageJ or Fiji [bill of materials](/develop/architecture#bill-of-materials)) then this automation may break your own update site." %}

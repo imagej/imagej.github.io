@@ -1,5 +1,4 @@
 ---
-mediawiki: Update_site_FAQ
 title: Update site FAQ
 description: This pages answers frequently asked questions about update sites.
 section: Extend:Update Sites
@@ -10,8 +9,10 @@ nav-title: FAQ
 
 ## How do I make my update site appear in ImageJ's *Manage update sites* dialog?
 
-The dialog is based on the [list of update sites](/list-of-update-sites)
- wiki page. You can edit that page to add your own update site.
+The dialog is based on the [list of update sites](/list-of-update-sites),
+which is generated from the `sites.yml` file in the
+{% include github org='imagej' repo='list-of-update-sites' label='imagej/list-of-update-sites' %}
+repository. To add your own update site, open a pull request adding an entry to that file.
 
 ## How do I remove a file from my update site?
 
@@ -44,7 +45,7 @@ If the file is not hosted by any other active update site you need to tell the u
 1.  Delete the file locally
 2.  Start the [updater](/plugins/updater) and click the *Advanced mode* button.
 3.  Select the *View files of the '\[your site name here\]*' option.
-4.  The updater will see the file is missing and automatically flag it "**Install it**". You need to right-click the file and change it to "**Keep as-is**". See [Why don't I have an upload option?](#why-don't_I_have_an_upload_option?) below for an explanation.
+4.  The updater will see the file is missing and automatically flag it "**Install it**". You need to right-click the file and change it to "**Keep as-is**". See [Why don't I have an upload option?](#why-dont-i-have-an-upload-option) below for an explanation.
 5.  Right-click the deleted file again and choose "**Mark obsolete**".
 6.  Click "**Apply changes (upload)**" to finalize the deletion.
 
@@ -93,4 +94,4 @@ The *View changes* option is helpful to identify what downloads are pending. Onc
 
 Other options to check if still not resolved:
 
--   Be sure that under "Manage update sites" that your credentials are inserted for your update site. See [Uploading files to your update site](/update-sites/setup#uploading-files-to-your-update-site) on the ImageJ wiki to double-check how to do this.
+-   Be sure that under "Manage update sites" that your credentials are inserted for your update site. See [Uploading files to your update site](/update-sites/setup#uploading-files-to-your-update-site) to double-check how to do this.

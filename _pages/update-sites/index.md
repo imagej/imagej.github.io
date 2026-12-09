@@ -1,5 +1,4 @@
 ---
-mediawiki: Update_Sites
 title: Update Sites
 section: Extend:Update Sites
 project: /software/imagej2
@@ -15,11 +14,7 @@ An **update site** is web space used by the [Updater](/plugins/updater) which en
 
 ## Following an update site
 
-<div style="clear: right; float: right">
-
 {% include notice icon="fiji" content='The [Fiji](/software/fiji) distribution of ImageJ2 ships with both the `ImageJ` and `Fiji` sites enabled. You can transform your ImageJ2 installation into a Fiji one simply by enabling the `Fiji` update site.' %}
-
-</div>
 
 Out of the box, ImageJ2 has only the core *ImageJ* update site enabled. To enable additional features, choose {% include bc path='Help|Update...'%}, then click the "Manage update sites" button.
 
@@ -27,15 +22,13 @@ For further details, see [Following an update site](/update-sites/following).
 
 ## Check if an update site is activated
 
-In Fiji, if you write macros and plugins that rely on some functionalities provided by a specific update site (dependencies), you can use the following command to check if the update site is activated, and print a message if not.  
-This uses the update site service.  
-Example in Jython.
+If you write scripts or plugins that rely on functionality provided by a specific update site, you can use the `UpdateService` to check whether that update site is activated, and print a message if not. For example, in [Jython](/scripting/jython):
 
 ```python
 #@ UpdateService updateService
 
-if not updateService.getUpdateSite("Fiji-Legacy").isActive():
-    print "Please activate the Fiji-legacy update site"
+if not updateService.getUpdateSite("IJPB-plugins").isActive():
+    print("Please activate the IJPB-plugins update site")
 ```
 
 ## Creating your own update site

@@ -34,8 +34,8 @@ Source repository for each core update site:
 
 | Update Site | Source                                                              |
 |-------------|---------------------------------------------------------------------|
-| ImageJ      | *master* branch of [imagej2.git](https://github.com/imagej/imagej2) |
-| Fiji        | *master* branch of [fiji.git](https://github.com/fiji/fiji)         |
+| ImageJ      | *main* branch of [imagej2.git](https://github.com/imagej/imagej2) |
+| Fiji        | *main* branch of [fiji.git](https://github.com/fiji/fiji)         |
 
 ## Getting started
 
