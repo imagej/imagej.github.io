@@ -1,5 +1,4 @@
 ---
-mediawiki: TaskList
 title: 2008 Hackathon in Dresden
 project: /software/fiji
 ---
