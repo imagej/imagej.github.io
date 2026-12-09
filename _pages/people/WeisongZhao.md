@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Weisong
 title: Weisong Zhao
 
 name: Weisong Zhao

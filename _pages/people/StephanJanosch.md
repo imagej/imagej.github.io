@@ -1,5 +1,4 @@
 ---
-mediawiki: User:StephanJanosch
 title: Stephan Janosch
 
 name: Stephan Janosch

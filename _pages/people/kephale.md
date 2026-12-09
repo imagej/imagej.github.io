@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Kharrington
 title: Kyle Harrington
 
 name: Kyle Harrington

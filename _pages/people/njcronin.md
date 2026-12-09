@@ -1,5 +1,4 @@
 ---
-mediawiki: User:SMA
 title: Cronin Seynnes
 name: Cronin Seynnes
 github: njcronin

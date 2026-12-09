@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Twagner
 title: Thorsten Wagner
 name: Thorsten Wagner
 affiliation:
@@ -18,7 +17,7 @@ Physiology and has contributed and is maintaining several plugins:
 -   [IJ Blob](/plugins/ij-blob)
 -   [Ellipse split](/plugins/ellipse-split)
 -   [NanoTrackJ](/plugins/nanotrackj)
--   [Find maxima (TrackMate module)](/plugins/trackmate/find-maxima-detector)
+-   [Find maxima (TrackMate module)](/plugins/trackmate/extensions/find-maxima-detector)
 -   [ParticleSizer](/plugins/particlesizer)
 -   [TraJClassifier](/plugins/trajclassifier)
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Bwilhelm
 title: Benjamin Wilhelm
 
 name: Benjamin Wilhelm

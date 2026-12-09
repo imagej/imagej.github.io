@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Maarzt
 title: Matthias Arzt
 
 name: Matthias Arzt

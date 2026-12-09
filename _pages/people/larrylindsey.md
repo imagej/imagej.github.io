@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Lindsey
 title: Larry Lindsey
 
 name: Larry Lindsey

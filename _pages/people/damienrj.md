@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Damienrj
 title: Damien Ramunno-Johnson
 
 name: Damien Ramunno-Johnson

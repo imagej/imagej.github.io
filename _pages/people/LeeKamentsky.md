@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Leek
 title: Lee Kamentsky
 
 name: Lee Kamentsky

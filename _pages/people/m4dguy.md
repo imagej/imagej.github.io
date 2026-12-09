@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Janmartens
 title: Jan Martens
 
 name: Jan Martens

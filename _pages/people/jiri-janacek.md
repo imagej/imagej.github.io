@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Biomat
 title: Jiri Janacek
 name: Jiri Janacek
 github: jiri-janacek

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Dcolam
 title: David Colameo
 
 name: David Colameo
@@ -10,4 +9,4 @@ researchgate: David-Colameo
 
 ## Cluster Analysis Wiki Page under construction
 
-[1](https://github.com/dcolam/Cluster-Analysis-Plugin)
+[Cluster-Analysis-Plugin on GitHub](https://github.com/dcolam/Cluster-Analysis-Plugin)

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Pedgomgal1
 title: Pedro Gomez-Galvez
 
 name: Pedro Gomez-Galvez

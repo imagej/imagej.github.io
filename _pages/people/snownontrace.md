@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Snownontrace
 title: Shaohe Wang
 name: Shaohe Wang
 github: snownontrace

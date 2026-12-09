@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Landini
 title: Gabriel Landini
 
 name: Gabriel Landini

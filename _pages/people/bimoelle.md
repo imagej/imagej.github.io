@@ -1,5 +1,4 @@
 ---
-mediawiki: User:MiToBo
 title: Birgit Möller
 
 name: Birgit Möller

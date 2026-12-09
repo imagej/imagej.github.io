@@ -1,5 +1,4 @@
 ---
-mediawiki: User:NicholasPerry
 title: Nick Perry
 
 name: Nick Perry

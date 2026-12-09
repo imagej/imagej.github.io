@@ -1,5 +1,4 @@
 ---
-mediawiki: User:White
 title: Daniel James White
 
 name: Daniel James White

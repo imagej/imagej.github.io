@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Scepticalphysiologist
 title: Sean Parsons
 name: Sean Parsons
 github: sparsonslab

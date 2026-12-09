@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Kouichicnakamura
 title: Kouichi C. Nakamura
 
 name: Kouichi C. Nakamura

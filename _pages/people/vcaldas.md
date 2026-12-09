@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Vcaldas
 title: Victor Caldas
 
 name: Victor Caldas

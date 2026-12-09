@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Zitmen
 title: Martin Ovesný
 
 name: Martin Ovesný

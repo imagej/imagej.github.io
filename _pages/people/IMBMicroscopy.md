@@ -1,5 +1,4 @@
 ---
-mediawiki: User:IMBMicroscopy
 title: IMBMicroscopy
 name: IMBMicroscopy
 github: IMBMicroscopy

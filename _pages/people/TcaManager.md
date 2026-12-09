@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Tango
 title: Julien Cochennec
 name: Julien Cochennec
 github: TcaManager

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Moon
 title: HongKee Moon
 
 name: HongKee Moon

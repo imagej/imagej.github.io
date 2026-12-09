@@ -1,5 +1,4 @@
 ---
-mediawiki: User:JamesSears
 title: James C. Sears
 
 name: James C. Sears

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:ImageScience
 title: Erik Meijering
 
 name: Erik Meijering

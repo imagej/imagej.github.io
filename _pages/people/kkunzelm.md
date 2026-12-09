@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Scrivello
 title: Karl-Heinz Kunzelmann
 
 name: Karl-Heinz Kunzelmann

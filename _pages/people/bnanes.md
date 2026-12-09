@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Bnanes
 title: Benjamin Nanes
 
 name: Benjamin Nanes

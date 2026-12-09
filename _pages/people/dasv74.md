@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Sage
 title: Daniel Sage
 
 name: Daniel Sage

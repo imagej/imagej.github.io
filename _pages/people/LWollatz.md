@@ -1,5 +1,4 @@
 ---
-mediawiki: User:LungJ
 title: Lasse Wollatz
 name: Lasse Wollatz
 github: LWollatz
@@ -11,4 +10,4 @@ University of Southampton, L.Wollatz@soton.ac.uk
 
 ## Contributions
 
--   LungJ: [1](/plugins/lungj)
+-   [LungJ](/plugins/lungj)

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Frauzufall
 title: Deborah Schmidt
 
 name: Deborah Schmidt

@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Jefferis
 title: Gregory Jefferis
 
 name: Gregory Jefferis

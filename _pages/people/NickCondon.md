@@ -1,5 +1,4 @@
 ---
-mediawiki: User:N.condon
 title: Nicholas Condon
 name: Nicholas Condon
 github: NickCondon
@@ -13,4 +12,4 @@ Nicholas produces image analysis pipelines for users at the IMB and across the U
 
 During his PhD Nicholas used lattice lightsheet microscopy to investigate immune cell surface dynamics in response to different stimuli. Nicholas has published publications on assay development for phagocytosis, endocytosis and bacterial infections. He has also contributed to a number of publications with his image analysis expertise.
 
--   -   Page still in development
+*Page still in development*

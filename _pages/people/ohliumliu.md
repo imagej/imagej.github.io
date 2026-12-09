@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Yul.liuyu
 title: Yu Liu
 
 github: ohliumliu

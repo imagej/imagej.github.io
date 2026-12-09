@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Linkert
 title: Melissa Linkert
 
 name: Melissa Linkert

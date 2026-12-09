@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Alex-krull
 title: Alexander Krull
 
 name: Alexander Krull

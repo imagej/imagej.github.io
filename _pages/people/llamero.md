@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Llamero
 title: Benjamin Smith
 
 name: Benjamin Smith

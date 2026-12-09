@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Matt.mccormick
 title: Matt McCormick
 name: Matt McCormick
 affiliation: Kitware

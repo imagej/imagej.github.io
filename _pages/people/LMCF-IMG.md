@@ -1,5 +1,4 @@
 ---
-mediawiki: User:LMCF-IMG
 title: Martin Čapek
 
 name: Martin Čapek

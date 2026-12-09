@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Alessandrofelder
 title: Alessandro Felder
 
 name: Alessandro Felder

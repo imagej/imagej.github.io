@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Mdoube
 title: Michael Doube
 
 name: Michael Doube

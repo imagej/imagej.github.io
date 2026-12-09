@@ -1,5 +1,4 @@
 ---
-mediawiki: User:Bene
 title: Benjamin Schmid
 
 name: Benjamin Schmid
