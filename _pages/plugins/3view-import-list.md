@@ -23,7 +23,7 @@ This plugin will read all Gatan's files (.dm3) inside the folders and create a f
 
 The [Jython plugin installation rules](https://fiji.sc/Jython_Scripting#using-a-jython-script-as-a-plugin) apply. You must [download](https://dl.dropboxusercontent.com/u/5200940/3view_import_list.zip) and copy `3view_import_list.py` and MakeImportList4TrakEM2.py together in the same directory. The third file, `TrakEM2_import_list.py` is optional (see point 3 below). If you want to call the script from your own code, only the second file is necessary. As a suggestion only, you can follow these steps:
 
-1.  Copy `3view_import_list.py` and `MakeImportList4TrakEM2.py` into Fiji directory `...\Fiji.app\plugins\Scripts\Plugins\Utilities`.
+1.  Copy `3view_import_list.py` and `MakeImportList4TrakEM2.py` into Fiji directory `...\Fiji\plugins\Scripts\Plugins\Utilities`.
 2.  To make the plugin appear in the menu, you have the option of selecting {% include bc path='Plugins | Scripting | Refresh Jython Scripts'%}, {% include bc path='Help | Refresh Menus'%} or restarting Fiji. Then the menu entry '3View import list' will appear under {% include bc path='Plugins | Utilities'%} (the first Utilities folder...)
 3.  Extra: if you need to use different settings other than file type .dm3, other directory names or change the name of the final text file, you can copy `TrakEM2_import_list.py` to the same folder and select the plugin with this name from the same menu location.
 

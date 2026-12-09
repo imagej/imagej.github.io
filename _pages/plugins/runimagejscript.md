@@ -50,7 +50,7 @@ After [Installation](#Installation) we can now create `RunImageJScript` modules 
 1. Use {% include bc path='Edit | Add Module | Advanced | RunImageJScript' %} to add the new module to your pipeline
 1. Select how your ImageJ/Fiji will be initialized. This follows the same principles of [PyImageJ initialization](https://github.com/imagej/pyimagej/blob/-/doc/Initialization.md#ways-to-initialize):
    * ![RunImageJScript local initialization](/media/plugins/cellprofiler/cp_init_local.png) ![RunImageJScript endpoint initialization](/media/plugins/cellprofiler/cp_init_endpoint.png) ![RunImageJScript latest initialization](/media/plugins/cellprofiler/cp_init_latest.png)
-   * **Local** will point to a `Fiji.app` on disk. This is the only option which does not automatically download and cache additional assets
+   * **Local** will point to a local Fiji installation (e.g. a `Fiji` folder) on disk. This is the only option which does not automatically download and cache additional assets
    * **Endpoint** will take a list of one or more endpoint(s), e.g. `sc.fiji:fiji:2.3.1`
    * **Latest** will default to the latest release
 1. Select your ImageJ script to run. This can be any ImageJ2-style script, so it is highly recommended to read about [Scripting in ImageJ](https://imagej.net/scripting/) to understand the basic concepts and syntax. You can select scripts of any supported language (not just Python). One starting point are the [Tutorials script templates]( https://github.com/imagej/imagej-scripting/blob/imagej-scripting-0.8.3/src/main/resources/script_templates/Tutorials/). There are a few additional notes about scripting particular to RunImageJScript:

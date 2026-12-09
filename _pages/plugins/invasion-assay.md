@@ -113,9 +113,9 @@ done < dir
 
 #--------------------------------------------------------------------------------------
 #executes the macros one after the other
-# fiji --headless -macro /opt/Fiji.app/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
-# fiji --headless -macro /opt/Fiji.app/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
-# fiji --headless -macro /opt/Fiji.app/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
+# fiji --headless -macro /opt/Fiji/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
+# fiji --headless -macro /opt/Fiji/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
+# fiji --headless -macro /opt/Fiji/plugins/Macros/OpenSPIM_OME_TIFF_TIF_converter.ijm
 #-------------------------------------------------------------------------------------
 echo "End Macro"
 ```

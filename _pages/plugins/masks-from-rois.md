@@ -23,8 +23,8 @@ team-founders: ["@LauLauThom", "Pierre Trehin"]
 Activate the *Masks from Rois* update site (see [Activating an update site](https://imagej.net/update-sites/following)).  
 
 Alternatively, without the Fiji updater, you can download the content of the repository, clicking the green button `code`, and choosing `Download ZIP`.  
-Unzip the file, drag and drop the Fiji.app directory in the directory containing your Fiji installation (ie in the directory containing your own Fiji.app).  
-This will automatically copy the files in the right location.  
+Unzip the file, then copy the contents of its `Fiji.app` directory into your own Fiji installation folder (e.g. `Fiji`), merging the `plugins` and other subfolders.  
+This will put the files in the right location.  
 
 In both case, make sure to restart Fiji.  
 The plugins are then available at the bottom of the menu *Edit > Selection*, the  *Mask from Rois* entry.  

@@ -123,7 +123,7 @@ MATLAB bundles a Java runtime (and in fact, all of [MATLAB](/scripting/matlab)'s
 
 ```java
 import java.io.File;
-f = File('/usr/local/Fiji.app/');
+f = File('/usr/local/Fiji/');
 f.exists()
 ```
 

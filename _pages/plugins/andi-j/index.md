@@ -71,7 +71,7 @@ The easiest way to install AnDi-J, and to keep it up to date, is to [follow](/up
 The plugin is then available under {% include bc path="Plugins|AnDi-J" %}.
 
 {% include notice icon="note" content="
-The update site installs AnDi-J together with the **CPU** build of ONNX Runtime. For GPU (CUDA) acceleration, available only on Windows and Linux, replace `onnxruntime-1.26.0.jar` with `onnxruntime_gpu-1.26.0.jar` ([download link](https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/1.26.0/onnxruntime_gpu-1.26.0.jar)) in the `Fiji.app/jars/` folder (see the requirements below).
+The update site installs AnDi-J together with the **CPU** build of ONNX Runtime. For GPU (CUDA) acceleration, available only on Windows and Linux, replace `onnxruntime-1.26.0.jar` with `onnxruntime_gpu-1.26.0.jar` ([download link](https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/1.26.0/onnxruntime_gpu-1.26.0.jar)) in the `Fiji/jars/` folder (see the requirements below).
 " %}
 
 ### Manual installation
@@ -81,7 +81,7 @@ The update site installs AnDi-J together with the **CPU** build of ONNX Runtime.
 3.  AnDi-J uses **ONNX Runtime** for its machine-learning predictions, on **CPU** or **GPU** (CUDA). The GPU is much faster, and needs CUDA Toolkit 12.x and cuDNN 9.x for CUDA 12 (see [Other CUDA versions](#other-cuda-versions) otherwise). Download **one** of the two ONNX Runtime jars from Maven Central:
     *   CPU: [`onnxruntime-1.26.0.jar`](https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.26.0/onnxruntime-1.26.0.jar)
     *   GPU/CUDA (Windows and Linux only): [`onnxruntime_gpu-1.26.0.jar`](https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/1.26.0/onnxruntime_gpu-1.26.0.jar)
-4.  Copy the `andi-j` jar and the ONNX Runtime jar into the `Fiji.app/jars/` folder. Keep a single ONNX Runtime jar in that folder.
+4.  Copy the `andi-j` jar and the ONNX Runtime jar into the `Fiji/jars/` folder. Keep a single ONNX Runtime jar in that folder.
 5.  Restart Fiji.
 6.  The plugin is now available under {% include bc path="Plugins|AnDi-J" %}.
 
@@ -103,13 +103,13 @@ Then:
 ```bash
 cd andi-j
 mvn clean package
-cp target/andi-j-X.Y.Z.jar Fiji.app/jars/   # not the -sources.jar
+cp target/andi-j-X.Y.Z.jar Fiji/jars/   # not the -sources.jar
 ```
 
 The build downloads the **GPU** build of ONNX Runtime (Windows and Linux only) into your local Maven cache, so you can copy it from there:
 
 ```bash
-cp ~/.m2/repository/com/microsoft/onnxruntime/onnxruntime_gpu/1.26.0/onnxruntime_gpu-1.26.0.jar Fiji.app/jars/
+cp ~/.m2/repository/com/microsoft/onnxruntime/onnxruntime_gpu/1.26.0/onnxruntime_gpu-1.26.0.jar Fiji/jars/
 ```
 
 For the CPU build, download `onnxruntime-1.26.0.jar` as in [Manual installation](#manual-installation).
@@ -128,10 +128,10 @@ If your machine has a different CUDA toolkit than the one ONNX Runtime 1.26.0 ne
 1.  Check your installed CUDA version: `nvcc --version`.
 2.  Look up which `onnxruntime_gpu` release supports that CUDA version in the [ONNX Runtime CUDA Execution Provider compatibility table](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html).
 3.  Download the matching jar from Maven Central: `https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/<version>/onnxruntime_gpu-<version>.jar`
-4.  Put it in `Fiji.app/jars/` in place of the ONNX Runtime jar that is there.
+4.  Put it in `Fiji/jars/` in place of the ONNX Runtime jar that is there.
 5.  Restart Fiji.
 
-The plugin uses whichever ONNX Runtime jar is in `Fiji.app/jars/`, so no rebuild is needed. AnDi-J is tested with ONNX Runtime 1.26.0.
+The plugin uses whichever ONNX Runtime jar is in `Fiji/jars/`, so no rebuild is needed. AnDi-J is tested with ONNX Runtime 1.26.0.
 
 ## Citing AnDi-J
 

@@ -58,7 +58,7 @@ for information on setting up the Funimage update site.
 ImageJ2 can execute any clojure file directly:
 
 ```shell
-./ImageJ-linux64 plugins/Examples/blend_two_images.clj
+./fiji plugins/Examples/blend_two_images.clj
 ```
 
 The file will run with the full classpath as set by ImageJ2, which includes all jars in `jars/` and `plugins/` folders, among others.

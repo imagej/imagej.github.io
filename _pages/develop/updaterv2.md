@@ -27,7 +27,7 @@ The core plugins written in Java, versioned via Maven and distributed via update
 
 -   the user can manually add additional update sites which will then also be checked for updates on startup
 
-Updates will be downloaded to `Fiji.app/updates`. The launcher is moving the updates to their final destination on the next reboot (?).
+Updates will be downloaded to `Fiji/update`. The launcher is moving the updates to their final destination on the next reboot (?).
 
 ## Update site maintainer perspective
 

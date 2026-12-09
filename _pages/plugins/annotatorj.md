@@ -259,7 +259,7 @@ To use this tool you need to:
 
 ```xml  
 	<imagej.app.directory>D:\ImageJ\ImageJ</imagej.app.directory>
-	<scijava.app.directory>d:\FIJI\Fiji.app\</scijava.app.directory>
+	<scijava.app.directory>d:\Fiji\</scijava.app.directory>
 ```
 
 6. Build the plugin:
@@ -268,7 +268,7 @@ To use this tool you need to:
 ```shell  
 	mvn clean install
 	# optionally, set the Fiji install folder here:
-	# mvn clean install -Dscijava.app.directory=d:\FIJI\Fiji.app\
+	# mvn clean install -Dscijava.app.directory=d:\Fiji\
 ```
 
 

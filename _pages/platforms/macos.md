@@ -63,29 +63,29 @@ Whether JavaFX is supported on macOS depends on the version of Java that is used
 
 ## Accessing Fiji's plugins and macros folders
 
-To access the `plugins` or `macros` folders, set the Finder window to either icons or lists mode, **not** in column mode, and double-click them.
-
-Alternatively, right-click (or {% include key keys='Ctrl|Left Click' %}) the `Fiji.app` and select "Show package contents", to open the folder where the actual `plugins` and `macros` folders are.
+Fiji is distributed as a `Fiji` folder, inside of which you will find the `Fiji.app` application bundle alongside the `plugins`, `macros`, `jars` and other folders. To access the `plugins` or `macros` folders, simply open the `Fiji` folder in the Finder and double-click them.
 
 ## Running Fiji on the command line
 
-Often it is necessary to run Fiji on the command line, e.g. to pass some command-line options. To do so, start a Terminal (in the Finder, {% include bc path="Go | Utilities" %}), and switch to the correct directory using the `cd` command. Note that the application itself is actually a directory called `Fiji.app`. For example, if you installed Fiji into `/Applications` as recommended, do this:
+Often it is necessary to run Fiji on the command line, e.g. to pass some command-line options. To do so, start a Terminal (in the Finder, {% include bc path="Go | Utilities" %}), and switch to the Fiji directory using the `cd` command. For example, if you installed Fiji into `/Applications`, do this:
 ```
-cd /Applications/Fiji.app
+cd /Applications/Fiji
 ```
 If you unpacked Fiji onto your desktop, do this:
 ```
-cd $HOME/Desktop/Fiji.app
+cd $HOME/Desktop/Fiji
 ```
-Once you switched to the correct directory, start the ImageJ launcher:
+Once you switched to the correct directory, start the [launcher](/learn/launcher):
 ```
-Contents/MacOS/ImageJ-macosx
+./fiji
 ```
-{% include notice icon="note" content="A backslash (`\`) is not the same as a slash (`/`). So: `Contents\MacOS\ImageJ-macosx` will **not** work." %}
+This `fiji` script is a shortcut for the actual launcher executable, `Fiji.app/Contents/MacOS/fiji-macos`, which you can also invoke directly.
 
-Now you can pass, say, [Java Options](Java_Options):
+{% include notice icon="note" content="A backslash (`\`) is not the same as a slash (`/`). So: `Fiji.app\Contents\MacOS\fiji-macos` will **not** work." %}
+
+Now you can pass, say, [Java options](/learn/launcher#java-options):
 ```
-Contents/MacOS/ImageJ-macosx -verbose:gc --
+./fiji -verbose:gc --
 ```
 {% include notice icon="note" content="To distinguish between options intended for Java and options intended for ImageJ, you need to separate the former from the latter with a double-dash: `--`. Since the default is to accept ImageJ options, you have to pass a trailing double-dash if you want to pass only Java options." %}
 

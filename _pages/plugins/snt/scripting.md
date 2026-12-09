@@ -49,11 +49,11 @@ Your script can also be bundled with SNT, or made available through the Neuroana
 
 There are a couple of ways to have your own scripts appear in SNT's *Scripts* menu:
 
-Any script saved into Fiji's "scripts" subdirectory containing *SNT* in the filename (e.g., *C:\Users\user\Desktop\Fiji.app\scripts\My_SNT_Script.py* or */home/user/Fiji.app/scripts/My_SNT_Script.py*) will be listed in {% include bc path='Scripts'%} menu:
+Any script saved into Fiji's "scripts" subdirectory containing *SNT* in the filename (e.g., *C:\Users\user\Desktop\Fiji\scripts\My_SNT_Script.py* or */home/user/Fiji/scripts/My_SNT_Script.py*) will be listed in {% include bc path='Scripts'%} menu:
 
 1. Go to {% include bc path='Scripts|New Script|From Boilerplate...'%} from the SNT dialog. You can choose to open an instance of Fiji's Script Editor with preloaded boilerplate code in the scripting language of your choice (or use {% include bc path='Scripts|New Script|From Clipboard...'%} to start from code in your clipboard) or to assemble your boilerplate using the [Script Recorder](#script-recorder)
 
-2. Save the script in *Fiji.app/scripts/* including 'SNT' anywhere in its file name
+2. Save the script in *Fiji/scripts/* including 'SNT' anywhere in its file name
 
 3. Run {% include bc path='Scripts|Reload Scripts...'%}, and your new script should appear in the full list of scripts found at {% include bc path='Scripts|Full List'%}.
 

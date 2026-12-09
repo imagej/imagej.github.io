@@ -16,21 +16,26 @@ See also [How do I launch ImageJ with a different version of Java?](/learn/faq#h
 
 ## Launching ImageJ from the console
 
-To diagnose problems with ImageJ, it is often helpful to launch it in debug mode:
+To diagnose problems with ImageJ, it is often helpful to launch it in debug mode, using the `--debug` [launcher](/learn/launcher) option:
 
--   <img src="/media/icons/linux.svg" alt="Linux" height="20"/> On Linux 64-bit (from a console):
-        DEBUG=1 $HOME/ImageJ2.app/ImageJ-linux64
+-   <img src="/media/icons/linux.svg" alt="Linux" height="20"/> On Linux (from a console):
+    ```shell
+    $HOME/Fiji/fiji --debug
+    ```
 -   <img src="/media/icons/macos.png" alt="macOS" height="20"/> On macOS (from Terminal):
-        DEBUG=1 /Applications/ImageJ2.app/Contents/MacOS/ImageJ-macosx
--   <img src="/media/icons/windows.svg" alt="Windows" height="20"/> On Windows 64-bit:
-    -   Make a copy of `ImageJ-win64.exe` called `debug.exe`
-    -   Run `debug.exe`
+    ```shell
+    /Applications/Fiji/fiji --debug
+    ```
+-   <img src="/media/icons/windows.svg" alt="Windows" height="20"/> On Windows (from Command Prompt):
+    ```
+    %USERPROFILE%\Fiji\fiji.bat --debug
+    ```
 
 ### If you need more control
 
 You can control the log level more precisely by setting the `scijava.log.level` system property. E.g., on Linux:
 
-    $HOME/ImageJ2.app/ImageJ-linux64 -Dscijava.log.level=trace --
+    $HOME/Fiji/fiji -Dscijava.log.level=trace --
 
 Valid levels include: `none`, `error`, `warn`, `info`, `debug` and `trace`. See the [Logging](/develop/logging) page for more about SciJava logging.
 
@@ -54,7 +59,7 @@ There are two ways to create such a snapshot, known as a "thread dump" or "stack
 If the first method does not work, and you can reproduce the hang:
 
 1.  Launch ImageJ again, this time [from the console](#launching-imagej-from-the-console) as described above.
-    -   <img src="/media/icons/windows.svg" alt="Windows" height="20"/> On Windows, you will need to download and run [this batch file](https://raw.githubusercontent.com/imagej/imagej/master/bin/ImageJ.bat), which launches ImageJ with an attached Command Prompt window.
+    -   <img src="/media/icons/windows.svg" alt="Windows" height="20"/> On Windows, run the `fiji.bat` file in your Fiji folder, which launches Fiji with an attached Command Prompt window.
 2.  Generate and copy the stack trace:
     -   <img src="/media/icons/macos.png" alt="macOS" height="20"/> <img src="/media/icons/linux.svg" alt="Linux" height="20"/> On non-Windows platforms:
         1.  Press {% include key keys='Ctrl|backslash' %} in the console window to print the stack trace.
@@ -77,25 +82,6 @@ If ImageJ {% include wikipedia title='Crash (computing)' text='crashes'%}—i.e.
 -   Take note of any error messages in the console window, which you can copy and paste it into a [bug report](/discuss/bugs).
 
 ## If ImageJ does not start up
-
-### On a fresh installation
-
-<img src="/media/icons/windows.svg" alt="Windows" height="20"/> On some 32-bit Windows systems, ImageJ may initially request more memory than Windows can handle. If you launch ImageJ in debug mode (see above), and receive a message like:
-
-    Could not reserve enough space for 1253376KB object heap
-
-Then you can try the following:
-
--   Run Notepad
--   Paste in the following:
-        .
-        jre\bin\javaw.exe
-        -Xmx512m -cp ij.jar ij.ImageJ
--   Save the file as `ImageJ.cfg` in your `ImageJ2.app` (or `Fiji.app`) installation.
-    -   Note that by default, Windows hides file extensions; you may need to [show file extensions](http://windows.microsoft.com/en-us/windows/show-hide-file-name-extensions) before you can successfully name the file `ImageJ.cfg` as required.
--   Try running `ImageJ-win32.exe` again.
-
-You can replace the `512m` with however many megabytes of memory you wish to give to ImageJ.
 
 ### After running the updater
 
@@ -271,13 +257,13 @@ The proper fix is for the maintainers of those update sites to reconcile the ver
 
 Certain versions and builds of the [original ImageJ](/software/imagej) library (`ij.jar`) within an [ImageJ2](/software/imagej2) installation may result in fatal `VerifyError` messages to the console upon startup.
 
-For example, if you compile the original ImageJ with OpenJDK 8 and insert the resulting `ij.jar` into `Fiji.app/jars`, it may fail with `java.lang.VerifyError: Expecting a stack map frame`. This is a known documented [issue with ij1-patcher](https://github.com/imagej/ij1-patcher/issues/50).
+For example, if you compile the original ImageJ with OpenJDK 8 and insert the resulting `ij.jar` into `Fiji/jars`, it may fail with `java.lang.VerifyError: Expecting a stack map frame`. This is a known documented [issue with ij1-patcher](https://github.com/imagej/ij1-patcher/issues/50).
 
 To work around this issue before a proper fix is available, you can [disable bytecode verification](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html#BABHDABI):
 
-    $HOME/ImageJ2.app/ImageJ-linux64 -Xverify:none --
+    $HOME/Fiji/fiji -Xverify:none --
 
-(Replacing `ImageJ-linux64` with the launcher for your particular platform, of course.)
+(Replacing `$HOME/Fiji/fiji` with the path to your installation's launcher, e.g. `fiji.bat` on Windows.)
 
 There may still be problems with the [ImageJ Legacy layer](/libs/imagej-legacy) in this scenario, but it does allow the program to start up successfully.
 

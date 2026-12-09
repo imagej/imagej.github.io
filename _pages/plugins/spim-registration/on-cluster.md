@@ -67,29 +67,29 @@ Change to a directory where you have sufficient privileges to install software.
 cd /sw/people/tomancak/packages
 
 {% endhighlight %}
-Download Fiji nightly build from [Fiji's download page](/software/fiji/downloads).
+Download Fiji from [Fiji's download page](/software/fiji/downloads).
 
 {% highlight shell %}
-wget http://jenkins.imagej.net/job/Stable-Fiji/lastSuccessfulBuild/artifact/fiji-linux64.tar.gz
+wget https://downloads.imagej.net/fiji/latest/fiji-latest-linux64-jdk.zip
 
 {% endhighlight %}
 or
 
 {% highlight shell %}
-curl -O http://jenkins.imagej.net/job/Stable-Fiji/lastSuccessfulBuild/artifact/fiji-linux64.tar.gz
+curl -O https://downloads.imagej.net/fiji/latest/fiji-latest-linux64-jdk.zip
 
 {% endhighlight %}
-In all likelihood you will need the Linux (64 bit) version (unless you are of course using some sort of Windows/Mac cluster). Unzip and unpack the tarball
+In all likelihood you will need the Linux x86-64 version (unless you are of course using some sort of Windows/Mac cluster). Unpack the archive
 
 {% highlight shell %}
-gunzip fiji-linux64.tar.gz
-tar -xvf fiji-linux64.tar
+unzip fiji-latest-linux64-jdk.zip
 
 {% endhighlight %}
-Change to the newly created Fiji-app directory and [update](/plugins/updater#command-line-usage) Fiji from the command line
+Change to the newly created `Fiji` directory and [update](/plugins/updater#command-line-usage) Fiji from the command line
 
 {% highlight shell %}
-./ImageJ-linux64 --update update
+cd Fiji
+./fiji-linux-x64 --update update
 
 {% endhighlight %}
 {% include notice icon="note" content="The output that follows may have some warnings and errors, but as long as it says somewhere \"Done: Checksummer\" and \"Done: Downloading...\" everything should be fine." %}
@@ -246,7 +246,7 @@ do
     job="$jobs/resave-$i.job"
         echo $job
         echo "#!/bin/bash" > "$job"
-        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
              -Ddir=$dir -Dtimepoint=$i -Dangle=280 \
              -- --no-splash ${jobs}/resaving.bsh" >> "$job"
         chmod a+x "$job"
@@ -271,7 +271,7 @@ each one of those files looks like this
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64
 -Ddir=/projects/tomancak_lightsheet/Tassos
 -Dtimepoint=38 -Dangle=280 -- --no-splash
  /projects/tomancak_lightsheet/Tassos/jobs/resaving/resaving.bsh
@@ -412,7 +412,7 @@ do
     job="$jobs/register-$i.job"
         echo $job
         echo "#!/bin/bash" > "$job"
-        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Ddir=$dir -Dtimepoint=$i -Dangles=325,280,235 \
               -- --no-splash ${jobs}/registration.bsh$
         chmod a+x "$job"
@@ -423,7 +423,7 @@ Run it to create 240 `registration-<number>.job` bash scripts
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64
 -Ddir=/projects/tomancak_lightsheet/Tassos -Dtimepoint=603
 -Dangles=325,280,235,10,190 -- --no-splash
 /projects/tomancak_lightsheet/Tassos/jobs/registration_integral_img/registration.bsh
@@ -502,7 +502,7 @@ We create a bash script `timelapse.interactive`
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
          -Ddir=/projects/tomancak_lightsheet/Tassos/ -Dtimepoint=1-240 \
          -Dangles=325,280,235 \
           -- --no-splash ./time-lapse.bsh
@@ -593,7 +593,7 @@ do
     job="$jobs/fusion/fusion-$i.job"
         echo $job
         echo "#!/bin/bash" > "$job"
-        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i -Dangles=325,280,235 \
               -Dreference=120 -Dx=0 -Dy=0 -Dz=0 -Dw=1936 -Dh=1860 -Dd=1868 \
               -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/fusion/fusion.bsh" \
@@ -606,7 +606,7 @@ that will generate many `fusion-<number>.job` scripts
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 -Xms100g -Xmx100g
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms100g -Xmx100g
 -Ddir=/projects/tomancak_lightsheet/Tassos/ -Dtimepoint=10 -Dangles=325,280,235
 -Dreference=120 -Dx=0 -Dy=0 -Dz=0 -Dw=1936 -Dh=1860 -Dd=1868 -- --no-splash
 /projects/tomancak_lightsheet/Tassos/jobs/fusion/fusion.bsh
@@ -672,7 +672,7 @@ Tips and tricks:
 -   The content based fusion will necessarily degrade image quality. Thus it makes only sense to fuse the image for visualization purposes such as 3D rendering.
 -   It is not necessary or even possible to 3D render the full resolution data. Thus we use the `downsample_output=4` option to make it 4 times smaller.
 -   The downsampling also reduces the storage requirements for the fused data which can be unrealistic for full resolution data (tens of terabytes).
--   The fusion code is multi-threaded, therefore we request 12 processors on one host `bsub -n 12 -R span[hosts=1]` and request as much memory as possible `fiji-linux64 -Xms100g -Xmx100g`. Requesting 12 hosts guarantees all the memory on a single node is available for the job (128GB). It may be difficult to get that when others are running small, single processor jobs on the cluster.
+-   The fusion code is multi-threaded, therefore we request 12 processors on one host `bsub -n 12 -R span[hosts=1]` and request as much memory as possible `fiji-linux-x64 -Xms100g -Xmx100g`. Requesting 12 hosts guarantees all the memory on a single node is available for the job (128GB). It may be difficult to get that when others are running small, single processor jobs on the cluster.
 -   The integral image mediated weightening is much faster than the traditional gauss method, for large images it may be the only option as one can also run out of 128GB of RAM with this data.
 
 ### Multiview deconvolution
@@ -743,7 +743,7 @@ do
     job="$jobs/deconvolution-$i.job"
         echo $job
         echo "#!/bin/bash" > "$job"
-        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+        echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
       -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i -Dangles=1-6 -Dreference=714 \
       -Dx=36 -Dy=168 -Dz=282 -Dw=1824 -Dh=834 -Dd=810 -Diter=10 \
       -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/deconvolution/deconvolution.bsh" \
@@ -756,7 +756,7 @@ that will generate many `deconvolution-<number>.job` scripts
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 -Xms100g -Xmx100g
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms100g -Xmx100g
 -Ddir=/projects/tomancak_lightsheet/Valia/Valia -Dtimepoint=1 -Dangles=1-6 -Dreference=714
 -Dx=36 -Dy=168 -Dz=282 -Dw=1824 -Dh=834 -Dd=810 -Diter=10 -- --no-splash
 /projects/tomancak_lightsheet/Tassos/jobs/deconvolution/deconvolution.bsh
@@ -905,7 +905,7 @@ do
     echo $job
     echo "#!/bin/bash" > "$job"
     echo "xvfb-run -as\"-screen 0 1280x1024x24\" \
-             /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+             /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
              -Xms20g -Xmx20g -Ddir=$dir -Dtimepoint=$i -Dangle=1  \
              -- --no-splash $dir/jobs/3d_rendering/render.bsh" >> "$job"
     chmod a+x "$job"
@@ -916,7 +916,7 @@ who will create `render-<number>.job`
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -as"-screen 0 1280x1024x24" /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 -Xms20g -Xmx20g -Ddir=/projects/tomancak_lightsheet/Tassos \
+xvfb-run -as"-screen 0 1280x1024x24" /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Xms20g -Xmx20g -Ddir=/projects/tomancak_lightsheet/Tassos \
   -Dtimepoint=1 -Dangle=1  -- --no-splash /projects/tomancak_lightsheet/Tassos/jobs/3d_rendering/render.bsh
 
 {% endhighlight %}
@@ -1176,7 +1176,7 @@ do
             job="$jobs/split-$i-$a.job"
                 echo $job
                 echo "#!/bin/bash" > "$job"
-                echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+                echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
                      -Ddir=$dir -Dtimepoint=$i -Dangle=$a \
                      -- --no-splash ${jobs}/split.bsh" >> "$job"
                 chmod a+x "$job"
@@ -1296,7 +1296,7 @@ do
     echo "#!/bin/bash" > "$job"
 
 #modify -Dangles
-    echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+    echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
               -Ddir=$dir -Dtimepoint=$i -Dangles=32,104,176,248,320 \
               -- --no-splash ${jobs}/registration.bsh" >> "$job"
     chmod a+x "$job"
@@ -1380,7 +1380,7 @@ In the script `timelapse.interactive` modify `-Ddir=`, `-Dtimepoint=`, `-Drefere
 
 {% highlight shell %}
 #!/bin/bash
-xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
 -Ddir=/projects/tomancak_lightsheet/Christopher/29072013_HisRuby_Stock1/split/ \
 -Dtimepoint=1-72 -Dreferencetp=1 -Dangles=32,104,176,248,320 \
 -- --no-splash ./time-lapse.bsh
@@ -1529,7 +1529,7 @@ do
     echo "#!/bin/bash" > "$job"
 
 #modify -Dangles and cropping area
-    echo "xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 \
+    echo "xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 \
              -Xms100g -Xmx100g -Ddir=$dir -Dtimepoint=$i \
              -Dangles=32,104,176,248,320 -Dchannels=0,1 -Dreference=0 \
              -Dx=68 -Dy=250 -Dz=404 -Dw=1746 -Dh=846 -Dd=654 \
@@ -1867,7 +1867,7 @@ scale="2"
 ####--------------------------------- Fiji settings ---------------------------------
 
 XVFB_RUN="/sw/bin/xvfb-run"
-Fiji="/sw/people/tomancak/packages/Fiji.app/ImageJ-linux64"
+Fiji="/sw/people/tomancak/packages/Fiji/fiji-linux-x64"
 
 ####--------------------------------- Pre-processing ---------------------------------
 ### Resaving .czi into .tif files
@@ -1956,12 +1956,12 @@ fused_image_output="\"Save 2d-slices, one directory per time-point\""
 
 ####--------------------------------- Rendering ---------------------------------
 ##Fiji for rendering
-Fiji_rendering="/sw/people/tomancak/packages/Fiji.app.render/ImageJ-linux64"
+Fiji_rendering="/sw/people/tomancak/packages/Fiji.render/fiji-linux-x64"
 
 ####--------------------------------- hdf5 export ---------------------------------
 
 ##fiji-tobias
-Fiji_export="/sw/users/pietzsch/packages/Fiji.app/ImageJ-linux64"
+Fiji_export="/sw/users/pietzsch/packages/Fiji/fiji-linux-x64"
 
 ##Working directory
 jobs_export="/projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/"
@@ -1980,7 +1980,7 @@ Upon using the master file the first time please change the links for Fiji, the 
 ####--------------------------------- Fiji settings ---------------------------------
 
 XVFB_RUN="/sw/bin/xvfb-run"
-Fiji="/sw/people/tomancak/packages/Fiji.app/ImageJ-linux64"
+Fiji="/sw/people/tomancak/packages/Fiji/fiji-linux-x64"
 
 ####--------------------------------- Pre-processing ---------------------------------
 ### Resaving .czi into .tif files
@@ -2068,12 +2068,12 @@ fused_image_output="\"Save 2d-slices, one directory per time-point\""
 
 ####--------------------------------- Rendering ---------------------------------
 ##Fiji for rendering
-Fiji_rendering="/sw/people/tomancak/packages/Fiji.app.render/ImageJ-linux64"
+Fiji_rendering="/sw/people/tomancak/packages/Fiji.render/fiji-linux-x64"
 
 ####--------------------------------- hdf5 export ---------------------------------
 
 ##fiji-tobias
-Fiji_export="/sw/users/pietzsch/packages/Fiji.app/ImageJ-linux64"
+Fiji_export="/sw/users/pietzsch/packages/Fiji/fiji-linux-x64"
 
 ##Working directory
 jobs_export="/projects/pilot_spim/Christopher/pipeline/jobs_master_beta_2.0/hdf5/"
@@ -2355,7 +2355,7 @@ Each job file should contain the relevant parameters for the job, where to find 
 {% highlight shell %}
 cd /projects/tomancak_lightsheet/Christopher/pipeline/jobs_master_beta_2.0/czi_resave/
 cat resave-1-1.job
-/sw/bin/xvfb-run -a /sw/people/tomancak/packages/Fiji.app/ImageJ-linux64 -Ddir=/projects/tomancak_lightsheet/Christopher/Test_scripts/single-channel/ -Dtimepoint=1 -Dangle=1            
+/sw/bin/xvfb-run -a /sw/people/tomancak/packages/Fiji/fiji-linux-x64 -Ddir=/projects/tomancak_lightsheet/Christopher/Test_scripts/single-channel/ -Dtimepoint=1 -Dangle=1            
 -Dpad=2 -- --no-splash /projects/tomancak_lightsheet/Christopher/pipeline/jobs_master_beta_2.0/czi_resave/resaving.bsh
 
 {% endhighlight %}
@@ -3465,7 +3465,7 @@ This script will write a job file `getnumjobs` which will be send directly to th
 
 {% highlight shell %}
 #!/bin/bash
-/sw/bin/xvfb-run -a /sw/users/pietzsch/packages/Fiji.app/ImageJ-linux64 -Xmx10g -Dprintnumjobs=true         
+/sw/bin/xvfb-run -a /sw/users/pietzsch/packages/Fiji/fiji-linux-x64 -Xmx10g -Dprintnumjobs=true         
 -Dpath="/projects/pilot_spim/Christopher/Test_scripts/single-channel"
 -DexportXmlFilename="/hdf5/Test_single.xml" -Dspimresolutions=          
 -Dspimsubdivisions= -DinputFilePattern="spim_TL{tt}_Angle{a}.tif"           
@@ -4589,7 +4589,7 @@ The `getnumjobs` file:
 
 {% highlight shell %}
 #!/bin/bash
-/sw/bin/xvfb-run -a /sw/users/pietzsch/packages/Fiji.app/ImageJ-linux64
+/sw/bin/xvfb-run -a /sw/users/pietzsch/packages/Fiji/fiji-linux-x64
 -Xmx10g -Dprintnumjobs=true
 -Dpath="/projects/pilot_spim/Christopher/Test_scripts/multi-channel/channel_split"
 -DexportXmlFilename="/hdf5/Test_single.xml" -Dspimresolutions=
@@ -4859,7 +4859,7 @@ Relevant portion of the master file looks like this:
 #-------------------------------------------------------------------------------
 # hdf5 export
 #-------------------------------------------------------------------------------
-Fiji_export="/sw/people/tomancak/packages/fiji_tobi_for_testing/Fiji.app/ImageJ-linux64" # Fiji_tobias
+Fiji_export="/sw/people/tomancak/packages/fiji_tobi_for_testing/Fiji/fiji-linux-x64" # Fiji_tobias
 jobs_export=${job_directory}"/hdf5/"                            # directory
 resave_angle="\"All angles\""
 resave_channel="\"All channels\""

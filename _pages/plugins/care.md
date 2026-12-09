@@ -17,7 +17,7 @@ The CSBDeep plugin can be installed from the ImageJ update site [1](http://sites
 2.  Run the following command from inside the repo:
 
 ```shell
-mvn -Dimagej.app.directory=/path/to/Fiji.app/ -Ddelete.other.versions=true
+mvn -Dimagej.app.directory=/path/to/Fiji/ -Ddelete.other.versions=true
 ```
 
 ## Run demos

@@ -42,7 +42,7 @@ You can also use the filters on the top of the display to filter for a specific 
 
 <code>
 
-    [INFO] No TF library found in /media/data/Programs/Fiji.app/lib/.
+    [INFO] No TF library found in /media/data/Programs/Fiji/lib/.
     [INFO] Using default TensorFlow version from JAR: TF 1.15.0 CPU
 
 </code>
@@ -63,7 +63,7 @@ Here is a step-by-step example of a successful GPU support installation:
 -   Installed `CUDA 10.1` from [here](https://developer.nvidia.com/cuda-10.1-download-archive-base?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)
 -   Downloaded `cuDNN 7.6.5 for CUDA 10.1` from [here](https://developer.nvidia.com/rdp/form/cudnn-download-survey) (you need to register / login)
 -   copied cuDNN files from the ZIP into CUDA as described [here](https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html#installwindows)
--   add `/PATH/TO/Fiji.app/lib/win64/tensorflow_jni.dll` to your `PATH` (here's a guide [how to set system variables](https://www.techjunkie.com/environment-variables-windows-10/))
+-   add `/PATH/TO/Fiji/lib/win64/tensorflow_jni.dll` to your `PATH` (here's a guide [how to set system variables](https://www.techjunkie.com/environment-variables-windows-10/))
 
 The variables you should have set are these two. Normally, CUDA does that for you when you install it.
 ![System Environment Variables](/media/develop/tensorflow-gpu-win-envvars.png)
@@ -71,7 +71,7 @@ The variables you should have set are these two. Normally, CUDA does that for yo
 As well as the following additions to your PATH system-variable.
 ![PATH variable content](/media/develop/tensorflow-gpu-win-path.png)
 
-If after restarting Fiji, the menu `Edit > Options > TensorFlow...` still shows a CPU version although you previously selected a GPU version (a message is also reported in the console window `Window > Console` stating that no tensorflow could be found in the lib/win64 directory), then you can try to move the dll `tensorflow_jni.dll` from its original location in `Fiji.app/lib/win64` to the root directory of Fiji (the one containing the exe for Fiji, typically Fiji.app).   
+If after restarting Fiji, the menu `Edit > Options > TensorFlow...` still shows a CPU version although you previously selected a GPU version (a message is also reported in the console window `Window > Console` stating that no tensorflow could be found in the lib/win64 directory), then you can try to move the dll `tensorflow_jni.dll` from its original location in `Fiji/lib/win64` to the root directory of Fiji (the one containing the exe for Fiji, typically `Fiji`).   
 
 ### 3.2 Hints for Linux
 
@@ -93,7 +93,7 @@ If after restarting Fiji, the menu `Edit > Options > TensorFlow...` still shows 
 
 .. and then launch Fiji from command line. Another possibility is to edit the Fiji launcher to something like this:
 
-    export PATH=/usr/local/cuda/bin${PATH};export LD_LIBRARY_PATH=/usr/local/cuda/lib64:${LD_LIBRARY_PATH};/PATH_TO_APPS/Fiji.app/ImageJ-linux64
+    export PATH=/usr/local/cuda/bin${PATH};export LD_LIBRARY_PATH=/usr/local/cuda/lib64:${LD_LIBRARY_PATH};/PATH_TO_APPS/Fiji/fiji-linux-x64
 
 #### Multiple GPUs
 

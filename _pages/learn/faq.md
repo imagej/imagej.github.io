@@ -35,15 +35,16 @@ See the [MacOS](/platforms/macos) page.
 
 ### Bundled Java
 
-ImageJ will look for a "bundled" Java in the `java` subdirectory, in a platform- and architecture-specific directory. For example, if you [downloaded](/fiji/downloads) the "Windows 64-bit" Fiji it would come with a Java installation in the `Fiji.app\java\win64` directory. The possible `platform + architecture` directories are:
+ImageJ will look for a "bundled" Java in the `java` subdirectory, in a platform- and architecture-specific directory. For example, if you [downloaded](/software/fiji/downloads) Fiji for Windows x86-64, it comes with a Java installation in the `Fiji\java\win64` directory. The possible `platform + architecture` directories are:
 
-* `win64`
-* `win32`
-* `linux-amd64`
-* `linux`
-* `macosx`
+* `win64` (Windows x86-64)
+* `win-arm64` (Windows ARM64)
+* `linux64` (Linux x86-64)
+* `linux-arm64` (Linux ARM64)
+* `macos64` (macOS Intel)
+* `macos-arm64` (macOS Apple Silicon)
 
-If you replace the Java in the directory appropriate for your platform (or create the indicated subdirectory structure, if you downloaded the "No JRE" Fiji) then ImageJ will try to launch with that "bundled" Java first.
+If you replace the Java in the directory appropriate for your platform (or create the indicated subdirectory structure, if you downloaded a Fiji without bundled Java) then ImageJ will try to launch with that "bundled" Java first.
 
 ### System Java
 
@@ -51,17 +52,17 @@ If no bundled Java is found, ImageJ will fall back to your "system Java", which 
 
 ### Command-line option
 
-Finally, ImageJ supports the `java-home` command-line flag that allows it to be started with a particular Java version *for just that run*. To use this flag you would run the platform- + architecture-specific launcher (aka "binary" or "excutable") in the [CLI](https://en.wikipedia.org/wiki/Command-line_interface) of your choice, with a syntax like:
+Finally, ImageJ supports the `java-home` command-line flag that allows it to be started with a particular Java version *for just that run*. To use this flag you would run the [launcher](/learn/launcher) (aka "binary" or "executable") in the [CLI](https://en.wikipedia.org/wiki/Command-line_interface) of your choice, with a syntax like:
 
-    /path/to/ImageJ/launcher --java-home '/path/to/java'
+    /path/to/Fiji/fiji --java-home=/path/to/java
 
-The ImageJ launcher path would be one of:
+Where `fiji` (or `fiji.bat` on Windows) is a small script that runs the correct platform-specific launcher, which is one of:
 
-* Fiji.app/ImageJ-win64.exe
-* Fiji.app/ImageJ-win32.exe
-* Fiji.app/Contents/MacOS/ImageJ-macosx
-* Fiji.app/ImageJ-linux32
-* Fiji.app/ImageJ-linux64
+* `Fiji/fiji-windows-x64.exe`
+* `Fiji/fiji-windows-arm64.exe`
+* `Fiji/Fiji.app/Contents/MacOS/fiji-macos`
+* `Fiji/fiji-linux-x64`
+* `Fiji/fiji-linux-arm64`
 
 #### On macOS
 
@@ -77,8 +78,8 @@ One downside of doing this is that ImageJ will launch in a separate process, whi
 
 Start Automator and select to create an *Application*. Double-click *Run Shell Script* in the Library/Utilities folder and replace the text content — cat — with the following:
 
-    open -a "Fiji.app" --args --java-home \  
-    /Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home/
+    open -a /path/to/Fiji/Fiji.app --args \
+    --java-home=/Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home/
 
 Save anywhere you like.
 
@@ -110,7 +111,7 @@ If you flag any changes to be made, press the "Apply changes" to update your Ima
 
 If the plugin is published on an [ImageJ update site](/update-sites), you can run {% include bc path='Help | Update' %} then click {% include button label="Manage update sites" %} to enable it. Not only does this install the plugins for you automatically, but you will also be notified of any updates whenever they are released.
 
-Otherwise, you can drag 'n drop the `.jar` files onto the ImageJ window, or use {% include bc path='Plugins | Install Plugin...' %} with .jar, .class and .java files, or copy the plugins to `ImageJ.app/plugins/` and restart ImageJ. See the [walk-through with screenshots](/plugins#installing-plugins).
+Otherwise, you can drag 'n drop the `.jar` files onto the ImageJ window, or use {% include bc path='Plugins | Install Plugin...' %} with .jar, .class and .java files, or copy the plugins to the `plugins` folder of your installation (e.g. `Fiji/plugins/`) and restart ImageJ. See the [walk-through with screenshots](/plugins#installing-plugins).
 
 ## How do I downgrade ImageJ?
 
@@ -229,7 +230,7 @@ This is most likely caused by version skew, i.e. when an incompatible version of
 
 To investigate, you can use `mvn dependency:copy-dependencies` on the command-line (to copy all build dependencies into `target/dependency/`) and then use your favorite Zip tool to look for the class name mentioned in the exception. In Eclipse, you can simply use {% include key keys="ctlcmd|shift|T" %} to look open the respective class; If a recent enough Eclipse is used, and the default settings have not been tampered with, this will start downloading and show the source attached to the dependency.
 
-Once you know which dependency is supposed to contain the class/method, compare the version number of the file(s) in `ImageJ.app/plugins/` and `ImageJ.app/jars/`.
+Once you know which dependency is supposed to contain the class/method, compare the version number of the file(s) in the `plugins` and `jars` folders of your installation (e.g. `Fiji/plugins/` and `Fiji/jars/`).
 
 Sometimes, classes are contained in multiple `.jar` files. This is a frequent source of problems e.g. when some developers try to be helpful and include dependencies' classes into their plugin `.jar` files. This is a problem because those class files are naturally not updated when the dependency is installed as a proper, separate `.jar` file and updated. To investigate such issues, use the {% include bc path="Plugins | Utilities | Find Jar For Class" %} command in Fiji, to determine which `.jar` file serves the class you are looking for.
 

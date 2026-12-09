@@ -16,19 +16,19 @@ I favor [MATLAB](/scripting/matlab) as a tool for data analysis. Therefore the i
 These tools take the form of several, hopefully well documented [MATLAB](/scripting/matlab) functions that are shipped with in your Fiji installation. All of them are located in the `scripts` folder of your Fiji package
 
 ```
-tinevez@primevere:~/Development/fiji> cd ~/Applications/Fiji/Fiji.app/scripts/
-tinevez@primevere:~/Applications/Fiji/Fiji.app/scripts> ls
+tinevez@primevere:~/Development/fiji> cd ~/Applications/Fiji/scripts/
+tinevez@primevere:~/Applications/Fiji/scripts> ls
 InstallJava3D.m              Matlab3DViewerIntroduction.m
 IsJava3DInstalled.m          Miji.m
 Matlab3DViewerDemo_1.m       Miji_Test.m
 Matlab3DViewerDemo_2.m       bfopen.m
 Matlab3DViewerDemo_3.m       importTrackMateTracks.m
-tinevez@primevere:~/Applications/Fiji/Fiji.app/scripts>
+tinevez@primevere:~/Applications/Fiji/scripts>
 ```
 
 If you did not do it already, there is a configuration step to take in [MATLAB](/scripting/matlab), so as to make [MATLAB](/scripting/matlab) aware of these files. You need to add the `scripts` folder to the [MATLAB](/scripting/matlab) path:
 
-In [MATLAB](/scripting/matlab), select in the menu {% include bc path='File | Set Path...'%} and add the `scripts` folder there (on Mac, the file chooser doesn't let you choose directories within .app packages, so you have to use the [MATLAB](/scripting/matlab) command `addpath('/Applications/Fiji.app/scripts')` or whatever folder works for you).
+In [MATLAB](/scripting/matlab), select in the menu {% include bc path='File | Set Path...'%} and add the `scripts` folder there, or use the [MATLAB](/scripting/matlab) command `addpath('/Applications/Fiji/scripts')`, adjusting the path to match your Fiji installation.
 
 ## Importing track files
 

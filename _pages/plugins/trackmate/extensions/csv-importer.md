@@ -42,7 +42,7 @@ After installation, a Jython script called `CsvToTrackMate.py` will be addede to
 
 You can use Fiji in headless mode, to call the Jython script `CsvToTrackMate.py` that will parse arguments and configure the importer properly. Here is an example:
 
-    ./ImageJ-macosx --headless   /path/to/scripts/CsvToTrackMate.py 
+    ./fiji --headless   /path/to/scripts/CsvToTrackMate.py 
         --csvFilePath="/path/to/MyCsvFile.csv" 
         --imageFilePath="/path/to/MyImage.tif"
          --xCol=1 

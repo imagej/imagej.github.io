@@ -139,7 +139,7 @@ Just like script parameters, plugins using the GenericDialog class are macro-rec
 One important thing to note is the name of the variable in the recorded command. This name is actually the first word of the string used as label for each item, with lowercase letters only.  
 A single word is not very intuitive to understand a parameter in most cases. To include the next words of the label in the recorded command replace the space with underscores, as in `some_file` above.
 
-For instance the previous code saved as `GUI_.py` in `Fiji.app/scripts/Plugins/Test` yields the following recorded command:  
+For instance the previous code saved as `GUI_.py` in `Fiji/scripts/Plugins/Test` yields the following recorded command:  
 `run("GUI ", "image1=MyImage1.tif image2=MyImage2.tif some_file=DefaultFilePath some_folder=DefaultFolderPath some_path=DefaultPath");`
 
 ## Recalling previous entries using the PrefService

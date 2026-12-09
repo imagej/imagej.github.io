@@ -92,7 +92,7 @@ You can invoke Bio-Formats from the command line using the [ImageJ Launcher](/le
 3.  Run the macro from the command line; e.g.:
 
 ```bash
-ImageJ-win32.exe -macro myMacro.ijm -batch
+fiji-windows-x64.exe -macro myMacro.ijm -batch
 ```
 
 Leave off the `-batch` flag if you want ImageJ to remain open afterward.

@@ -51,7 +51,7 @@ Basic instructions are as follows.
 1\. Extract the .zip file linked at [GitHub/Releases](https://github.com/demisjohn/Microscope-Measurement-Tools/releases), and place the resulting *Analysis* folder inside
 
   
-*Fiji.app / Plugins / Scripts*
+*Fiji / Plugins / Scripts*
 
 <!-- -->
 
@@ -74,7 +74,7 @@ Perform more calibrations (on other images) if desired, recording the Scale valu
 6\. Edit the File
 
   
-*Fiji.app / plugins / Scripts / Analyze / Microscope Measurement Tools /*
+*Fiji / plugins / Scripts / Analyze / Microscope Measurement Tools /*
 
 <!-- -->
 
@@ -94,7 +94,7 @@ Unfortunately, changes to the settings file may not be automatically picked up b
 9\. Delete the "*py.class*" file in the plugin's folder:
 
   
-*Fiji.app / plugins / Scripts / Analyze / Microscope Measurement Tools /*
+*Fiji / plugins / Scripts / Analyze / Microscope Measurement Tools /*
 
 <!-- -->
 

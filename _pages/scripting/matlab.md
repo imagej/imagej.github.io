@@ -142,7 +142,7 @@ Instead, you can [launch ImageJ2 inside MATLAB](#running-imagej2-within-matlab) 
 
 The ImageJ-MATLAB update site provides an `ImageJ.m` script that will start up an ImageJ2 instance inside a running [MATLAB](/scripting/matlab) application. Launching the script is the same as for [Miji](/plugins/miji):
 
-    addpath '/Applications/Fiji.app/scripts' % Update for your ImageJ2 (or Fiji) installation as appropriate
+    addpath '/Applications/Fiji/scripts' % Update for your ImageJ2 (or Fiji) installation as appropriate
     ImageJ;
 
 Now, you should see a new ImageJ2 instance shows up as a window. <img src="/media/scripting/imagej-launched-from-matlab.png" alt="ImageJ2 window launched from MATLAB" width="400"/>
@@ -263,7 +263,7 @@ The startup process automatically injects the ImageJ2 classpath into the [MATLAB
 #### Solution to `IJM.show(name)` issues
 
 -   Until someone can fix `IJM.show(name)` properly, consider using [`copytoImagePlus`](https://github.com/kouichi-c-nakamura/copytoImagePlus) MATLAB function instead. It solves all the issues of `IJM.show(name)` descrived above and create an ImagePlus hyperstack. See the example of a 5D Hyperstack below.
--   `copytoImg` and `copytoImgPlus` MATLAB functions are also available from `Fiji.app/scripts` folder to allow you convert a MATLAB array to ImageJ2 (ImgLib2) `Img` and `ImgPlus` objects, respectively. See also [this page](/libs/imglib2/matlab).
+-   `copytoImg` and `copytoImgPlus` MATLAB functions are also available from `Fiji/scripts` folder to allow you convert a MATLAB array to ImageJ2 (ImgLib2) `Img` and `ImgPlus` objects, respectively. See also [this page](/libs/imglib2/matlab).
 
 ### Examples
 

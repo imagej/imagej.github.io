@@ -566,7 +566,7 @@ The next paragraphs list and document some of the features in MaMuT.
 
 ### The `mamut.properties` file
 
-The key-bindings used in the MaMuT viewer can be customized through a text file, that allow you to remap any command to any key. To so, create a text file named `mamut.properties` in the `Fiji.app` folder (where the `plugins` and `jars` folders are). This file must follow this syntax example:
+The key-bindings used in the MaMuT viewer can be customized through a text file, that allow you to remap any command to any key. To so, create a text file named `mamut.properties` in the `Fiji` folder (where the `plugins` and `jars` folders are). This file must follow this syntax example:
 
     A=add spot
     ENTER=add spot

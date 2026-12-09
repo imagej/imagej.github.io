@@ -93,12 +93,12 @@ Using the ShinyApp-library within the R-framework, we are currently working on a
 Thanks to the headless-mode functionality of ImageJ2 and the Cluster Analysis Plugin, the program is able to run in a desktop-free environment such as an external server (preinstalled with Fiji). Load a previously tested ini.cfg-file with the right parameters using following command in a bash-shell terminal (in a Linux-server):
 
 ```shell
-pathToFiji/Fiji.app/ImageJ-linux64 --ij2 --headless --run pathToPluginFolder/Cluster_Analysis/Load_Custom_ini_File.py 'inifile="pathToIniFile/ini.cfg"'
+pathToFiji/Fiji/fiji-linux-x64 --headless --run pathToPluginFolder/Cluster_Analysis/Load_Custom_ini_File.py 'inifile="pathToIniFile/ini.cfg"'
 ```
 
 Then start running the Cluster Analysis in a similar manner by using following command:
 ```shell
-pathToFiji/Fiji.app/ImageJ-linux64 --ij2 --headless --run pathToPluginFolder/Cluster_Analysis/Cluster_Analysis_BETA_v2.py 'expath="pathToInputFolder/",headless="True",measure="False"'
+pathToFiji/Fiji/fiji-linux-x64 --headless --run pathToPluginFolder/Cluster_Analysis/Cluster_Analysis_BETA_v2.py 'expath="pathToInputFolder/",headless="True",measure="False"'
 ```
 
 Make sure all paths are correct and pointing to the right scripts and folders. The Output-folder with the spreadsheets and database can be found as usual in "pathToInputFolder/Particle_Analysis/Output_Table"

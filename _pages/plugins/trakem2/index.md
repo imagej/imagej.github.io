@@ -43,13 +43,13 @@ The following configuration has been tested in a machine with 256 CPU cores and 
 -Xms500g -Xmx500g  -XX:+UseG1GC -verbose:gc -XX:+PrintGCDateStamps
 ```
 
-Given that Fiji launches with the incremental garbage collector (via `-Xincgc`) instead of the concurrent one (via `-XX:UseG1GC` as above), you can't just modify the ImageJ.cfg file like you would do to update the RAM usage (via `-Xms500g -Xmx500g`). Instead, do the following: generate a dry-run command in your terminal, pipe it into a text file, edit it to replace the `-Xincgc` for the G1 GC one, make the file executable, and launch it. This sed script can do that too:
+Fiji's [launcher](/learn/launcher) uses the G1 garbage collector by default, so you can pass the remaining options directly on the command line:
 
 ```shell
-$ ./ImageJ-linux64 --dry-run | sed 's/-Xincgc/-XX:+UseG1GC -verbose:gc -XX:+PrintGCDateStamps'/ >> launcher.sh
-$ chmod +x launcher.sh
-$ ./launcher.sh
+$ ./fiji -Xms500g -Xmx500g -verbose:gc --
 ```
+
+See the [launcher](/learn/launcher#java-options) page for more about passing Java options.
 
 What the JVM flags mean:
 

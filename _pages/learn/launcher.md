@@ -120,19 +120,19 @@ When passing Java options on the command line, you can use a `--` separator to d
 
 ```bash
 # Pass a single launcher option (no double-dash required):
-./ImageJ-linux64 --mem=4g
+./fiji --mem=4g
 
 # Pass a single Java option (with double-dash disambiguation):
-./ImageJ-linux64 -Xms2g --
+./fiji -Xms2g --
 
 # Pass both launcher and Java options (with disambiguation):
-./ImageJ-linux64 --mem=4g -XX:+UseG1GC --
+./fiji --mem=4g -XX:+UseG1GC --
 
 # Pass program arguments (no disambiguation):
-./ImageJ-linux64 --run script.groovy
+./fiji --run script.groovy
 
 # Pass both launcher options, Java options and program arguments (with disambiguation):
-./ImageJ-linux64 --mem=4g -Xms2g -- --run script.groovy
+./fiji --mem=4g -Xms2g -- --run script.groovy
 ```
 
 {% include notice icon="note" content="Launcher options (like `--mem`, `--update`, `--python`) and JVM options (like `-Xmx`, `-XX:+UseG1GC`) both go before the `--` separator. Arguments to the program itself, such as files to open at startup, go after the `--`.

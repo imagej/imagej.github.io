@@ -49,19 +49,14 @@ For ultimate control, ImageJ also provides support for manually configuring the 
 
 E.g.,
 
--   on 64-bit Linux:
+-   On Linux or macOS:
 	```shell
-	$IJ_DIR/ImageJ-linux64 -Dij1.plugin.dirs=/path/to/my/plugins --
-	```
--   On macOS:
-
-	```shell
-	$IJ_DIR/Contents/MacOS/ImageJ-macosx -Dij1.plugin.dirs=/path/to/my/plugins --
+	$IJ_DIR/fiji -Dij1.plugin.dirs=/path/to/my/plugins --
 	```
 
--   On 64-bit Windows:
+-   On Windows:
 	```shell
-	%IJ_DIR%\ImageJ-win64 -Dij1.plugin.dirs="C:\path\to\my\plugins" --
+	%IJ_DIR%\fiji.bat -Dij1.plugin.dirs="C:\path\to\my\plugins" --
 	```
 
 Where `$IJ_DIR` (or `%IJ_DIR%` on Windows) is the path to your ImageJ installation.

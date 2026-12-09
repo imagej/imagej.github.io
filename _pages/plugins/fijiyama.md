@@ -72,7 +72,7 @@ and add the **Fijiyama** repository (by clicking on the button **Add update site
 To solve the problem:
 - a) Download and install the latest version (.msi installer file) of OpenJDK 8 from the OpenLogic website (https://www.openlogic.com/openjdk-downloads).
 - b) During installation, click on the red cross in front of the "Define JAVA_HOME variable" option and select the "Install on local disk" option (it changes the red cross to a hard disk icon).
-- c) Once installation is complete, go to the Java folder of your Fiji/ImageJ software (usually .../fiji-win64/Fiji.app/java/) and delete the contents of the directory. If no bundled Java is found, ImageJ will fall back to your "system Java", which is indicated by the JAVA_HOME environment variable you've just installed.
+- c) Once installation is complete, go to the Java folder of your Fiji/ImageJ software (usually .../Fiji/java/) and delete the contents of the directory. If no bundled Java is found, ImageJ will fall back to your "system Java", which is indicated by the JAVA_HOME environment variable you've just installed.
 - d) Restart ImageJ and enjoy FIJIYAMA, it should work!
 
 The following video shows a tutorial for Fijiyama installation:

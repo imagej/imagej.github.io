@@ -38,10 +38,10 @@ Note that this will only work if your project compiles successfully. In other wo
 
 # What's this: *Property 'scijava.app.directory' unset; Skipping copy-jars*
 
-This is part of the {% include github org='scijava' repo='scijava-maven-plugin' label='scijava-maven-plugin' %} (enabled for you by pom-scijava). As you suspected, it copies your plugin's `.jar` file together with its dependencies to an application `jars` or `plugins` folder. To do so, you have to provide the path to your application (e.g. `Fiji.app`) as an additional argument to Maven:
+This is part of the {% include github org='scijava' repo='scijava-maven-plugin' label='scijava-maven-plugin' %} (enabled for you by pom-scijava). As you suspected, it copies your plugin's `.jar` file together with its dependencies to an application `jars` or `plugins` folder. To do so, you have to provide the path to your application (e.g. `Fiji`) as an additional argument to Maven:
 
 ```shell
-mvn -Dscijava.app.directory=YourPath/Fiji.app
+mvn -Dscijava.app.directory=YourPath/Fiji
 ```
 
 You can cause this to happen automatically by creating a file `$HOME/.m2/settings.xml` where `$HOME` is your home directory, with the following contents:
@@ -53,18 +53,18 @@ You can cause this to happen automatically by creating a file `$HOME/.m2/setting
 						<id>imagej</id>
 						<activation>
 								<file>
-										<exists>${env.HOME}/Desktop/Fiji.app</exists>
+										<exists>${env.HOME}/Desktop/Fiji</exists>
 								</file>
 						</activation>
 						<properties>
-								<scijava.app.directory>${env.HOME}/Desktop/Fiji.app</scijava.app.directory>
+								<scijava.app.directory>${env.HOME}/Desktop/Fiji</scijava.app.directory>
 						</properties>
 				</profile>
 		</profiles>
 </settings>
 ```
 
-With such user-wide settings in place, all your Maven builds will automatically copy the build artifacts into your Fiji installation in `$HOME/Desktop/Fiji.app`. Of course, you can change this path to whatever you like.
+With such user-wide settings in place, all your Maven builds will automatically copy the build artifacts into your Fiji installation in `$HOME/Desktop/Fiji`. Of course, you can change this path to whatever you like.
 
 # My software depends on a `.jar` file that is not available via Maven!
 

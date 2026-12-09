@@ -25,7 +25,7 @@ please check [Github link](https://github.com/chenli-git/FijiGui) for relevant i
    3. Restart Fiji.
 * Download via Github:
    1. [Click here to download ⬇️](https://github.com/chenli-git/FijiGui/raw/main/target/EasyFiji_2-1.2.0.jar)
-   2. After downloading, copy the `.jar` file into your **Fiji.app/plugins/** folder. 
+   2. After downloading, copy the `.jar` file into your **Fiji/plugins/** folder. 
    3. Restart Fiji.
       
 ## Quick start

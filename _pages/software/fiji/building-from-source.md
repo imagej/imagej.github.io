@@ -7,7 +7,7 @@ section: Explore:Software:Fiji
 
 The complete Fiji distribution of ImageJ consists of over a hundred individual components. Most of these components are ImageJ [plugins](/plugins); the rest are core libraries, [scripts](/scripting) and several other resources (such as the [Fiji logo](_File_Fiji-icon.png) and the README).
 
-In the past, Fiji used to be built from one monolithic source code repository, which became unmanageable over time. These days, therefore, developers start from a fully-populated *Fiji.app/* directory and build only the parts they would like to change.
+In the past, Fiji used to be built from one monolithic source code repository, which became unmanageable over time. These days, therefore, developers start from a fully-populated *Fiji/* directory and build only the parts they would like to change.
 
 # Download Fiji
 
@@ -60,17 +60,17 @@ $ mvn
 [INFO] ------------------------------------------------------------------------
 ```
 
-And finally, let's build the project and install it into the *Fiji.app/* directory:
+And finally, let's build the project and install it into the *Fiji/* directory:
 
 ```shell
-$ mvn -Dimagej.app.directory=$HOME/Desktop/Fiji.app/ -Ddelete.other.versions=true
+$ mvn -Dimagej.app.directory=$HOME/Desktop/Fiji/ -Ddelete.other.versions=true
 [INFO] Scanning for projects...
 [... lots and lots of interesting and useful information ...]
 [INFO]
 [INFO] --- imagej-maven-plugin:0.5.4:copy-jars (copy-jars) @ Skeletonize3D_ ---
-[INFO] Copying Skeletonize3D_-1.0.2-SNAPSHOT.jar to $HOME/Desktop/Fiji.app/plugins
+[INFO] Copying Skeletonize3D_-1.0.2-SNAPSHOT.jar to $HOME/Desktop/Fiji/plugins
 [INFO] Deleted overridden Skeletonize3D_-1.0.1.jar
-[INFO] Copying ij-1.49j.jar to $HOME/Desktop/Fiji.app/jars
+[INFO] Copying ij-1.49j.jar to $HOME/Desktop/Fiji/jars
 [INFO] Deleted overridden ij-1.49m.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
@@ -83,4 +83,4 @@ $ mvn -Dimagej.app.directory=$HOME/Desktop/Fiji.app/ -Ddelete.other.versions=tru
 
 Of course, this assumes that you followed the suggestion and unpacked your Fiji onto the Desktop. If you unpacked it somewhere else, you *have* to adjust the command-line accordingly.
 
-Note that the exact dependency versions, as specified by the project in the *pom.xml* file, are copied into the *Fiji.app/* directory, possibly replacing other versions. You will want to make sure to use not-too-different versions from the current versions.
+Note that the exact dependency versions, as specified by the project in the *pom.xml* file, are copied into the *Fiji/* directory, possibly replacing other versions. You will want to make sure to use not-too-different versions from the current versions.

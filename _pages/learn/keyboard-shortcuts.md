@@ -84,7 +84,7 @@ colleagues or via an update site.
 ### Option 3: Associate shortcut to a plugin menu entry
 
 The third possibility consists of saving the macro code as a small script file
-into the `./Fiji.app/scripts/Plugins/` folder, so that it appears in the menu
+into the `./Fiji/scripts/Plugins/` folder, so that it appears in the menu
 upon restart.
 
 Then you can register a shortcut using
