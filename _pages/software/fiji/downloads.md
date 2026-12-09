@@ -4,8 +4,6 @@ title: Fiji Downloads
 
 [Fiji](/software/fiji) is a distribution of ImageJ which includes many useful plugins [contributed by the community](/contribute/fiji).
 
-{% include notice icon="info" content='<span style="font-size: large; font-weight: bold">New to Fiji?</span> **Fiji Latest** is recommended for most users and is required for the newest Fiji features and plugins. Choose **Fiji Stable** only if you need Java 8, an older operating system, or compatibility with older plugins.' %}
-
 {% include fiji/download-links %}
 
 ## Installation
@@ -36,29 +34,26 @@ See the [source code](/develop/source) page for details on obtaining the Fiji so
 ### Archive
 
 You can download previous Fiji builds by datestamp from the archive:
-* [Fiji-Latest](https://downloads.imagej.net/fiji/archive/latest/).
-* [Fiji-Stable](https://downloads.imagej.net/fiji/archive/stable/).
+* [Fiji](https://downloads.imagej.net/fiji/archive/latest/).
 * [pre-2025 builds](https://downloads.imagej.net/fiji/archive/).
 
 ### Life-Line Fiji versions
 
 This sections offers older downloads of Fiji, preserved just prior to introducing major changes. The idea is that if something goes horribly wrong, you can fall back to a stable version.
 
-#### Java 8
-
-Here are Life-Line versions of Fiji created after the switch to Java 8.
-
 {::nomarkdown}
 <table>
   <thead>
     <tr class="header">
       <th style="text-align: center">Date</th>
+      <th style="text-align: center">Java</th>
       <th colspan=6 style="text-align: center">Downloads</th>
       <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td></td>
       <td></td>
       <td style="font-size: small; text-align: center; white-space: nowrap">64-bit</td>
       <td style="font-size: small; text-align: center; white-space: nowrap">32-bit</td>
@@ -67,10 +62,31 @@ Here are Life-Line versions of Fiji created after the switch to Java 8.
       <td style="font-size: small; text-align: center; white-space: nowrap">32-bit</td>
       <td style="font-size: small; text-align: center; white-space: nowrap">no-JRE</td>
       <td></td>
-      <td></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">2026 Nov 12</td>
+      <td style="text-align: center">8</td>
+      <td style="text-align: center">
+        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-win64-jdk.zip' %}
+      </td>
+      <td style="text-align: center">
+        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-win32-jdk.zip' %}
+      </td>
+      <td style="text-align: center">
+        {% include icon name='MacOS' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-macosx-jdk.zip' %}
+      </td>
+      <td style="text-align: center">
+        {% include icon name='Linux' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-linux64-jdk.zip' %}
+      </td>
+      <td style="text-align: center">-</td>
+      <td style="text-align: center">
+        {% include icon name='Fiji' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-portable-nojava.zip' %}
+      </td>
+      <td>The final version of Fiji using Java 8 (a.k.a. "Fiji Stable").</td>
     </tr>
     <tr>
       <td style="text-align: center">2017 May 30</td>
+      <td style="text-align: center">8</td>
       <td style="text-align: center">
         {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-win64-20170530.zip' %}
       </td>
@@ -91,36 +107,9 @@ Here are Life-Line versions of Fiji created after the switch to Java 8.
       </td>
       <td>Just prior to a sweeping update to nearly all components.</td>
     </tr>
-  </tbody>
-</table>
-{:/}
-
-#### Java 6
-
-Here are Life-Line versions from before Fiji switched to Java 8.
-
-{::nomarkdown}
-<table>
-  <thead>
-    <tr class="header">
-      <th style="text-align: center">Date</th>
-      <th colspan=6 style="text-align: center">Downloads</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
     <tr>
-      <td></td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">64-bit</td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">32-bit</td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">macOS</td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">64-bit</td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">32-bit</td>
-      <td style="font-size: small; text-align: center; white-space: nowrap">no-JRE</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>2017 May 30</td>
+      <td style="text-align: center">2017 May 30</td>
+      <td style="text-align: center">6</td>
       <td colspan=6 style="text-align: center">
         {% include icon name='Fiji' size='48px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-java6-20170530.zip' %}
       </td>
@@ -129,7 +118,8 @@ Here are Life-Line versions from before Fiji switched to Java 8.
       </td>
     </tr>
     <tr>
-      <td>2015 December 22</td>
+      <td style="text-align: center">2015 December 22</td>
+      <td style="text-align: center">6</td>
       <td style="text-align: center">
         {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-win64-20151222.zip' %}
       </td>
@@ -153,7 +143,8 @@ Here are Life-Line versions from before Fiji switched to Java 8.
       </td>
     </tr>
     <tr>
-      <td>2014 November 25</td>
+      <td style="text-align: center">2014 November 25</td>
+      <td style="text-align: center">6</td>
       <td style="text-align: center">
         {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-win64-20141125.zip' %}
       </td>
@@ -177,7 +168,8 @@ Here are Life-Line versions from before Fiji switched to Java 8.
       </td>
     </tr>
     <tr>
-      <td>2014 June 02</td>
+      <td style="text-align: center">2014 June 02</td>
+      <td style="text-align: center">6</td>
       <td style="text-align: center">
         {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-win64-20140602.zip' %}
       </td>
@@ -201,7 +193,8 @@ Here are Life-Line versions from before Fiji switched to Java 8.
       </td>
     </tr>
     <tr>
-      <td>2013 July 15</td>
+      <td style="text-align: center">2013 July 15</td>
+      <td style="text-align: center">6</td>
       <td style="text-align: center">
         {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/Life-Line/fiji-win64-20130715.zip' %}
       </td>

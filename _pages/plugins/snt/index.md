@@ -66,8 +66,8 @@ The [source repository](https://github.com/morphonets/SNT) contains more details
 ## Installation
 SNT requires **the latest Fiji version** and is distributed through [Fiji](/software/fiji)'s [Neuroanatomy update site](/update-sites/neuroanatomy).
 
-### Recommended: Fresh Fiji-Latest Install
-1. Download **Fiji-Latest** (bundled with Java 21) from the [Fiji downloads page](/software/fiji/downloads)
+### Recommended: Fresh Fiji Install
+1. Download **Fiji** (bundled with Java 21) from the [Fiji downloads page](/software/fiji/downloads)
 2. Run the Fiji [Updater](/plugins/updater) ({% include bc path='Help|Update...'%}, the penultimate entry in the {% include bc path='Help|'%} menu)
 3. Click *Manage update sites*
 4. Search for *Neuroanatomy* (or *SNT*) and activate the *Neuroanatomy* checkbox

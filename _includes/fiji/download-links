@@ -1,15 +1,8 @@
 {% raw %}
 
 <style>
-div.downloads {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1em;
-}
 div.download {
-  flex: 1 1 26rem;
-  min-width: 0;
+  max-width: 24rem;
 }
 div.download table {
   font-size: 1rem;
@@ -20,18 +13,6 @@ div.download table tr.header th {
   background: #2a7bb9;
   color: #fff;
   padding: 0.7em;
-}
-div.download.stable table tr.header th {
-  background: #606060;
-}
-div.download span.download-subtitle {
-  display: block;
-  margin-top: 0.35em;
-  font-size: 0.65em;
-  font-weight: normal;
-  font-variant: normal;
-  white-space: normal;
-  text-transform: none;
 }
 div.download table th {
   text-align: center;
@@ -68,12 +49,10 @@ div.download div.sysreq li {
 }
 </style>
 
-<div class="downloads">
-
-<div class="download latest">
+<div class="download">
 <table>
 <tbody>
-  <tr class="header"><th colspan=4>Fiji Latest <span class="download-subtitle">Recommended for most users</span></th></tr>
+  <tr class="header"><th colspan=4>Fiji</th></tr>
   <tr>
     <th>&nbsp;</th>
     <th>OS</th>
@@ -98,8 +77,8 @@ div.download div.sysreq li {
     <td>arm64</td>
     <td>
       <a href="https://downloads.imagej.net/fiji/latest/fiji-latest-linux-arm64-jdk.zip"><button class="download" title="Download fiji-latest-linux-arm64-jdk from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-latest/fiji-latest-linux-arm64-jdk.zip"><button class="download"  title="Download fiji-latest-linux-arm64-jdk from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/latest/fiji-latest-linux-arm64-jdk.zip"><button class="download"  title="Download fiji-latest-linux-arm64-jdk from FR server"><b>&#x2913;</b> FR</button></a>
+      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-latest/fiji-latest-linux-arm64-jdk.zip"><button class="download" title="Download fiji-latest-linux-arm64-jdk from UK server"><b>&#x2913;</b> UK</button></a>
+      <a href="https://mirrors.pasteur.fr/fiji/downloads/latest/fiji-latest-linux-arm64-jdk.zip"><button class="download" title="Download fiji-latest-linux-arm64-jdk from FR server"><b>&#x2913;</b> FR</button></a>
     </td>
   </tr>
 
@@ -119,7 +98,7 @@ div.download div.sysreq li {
   <tr class="new-section">
     <td>arm64</td>
     <td>
-      <a href="https://downloads.imagej.net/fiji/latest/fiji-latest-macos-arm64-jdk.zip"><button class="download" title="Download fiji-macos-arm64-jdk from US server"><b>&#x2913;</b> US</button></a>
+      <a href="https://downloads.imagej.net/fiji/latest/fiji-latest-macos-arm64-jdk.zip"><button class="download" title="Download fiji-latest-macos-arm64-jdk from US server"><b>&#x2913;</b> US</button></a>
       <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-latest/fiji-latest-macos-arm64-jdk.zip"><button class="download" title="Download fiji-latest-macos-arm64-jdk from UK server"><b>&#x2913;</b> UK</button></a>
       <a href="https://mirrors.pasteur.fr/fiji/downloads/latest/fiji-latest-macos-arm64-jdk.zip"><button class="download" title="Download fiji-latest-macos-arm64-jdk from FR server"><b>&#x2913;</b> FR</button></a>
     </td>
@@ -165,85 +144,6 @@ div.download div.sysreq li {
 - Ubuntu 22.04 LTS or later, x86-64 or arm64
 - Any other system with a Java 21 runtime, except<br>plugins using native libraries (e.g. [3D Viewer](https://imagej.net/plugins/3d-viewer))
 </div>
-</div>
-
-<div class="download stable">
-<table>
-<tbody>
-  <tr class="header"><th colspan=4>Fiji Stable <span class="download-subtitle">For older systems and Java 8</span></th></tr>
-  <tr>
-    <th>&nbsp;</th>
-    <th>OS</th>
-    <th>Arch</th>
-    <th>Download</th>
-  </tr>
-
-  <!-- Linux x86-64 -->
-  <tr class="new-section">
-    <td><img alt="Linux" src="/media/icons/linux.svg" width="24" height="24"></td>
-    <td>Linux</td>
-    <td>x86-64</td>
-    <td>
-      <a href="https://downloads.imagej.net/fiji/stable/fiji-stable-linux64-jdk.zip"><button class="download" title="Download fiji-stable-linux64-jdk from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-stable/fiji-stable-linux64-jdk.zip"><button class="download" title="Download fiji-stable-linux64-jdk from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/stable/fiji-stable-linux64-jdk.zip"><button class="download" title="Download fiji-stable-linux64-jdk from FR server"><b>&#x2913;</b> FR</button></a>
-    </td>
-  </tr>
-
-  <!-- macOS x86-64 -->
-  <tr class="new-section">
-    <td><img alt="macOS" src="/media/icons/macos.png" width="24" height="24"></td>
-    <td>macOS</td>
-    <td>x86-64</td>
-    <td>
-      <a href="https://downloads.imagej.net/fiji/stable/fiji-stable-macosx-jdk.zip"><button class="download" title="Download fiji-stable-macosx-jdk from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-stable/fiji-stable-macosx-jdk.zip"><button class="download" title="Download fiji-stable-macosx-jdk from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/stable/fiji-stable-macosx-jdk.zip"><button class="download" title="Download fiji-stable-macosx-jdk from FR server"><b>&#x2913;</b> FR</button></a>
-    </td>
-  </tr>
-
-  <!-- Windows x86-64 -->
-  <tr class="new-section">
-    <td rowspan=2><img alt="Windows" src="/media/icons/windows.svg" width="24" height="24"></td>
-    <td rowspan=2>Windows</td>
-    <td>x86-64</td>
-    <td>
-      <a href="https://downloads.imagej.net/fiji/stable/fiji-stable-win64-jdk.zip"><button class="download" title="Download fiji-stable-win64-jdk from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-stable/fiji-stable-win64-jdk.zip"><button class="download" title="Download fiji-stable-win64-jdk from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/stable/fiji-stable-win64-jdk.zip"><button class="download" title="Download fiji-stable-win64-jdk from FR server"><b>&#x2913;</b> FR</button></a>
-    </td>
-  </tr>
-
-  <!-- Windows x86-32 -->
-  <tr class="new-section">
-    <td>x86-32</td>
-    <td>
-      <a href="https://downloads.imagej.net/fiji/stable/fiji-stable-win32-jdk.zip"><button class="download" title="Download fiji-stable-win32-jdk from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-stable/fiji-stable-win32-jdk.zip"><button class="download" title="Download fiji-stable-win32-jdk from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/stable/fiji-stable-win32-jdk.zip"><button class="download" title="Download fiji-stable-win32-jdk from FR server"><b>&#x2913;</b> FR</button></a>
-    </td>
-  </tr>
-
-  <!-- Portable -->
-  <tr class="new-section">
-    <td><img alt="Portable" src="/media/icons/fiji.png" width="24" height="24"></td>
-    <td colspan=2>Portable (no JDK)</td>
-    <td>
-      <a href="https://downloads.imagej.net/fiji/stable/fiji-stable-portable-nojava.zip"><button class="download" title="Download fiji-stable-portable-nojava from US server"><b>&#x2913;</b> US</button></a>
-      <a href="https://downloads.micron.ox.ac.uk/fiji_update/mirrors/fiji-stable/fiji-stable-portable-nojava.zip"><button class="download" title="Download fiji-stable-portable-nojava from UK server"><b>&#x2913;</b> UK</button></a>
-      <a href="https://mirrors.pasteur.fr/fiji/downloads/stable/fiji-stable-portable-nojava.zip"><button class="download" title="Download fiji-stable-portable-nojava from FR server"><b>&#x2913;</b> FR</button></a>
-    </td>
-  </tr>
-</tbody>
-</table>
-<div class="sysreq" markdown=1>
-- Windows XP or later, x86-64 or x86-32
-- Mac OS X 10.8 "Mountain Lion" or later in Intel mode
-- Linux on x86-64
-- Any other system with a Java 8 runtime, except<br>plugins using native libraries (e.g. [3D Viewer](https://imagej.net/plugins/3d-viewer))
-</div>
-</div>
-
 </div>
 {% endraw %}
 

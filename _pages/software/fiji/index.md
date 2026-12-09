@@ -16,7 +16,7 @@ forum-tag: fiji
 
 {% include fiji/download-links %}
 
-See the [Fiji downloads](/software/fiji/downloads) page for Life-Line versions, etc.
+See the [Fiji downloads](/software/fiji/downloads) page for older versions.
 
 ## License
 

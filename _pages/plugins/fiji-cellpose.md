@@ -32,7 +32,7 @@ You can install the plugin from the update site `Fiji-Cellpose`:
 - It will install/udpate two jars file: `Cellpose_Appose` and `imglib2-cellpose`
 - Press `Apply changes` and restart Fiji when it's done
 
-{% include notice icon="warning" content=" You should have a recent version of Fiji, based on Java 21 or more. Download a new version [here (Latest downloads column)](https://imagej.net/software/fiji/downloads) if you're current installation is too old." %}
+{% include notice icon="warning" content=" You should have a recent version of Fiji, based on Java 21 or more. Download a new version [here](https://imagej.net/software/fiji/downloads) if you're current installation is too old." %}
 
 ## Usage
 
