@@ -70,6 +70,7 @@
               <li><a href="/update-sites/core-uploads">Uploading to Core Sites</a></li>
               <li><a href="/update-sites/faq">Update Sites FAQ</a></li>
               <li><a href="/update-sites/stats">Statistics</a></li>
+              <li><a href="/update-sites/infrastructure">Infrastructure</a></li>
             {% include menu/section-end %} <!-- Extend/Update Sites -->
 
             {% include menu/section title="Scripting" link="/scripting" %}
@@ -188,6 +189,7 @@
               <li><a href="/editing/headers">Headers</a></li>
               <li><a href="/editing/icons">Icons</a></li>
               <li><a href="/editing/images">Images</a></li>
+              <li><a href="/editing/infrastructure">Infrastructure</a></li>
               <li><a href="/editing/keys">Keyboard Shortcuts</a></li>
               <li><a href="/editing/linking">Linking</a></li>
               <li><a href="/editing/math">Math Expressions</a></li>
