@@ -1,5 +1,4 @@
 ---
-mediawiki: TensorFlow-GPU
 title: TensorFlow-GPU
 ---
 
@@ -28,7 +27,7 @@ Install these NVIDIA requirements to run TensorFlow with GPU support as describe
 
 The CUDA and CuDNN versions displayed in the ImageJ TensorFlow installer (pictured above) are there to help you setup the right environment.
 
-Example: The `CSBDeep` update site comes with `TensorFlow 1.16.0`, which requires `CUDA 10.1` and `cuDNN >= 7.5.1`.
+Example: The `CSBDeep` update site comes with `TensorFlow 1.15.0`, which requires `CUDA 10.1` and `cuDNN >= 7.5.1`.
 
 You can also use the filters on the top of the display to filter for a specific TensorFlow or CUDA version or to only list libraries with GPU support.
 
@@ -58,11 +57,11 @@ You can also use the filters on the top of the display to filter for a specific 
 
 Here is a step-by-step example of a successful GPU support installation:
 
--   Install the most recent Nvidia driver for your system as described [here](https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html#installdriver)
+-   Install the most recent Nvidia driver for your system as described [here](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/index.html)
 -   in Fiji, opened `Edit > Options > TensorFlow...` and switched to TF 1.15.0 GPU
 -   Installed `CUDA 10.1` from [here](https://developer.nvidia.com/cuda-10.1-download-archive-base?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exenetwork)
 -   Downloaded `cuDNN 7.6.5 for CUDA 10.1` from [here](https://developer.nvidia.com/rdp/form/cudnn-download-survey) (you need to register / login)
--   copied cuDNN files from the ZIP into CUDA as described [here](https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html#installwindows)
+-   copied cuDNN files from the ZIP into CUDA as described [here](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/windows.html)
 -   add `/PATH/TO/Fiji/lib/win64/tensorflow_jni.dll` to your `PATH` (here's a guide [how to set system variables](https://www.techjunkie.com/environment-variables-windows-10/))
 
 The variables you should have set are these two. Normally, CUDA does that for you when you install it.
@@ -77,11 +76,11 @@ If after restarting Fiji, the menu `Edit > Options > TensorFlow...` still shows 
 
 #### Step-by-step example
 
--   Install the most recent Nvidia driver for your system as described [here](https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html#installdriver)
+-   Install the most recent Nvidia driver for your system as described [here](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/index.html)
 -   in Fiji, opened `Edit > Options > TensorFlow...` and switched to TF 1.15.0 GPU
 -   Installed `CUDA 10.1` from [here](https://developer.nvidia.com/cuda-10.1-download-archive-base?target_os=Linux) Select the linux version you use.
 -   Downloaded `cuDNN 7.6.5 for CUDA 10.1` from [here](https://developer.nvidia.com/rdp/cudnn-archive) (you need to register / login) Again, pick the version for your system from the archive, default to Linux.
--   copied cuDNN files from the ZIP into CUDA as described [here](https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html#installlinux)
+-   copied cuDNN files from the ZIP into CUDA as described [here](https://docs.nvidia.com/deeplearning/cudnn/installation/latest/linux.html)
 
 
 #### Set the library path

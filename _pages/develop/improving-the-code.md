@@ -1,5 +1,4 @@
 ---
-mediawiki: How_to_contribute_to_an_existing_plugin_or_library
 title: How to contribute to an existing plugin or library
 section: Extend:Development:Guides
 ---
@@ -77,7 +76,7 @@ The most popular IDE is undoubtedly Eclipse, and you can follow [this tutorial](
 
 Remember to:
 
-1.  [Make changes and commit them](https://help.github.com/articles/making-changes) to your topic branch
+1.  [Make changes and commit them](https://docs.github.com/en/get-started/using-git/about-git) to your topic branch
 2.  Push the commits to your GitHub repository; e.g.:
         git push -u origin amira-io
 
@@ -229,7 +228,7 @@ Once all the developers involved in the conversation are satisfied with the stat
 This tutorial has been written using the following references:
 
 -   [GitHub: how to fork a repository](https://help.github.com/articles/fork-a-repo)
--   [GitHub: making changes](https://help.github.com/articles/making-changes/)
+-   [GitHub: making changes](https://docs.github.com/en/get-started/using-git/about-git)
 -   [GitHub: how to send a pull request](https://help.github.com/articles/using-pull-requests).
 -   [GitHub: how to configure a remote fork](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
 -   [GitHub: how to sync a fork](https://help.github.com/articles/syncing-a-fork/)

@@ -1,5 +1,4 @@
 ---
-mediawiki: Logging
 title: Logging
 section: Extend:Development:Guides
 project: /libs/scijava

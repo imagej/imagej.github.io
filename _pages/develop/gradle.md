@@ -1,9 +1,8 @@
 ---
-mediawiki: Gradle
 title: Gradle
 ---
 
-[Gradle](http://gradle.org/getting-started-gradle-java/) is an open-source build system using a Groovy-based script syntax as a succinct alternative to the XML of [Ant](http://ant.apache.org/) or [Maven](/develop/maven).
+[Gradle](https://gradle.org/) is an open-source build system using a Groovy-based script syntax as a succinct alternative to the XML of [Ant](https://ant.apache.org/) or [Maven](/develop/maven).
 
 [QuPath](https://qupath.github.io/) for instance uses gradle, and if you want to develop an extension for QuPath, you will most probably need to use gradle instead of maven.
 
@@ -141,7 +140,7 @@ If you want to see a project which uses all of this, have a look at [https://git
 
 ## Consuming a SciJava artifact in a Gradle build.gradle script
 
-The core artifacts in the SciJava software stack (e.g. [SciJava](/libs/scijava), [ImgLib2](/libs/imglib2), [ImageJ2](/software/imagej2), [SCIFIO](/libs/scifio), [Fiji](/software/fiji)) are built with [Maven](maven), but can also be consumed in a Gradle build script.
+The core artifacts in the SciJava software stack (e.g. [SciJava](/libs/scijava), [ImgLib2](/libs/imglib2), [ImageJ2](/software/imagej2), [SCIFIO](/libs/scifio), [Fiji](/software/fiji)) are built with [Maven](/develop/maven), but can also be consumed in a Gradle build script.
 
 Contributed<sup>[1](https://github.com/imagej/tutorials/issues/24)</sup> by {% include person id='reckbo' %}
 
@@ -171,6 +170,6 @@ dependencyManagement {
 }
 
 dependencies {
-    compile 'net.imagej:imagej'
+    implementation 'net.imagej:imagej'
 }
 ```

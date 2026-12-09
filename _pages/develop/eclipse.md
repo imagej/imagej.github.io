@@ -1,5 +1,4 @@
 ---
-mediawiki: Developing_ImageJ_in_Eclipse
 title: Developing ImageJ2 in Eclipse
 section: Extend:Development:Tools:IDEs
 project: /software/imagej2
@@ -14,17 +13,16 @@ adjustment for other versions.
 
 ## Install the Java Development Kit
 
--	To be safe, since you may need JavaFX (for the GUI) download [Java8 JDK with FX from Azul](https://www.azul.com/downloads/?version=java-8-lts&package=jdk-fx). Make sure to scroll down and choose the appropriate Operating System (Windows, Linux, etc) and Architecture (x86 64 bit for most systems, though older systems may be 32 bit). Pay attention to where you install this, as you will need to find it again within Eclipse!
--   Alternatively, download and install [OpenJDK](https://www.azul.com/downloads/?package=jdk).
+-   Download and install [OpenJDK 21](https://www.azul.com/downloads/?version=java-21-lts&package=jdk), the Java version that Fiji currently ships with. If you need JavaFX, choose the *JDK FX* package instead.
 
 ## Install and configure Eclipse
 
 ### Install Eclipse
 
 -   Download "Eclipse IDE for Java Developers" from the
-    [Eclipse website](http://www.eclipse.org/downloads/).
+    [Eclipse website](https://www.eclipse.org/downloads/).
 
-{% include notice icon="warning" content='It is **important** to choose "Eclipse IDE for Java Developers" because it contains Maven support built-in. Otherwise, you will have to [install the M2E plugin manually](http://eclipse.org/m2e/).' %}
+{% include notice icon="warning" content='It is **important** to choose "Eclipse IDE for Java Developers" because it contains Maven support built-in. Otherwise, you will have to [install the M2E plugin manually](https://eclipse.dev/m2e/).' %}
 
 -   Unpack the archive to a location of your choice.
 
@@ -51,7 +49,7 @@ Now update Eclipse's JRE to be JDK-aware:
 -   Launch Eclipse
 -   From the menu choose {% include bc path='Window | Preferences' %}
 -   Select {% include bc path='Java | Installed JREs' %}
--   Click Search..., navigate to your JDK installation folder (e.g., `C:\Program Files\Java\jdk1.8.0_11`) and click OK
+-   Click Search..., navigate to your JDK installation folder (e.g., `C:\Program Files\Zulu\zulu-21`) and click OK
 -   Check the box next to the JRE that appears and click OK
 
 </div>
@@ -59,7 +57,7 @@ Now update Eclipse's JRE to be JDK-aware:
 {%- include icon name="MacOS" width="32px" -%}
 <br/>
 
-**Understand Java 6 vs. Java 8.** Eclipse should work on macOS with no further configuration. However, we recommend reading the [macOS section of the FAQ](/learn/faq#macos), as there are several Java-related issues on macOS.
+Eclipse should work on macOS with no further configuration.
 
 </div>
 <div id="linux" class="tabcontent" markdown="1">
@@ -84,7 +82,7 @@ Then run eclipse using this command: `GTK2_RC_FILES=~/.gtkrc-eclipse eclipse`
 
 ## Clone the source code
 
-Using your [Git client of choice](http://git-scm.com/downloads/guis), clone the source code which interests you:
+Using your [Git client of choice](https://git-scm.com/downloads/guis), clone the source code which interests you:
 
 -   If you want to work on an existing project, see the [list of sources](/develop/source).
 -   If you are creating your own project, see the [building a pom](/develop/building-a-pom) guide.

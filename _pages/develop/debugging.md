@@ -1,5 +1,4 @@
 ---
-mediawiki: Debugging
 title: Debugging
 section: Extend:Development
 ---
@@ -37,7 +36,7 @@ If you require more control over the debugger configuration, you can also use th
 
 ### Attach ImageJ to a waiting Eclipse
 
-Instead of making ImageJ [the debugging server](#attaching-to-imagej-instances), when debugging startup events and headless operations it is easier to make ImageJ the client and Eclipse (or equivalent) the server.
+Instead of making ImageJ [the debugging server](#attaching-to-running-instances), when debugging startup events and headless operations it is easier to make ImageJ the client and Eclipse (or equivalent) the server.
 
 In this case you start the debugging session first, e.g. in Eclipse debug configurations you specify "Standard (Socket Listen)" as the connection type. Then, simply start ImageJ without the `server=y` flag to connect and debug:
 
@@ -208,10 +207,10 @@ Hopefully you are a little familiar with gdb, since jdb resembles it lightly.
 
 Notable differences:
 
--   a breakpoint is set with "stop in <class>.<method>" or "<class>:<line>". Just remember that the class must be fully specified, i.e. <package>.&lt;subpackages...&gt;.<classname>
+-   a breakpoint is set with `stop in <class>.<method>` or `stop at <class>:<line>`. Just remember that the class must be fully specified, i.e. `<package>.<subpackages...>.<classname>`
 -   no tab completion
 -   no readline (cursor up/down)
--   no shortcuts; you have to write "run", not "r" to run the program
+-   no shortcuts; you have to write `run`, not `r`, to run the program
 -   no listing files before the class was loaded
 -   much easier method to specify the location of the source: "use
     <dir>

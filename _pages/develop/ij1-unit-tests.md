@@ -1,5 +1,4 @@
 ---
-mediawiki: Unit_tests_for_ImageJ1
 title: Unit tests for ImageJ
 project: /software/imagej
 ---

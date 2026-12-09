@@ -1,22 +1,21 @@
 ---
-mediawiki: Developing_ImageJ_in_IntelliJ_IDEA
 title: Developing ImageJ2 in IntelliJ IDEA
 section: Extend:Development:Tools:IDEs
 project: /software/imagej2
 ---
 
-This article explains how to install and configure IntelliJ IDEA for use with [ImageJ2](/software/imagej2) development. Directions correspond to IntelliJ IDEA 11.1, and may need adjustment for other versions.
+This article explains how to install and configure IntelliJ IDEA for use with [ImageJ2](/software/imagej2) development. Directions were originally written for IntelliJ IDEA 11.1, and may need adjustment for current versions.
 
 ## Install and configure IDEA
 
 -   **Install OpenJDK.** Download and install [OpenJDK](https://www.azul.com/downloads/?package=jdk). Or install it via a package manager, if possible.
 
--   **Install IDEA.** Download and install IDEA from the [IDEA website](http://www.jetbrains.com/idea/download/).
+-   **Install IDEA.** Download and install IDEA from the [IDEA website](https://www.jetbrains.com/idea/download/).
 
 ## Import the ImageJ2 source
 
-1.  From the IDEA menu, choose {% include bc path='Version Control|Checkout from Version Control|Git'%}
-2.  For the Git Repository URL, enter: [`git://github.com/imagej/imagej`](git://github.com/imagej/imagej2)
+1.  From the IDEA menu, choose {% include bc path='File|New|Project from Version Control...'%}
+2.  For the repository URL, enter: `https://github.com/imagej/imagej2`
 3.  Specify a Parent Directory, click Clone, and wait
 4.  When prompted, click Yes to create an IntelliJ IDEA project from the sources
 
@@ -47,19 +46,19 @@ The first step is to install the Eclipse code formatter (ECF) plugin to your Int
 
 1.  Open {% include bc path="File | Settings" %}
 2.  Select *Plugins* from the left-hand pane
-3.  Click *Browse repositories...*
+3.  Select the *Marketplace* tab
 4.  Type *Eclipse code formatter* to the search field
-5.  Select the plugin from the list and click *install* on the right-hand pane
+5.  Select the plugin from the list and click *Install*
 6.  Click *Restart IntelliJ*
 
-A tutorial on IntelliJ plugins can be found [here](https://www.jetbrains.com/help/idea/2016.2/installing-updating-and-uninstalling-repository-plugins.html).
+A tutorial on IntelliJ plugins can be found [here](https://www.jetbrains.com/help/idea/managing-plugins.html).
 
 ### Plugin setup
 
 After installing the ECF plugin you need to set it to use the Eclipse code styles file of the ImageJ project:
 
 1.  Download [eclipse-preferences.epf](https://github.com/scijava/scijava-coding-style/blob/-/preferences.epf)
-2.  Open Eclipse and follow [these](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftimpandexp.htm) steps to import an `.epf` file
+2.  Open Eclipse and follow [these](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftimpandexp.htm) steps to import an `.epf` file
 3.  Open {% include bc path="Window | Preferences | Java | Code Style | Formatter" %}
 4.  Set *Active Profile* to *ImageJ*
 5.  Click *Export All...* and save the XML file

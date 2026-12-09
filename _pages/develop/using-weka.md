@@ -1,11 +1,10 @@
 ---
-mediawiki: Using_Weka
 title: Using Weka
 ---
 
 ## A very small how to get started with Weka using a KDTree
 
-[Weka](http://sourceforge.net/projects/weka/) seems to be a very nice framework that implements a lot of stuff for machine learning. It is completely Java based and Open Source. Here I just want to share my experiences getting started with Weka.
+[Weka](https://ml.cms.waikato.ac.nz/weka/) seems to be a very nice framework that implements a lot of stuff for machine learning. It is completely Java based and Open Source. Here I just want to share my experiences getting started with Weka.
 
 ### Why do I want to use Weka
 
@@ -13,7 +12,9 @@ In my case, I simply want to find nearest neighbors in two clouds of 3D points.
 
 ### Setting up Weka
 
-As of commit {% include github org=fiji repo=fiji commit=df44aab197dcff1c0de228b0ac08b7ef8966b75e %} (December 16th, 2009), Fiji's main branch comes with Weka.
+Fiji comes with Weka (it has done so since commit {% include github org=fiji repo=fiji commit=df44aab197dcff1c0de228b0ac08b7ef8966b75e %}, December 16th, 2009).
+
+{% include notice icon="warning" content='The code below was written for the Weka 3.6 API. Fiji now ships Weka 3.9, where `FastVector` is deprecated in favor of `ArrayList<Attribute>`, and `Instance` is an interface: create instances with `new DenseInstance(3)` instead of `new Instance(3)`.' %}
 
 ### Using the Weka datastructures
 

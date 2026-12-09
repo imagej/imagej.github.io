@@ -1,5 +1,4 @@
 ---
-mediawiki: Finer_Grained_Debian_Packages
 title: Finer Grained Debian Packages
 ---
 

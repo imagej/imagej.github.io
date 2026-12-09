@@ -1,46 +1,40 @@
 ---
-mediawiki: Kotlin
 title: Kotlin
 ---
 
-In order to start using Kotlin to develop plugins we need to ensure that the Annotation are pre processed so that ImageJ can display the shortcuts in the menu's
+You can develop ImageJ plugins in [Kotlin](https://kotlinlang.org/). The main
+requirement is that the SciJava annotation processor runs over your Kotlin
+code, so that ImageJ can discover your `@Plugin`-annotated commands and add
+them to its menus. In Kotlin, annotation processing is done by `kapt`.
 
-To accomplish that the following code need to be added to your pom:
+## Maven
 
-```xml
-<execution>
-    <id>kapt</id>
-    <goals>
-        <goal>kapt</goal>
-    </goals>
-    <configuration>
-        <sourceDirs>
-            <sourceDir>src/main/kotlin</sourceDir>
-            <sourceDir>src/main/java</sourceDir>
-            </sourceDirs>
-        <annotationProcessorPaths>
-            <annotationProcessorPath>
-                <groupId>net.imagej</groupId>
-                <artifactId>imagej</artifactId>
-                <version>2.0.0-rc-68</version>
-            </annotationProcessorPath>
-        </annotationProcessorPaths>
-    </configuration>
-</execution>
-```
+If your project inherits from [pom-scijava](/develop/architecture#bill-of-materials), Kotlin
+support (including `kapt`) is enabled automatically when your project has a
+`src/main/kotlin` directory: no extra configuration is needed.
 
-and example can also be found in https://github.com/imagej/example-imagej-command-kotlin/pom.xml
+See the
+{% include github org='imagej' repo='example-imagej2-command-kotlin' label='example-imagej2-command-kotlin' %}
+project for a complete example.
 
-If gradle is your built system of choice, then the following code need to be added to your build.gradle:
+## Gradle
 
-```groovy
+If [Gradle](/develop/gradle) is your build system of choice, enable the
+`kapt` plugin and declare ImageJ as an annotation processor dependency, e.g.
+in `build.gradle.kts`:
+
+```kotlin
 plugins {
-   id "org.jetbrains.kotlin.kapt" version "1.3.10"
+    kotlin("jvm") version embeddedKotlinVersion
+    kotlin("kapt") version embeddedKotlinVersion
 }
 
 dependencies {
-   kapt 'net.imagej:imagej:2.0.0-rc-68'
+    kapt("net.imagej:imagej:<version>")
+    implementation("net.imagej:imagej:<version>")
 }
 ```
 
-and example can also be found in https://github.com/imagej/example-imagej-command-kotlin/build.gradle
+The
+{% include github org='imagej' repo='example-imagej2-command-kotlin' path='build.gradle.kts' label='build.gradle.kts' %}
+file of the example project shows a complete build.

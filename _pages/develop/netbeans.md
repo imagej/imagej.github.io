@@ -1,5 +1,4 @@
 ---
-mediawiki: Developing_ImageJ_in_NetBeans
 title: Developing ImageJ2 in NetBeans
 section: Extend:Development:Tools:IDEs
 project: /software/imagej2
@@ -19,45 +18,38 @@ Download and install [OpenJDK](https://www.azul.com/downloads/?package=jdk).
 
 #### Install NetBeans
 
-Download and install NetBeans from the [NetBeans website](http://netbeans.org/downloads/). Any bundle that includes Java SE should be fine.
+Download and install NetBeans from the [Apache NetBeans website](https://netbeans.apache.org/front/main/download/).
 
 ### Setting up NetBeans on macOS
 
 #### Install NetBeans
 
-Download and install NetBeans from the [NetBeans website](http://netbeans.org/downloads/). Any bundle that includes Java SE should be fine.
+Download and install NetBeans from the [Apache NetBeans website](https://netbeans.apache.org/front/main/download/).
 
 ### Setting up NetBeans on Linux
 
 #### Install Java Development Kit
 
-Install Java using the package manager—e.g., for Ubuntu 10.04:
+Install OpenJDK using the package manager—e.g., on Ubuntu:
 
 ```shell
-sudo add-apt-repository "deb http://archive.canonical.com/ lucid partner"
-sudo aptitude update
-sudo aptitude install sun-java6-jdk sun-java6-plugin
-sudo update-java-alternatives -s sun-java6-sun
+sudo apt install default-jdk
 ```
 
 #### Install NetBeans
 
-Install NetBeans using the package manager—e.g., on Ubuntu:
-
-```shell
-sudo aptitude install netbeans
-```
+Download and install NetBeans from the [Apache NetBeans website](https://netbeans.apache.org/front/main/download/).
 
 ## Import the ImageJ2 source
 
 1.  Choose {% include bc path="Team | Git | Clone..." %} from the NetBeans menu
-2.  For the Repository URL, enter: [`git://github.com/imagej/imagej2`](git://github.com/imagej/imagej2)
+2.  For the Repository URL, enter: `https://github.com/imagej/imagej2`
 3.  Click Next, check the `main\*` branch, then Next again, then Finish
 4.  When prompted, click Open Project...
 5.  Select the "ImageJ" project in the tree then click Open
 6.  Right-click the "ImageJ" project and choose Build
 
-You may receive a warning about Maven when building the project. It is not required, but if you wish to eliminate it, you can install Maven from the [Maven website](http://maven.apache.org/download.html).
+You may receive a warning about Maven when building the project. It is not required, but if you wish to eliminate it, you can install Maven from the [Maven website](https://maven.apache.org/download.cgi).
 
 ## Launch the program
 

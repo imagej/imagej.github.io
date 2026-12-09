@@ -1,5 +1,4 @@
 ---
-mediawiki: Javassist
 title: Javassist
 ---
 
@@ -25,11 +24,11 @@ Of course, you are not limited to outputting a stack trace. You could also gener
 
 Other useful actions include inspecting the parameters passed to the method which you can access by the special names `$1`, `$2`, ...
 
-Further reading: Javassist's [online tutorial](http://www.csg.is.titech.ac.jp/~chiba/javassist/tutorial/tutorial.html).
+Further reading: Javassist's [online tutorial](https://www.javassist.org/tutorial/tutorial.html).
 
 # Code editing
 
-While Javassist allows to edit bytecode directly, its most powerful feature is that it allows you to modify methods using snippets of Java code. There are two slightly different methods to do so: the [CodeConverter](http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/html/index.html) and the [ExprEditor](http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/html/javassist/expr/ExprEditor.html) (it depends which one to use, *CodeConverter* is easier to use but *ExprEditor* is more powerful.
+While Javassist allows to edit bytecode directly, its most powerful feature is that it allows you to modify methods using snippets of Java code. There are two slightly different methods to do so: the [CodeConverter](https://www.javassist.org/html/index.html) and the [ExprEditor](https://www.javassist.org/html/javassist/expr/ExprEditor.html) (it depends which one to use, *CodeConverter* is easier to use but *ExprEditor* is more powerful.
 
 ## Wrapping existing code blocks
 
@@ -49,7 +48,7 @@ method.setBody("try {"
   + "}");
 ```
 
-Note that the special `$_ = $proceed($$)` is a Javassist-specific syntax referring to the original code. See [the Javassist tutorial](http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/tutorial/tutorial2.html#before) for details.
+Note that the special `$_ = $proceed($$)` is a Javassist-specific syntax referring to the original code. See [the Javassist tutorial](https://www.javassist.org/tutorial/tutorial2.html#before) for details.
 
 # Debugging
 
@@ -109,25 +108,12 @@ fiji --classpath=/path/to/bcel.jar:directory/ \
 ```
 (Side note: Apache calls the verifier *JustIce*, but the name is not reflected in the program name, only in its output.)
 
-More on this issue can be found [here](http://elliotth.blogspot.com/2008/03/generating-jvm-bytecode.html).
-
-Side note: the ASM component (which is included in JRuby, which in turn is included in Fiji) also has a verifier. You can start it with some command-line invocation similar to this:
+Side note: the [ASM](https://asm.ow2.io/) library, which is included in Fiji, also has a verifier. You can start it with some command-line invocation similar to this:
 
 ```shell
 fiji --classpath /path/to/classes \
-            --main-class jruby.objectweb.asm.util.CheckClassAdapter \
+            --main-class org.objectweb.asm.util.CheckClassAdapter \
             my.class.Name
 ```
-If you are using Fiji's {% include github org='fiji' repo='fiji-compat' branch='master' source='fiji/JavassistHelper.java' label='JavassistHelper class' %}, you can use the *verify()* method which does nothing else than to hand off to the ASM component's verifier. Example:
-```java
-import fiji.JavassistHelper;
-import javassist.ClassPool;
 
-...
-
-  ClassPool.getDefault().addClassPath("/path/to/my.jar");
-  JavassistHelper helper = new JavassistHelper();
-  // hack away
-  helper.verify(hacker.get("the.class.in.question"), System.err);
-...
-```
+The now-retired {% include github org='fiji' repo='fiji-compat' label='fiji-compat' %} component used to provide a `JavassistHelper` class whose `verify()` method handed off to the ASM verifier in this way.

@@ -1,27 +1,15 @@
 ---
-mediawiki: IDEs
 title: IDEs
 section: Development:Tools:IDEs
 ---
 
-{% include notice icon="info" content='
+{% include notice icon="info" content='If you are new to programming, and wondering which IDE to try first: many developers in this community use [Eclipse](/develop/eclipse) and the [command line](/develop/command-line).' %}
 
-<center>
-
-If you are new to programming, and wondering which IDE to try first:  
-many developers in this community use [Eclipse](/develop/eclipse) and the [command line](/develop/command-line).
-
-</center>
-
-' %} An {% include wikipedia title='Integrated development environment' text='integrated development environment'%} (IDE) is a software application that provides comprehensive facilities to computer programmers for software development. An IDE normally consists of a source code editor, build automation tools and a debugger. Most modern IDEs offer intelligent code completion features.
+An {% include wikipedia title='Integrated development environment' text='integrated development environment'%} (IDE) is a software application that provides comprehensive facilities to computer programmers for software development. An IDE normally consists of a source code editor, build automation tools and a debugger. Most modern IDEs offer intelligent code completion features.
 
 ImageJ can be developed using any IDE which supports [Maven](/develop/maven), which includes:
 
-<center>
-
 {% include develop/ide-links %}
-
-</center>
 
 ## Why use an IDE?
 
