@@ -1,5 +1,4 @@
 ---
-mediawiki: User:MAP-Lab
 title: MAP Lab
 section: Contribute:Organizations
 ---
