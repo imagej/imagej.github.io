@@ -1,5 +1,4 @@
 ---
-mediawiki: Clojure_Scripting
 title: Clojure Scripting
 section: Extend:Scripting:Languages
 project: /software/imagej2
@@ -22,9 +21,7 @@ See also:
 
 ## Using Clojure inside Fiji
 
-Go to {% include bc path='Plugins|Scripting|Clojure Interpreter'%}. The prompt accepts any clojure code. See also the [Script Editor](/scripting/script-editor).
-
-See [Scripting Help](/scripting) for details on keybindings and how to use the interpreter. {% include key keys='Ctrl|)' %} will add all necessary ending parenthesis.
+Open the [Script Interpreter](/scripting/interpreter) via {% include bc path='Plugins|Scripting|Script Interpreter'%} and choose Clojure as the language; the prompt accepts any Clojure code. You can also write and run Clojure scripts in the [Script Editor](/scripting/script-editor).
 
 A minimal, complete clojure example:
 
@@ -34,7 +31,7 @@ A minimal, complete clojure example:
 (.show gold)
 ```
 
-To create scripts, just save them as .clj text files (with an underscore in the name) in any folder or subfolder of the `plugins` folder, and run {% include bc path='Plugins|Scripting|Refresh Clojure Scripts'%} to update the menus (it's done automatically at start up as well).
+To create scripts, just save them as `.clj` text files (with an underscore in the name) in any folder or subfolder of the `plugins` folder. They will appear in the menus the next time you start Fiji. See [Adding scripts to the Plugins menu](/scripting#adding-scripts-to-the-plugins-menu) for details.
 
 To edit a script, just edit and save it with your favorite text editor.
 
@@ -48,10 +45,7 @@ The script is *always* read directly from the source file, so no updating of men
 
 ### Convenient Clojure with Funimage
 
--   [Funimage](https://github.com/funimage/funimage/) provides a library for convenient Clojure coding within [ImageJ2](/software/imagej2). Alleviating much of the need for type-hinting, and some of the burdens involved in handling more complicated data structures, such as those from [ImgLib2](/libs/imglib2).
-
-See the [list of update sites](/list-of-update-sites)
-for information on setting up the Funimage update site.
+[Funimage](https://github.com/funimage/funimage/) was a library for convenient Clojure coding within [ImageJ2](/software/imagej2), alleviating much of the need for type-hinting, and some of the burdens involved in handling more complicated data structures, such as those from [ImgLib2](/libs/imglib2). It is no longer maintained, but its source code may still serve as a useful reference.
 
 ### Running Clojure files from the command line
 
@@ -449,9 +443,11 @@ The above works with both single images and stacks.
 
 ## Manipulate images using ImgLib
 
-With [Imglib](/libs/imglib1), pixels are stored in native arrays of primitives such as int, float, double, etc. (or other more interesting forms, such as [Shape](http://download.oracle.com/javase/1.5.0/docs/api/java/awt/Shape.html). Such pixels are accessed with intermediate proxy objects that the JIT is able to completely remove out of the way.
+{% include notice icon='warning' content='The examples in this section use the original ImgLib library and its `script.imglib` scripting helpers, which have been superseded by [ImgLib2](/libs/imglib2) and are no longer shipped with Fiji. They are kept here for reference.' %}
 
-From Clojure, there are many ways in which to access the pixels. Here we list some examples of the pixels accessed as a Collection of accessor [Type](https://fiji.sc/javadoc/mpicbg/imglib/type/Type.html) objects.
+With ImgLib, pixels are stored in native arrays of primitives such as int, float, double, etc. (or other more interesting forms, such as [Shape](http://download.oracle.com/javase/1.5.0/docs/api/java/awt/Shape.html). Such pixels are accessed with intermediate proxy objects that the JIT is able to completely remove out of the way.
+
+From Clojure, there are many ways in which to access the pixels. Here we list some examples of the pixels accessed as a Collection of accessor `Type` objects.
 
 ### Multiply each pixel by 0.5
 
@@ -689,13 +685,11 @@ To find out which arguments can any command accept, open the Plugins - Macros - 
 
 ## Creating and using Clojure scripts as ImageJ plugins
 
-Simply create a text file with the script inside, and place it in the plugins menu or any subfolder. Then call Plugins - Scripting - Refresh Clojure Scripts to make it appear on the menus.
+Simply create a text file with the script inside, with an underscore in its name, and place it in the `plugins` folder or any subfolder. It will appear in the menus the next time you start Fiji.
 
-If the macros/StartupMacros.txt includes a call to the Refresh Clojure Scripts inside the AutoRun macro, then all your Clojure scripts will appear automatically on startup.
+To modify a script which exists already as a menu item, simply edit its file and run it by selecting it from the menus. No compiling or restarting is necessary.
 
-To modify an script which exists already as a menu item, simply edit its file and run it by selecting it from the menus. No compiling necessary, and no need to call Refresh Clojure Scripts either (ther latter only for new scripts or at start up.)
-
-{% include notice icon='warning' content='All scripts and commands from the interpreter will run within the same thread, and within the same clojure context.' %}
+{% include notice icon='warning' content='All scripts and commands from the interpreter will run within the same thread, and within the same Clojure context.' %}
 
 ## Using java beans for quick and convenient access to an object's fields
 
@@ -757,18 +751,14 @@ See [Scripting Help](/scripting) for more details, including how to use the buil
 
 The [Fiji](/software/fiji) distribution of ImageJ2 includes some Clojure examples:
 
--   {% include github repo='fiji' branch='master' path='plugins/Examples/Multithreaded_Image_Processing.clj' label='Multithreaded_Image_Processing.clj' %}: illustrate, with macros (via [defmacro](http://clojure.org/macros#toc9)), how to automatically multithread the processing of an image using arbitrary subdivision of the image, such as one line per thread, for as many threads as cores the CPU has.
--   {% include github repo='fiji' branch='master' path='plugins/Examples/blend_two_images.clj' label='blend_two_images.clj' %}: illustrates how to open two images from an URL, and blend the gray image into each channel of the color image.
--   {% include github repo='fiji' branch='master' path='plugins/Examples/celsius_to_fahrenheit.clj' label='celsius_to_fahrenheit.clj' %}: illustrates the usage of a Swing GUI, and how to instantiate anonymous classes from an interface (via [proxy](http://clojure.org/java_interop#toc20) Clojure function). This example is taken from the [Clojure website](http://clojure.org/jvm_hosted).
--   {% include github repo='fiji' branch='master' path='plugins/Examples/random_noise_example.clj' label='random_noise_example.clj' %}: illustrates how to declare a function inside a closure (for private access to, in this case, a unique instance of a random number generator), and then fill all pixels of a ByteProcessor image with a random byte value.
--   {% include github repo='fiji' branch='master' path='plugins/Examples/Command_Launchers/Command_Launcher_Clojure.clj' label='Command_Launcher_Clojure.clj' %}: illustrates how to create a GUI with a KeyListener, so that the typed text changes color from red to black when it matches the name of an ImageJ command. This example is also under the [Scripting comparisons](/scripting/comparisons), along equivalent versions written in Java, [Jython](/scripting/jython), [Javascript](/scripting/javascript) and [JRuby](/scripting/jruby).
--   {% include github repo='fiji' branch='master' path='plugins/Analyze/Dynamic_ROI_Profiler.clj' label='Dynamic ROI Profiler' %}: illustrates how to add a MouseMotionListener and a WindowListener to an ImageWindow of an open image. Reads out the ROI (Region Of Interest), and if it's a line, polyline or rectangle, plots the profile of pixel intensity along the line. As the mouse moves or edits the ROI on the image, the profile is updated.
+-   {% include github repo='fiji' branch='main' path='plugins/Examples/Multithreaded_Image_Processing.clj' label='Multithreaded_Image_Processing.clj' %}: illustrate, with macros (via [defmacro](http://clojure.org/macros#toc9)), how to automatically multithread the processing of an image using arbitrary subdivision of the image, such as one line per thread, for as many threads as cores the CPU has.
+-   {% include github repo='fiji' branch='main' path='plugins/Examples/blend_two_images.clj' label='blend_two_images.clj' %}: illustrates how to open two images from an URL, and blend the gray image into each channel of the color image.
+-   {% include github repo='fiji' branch='main' path='plugins/Examples/celsius_to_fahrenheit.clj' label='celsius_to_fahrenheit.clj' %}: illustrates the usage of a Swing GUI, and how to instantiate anonymous classes from an interface (via [proxy](http://clojure.org/java_interop#toc20) Clojure function). This example is taken from the [Clojure website](http://clojure.org/jvm_hosted).
+-   {% include github repo='fiji' branch='main' path='plugins/Examples/random_noise_example.clj' label='random_noise_example.clj' %}: illustrates how to declare a function inside a closure (for private access to, in this case, a unique instance of a random number generator), and then fill all pixels of a ByteProcessor image with a random byte value.
+-   {% include github repo='fiji' branch='main' path='plugins/Examples/Command_Launchers/Command_Launcher_Clojure.clj' label='Command_Launcher_Clojure.clj' %}: illustrates how to create a GUI with a KeyListener, so that the typed text changes color from red to black when it matches the name of an ImageJ command. This example is also under the [Scripting comparisons](/scripting/comparisons), along equivalent versions written in Java, [Jython](/scripting/jython), [Javascript](/scripting/javascript) and [JRuby](/scripting/jruby).
+-   {% include github repo='fiji' branch='main' path='plugins/Analyze/Dynamic_ROI_Profiler.clj' label='Dynamic ROI Profiler' %}: illustrates how to add a MouseMotionListener and a WindowListener to an ImageWindow of an open image. Reads out the ROI (Region Of Interest), and if it's a line, polyline or rectangle, plots the profile of pixel intensity along the line. As the mouse moves or edits the ROI on the image, the profile is updated.
 
-<h1>
-
-Appendix
-
-</h1>
+# Appendix
 
 ## Defining the output stream
 

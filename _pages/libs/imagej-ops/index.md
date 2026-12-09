@@ -1,5 +1,4 @@
 ---
-mediawiki: ImageJ_Ops
 title: ImageJ Ops
 section: Explore:Libraries
 artifact: net.imagej:imagej-ops
@@ -8,9 +7,11 @@ project: /software/imagej2
 ref: Rueden, C., Dietz, C., Horn, M., Schindelin, J., Northan, B., Berthold, M. &amp; Eliceiri, K. (2021). ImageJ Ops [Software]. https://imagej.net/Ops.
 ---
 
+{% include notice icon="info" content='[SciJava Ops](https://ops.scijava.org/) is the next-generation successor to ImageJ Ops. If you are starting a new project, consider using it.' %}
+
 ImageJ Ops is a framework for reusable image processing operations. Ops extends Java's mantra of "write once, run anywhere" to image processing algorithms.
 
-The central goal is to enable programmers to code an image processing algorithm in the Ops framework, which is then usable as-is from any [SciJava](/libs/scijava)-compatible software project, such as [ImageJ2](/software/imagej2), [CellProfiler](/software/cellprofiler), [KNIME](/software/knime), [OMERO](/software/omero) and [Alida](/software/alida).  
+The central goal is to enable programmers to code an image processing algorithm in the Ops framework, which is then usable as-is from any [SciJava](/libs/scijava)-compatible software project, such as [ImageJ2](/software/imagej2), [CellProfiler](/software/cellprofiler), [KNIME](/software/knime), [OMERO](/software/omero) and [Alida](/software/alida).
 
 ## Design goals
 
@@ -52,7 +53,7 @@ The Ops matching framework provides **extensibility.** Ops are plugins, so any d
 
 ### Can a C/C++ or MATLAB function be converted to an op?
 
-Yes, but there is no automagic wrapping of native/external functionality in Ops. The [ops-experiments](https://github.com/imagej/ops-experiments) project is an ongoing effort to work out a maven based build system for ops that use native code. The efforts so far have focused on wrapping, cuda, mkl and tensorflow implementations of deconvolution algorithms using [javacpp](https://github.com/bytedeco/javacpp).
+Yes, but there is no automagic wrapping of native/external functionality in Ops. The [ops-experiments](https://github.com/imagej/ops-experiments) project is an ongoing effort to work out a Maven-based build system for ops that use native code. The efforts so far have focused on wrapping CUDA, MKL and TensorFlow implementations of deconvolution algorithms using [javacpp](https://github.com/bytedeco/javacpp).
 
 ### Is there a list of Ops somewhere with brief descriptions of their functionalities?
 
@@ -60,22 +61,22 @@ For an interactive tool to see all available Ops, see the [Op Finder](/plugins/o
 
 For the core Ops available, you can go to the {% include javadoc package='?net/imagej/ops' class='package-summary' label='ImageJ Ops' %} javadocs. Any class under the package `net.imagej.ops` is related to Ops.
 
-You can also use the [Script Editor](/scripting/script-editor) in ImageJ and actively search using Ops itself. For example in groovy language:
+You can also use the [Script Editor](/scripting/script-editor) in ImageJ and actively search using Ops itself. For example, in Groovy:
 
-{% highlight groovy %}
-// @OpService ops
-print ops.help()
+```groovy
+#@ OpService ops
+println ops.help()
+```
 
-{% endhighlight %}
-in groovy will give a list of every Op signature. The `help` op can also provide information about ops or namespaces; e.g., `ops.help("add")` will return info about available `add` ops.
+will give a list of every Op signature. The `help` op can also provide information about ops or namespaces; e.g., `ops.help("add")` will return info about available `add` ops.
 
 ### Are there any Ops for image processing?
 
-Yes, there are. Take a look at the existing ops using the [ Ops Browser](#is-there-a-list-of-ops-somewhere-with-brief-descriptions-of-their-functionalities) or the `net.imagej.ops.*` packages in the [ImageJ javadocs](http://javadoc.imagej.net/ImageJ/).
+Yes, there are. Take a look at the existing ops using the [Op Finder](#is-there-a-list-of-ops-somewhere-with-brief-descriptions-of-their-functionalities) or the `net.imagej.ops.*` packages in the [ImageJ2 javadocs](https://javadoc.scijava.org/ImageJ2/).
 
 ### What are the Ops that need to be developed in the future?
 
-Ops is under development at the moment, as indicated by the 0.x.x version number. For ideas and discussions of future developments visit the [ImageJ Ops GitHub page](https://github.com/imagej/imagej-ops/) and take a look at the issues and pull requests.
+For ideas and discussions of future developments, visit the [ImageJ Ops GitHub page](https://github.com/imagej/imagej-ops/) and take a look at the issues and pull requests. New development is focused on [SciJava Ops](https://ops.scijava.org/), the successor to ImageJ Ops.
 
 ### Why is matching important?
 
@@ -97,3 +98,4 @@ Regardless of this proliferation of implementations, a user just has to write `o
 ## See also
 
 -   [2014-04-04 - Announcing ImageJ Ops](/news/2014-04-04-announcing-imagej-ops) news post
+-   [SciJava Ops](https://ops.scijava.org/), the successor to ImageJ Ops

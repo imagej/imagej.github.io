@@ -1,11 +1,10 @@
 ---
-mediawiki: BeanShell_Scripting
 title: BeanShell Scripting
 section: Extend:Scripting:Languages
 project: /software/imagej2
 ---
 
-[BeanShell](http://www.beanshell.org/) is the scripting language which is similar both to the [ImageJ macro language](/scripting/macro) and to Java. In fact, you can even execute almost verbatim Java code, but the common case is to write *scripts*, i.e. leave out all the syntactic sugar to make your code part of a class.
+[BeanShell](https://beanshell.org/) is the scripting language which is similar both to the [ImageJ macro language](/scripting/macro) and to Java. In fact, you can even execute almost verbatim Java code, but the common case is to write *scripts*, i.e. leave out all the syntactic sugar to make your code part of a class.
 
 BeanShell also does not require strict typing (read: you do not need to declare variables with types), making it easy to turn prototype code into proper Java after seeing that the code works.
 
@@ -79,7 +78,7 @@ After the first statement, *x* took on the value of *y*, so that the second stat
 The right hand side of an assignment can contain complicated expressions:
 
 ```java
-x = y * y – 2 * y + 3;
+x = y * y - 2 * y + 3;
 ```
 
 Note that the right hand side needs to be evaluated first before the value is assigned to the variable:
@@ -98,7 +97,7 @@ It is important to use comments in your source code, not only for other people t
 // This is a comment trying to help you to
 // remember what you meant to do here:
 a = Math.exp(x * Math.sin(y))
-    + Math.atan(x * y – a);
+    + Math.atan(x * y - a);
 ```
 
 You should <u>not</u> repeat the code in English, but describe the important aspects not conveyed by the code. For example, there might be a bug requiring a workaround, and you might want to explain that in the comments (lest you try to "fix" the workaround).
@@ -121,7 +120,7 @@ If you have a substantial amount of things to say in a comment, you might use mu
 
 ## Further reading
 
-For more information, see BeanShell's [Quickstart](http://www.beanshell.org/manual/quickstart.html) page.
+For more information, see BeanShell's [Quickstart](https://beanshell.org/manual/quickstart.html) page.
 
 # Tips
 

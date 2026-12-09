@@ -1,5 +1,4 @@
 ---
-mediawiki: Script_Editor_Auto_Import
 title: Script Editor Auto Import
 section: Extend:Scripting
 project: /software/imagej2
