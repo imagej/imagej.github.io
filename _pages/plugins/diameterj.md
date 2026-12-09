@@ -1,19 +1,15 @@
 ---
-mediawiki: DiameterJ
-name: "DiameterJ"
 title: DiameterJ
+name: DiameterJ
 categories: [Analysis]
 extensions: ["mathjax"]
-release-date: "August 5, 2016"
-initial-release-date: "February 2015"
-dev-status: "v X.003 (first version released publicly)"
-team-founder: "@NHotaling"
-team-maintainer: "@NHotaling"
+source-url: https://github.com/NHotaling/DiameterJ
+release-url: /media/plugins/diameterj-fiji-1-018.zip
+release-version: "1.018"
+release-date: "2016-08-05"
+team-founders: "@NHotaling"
+team-maintainers: "@NHotaling"
 ---
-
-{% include info-box software='ImageJ 1.48 or newer (including ImageJ2) and Fiji' filename='ImageJ 1.48a to 2.XXX [DiameterJ v1.018](/media/plugins/diameterj-1-018.zip) Fiji any version [DiameterJ v1.018](/media/plugins/diameterj-fiji-1-018.zip)' source=' [Source Code](https://github.com/NHotaling/DiameterJ)' %}
-
-<span style="display: none">nanofiber diameter measurement, nanofiber diameter analysis, nanofiber diameter characterization, nanofiber diameter software, nanofiber diameter plugin, nanofiber diameter program, ImageJ nanofiber diameter, Fiji nanofiber diameter, automated nanofiber diameter, free, open source, radius</span>
 
 **DiameterJ**[^1] is a free, open source plugin created for ImageJ, ImageJ2, and Fiji developed at the National Institute of Standards and Technology. DiameterJ is a validated nanofiber diameter characterization tool. DiameterJ is able to analyze an image and find the diameter of nanofibers or microfibers at every pixel along a fibers axis and produces a histogram of these diameters. Included with this histogram are summary statistics such as mean fiber diameter and most occurring fiber diameter (mode). DiameterJ also bundles [OrientationJ](https://bigwww.epfl.ch/demo/orientation/)[^2] for a complete analysis of fiber orientation within an image as well as the "Analyze Particles" function built into ImageJ/Fiji to analyze pore space within scaffolds and produce summary statistics for pores.
 
@@ -36,13 +32,11 @@ DiameterJ[^1] is a two step process of image analysis:
 
         - Fibers must be less than 512px in diameter to be analyzed
 
-If you would like to cite DiameterJ in your work, use the below:
+If you would like to cite DiameterJ in your work, please use the citation below.
 
-### Citation/Reference Information
+### Citation
 
-Hotaling NA, Bharti K, Kriel H, Simon Jr. CG. DiameterJ: A validated open source nanofiber diameter measurement tool. Biomaterials 2015;61:327–38. <doi:10.1016/j.biomaterials.2015.05.015>.
-
-http://www.sciencedirect.com/science/article/pii/S0142961215004652
+{% include citation doi='10.1016/j.biomaterials.2015.05.015' %}
 
 ### Download Link
 
@@ -90,36 +84,7 @@ Fiber orientation was determined using a well-established plug-in for ImageJ cal
 
 ------------------------------------------------------------------------
 
-#### Learn DiameterJ Training Module
-
-An in-depth training, called [Learn DiameterJ](https://sites.google.com/site/diameterj/), has been developed for users of DiameterJ. In total the training as been broken into 7 components:
-
-1.  Initial Installation/Training/Use of DiameterJ
-    -   Overview of how to install DiameterJ
-    -   Training documents explaining general features of DiameterJ software/operation
-    -   Detailed description of how to convert pixels to units for analysis
-    -   Quiz to ensure understanding of concepts covered in the training documents
-2.  Pre-Test
-    -   For research purposes, this training is not required to learn how to use DiameterJ
-    -   However, we'd appreciate it if you took the Pre-Test so that we can publish training results later
-3.  Training 1 - Cropping and Segmenting
-    -   How to crop images for use with DiameterJ
-    -   How to segment images using DiameterJ
-    -   Segmentation selection criteria for selecting the best segmentation from the options available
-4.  Training 2 - Manual Segmentation
-    -   This training covers how to efficiently manually correct image segmentations
-5.  Training 3 - Assessment of Fiber Diameter
-    -   Determining average fiber diameter,
-    -   Identifican and use of histograms of the fiber diameter
-    -   Multiple fiber diameters identification
-    -   Selection criteria for when to accept a fiber analysis
-6.  Training 4 - Other Metric Assessment
-    -   How to use DiameterJ to assess other metrics of scaffolds
-7.  Post-Test
-    -   For research purposes, this training is not required to learn how to use DiameterJ
-    -   However, we'd appreciate it if you took the Post-Test so that we can publish training results later
-
-Please go to [Learn DiameterJ](https://sites.google.com/site/diameterj/) to take the training!
+An in-depth training module, called *Learn DiameterJ*, was formerly available at `sites.google.com/site/diameterj`, but that site is no longer online.
 
 ### DiameterJ Output
 
@@ -288,107 +253,34 @@ Please go to [Learn DiameterJ](https://sites.google.com/site/diameterj/) to take
 
 ------------------------------------------------------------------------
 
-:\#Due to mathematical limitations fibers that are smaller than 10px or greater than 10% of the smallest dimension of the image produce errors that are above 10% and thus deemed as too high for accurate measurement. This is because at small diameters (less than 10px) a single pixel error can cause 10% error in measurement. While with large fibers (greater than 10% of the smallest dimension of the image) low sampling and edge effects of fibers become a dominant factor in diameter distribution. This limitation can be overcome by altering your magnification when taking the image to make fibers smaller/larger as appropriate.
+1.  Due to mathematical limitations fibers that are smaller than 10px or greater than 10% of the smallest dimension of the image produce errors that are above 10% and thus deemed as too high for accurate measurement. This is because at small diameters (less than 10px) a single pixel error can cause 10% error in measurement. While with large fibers (greater than 10% of the smallest dimension of the image) low sampling and edge effects of fibers become a dominant factor in diameter distribution. This limitation can be overcome by altering your magnification when taking the image to make fibers smaller/larger as appropriate.
+1.  Due to algorithmic reasons fibers that have a diameter larger than 512 px cannot be analyzed by DiameterJ. In general, this is not a concern if the researcher is taking images that do not violate the first limitation because an image would have to be over 5120 px on its smallest dimension for this limitation to affect them. However, with stitched images and with ultra high image resolutions (36MP or greater) this could prove to be a limiting factor. Work is underway to convert the Euclidean Distance Transform to a 16-bit algorithm that can analyze images with fibers that are 131,072 px or less in diameter.
+1.  Images that have many fibers that entwine or that touch and run parallel to each other for long distances in an image can produce errant peaks in DiameterJ. This is usually due to segmentation of these images showing one larger fiber instead of many smaller fibers bundled. Additionally, images where partial fibers run along the edge of the image can cause DiameterJ to show fiber diameters that are smaller than the actual fiber. Thus, a "common sense" check on all images must be performed and while taking images the researcher must be careful to select areas where fibers do not overlap and run parallel considerably or run along the edge of the image.
+1.  An integral part of analysis for DiameterJ is image segmentation. However, how an image is segmented into foreground or background can drastically alter the outputs produced by DiameterJ listed below:
+    - Normalized Orientation Index
+    - Mean Mesh Hole Size
+    - Percent Porocity
+    - Intersection Density
+    - Characteristic Fiber Length
+    - Fiber Orientation Histogram
 
-:\#Due to algorithmic reasons fibers that have a diameter larger than 512 px cannot be analyzed by DiameterJ. In general, this is not a concern if the researcher is taking images that do not violate the first limitation because an image would have to be over 5120 px on its smallest dimension for this limitation to affect them. However, with stitched images and with ultra high image resolutions (36MP or greater) this could prove to be a limiting factor. Work is underway to convert the Euclidean Distance Transform to a 16-bit algorithm that can analyze images with fibers that are 131,072 px or less in diameter.
+    This is because the more fibers that are segmented out of an image the larger the pore size, the lower the intersection density and the higher the characteristic fiber length between intersections. Additionally, fiber orientation can be shifted because the orientation of underlying fibers can be different than the fibers that are closer to the top layer. Thus, while the algorithms analyzing these metrics are able to produce highly accurate results on calibration images; on real segmented images the analysis is entirely dependent on segmentation algorithm used. While, these algorithms were incorporated into DiameterJ to provide a reference way to calculate these values we caution that unless identical segmentation algorithms and image capture settings are used, results from these algorithms are not comparable between images.
 
-:\#Images that have many fibers that entwine or that touch and run parallel to each other for long distances in an image can produce errant peaks in DiameterJ. This is usually due to segmentation of these images showing one larger fiber instead of many smaller fibers bundled. Additionally, images where partial fibers run along the edge of the image can cause DiameterJ to show fiber diameters that are smaller than the actual fiber. Thus, a "common sense" check on all images must be performed and while taking images the researcher must be careful to select areas where fibers do not overlap and run parallel considerably or run along the edge of the image.
 
-:\#An integral part of analysis for DiameterJ is image segmentation. However, how an image is segmented into foreground or background can drastically alter the outputs produced by DiameterJ listed below:
-
-:\#::\* Normalized Orientation Index
-
-:\#::\* Mean Mesh Hole Size
-
-:\#::\* Percent Porocity
-
-:\#::\* Intersection Density
-
-:\#::\* Characteristic Fiber Length
-
-:\#::\* Fiber Orientation Histogram
-
-:\#:This is because the more fibers that are segmented out of an image the larger the pore size, the lower the intersection density and the higher the characteristic fiber length between intersections. Additionally, fiber orientation can be shifted because the orientation of underlying fibers can be different than the fibers that are closer to the top layer. Thus, while the algorithms analyzing these metrics are able to produce highly accurate results on calibration images; on real segmented images the analysis is entirely dependent on segmentation algorithm used. While, these algorithms were incorporated into DiameterJ to provide a reference way to calculate these values we caution that unless identical segmentation algorithms and image capture settings are used, results from these algorithms are not comparable between images.
-
-:\#::\*<small>Fiber diameter is relatively invariant to segmentation because good image segmentation leads to having no partial fibers, only less fibers being included in the segmentation. Thus, while different segmentation algorithms may produce increased or decreased fiber sampling the measure of fiber diameters within each segmentation is accurate. Developing a segmentation algorithm that does not have this problem across any image is currently a topic of heavy research in the image analysis field.</small>
-
-:\#When analyzing the images with multiple distinct fiber diameters it has been found that DiameterJ under represented the prevalence of larger diameter fibers as compared to smaller fibers. This bias leads to weighted averages being inaccurate and for global averages of fiber diameters to be biased toward smaller fiber diameters. The bias is due to intersection correction/subtraction and the increased probability of larger fibers having more intersections due to their increased size. This limitation can be partially overcome by directional intersection correction of fiber intersection, which is currently under development. However, this limitation is inherent to all two-dimensional image analysis techniques and cannot be completely eliminated, making weighted averages of fiber diameter slightly inaccurate no matter what.
-
-:\#Distinguishing between fiber diameters that are closer in diameter than 3 pixels often creates resolution difficulties for peak fitting and the prevalence of each fiber diameter can be skewed. This has to do with inherent limitations due to pixel binning of diagonal lines in Euclidean Distance Transforms. This limitation can be overcome by increasing magnification of your image so that fibers with different diameters have more than 3 pixels of difference between them.
+    Fiber diameter is relatively invariant to segmentation because good image segmentation leads to having no partial fibers, only less fibers being included in the segmentation. Thus, while different segmentation algorithms may produce increased or decreased fiber sampling the measure of fiber diameters within each segmentation is accurate. Developing a segmentation algorithm that does not have this problem across any image is currently a topic of heavy research in the image analysis field.
+1.  When analyzing the images with multiple distinct fiber diameters it has been found that DiameterJ under represented the prevalence of larger diameter fibers as compared to smaller fibers. This bias leads to weighted averages being inaccurate and for global averages of fiber diameters to be biased toward smaller fiber diameters. The bias is due to intersection correction/subtraction and the increased probability of larger fibers having more intersections due to their increased size. This limitation can be partially overcome by directional intersection correction of fiber intersection, which is currently under development. However, this limitation is inherent to all two-dimensional image analysis techniques and cannot be completely eliminated, making weighted averages of fiber diameter slightly inaccurate no matter what.
+1.  Distinguishing between fiber diameters that are closer in diameter than 3 pixels often creates resolution difficulties for peak fitting and the prevalence of each fiber diameter can be skewed. This has to do with inherent limitations due to pixel binning of diagonal lines in Euclidean Distance Transforms. This limitation can be overcome by increasing magnification of your image so that fibers with different diameters have more than 3 pixels of difference between them.
 
 ### Installation
 
 ------------------------------------------------------------------------
 
-If you installed imageJ before the end of 2013 you should uninstall your current version of ImageJ (**DO NOT UPDATE**) and reinstall ImageJ 1.48 or newer.
+1.  Download and install [ImageJ](https://imagej.net/ij/download.html) 1.48 or newer, or [Fiji](/software/fiji).
+2.  Download the DiameterJ package matching your installation (see [Download Link](#download-link) above), and unzip it.
+3.  Move or copy the three folders it contains into the `plugins` folder of your ImageJ or Fiji installation.
+4.  Restart ImageJ or Fiji.
 
-:\*Before uninstall be sure to copy all of your old plugins into a separate folder as these will be removed when you uninstall your old version of ImageJ.
-
-:\*We recommend ImageJ over Fiji if you have no experience with either software because it is simpler to use.
-
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p><big><strong>Download and install <a href="https://imagej.net/ij/download.html">ImageJ 1.48</a> or newer or <a href="/downloads">Fiji</a> (any version)</strong></big></p>
-      </td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>
-        <p><strong>Windows</strong></p>
-      </td>
-      <td>
-        <p><strong>macOS</strong></p>
-      </td>
-      <td>
-        <p><strong>Linux</strong></p>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <ol>
-          <li>Download and unzip the DiameterJ files (Find in "/develop/source" above) and move or copy the three folders into the plugins folder of ImageJ.</li>
-          <li>That should be in directory:
-            <dl>
-              <dd>
-                "C:\Program Files\ImageJ\plugins"
-                <dl>
-                  <dd>Or</dd>
-                </dl>
-              </dd>
-              <dd>
-                "C:\Program Files (x86)\ImageJ\plugins"
-                <ul>
-                  <li>DiameterJ will work with x86 (32-bit) or x64 (64-bit) versions of Java/ImageJ</li>
-                </ul>
-              </dd>
-            </dl>
-          </li>
-          <li>Restart ImageJ</li>
-        </ol>
-      </td>
-      <td>
-        <ol>
-          <li>Follow instructions <a href="https://imagej.net/ij/docs/install/osx.html#dandd">Here</a> or <a href="/platforms/macos">Here</a> for installation of ImageJ/Fiji on macOS
-          </li>
-        </ol>
-      </td>
-      <td>
-        <ol>
-          <li>Download and unzip the DiameterJ files (Find in "File" in the Info box above)</li>
-          <li>Move or copy the three folders into the plugins folder of the directory where you have placed ImageJ.
-            <p>:*DiameterJ will work with x86 (32-bit) or x64 (64-bit) versions of Java/ImageJ</p>
-          </li>
-          <li>Restart ImageJ</li>
-        </ol>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+DiameterJ works with both 32-bit and 64-bit versions of Java and ImageJ. If you have no experience with either ImageJ or Fiji, the DiameterJ authors recommend ImageJ because it is simpler to use.
 
 ## FAQs
 
@@ -422,7 +314,7 @@ If you installed imageJ before the end of 2013 you should uninstall your current
 
 **Q: None of the images I am analyzing are segmenting well with your algorithms, why not?**
 
-**A:** *The algorithms included by default with DiameterJ rely heavily on uniformity of fiber color and/or a dark background. Below are four good examples and four examples that work poorly for image segmentation with the default algorithms. Keep in mind there are many more segmentation algorithms than I have included with DiameterJ in both Fiji and ImageJ. See the [Complementary Tools](/plugins/diameterj#complementary-tools) or [Image Segmentation](/plugins/diameterj#image-segmentation) sections of this work for a few of the options available.*
+**A:** *The algorithms included by default with DiameterJ rely heavily on uniformity of fiber color and/or a dark background. Below are four good examples and four examples that work poorly for image segmentation with the default algorithms. Keep in mind there are many more segmentation algorithms than I have included with DiameterJ in both Fiji and ImageJ. See the [Complementary Tools](/plugins/diameterj#complementary-tools) or [Image Segmentation](#segmentation) sections of this work for a few of the options available.*
 
 {% include img src="good-vs-bad-seg" align="center" width="750" title="Example images that segment well and that do not segment well with DiameterJ's default segmentation algorithms" %}
 

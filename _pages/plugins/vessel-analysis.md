@@ -1,24 +1,24 @@
 ---
-mediawiki: Vessel_Analysis
-name: "Vessel Analysis"
 title: Vessel Analysis
+name: Vessel Analysis
 categories: [Analysis]
-release-date: "1.1"
-initial-release-date: "June 14, 2016"
-dev-status: "stable"
+release-url: /media/plugins/vessel-analysis.zip
+release-version: "1.1"
+dev-status: Stable
 team-founders: [Nivetha Govindaraju, "@mfarna"]
-team-maintainer: "@mfarna"
+team-maintainers: "@mfarna"
 ---
 
-{% include info-box filename=' [Vessel Analysis.zip](/media/plugins/vessel-analysis.zip)' %}
+## Description
 
-## **Description:**
+Vessel Analysis is a plugin to automatically calculate vascular density metrics:
 
-Vessel Analysis is a plugin to automatically calculate vascular density metrics: - vascular density = vessel area/total area \* 100% - vascular length density = skeletonized vessel area/total area \* 100%)
+- vascular density = vessel area / total area × 100%
+- vascular length density = skeletonized vessel area / total area × 100%
 
 as well as making diameter measurements for multiple vessels in RGB images of vascular networks. It can also be used on any images of branching structures.
 
-## **Installation:**
+## Installation
 
 Vessel Analysis can be added to Fiji (version 1.47g or higher required).
 
@@ -28,17 +28,17 @@ Before using the plugin, make sure your version of Fiji comes pre-downloaded wit
 * {% include bc path="Image | Adjust | Auto Threshold" %}
 * {% include bc path="Analyze | Local Thickness | Geometry to Distance Map" %}
 
-Also make sure you install [Mexican Hat Filter](https://imagej.net/ij/plugins/mexican-hat/index.html) plugin
+Also make sure you install the [Mexican Hat Filter](https://imagej.net/ij/plugins/mexican-hat/index.html) plugin
 
-## **Usage:**
+## Usage
 
-Detailed Instructions [HERE](/media/plugins/vessel-analysis-user-manual.pdf)
+Detailed instructions are available in the [user manual](/media/plugins/vessel-analysis-user-manual.pdf) (PDF).
 
 Open a multi-channel image in Fiji and execute the Vessel Analysis plugin via {% include bc path="Plugins | Vessel Analysis | Vessel Analysis (complete)" %}. The "complete" program will guide you through preprocessing steps to prepare the image for vascular density and diameter measurements.
 
 *Using the Plugin: Pre-processing*
 
-You may skip directly to {% include bc path="Vessel Analysis | Vascular Density or Vessel Analysis | Diameter Measurements" %} if you already have the appropriate pre-processed image.
+You may skip directly to {% include bc path="Plugins | Vessel Analysis | Vascular Density" %} or {% include bc path="Plugins | Vessel Analysis | Diameter Measurements" %} if you already have the appropriate pre-processed image.
 
 As the image is processed, new images will be generated and automatically saved in the source directory of the original image. You may re-use these images for future processing.
 
@@ -50,11 +50,11 @@ You will now be prompted to perform either vascular density or diameter measurem
 
 ![Vessel analysis rgb](/media/plugins/vessel-analysis-rgb.png) ![Vessel analysis binary](/media/plugins/vessel-analysis-binary.png) ![Vessel analysis diameterm](/media/plugins/vessel-analysis-diameterm.png)
 
-## **Recommended Citation:**
+## Recommended citation
 
 Elfarnawany, Mai H., "Signal Processing Methods for Quantitative Power Doppler Microvascular Angiography" (2015). Electronic Thesis and Dissertation Repository. 3106.
 
-## **Other Studies Used and Cited Vessel Analysis:**
+## Other studies using and citing Vessel Analysis
 
 Teplyi V, Grebchenko K, Evaluation of the scars' vascularization using computer processing of the digital images., Skin Res Technol. 2019 Mar;25(2):194-199.
 
