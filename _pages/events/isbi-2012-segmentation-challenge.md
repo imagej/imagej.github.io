@@ -1,5 +1,4 @@
 ---
-mediawiki: Segmentation_of_neuronal_structures_in_EM_stacks_challenge_-_ISBI_2012
 title: Segmentation of neuronal structures in EM stacks challenge - ISBI 2012
 ---
 
@@ -14,17 +13,8 @@ The images are representative of actual images in the real-world, containing som
 ## Relevant dates
 
 -   **Deadline for submitting results**: ~~February 1<sup>st</sup>~~ March 1<sup>st</sup>, 2012
-
-<!-- -->
-
 -   **Notification of the evaluation**: ~~February 21<sup>st</sup>~~ March 2<sup>nd</sup>, 2012
-
-<!-- -->
-
 -   **Deadline for submitting abstracts**: ~~March 1<sup>st</sup>~~ March 9<sup>th</sup>, 2012
-
-<!-- -->
-
 -   **Notification of acceptance/presentation type**: ~~March 15<sup>th</sup>~~ March 16<sup>th</sup>, 2012
 
 The workshop competition is done but **the challenge remains open for new contributions**.
@@ -37,7 +27,7 @@ This challenge was part of a [workshop](http://www.biomedicalimaging.org/2012/in
 
 Each team received statistics regarding their results. **After the workshop, an overview article will be compiled by the organizers of the challenge, with up to three members per participating team as co-authors**.
 
-If you have any doubt regarding the challenge, please, do not hesitate to contact the [organizers](/events/isbi-2012-segmentation-challenge#Organizers). There is also an **open discussion group** that you can join [here](https://groups.google.com/g/EM-segmentation-challenge-ISBI-2012).
+If you have any doubt regarding the challenge, please, do not hesitate to contact the [organizers](/events/isbi-2012-segmentation-challenge#organizers). There is also an **open discussion group** that you can join [here](https://groups.google.com/g/EM-segmentation-challenge-ISBI-2012).
 
 ## Training data
 
@@ -69,7 +59,7 @@ The metrics are:
 
 If you want to apply these metrics yourself to your own results, you can do it within Fiji using this [script](/tutorials/segmentation-evaluation-metrics).
 
-We understand that segmentation evaluation is an ongoing and sensitive research topic, therefore we open the metrics to discussion. Please, do not hesitate to contact the [organizers](/events/isbi-2012-segmentation-challenge#Organizers) to discuss about the metric selection.
+We understand that segmentation evaluation is an ongoing and sensitive research topic, therefore we open the metrics to discussion. Please, do not hesitate to contact the [organizers](/events/isbi-2012-segmentation-challenge#organizers) to discuss about the metric selection.
 
 ## Organizers
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: 2011_Hackathon_in_Madison
 title: 2011 Hackathon in Madison
 ---
 
@@ -9,109 +8,29 @@ The 2011 Madison [Fiji](/software/fiji)/ImageJDev [hackathon](/events/hackathons
 
 There were 25 people participating at various times, though only a few stayed for the entire duration.
 
-The following chart illustrates who attended, and when everyone was present:
+The following table shows who attended, and when:
 
-FIXME timeline
-
-<!--
-<timeline> ImageSize = width:550 height:auto barincrement:20 PlotArea = left:25 right:25 top:15 bottom:30 TimeAxis = orientation:horizontal format:dd/mm/yyyy
-
-Colors =
-
- id:c01 value:blue
- id:c02 value:red
- id:c03 value:green
- id:c04 value:black
- id:c05 value:magenta
- id:c06 value:teal
- id:c07 value:yelloworange
- id:c08 value:skyblue
- id:c09 value:claret
- id:c10 value:oceanblue
- id:c11 value:purple
- id:c12 value:powderblue
- id:c13 value:coral
- id:c14 value:redorange
- id:c15 value:kelleygreen
- id:c16 value:orange
- id:c17 value:lightpurple
- id:c18 value:tan2
- id:c19 value:gray(0.3)
- id:gridLine value:gray(0.5)
- id:canvas value:gray(0.8)
- id:grid1  value:gray(0.4)
- id:grid2  value:gray(0.2)
-
-BackgroundColors = canvas:canvas AlignBars = justify
-
-DateFormat = dd/mm/yyyy Period = from:27/01/2011 till:13/02/2011
-
-ScaleMajor = increment:1 start:28/01/2011 unit:day grid:grid1 grid:white ScaleMinor = increment:1 start:28/01/2011 unit:day grid:grid2 grid:white
-
-1.  Legend = orientation:vertical left:35 top:130
-
-PlotData =
-
-`  align:left anchor:from fontsize:M width:15 shift:(4,-6) textcolor:black`
-
-LineData =
-
- at:27/01/2011 color:gridLine layer:back width:0.5
- at:28/01/2011 color:gridLine layer:back width:0.5
- at:29/01/2011 color:gridLine layer:back width:0.5
- at:30/01/2011 color:gridLine layer:back width:0.5
- at:31/01/2011 color:gridLine layer:back width:0.5
- at:01/02/2011 color:gridLine layer:back width:0.5
- at:02/02/2011 color:gridLine layer:back width:0.5
- at:03/02/2011 color:gridLine layer:back width:0.5
- at:04/02/2011 color:gridLine layer:back width:0.5
- at:05/02/2011 color:gridLine layer:back width:0.5
- at:06/02/2011 color:gridLine layer:back width:0.5
- at:07/02/2011 color:gridLine layer:back width:0.5
- at:08/02/2011 color:gridLine layer:back width:0.5
- at:09/02/2011 color:gridLine layer:back width:0.5
- at:10/02/2011 color:gridLine layer:back width:0.5
- at:11/02/2011 color:gridLine layer:back width:0.5
- at:12/02/2011 color:gridLine layer:back width:0.5
- at:13/02/2011 color:gridLine layer:back width:0.5
-
-BarData=
-
- barset:Hackers
-
-PlotData=
-
- width:15
- fontsize:M
- textcolor:white
- align:left
- anchor:from
- shift:(4,-4)
- color:black
-
- barSet:Hackers
- color:c01 from:06/02/2011 till:12/02/2011 text:"Larry Lindsey"
- color:c02 from:06/02/2011 till:12/02/2011 text:"Luis Ibanez"
- color:c03 from:04/02/2011 till:12/02/2011 text:"Ignacio Arganda-Carreras"
- color:c04 from:01/02/2011 till:10/02/2011 text:"Benjamin Schmid"
- color:c05 from:31/01/2011 till:07/02/2011 text:"Tobias Pietzsch"
- color:c06 from:30/01/2011 till:06/02/2011 text:"Mark Longair"
- color:c07 from:30/01/2011 till:05/02/2011 text:"Erwin Frise"
- color:c08 from:30/01/2011 till:04/02/2011 text:"Lee Kamentsky"
- color:c09 from:30/01/2011 till:04/02/2011 text:"Adam Fraser"
- color:c10 from:30/01/2011 till:04/02/2011 text:"Arthur Edelstein"
- color:c11 from:29/01/2011 till:05/02/2011 text:"Pavel Tomancak"
- color:c12 from:28/01/2011 till:13/02/2011 text:"Johannes Schindelin"
- color:c13 from:28/01/2011 till:12/02/2011 text:"Grant Harris"
- color:c14 from:28/01/2011 till:07/02/2011 text:"Stephan Saalfeld"
- color:c15 from:28/01/2011 till:03/02/2011 text:"Albert Cardona"
- color:c16 from:27/01/2011 till:13/02/2011 text:"Madison Locals*"
- color:c17 from:27/01/2011 till:09/02/2011 text:"Stephan Preibisch"
- color:c18 from:27/01/2011 till:29/01/2011 text:"Mark Rowley"
- color:c19 from:27/01/2011 till:29/01/2011 text:"Paul Barber"
-
-</timeline>
--->
+| Participant | Arrived | Departed |
+|-------------|---------|----------|
+| Madison locals\* | January 27 | February 13 |
+| {% include person id='StephanPreibisch' %} | January 27 | February 9 |
+| Mark Rowley | January 27 | January 29 |
+| {% include person id='paulbarber' %} | January 27 | January 29 |
+| {% include person id='dscho' %} | January 28 | February 13 |
+| Grant Harris | January 28 | February 12 |
+| Stephan Saalfeld | January 28 | February 7 |
+| {% include person id='acardona' %} | January 28 | February 3 |
+| {% include person id='tomancak' %} | January 29 | February 5 |
+| {% include person id='mhl' %} | January 30 | February 6 |
+| Erwin Frise | January 30 | February 5 |
+| {% include person id='LeeKamentsky' %} | January 30 | February 4 |
+| {% include person id='afraser' %} | January 30 | February 4 |
+| {% include person id='arthuredelstein' %} | January 30 | February 4 |
+| {% include person id='tpietzsch' %} | January 31 | February 7 |
+| {% include person id='bene51' %} | February 1 | February 10 |
+| {% include person id='iarganda' %} | February 4 | February 12 |
+| {% include person id='larrylindsey' %} | February 6 | February 12 |
+| {% include person id='luisibanez' %} | February 6 | February 12 |
 
 \* Madison locals include:
 
@@ -129,11 +48,11 @@ Some locals were not present at the hackathon on weekends.
 
 ## Locations
 
-Our initial meeting place from Friday, January 28 through Sunday, January 30 was the Laboratory for Optical and Computational Instrumentation ([LOCI](/orgs/loci)), located at Room 271 Animal Sciences, 1675 Observatory Dr. [http://maps.google.com/maps?q=1675+Observatory+Drive,+Madison,+WI See map](http://maps.google.com/maps?q=1675+Observatory+Drive,+Madison,+WI_See_map)
+Our initial meeting place from Friday, January 28 through Sunday, January 30 was the Laboratory for Optical and Computational Instrumentation ([LOCI](/orgs/loci)), located at Room 271 Animal Sciences, 1675 Observatory Dr. ([see map](http://maps.google.com/maps?q=1675+Observatory+Drive,+Madison,+WI))
 
-Starting Monday morning, the hackathon took place at the newly completed [Wisconsin Institutes for Discovery](http://www.discovery.wisc.edu/) (WID), located at 330 N. Orchard St. [http://maps.google.com/maps?q=330+N.+Orchard+Street,+Madison,+WI See map](http://maps.google.com/maps?q=330+N.+Orchard+Street,+Madison,+WI_See_map)
+Starting Monday morning, the hackathon took place at the newly completed [Wisconsin Institutes for Discovery](http://www.discovery.wisc.edu/) (WID), located at 330 N. Orchard St. ([see map](http://maps.google.com/maps?q=330+N.+Orchard+Street,+Madison,+WI))
 
-Those from out of town stayed at the [Best Western InnTowner](http://www.inntowner.com/), located at 2424 University Ave. [http://maps.google.com/maps?q=2424+University+Avenue,+Madison,+WI See map](http://maps.google.com/maps?q=2424+University+Avenue,+Madison,+WI_See_map)
+Those from out of town stayed at the [Best Western InnTowner](http://www.inntowner.com/), located at 2424 University Ave. ([see map](http://maps.google.com/maps?q=2424+University+Avenue,+Madison,+WI))
 
 You can [see a map of all three locations relative to each other](http://maps.google.com/maps?saddr=2424+University+Avenue,+Madison,+WI&daddr=43.0724142,-89.4243605+to:1675+Observatory+Dr,+Madison,+WI+to:330+N+Orchard+Street,+Madison,+WI&dirflg=w).
 

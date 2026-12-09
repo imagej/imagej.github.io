@@ -1,42 +1,41 @@
 ---
-mediawiki: Image_Processing_School_Pilsen_2009
 title: Image Processing School Pilsen 2009
 ---
 
 See also the [Image Processing School](http://www.neuroinformatics2009.org/courses-and-satellite-meetings/image-processing-school/) announcement webpage.
 
-# Schedule (tentative):
+## Schedule (tentative)
 
 | **Time**                 | Wednesday, September 9th                                                                                                 | Thursday, September 10th                                 | Friday, September 11th                                                         | Saturday, September 12th                 |
 |--------------------------|--------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------------------|------------------------------------------|
-| Session 1: 9:30 - 11:00  | [Welcome](#welcome-and-introduction) and [Installing Fiji](#overview-of-installing-and-using-fiji) | [Quantitative Imaging](#quantitative-imaging) | [Segmentation](#Segmentation)                                       | [Registration](#Registration) |
-| Session 2: 11:30 - 12:30 | [Image Processing Fundamentals](#image-processing-fundamentals)                                               | [Colocalization](#Colocalization)             | [Beyond 3D](#beyond-3d)                                             |                                          |
-| Session 3: 14:00 - 15:30 | [Fiji scripting: Python](#Fiji_scripting:_Python)                                                             | [TrakEM2](#TrakEM2)                           | [Fiji scripting: advanced Python](#Fiji_scripting:_advanced_Python) |                                          |
+| Session 1: 9:30 - 11:00  | [Welcome](#welcome-and-introduction) and [Installing Fiji](#overview-of-installing-and-using-fiji) | [Quantitative Imaging](#quantitative-imaging) | [Segmentation](#segmentation)                                       | [Registration](#registration) |
+| Session 2: 11:30 - 12:30 | [Image Processing Fundamentals](#image-processing-fundamentals)                                               | [Colocalization](#colocalization)             | [Beyond 3D](#beyond-3d)                                             |                                          |
+| Session 3: 14:00 - 15:30 | [Fiji scripting: Python](#fiji-scripting-python)                                                             | [TrakEM2](#trakem2)                           | [Fiji scripting: advanced Python](#fiji-scripting-advanced-python) |                                          |
 | Session 4: 16:00 - 17:30 | [Show your images!](#work-sessions)                                                                           | [Work session](#work-sessions)                | [Work session](#work-sessions)                                      |                                          |
 
 ## Wednesday
 
 ### Welcome and Introduction
 
-[Albert Cardona](/people/acardona)
+{% include person id='acardona' %}
 
 ### Overview of installing and using Fiji
 
 Setup: installing Fiji and getting familiar with it; overview of major features.
 
-Lead instructor: [Johannes Schindelin](Johannes_Schindelin)
+Lead instructor: {% include person id='dscho' %}
 
 ### Image Processing fundamentals
 
 Fundamentals of image processing: anatomy of a digital image, image formats. Includes notes on image acquisition (effects of dynamic range and exposure times)
 
-Lead instructor: [Albert Cardona](/people/acardona)
+Lead instructor: {% include person id='acardona' %}
 
 ### Fiji scripting: Python
 
 Introduction to Fiji scripting in Python
 
-Lead instructor: [Johannes Schindelin](Johannes_Schindelin)
+Lead instructor: {% include person id='dscho' %}
 
 ## Thursday
 
@@ -46,7 +45,7 @@ Quantitative image acquisition and analysis: Spectroscopy not photography, simpl
 
 The presentation is available online (PDF) [here!](https://info.med.tu-dresden.de/MTZimaging/images/1/1e/QuantitativeColocAnalysis0709small.pdf)
 
-Lead instructor: [Dan White](/people/chalkie666)
+Lead instructor: {% include person id='chalkie666' %}
 
 ### Colocalization
 
@@ -54,13 +53,13 @@ Quantitative Image analysis: What you need to know about Colocalization Analysis
 
 The presentation is available online (PDF) [here!](https://info.med.tu-dresden.de/MTZimaging/images/1/1e/QuantitativeColocAnalysis0709small.pdf)
 
-Lead instructor: [Dan White](/people/chalkie666)
+Lead instructor: {% include person id='chalkie666' %}
 
 ### TrakEM2
 
 [TrakEM2](/plugins/trakem2): image registration and manual segmentation.
 
-Lead instructor: [Albert Cardona](/people/acardona)
+Lead instructor: {% include person id='acardona' %}
 
 ## Friday
 
@@ -73,7 +72,7 @@ Introduction to image segmentation.
 
 Plugins: Simple Neurite Tracer, Segmentation Editor, VIB protocol, TrakEM2, Level Sets.
 
-Lead instructor: [Verena Kaynig](Verena_Kaynig)
+Lead instructor: {% include person id='vkaynig' %}
 
 ### Beyond 3D
 
@@ -85,13 +84,13 @@ Lead instructor: {% include person id='tinevez' %}
 
 Advanced Fiji scripting in Python
 
-Lead instructors: {% include person id='tinevez' %}
+Lead instructor: {% include person id='tinevez' %}
 
 ### Writing Fiji plugins in Java
 
-Introduction to Fiji programming in Java (this will be an add-on to the [advanced scripting](#Fiji_scripting:_advanced_Python)).
+Introduction to Fiji programming in Java (this will be an add-on to the [advanced scripting](#fiji-scripting-advanced-python)).
 
-Lead instructor: [Johannes Schindelin](Johannes_Schindelin)
+Lead instructor: {% include person id='dscho' %}
 
 ## Saturday
 

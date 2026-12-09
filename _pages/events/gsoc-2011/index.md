@@ -1,5 +1,4 @@
 ---
-mediawiki: GSoC_2011_Ideas
 title: GSoC 2011 Ideas
 ---
 
