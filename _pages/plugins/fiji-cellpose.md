@@ -139,6 +139,9 @@ After you selected a version of Cellpose, a graphical interface will pop-up to l
 - `Flow 3d smooth` (**3D mode**): If you selected the `3D mode` option, this parameter allows to smooth the flows calculated by cellpose in 3D. The smoothing will be done with a gaussian filter with a stddev of the given parameter. This allows to have more regular 3D shapes.<br/>
  &#9881; _Default value to 0.0 (no smoothing)._
 
+- `Account for anisotropy` (**3D mode**): If you selected the `3D mode` option, this parameter allows to choose if voxel anisotropy (difference in resolution in XY compared to in Z) should be taken into account or not. If yes, the plugin will read the pixel sizes from the image metadata. You can see and change the pixel sizes in Fiji in `Image>Properties...`. The plugin will then pass the value of the ratio of the pixel sizes to Cellpose to use as the classic Cellpose `anisotropy` parameter, thus resizing the image so that the voxels are isotropic. If it is not checked, the resizing will be ignored. <br/>
+&#9881; _Default value to true (voxel resizing to get isotropy)._
+
 ### GPU handling
 
 Cellpose relies on pytorch to compute on GPU. 
