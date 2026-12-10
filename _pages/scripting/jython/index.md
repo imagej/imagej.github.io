@@ -137,7 +137,7 @@ Doing this allows you to access the `IJ` *class* which resides in the `ij` *pack
 4.  depth (int)
 5.  bitdepth (int)
 
-and it returns an `ImagePlus` object. `ImagePlus` objects are very important in ImageJ, and you will the documentation for them [here](https://imagej.net/ij/developer/api/ij/ImagePlus.html). Below is an example of how to import and use the static methods on the `IJ` class to create an image.
+and it returns an `ImagePlus` object. `ImagePlus` objects are very important in ImageJ, and you will the documentation for them [here](https://imagej.net/ij/developer/api/ij/ij/ImagePlus.html). Below is an example of how to import and use the static methods on the `IJ` class to create an image.
 
 ```python
 from ij import IJ # read this as: "from the ij package import the IJ class"

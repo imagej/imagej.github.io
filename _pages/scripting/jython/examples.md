@@ -1,5 +1,4 @@
 ---
-mediawiki: Jython_Scripting_Examples
 title: Jython Scripting Examples
 ---
 
@@ -40,7 +39,7 @@ Within the interpreter, all ImageJ, java.lang.\* and TrakEM2 classes are automat
 -   Functions are defined with `def`, and classes with `class`.
 -   Functions are objects, and thus storable in variables.
 -   Jython (and python in general) accepts a mixture of procedural and object-oriented code.
--   Jython currently implements the Python language at its 2.5 version. All [documentation for python 2.5](http://www.python.org/doc/2.5.2/) applies to Jython bundled with Fiji (with the remarks listed later).
+-   Jython currently implements the Python language at its 2.7 version. All [documentation for Python 2.7](https://docs.python.org/2.7/) applies to Jython bundled with Fiji (with the remarks listed later).
 
 #### Importing classes
 
@@ -110,17 +109,16 @@ a is NaN!
 
 This is for instance the case of the module *numpy*, which would have been really convenient for analysing data and results.
 
-But see these java numerical libraries: http://math.nist.gov/javanumerics/#libraries , of which:
+But see these [Java numerical libraries](https://math.nist.gov/javanumerics/), of which:
 
-:\* JaMa (Java Matrix Package)
-
-:\* Java3D (particularly its [vecmath](http://java.sun.com/products/java-media/3D/forDevelopers/j3dapi/javax/vecmath/package-summary.html) package provides general matrix and vector classes ([GMatrix](http://java.sun.com/products/java-media/3D/forDevelopers/j3dapi/javax/vecmath/GMatrix.html), [GVector](http://java.sun.com/products/java-media/3D/forDevelopers/j3dapi/javax/vecmath/GVector.html)).
+-   JaMa (Java Matrix Package)
+-   vecmath (general matrix and vector classes such as `GMatrix` and `GVector`)
 
 ... are already included in Fiji.
 
--   <u>Your Jython version may be matching a much older Python version than you expect.</u>
+-   <u>Jython implements Python 2.7, not Python 3.</u>
 
-The latest Jython stable release (as of May 2015) is 2.7.0. Fiji (as of December 2015) distributes Jython 2.5.3. Any recent Python syntax such as `except ExceptionType as e:` or `with open(filepath, 'r') as f:` will fail.
+Fiji ships Jython 2.7.4. Python 3 syntax such as `print()` with keyword arguments or f-strings will fail. If you need Python 3, see [PyImageJ](/scripting/pyimagej).
 
 ## Jython tutorials for ImageJ
 
@@ -191,7 +189,7 @@ imp.show()
 
 #### Creating a random 8-bit image
 
-First import necessary packages: Random, from standard java util library, and [jarray](http://www.jython.org/archive/21/docs/jarray.html), the Jython module for native java arrays:
+First import necessary packages: Random, from standard java util library, and [jarray](https://www.jython.org/jython-old-sites/archive/21/docs/jarray.html), the Jython module for native java arrays:
 
 ```python
 from java.util import Random
@@ -208,7 +206,7 @@ pix = zeros(width * height, 'b')
 Random().nextBytes(pix)
 ```
 
-('z' = boolean, 'c' = char, 'b' = byte, 'h' = short, 'i' = int, 'l' = long, 'f' = float and 'd' = double, as explained in the [jarray documentation](http://www.jython.org/archive/21/docs/jarray.html).)
+('z' = boolean, 'c' = char, 'b' = byte, 'h' = short, 'i' = int, 'l' = long, 'f' = float and 'd' = double, as explained in the [jarray documentation](https://www.jython.org/jython-old-sites/archive/21/docs/jarray.html).)
 
 Now make a new IndexColorModel (that's what ImageJ's ij.process.LUT class is) for 8-bit images:
 
@@ -288,7 +286,7 @@ table = ResultsTable()
 roim = RoiManager(True)
 # Create a ParticleAnalyzer, with arguments:
 # 1. options (could be SHOW_ROI_MASKS, SHOW_OUTLINES, SHOW_MASKS, SHOW_NONE, ADD_TO_MANAGER, and others; combined with bitwise-or)
-# 2. measurement options (see https://imagej.net/ij/developer/api/ij/measure/Measurements.html)
+# 2. measurement options (see https://imagej.net/ij/developer/api/ij/ij/measure/Measurements.html)
 # 3. a ResultsTable to store the measurements
 # 4. The minimum size of a particle to consider for measurement
 # 5. The maximum size (idem)
@@ -404,7 +402,7 @@ imp = IJ.openImage("https://imagej.net/ij/images/blobs.gif")
 IJ.run(imp, "Histogram", "")
 ```
 
-How ImageJ does it, internally, has to do with the [ImageStatisics](https://imagej.net/ij/developer/api/ij/process/ImageStatistics.html) class:
+How ImageJ does it, internally, has to do with the [ImageStatisics](https://imagej.net/ij/developer/api/ij/ij/process/ImageStatistics.html) class:
 
 ```python
 stats = imp.getStatistics()
@@ -429,7 +427,7 @@ array('i',[0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 304,
 
 The histogram, area and mean are computed by default. Other values like the median need to be specified.
 
-To calculate other parameters, specify them by bitwise-or composition (see flags in [Measurements](https://imagej.net/ij/developer/api/ij/measure/Measurements.html)):
+To calculate other parameters, specify them by bitwise-or composition (see flags in [Measurements](https://imagej.net/ij/developer/api/ij/ij/measure/Measurements.html)):
 
 stats = imp.getStatistics(Measurements.MEAN | Measurements.MEDIAN | Measurements.AREA)
 print "mean:", stats.mean, "median:", stats.median, "area:", stats.area
@@ -451,7 +449,7 @@ print "mean:", stats.mean, "median:", stats.median, "area:", stats.area
 mean: 104.96356275303644 median: 64.0 area: 1976.0
 ```
 
-To display the histogram window ourselves, we may use the [HistogramWindow](https://imagej.net/ij/developer/api/ij/gui/HistogramWindow.html) class:
+To display the histogram window ourselves, we may use the [HistogramWindow](https://imagej.net/ij/developer/api/ij/ij/gui/HistogramWindow.html) class:
 
 ```python
 hwin = HistogramWindow(imp)
@@ -632,7 +630,7 @@ The stacks are accessed in a virtual way, so even 1000 (one thousand) stacks wil
 
 One could easily add more color channels. But there are already lots.
 
-The script uses [Imglib](https://imglib2.net/imglib1/) scripting to normalize images and generate the color composite. See this [imglib scripting tutorial](http://www.ini.uzh.ch/~acardona/fiji-tutorial/#s10) for in-depth explanations.
+The script uses [Imglib](https://imglib2.net/imglib1/) scripting to normalize images and generate the color composite. See this [imglib scripting tutorial](https://tilde.ini.uzh.ch/~acardona/fiji-tutorial/#s10) for in-depth explanations.
 
 ![Corti multi channel](/media/scripting/jython/corti-multi-channel.png)
 
@@ -1143,7 +1141,7 @@ run()
 
 ### Apply a binary mask to every slice in an image stack
 
-Will work with regular stacks and with any kind of complex stack like a composite image or a 4d volume. Keep in mind that all stack types in ImageJ consists of a sequence of 2d images, each editable with an [ImageProcessor](https://imagej.net/ij/developer/api/ij/process/ImageProcessor.html) obtained from the [ImageStack](https://imagej.net/ij/developer/api/ij/ImageStack.html) that one can get from the [ImagePlus](https://imagej.net/ij/developer/api/ij/ImagePlus.html). (The [ImagePlus](https://imagej.net/ij/developer/api/ij/ImagePlus.html) being what the opener or the [WindowManager](https://imagej.net/ij/developer/api/ij/WindowManager.html) provides.)
+Will work with regular stacks and with any kind of complex stack like a composite image or a 4d volume. Keep in mind that all stack types in ImageJ consists of a sequence of 2d images, each editable with an [ImageProcessor](https://imagej.net/ij/developer/api/ij/ij/process/ImageProcessor.html) obtained from the [ImageStack](https://imagej.net/ij/developer/api/ij/ij/ImageStack.html) that one can get from the [ImagePlus](https://imagej.net/ij/developer/api/ij/ij/ImagePlus.html). (The [ImagePlus](https://imagej.net/ij/developer/api/ij/ij/ImagePlus.html) being what the opener or the [WindowManager](https://imagej.net/ij/developer/api/ij/ij/WindowManager.html) provides.)
 
 ```python
 # Albert Cardona 2012-10-05 for Sara Abrahamsson
@@ -1325,8 +1323,7 @@ IJ.run(imp,"Make Binary","")
 IJ.run(imp,"Skeletonize","")
 
 # run AnalyzeSkeleton
-# (see https://fiji.sc/AnalyzeSkeleton 
-# and https://fiji.sc/javadoc/skeleton_analysis/package-summary.html)
+# (see https://imagej.net/plugins/analyze-skeleton)
 skel = AnalyzeSkeleton_()
 skel.setup("",imp)
 skelResult = skel.run(skel.NONE, False, True, None, True, True)
@@ -1449,7 +1446,7 @@ By default, Jython encodes the standard output (and other streams) with the ASCI
 
 ### Error handling with try / except / finally
 
-See complete documentation at: [jython book chapter 6](http://jythonpodcast.hostjava.net/jythonbook/chapter6.html).
+See complete documentation at: [jython book chapter 6](https://jythonpodcast.hostjava.net/jythonbook/chapter6.html).
 
     x = 10
     y = 0
@@ -1644,7 +1641,7 @@ data = [[[1, 2, 3], [4, 5, 6]], [[1, 2, 3], [4, 5, 6]]]
 threeDimArr = array(data, Class.forName('[[D'))
 ```
 
-See the [jarray documentation](http://www.jython.org/archive/21/docs/jarray.html).
+See the [jarray documentation](https://www.jython.org/jython-old-sites/archive/21/docs/jarray.html).
 
 To create primitive arrays of any class, pass along the class itself. For example, a native array of **String**:
 
@@ -1843,7 +1840,7 @@ imp.updateAndDraw()
 
 Of course the Weaver is a java library, and may be used from any scripting language such as [Javascript](/scripting/javascript), [JRuby](/scripting/jruby), and [others](/scripting).
 
-All the above is inspired by the [Scientific Python Weaver, or scipy Weaver](http://www.scipy.org/Cookbook/Weave), which inlines C code inside a python file.
+All the above is inspired by the Scientific Python Weaver (scipy Weave, since removed from SciPy), which inlines C code inside a python file.
 
 ### Reading command line arguments given to a script
 
@@ -1876,7 +1873,7 @@ IMPORTANT: notice that, when executing scripts from the command line, there is n
 
 ### Catching errors from a running macro
 
-ImageJ exits with zero even when it fails (see [bug report](https://github.com/imagej/imagej2/issues/61)). A possible fix is to convert the macro into a plugin but a quicker fix, is to wrap the macro call into a script. For this purpose, it is enough to check the returned string of `runMacroCode`, which will return the string `[aborted]` in case of [failure](http://javadoc.scijava.org/ImageJ1/ij/ij/plugin/Macro_Runner.html#runMacro%28java.lang.String,%20java.lang.String%29):
+ImageJ exits with zero even when it fails (see [bug report](https://github.com/imagej/imagej2/issues/61)). A possible fix is to convert the macro into a plugin but a quicker fix, is to wrap the macro call into a script. For this purpose, it is enough to check the returned string of `runMacroCode`, which will return the string `[aborted]` in case of [failure](https://javadoc.scijava.org/ImageJ1/ij/plugin/Macro_Runner.html#runMacro%28java.lang.String,%20java.lang.String%29):
 
 ```python
 from ij import IJ
@@ -2033,7 +2030,7 @@ Then download a zip of this [Github repository](https://github.com/m-entrup/imag
 
 Eventually you can also type `mvn -Dscijava.app.directory=/path/to/your/Fiji -Dscijava.deleteOtherVersions=older` to have the dependencies automatically coped to an ImageJ installation : handy to test your package on a fresh installation.
 
-NB : This latter command with the dependencies was [reported not to function with windows Powershell](http://forum.imagej.net/t/use-opencv-within-jython-macro/10320/18?u=lthomas), although the normal packaging works. Use a different command line tool in this case.
+NB : This latter command with the dependencies was [reported not to function with windows Powershell](https://forum.image.sc/t/use-opencv-within-jython-macro/10320/18?u=lthomas), although the normal packaging works. Use a different command line tool in this case.
 
 Notice, though, that <b>you don't need to do the .jar packaging at all</b>. Just place the python scripts directly under fiji/plugins/My Scripts/ and they will appear in the menus as regular plugins, and similarly be handle by the updater to populate an update site.
 
@@ -2053,5 +2050,5 @@ Notice, though, that <b>you don't need to do the .jar packaging at all</b>. Just
 
 # See also
 
--   Albert Cardona's crash course in [Jython scripting with Fiji](http://www.ini.uzh.ch/~acardona/fiji-tutorial/index.html).
+-   Albert Cardona's crash course in [Jython scripting with Fiji](https://tilde.ini.uzh.ch/~acardona/fiji-tutorial/index.html).
 -   Jython for [TrakEM2 Scripting](/plugins/trakem2/scripting).
