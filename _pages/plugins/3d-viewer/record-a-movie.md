@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Record_a_Movie
 title: 3D Viewer › Record a Movie
 nav-links: true
 nav-title: Record Movie
@@ -13,7 +12,7 @@ It is very easy to animate the virtual universe and to record the animation, so 
 
 The following lines show an easy example:
 
-```
+```java
 // Add the image as a volume
 univ.addVoltex(imp);
 
@@ -27,6 +26,6 @@ ImagePlus movie = univ.record360();
 movie.show();
 univ.pauseAnimation();
 ```
-The call to the universe's `record()` method returns an `ImagePlus`, which consists of a stack of successive frames of a full 360 degree animation.
+The call to the universe's `record360()` method returns an `ImagePlus`, which consists of a stack of successive frames of a full 360 degree animation.
 
 ImageJ provides methods to save such a stack for example as AVI file or as animated GIF.

@@ -1,15 +1,12 @@
 ---
-mediawiki: CATS
-name: "CATS"
 title: CATS
-categories: [Uncategorized]
-update-site: "EMBL-CBA"
-team-founder: '@tischi'
-team-maintainer: '@tischi'
+name: CATS
+categories: [Segmentation, Machine Learning]
+update-site: CATS
+team-founders: '@tischi'
+team-maintainers: '@tischi'
 source-url: https://github.com/embl-cba/fiji-plugin-cats
 ---
-
-
 
 ## Overview
 
@@ -17,6 +14,6 @@ CATS is a Fiji plugin for context aware trainable segmentation of big image data
 
 ## Installation
 
-CATS can be installed from the ImageJ update site: http://sites.imagej.net/EMBL-CBA/. For details on how to install an update site click [here](/update-sites/following).
+CATS can be installed by enabling the **CATS** [update site](/update-sites/following). Enabling the **ImageScience** update site is also required; see the [README](https://github.com/embl-cba/fiji-plugin-cats/blob/-/README.md#installation) for details.
 
 To start CATS in ImageJ, select {% include bc path="Plugins | Segmentation | CATS" %} from the main menu.

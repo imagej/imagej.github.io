@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Open_existing
 title: BigStitcher › Open Existing
 nav-links: true
 nav-title: Open Existing

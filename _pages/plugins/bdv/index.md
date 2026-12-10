@@ -1,6 +1,6 @@
 ---
-mediawiki: BigDataViewer
 title: BigDataViewer
+name: BigDataViewer
 project: /software/fiji
 categories: [Visualization]
 artifact: sc.fiji:bigdataviewer_fiji
@@ -43,7 +43,7 @@ For example, open the sample image {% include bc path='File | Open Samples | Mit
 
 #### Imaris files
 
-[Imaris (Bitplane)](http://www.bitplane.com/imaris/imaris) uses a hierarchical data format (similar to BigDataViewer's XML/HDF5 format). In order to open Imaris `.ims` files select {% include bc path='Plugins | BigDataViewer | Open Imaris (experimental)'%} from the Fiji menu. Please note, that support for the Imaris format is still experimental.
+[Imaris (Bitplane)](https://imaris.oxinst.com/) uses a hierarchical data format (similar to BigDataViewer's XML/HDF5 format). In order to open Imaris `.ims` files select {% include bc path='Plugins | BigDataViewer | Open Imaris (experimental)'%} from the Fiji menu. Please note, that support for the Imaris format is still experimental.
 
 ### Basic Navigation
 
@@ -60,125 +60,26 @@ On startup, the middle slice of the first source (angle) is shown. You can brows
 
 The following table shows the available navigation commands using the mouse:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td style="padding: 5px;">
-        <p><span class="removeme"><br></span> {% include key keys='left-drag' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Rotate (pan and tilt) around the point where the mouse was clicked.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key keys='right-drag' %} or {% include key keys='middle-drag' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Translate in the XY-plane.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key='mouse-wheel' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Move along the z-axis.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key keys='Cmd|mouse-wheel' %} or {% include key keys='Shift|Ctrl|mouse-wheel' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Zoom in and out.</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+| Command | Action |
+|---|---|
+| {% include key keys='left-drag' %} | Rotate (pan and tilt) around the point where the mouse was clicked. |
+| {% include key keys='right-drag' %} or {% include key keys='middle-drag' %} | Translate in the XY-plane. |
+| {% include key key='mouse-wheel' %} | Move along the z-axis. |
+| {% include key keys='Cmd|mouse-wheel' %} or {% include key keys='Shift|Ctrl|mouse-wheel' %} | Zoom in and out. |
 
 The following table shows the available navigation commands using keyboard shortcuts:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key='X' %}, {% include key key='Y' %}, {% include key key='Z' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Select keyboard rotation axis.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key='Left' %}, {% include key key='Right' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Rotate clockwise or counter-clockwise around the choosen rotation axis.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key='Up' %}, {% include key key='Down' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Zoom in or out.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key=',' %}, {% include key key='.' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Move forward or backward along the Z-axis.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key keys='Shift|X' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Rotate to the ZY-plane of the current source. (Look along the X-axis of the current source.)</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key keys='Shift|Y' %} or {% include key keys='Shift|A' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Rotate to the XZ-plane of the current source. (Look along the Y-axis of the current source.)</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key keys='Shift|Z' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Rotate to the XY-plane of the current source. (Look along the Z-axis of the current source.)</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key='[' %} or {% include key key='N' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Move to previous timepoint.</p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 5px;">
-        <p>{% include key key=']' %} or {% include key key='M' %}</p>
-      </td>
-      <td style="padding: 5px;">
-        <p>Move to next timepoint.</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+| Command | Action |
+|---|---|
+| {% include key key='X' %}, {% include key key='Y' %}, {% include key key='Z' %} | Select keyboard rotation axis. |
+| {% include key key='Left' %}, {% include key key='Right' %} | Rotate clockwise or counter-clockwise around the chosen rotation axis. |
+| {% include key key='Up' %}, {% include key key='Down' %} | Zoom in or out. |
+| {% include key key=',' %}, {% include key key='.' %} | Move forward or backward along the Z-axis. |
+| {% include key keys='Shift|X' %} | Rotate to the ZY-plane of the current source. (Look along the X-axis of the current source.) |
+| {% include key keys='Shift|Y' %} or {% include key keys='Shift|A' %} | Rotate to the XZ-plane of the current source. (Look along the Y-axis of the current source.) |
+| {% include key keys='Shift|Z' %} | Rotate to the XY-plane of the current source. (Look along the Z-axis of the current source.) |
+| {% include key key='[' %} or {% include key key='N' %} | Move to previous timepoint. |
+| {% include key key=']' %} or {% include key key='M' %} | Move to next timepoint. |
 
 For all navigation commands you can hold {% include key key='Shift' %} to rotate and browse 10x faster, or hold {% include key key='Ctrl' %} to rotate and browse 10x slower. For example, {% include key key='Left' %} rotates by 1° clockwise, while {% include key keys='Shift|Left' %} rotates by 10°, and {% include key keys='Ctrl|Left' %} rotates by 0.1°.
 
@@ -300,9 +201,9 @@ Note that the import function is macro-recordable. Thus, you can make use of it 
 
 ## Exporting Datasets for the BigDataViewer
 
-BigDataViewer uses a custom file-format that is optimized for fast arbitrary re-slicing at various scales. This file format is build on open standards [XML](http://www.w3.org/XML/) and [HDF5](http://www.hdfgroup.org/HDF5/). XML is used to store meta-data and HDF5 is used to store image volumes. (Actually, we support several ways to store the image volumes besides HDF5. For example, the volume data can be provided by a web service for remote access.)
+BigDataViewer uses a custom file-format that is optimized for fast arbitrary re-slicing at various scales. This file format is build on open standards [XML](https://www.w3.org/XML/) and [HDF5](https://www.hdfgroup.org/solutions/hdf5/). XML is used to store meta-data and HDF5 is used to store image volumes. (Actually, we support several ways to store the image volumes besides HDF5. For example, the volume data can be provided by a web service for remote access.)
 
-Before we discuss how to export your data to this XML/HDF5 format, we provide a rough overview for some background, rationale, and terminology. The format is explained in detail in our paper [BigDataViewer: Interactive Visualization and Image Processing for Terabyte Data Sets](http://arxiv.org/abs/1412.0488).
+Before we discuss how to export your data to this XML/HDF5 format, we provide a rough overview for some background, rationale, and terminology. The format is explained in detail in our paper [BigDataViewer: Interactive Visualization and Image Processing for Terabyte Data Sets](https://arxiv.org/abs/1412.0488).
 
 ### About the BigDataViewer data format
 
@@ -329,7 +230,7 @@ Rendering a virtual slice requires data contained within a small subset of chunk
 
 When rendering a slice (schematically illustrated by the blue line) the data of only a small subset of blocks is required. In the original resolution 5 blocks are required, while only 2, respectively 1 block is required for lower resolutions. Therefore, less data needs to be loaded to render a low-resolution slice. This allows low-resolution versions to be loaded and rendered rapidly. High-resolution detail is filled in when the user stops browsing to view a certain slice for an extended period of time.
 
-Each of these chunks, however, is loaded in full, although only a subset of voxels in each chunk is required to render the actual slice. Loading the data in this way, aligned at chunk boundaries, gurantees optimal I/O performance.
+Each of these chunks, however, is loaded in full, although only a subset of voxels in each chunk is required to render the actual slice. Loading the data in this way, aligned at chunk boundaries, guarantees optimal I/O performance.
 
 All loaded chunks are cached in RAM. During interactive navigation, subsequent slices typically intersect with a similar set of chunks because their pose has changed only moderately, i.e.. cached data are re-used. Only chunks that are not currently in the cache need to be loaded from disk, as illustrated in the following Figure.
 
@@ -371,9 +272,9 @@ When the export is done you can browse the dataset in the BigDataViewer by openi
 
 The optional parts (A) and (C) of the export dialog provide further options to customize the export. If the checkbox *"manual mipmap setup"* is enabled, you can customize the multi-resolution mipmap pyramid which stores your image stacks. You can specify the number of resolution levels used, and their respective down-scaling factors, as well as the chunk sizes into which each resolution level is subdivided.
 
-The *"Subsampling factors"* field specifies a comma-separated list of resolution levels, formatted as `{level, ..., level}`. Each `level` is a list of subsampling factors in *X, Y, Z*, formatted as `{x-scale, y-scale, z-scale}`. For example consider the specification . This will create a resolution pyramid with three levels. The first level is the full resolution -- it is scaled by factors *1* in all axes. The second level is down-scaled by factors *2, 2, 1* in *X, Y, Z* respectively. So it has half the resolution in *X* and *Y*, but full resolution in *Z*. The third level has half the resolution of the second in all axes, i.e., it is down-scaled by factors *4, 4, 2* in *X, Y, Z* respectively. Note, that you should always order levels by decreasing resolution like this. Also note, that in the above example we down-scale by different factors in different axes. One may want to do this if the resolution of the dataset is anisotropic. Then it is advisable to first downscale only in the higher-resolved axes until approximately isotropic resolution is reached.
+The *"Subsampling factors"* field specifies a comma-separated list of resolution levels, formatted as `{level, ..., level}`. Each `level` is a list of subsampling factors in *X, Y, Z*, formatted as `{x-scale, y-scale, z-scale}`. For example consider the specification `{% raw %}{{1,1,1}, {2,2,2}, {4,4,2}}{% endraw %}`. This will create a resolution pyramid with three levels. The first level is the full resolution -- it is scaled by factors *1* in all axes. The second level is down-scaled by factors *2, 2, 1* in *X, Y, Z* respectively. So it has half the resolution in *X* and *Y*, but full resolution in *Z*. The third level has half the resolution of the second in all axes, i.e., it is down-scaled by factors *4, 4, 2* in *X, Y, Z* respectively. Note, that you should always order levels by decreasing resolution like this. Also note, that in the above example we down-scale by different factors in different axes. One may want to do this if the resolution of the dataset is anisotropic. Then it is advisable to first downscale only in the higher-resolved axes until approximately isotropic resolution is reached.
 
-The *"Hdf5 chunk sizes"* specifies the chunk sizes into which data on each resolution level is sub-divided. This is again formatted as `{level, ..., level}`, with the same number of levels as supplied for the *Subsampling factors*. Each `level` is a list of sizes in *X, Y, Z*, formatted as `{x-size, y-size, z-size}`. For example consider the specification . This will sub-divide each resolution level into chunks of *16×16×16* pixels.
+The *"Hdf5 chunk sizes"* specifies the chunk sizes into which data on each resolution level is sub-divided. This is again formatted as `{level, ..., level}`, with the same number of levels as supplied for the *Subsampling factors*. Each `level` is a list of sizes in *X, Y, Z*, formatted as `{x-size, y-size, z-size}`. For example consider the specification `{% raw %}{{16,16,16}, {16,16,16}, {16,16,16}}{% endraw %}`. This will sub-divide each resolution level into chunks of *16×16×16* pixels.
 
 It is usually not recommended to specify subsampling factors and chunk sizes manually. When browsing a dataset, the mipmap setup determines the loading speed and therefore the perceived speed of browsing to data that is not cached. With *"manual mipmap setup"* turned off, reasonable values will be determined automatically depending on the resolution and anisotropy of your dataset.
 

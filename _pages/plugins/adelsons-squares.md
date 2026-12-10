@@ -1,12 +1,12 @@
 ---
-mediawiki: Adelson's_Squares
 title: Adelson's Squares
 categories: [Uncategorized]
 ---
 Similar to the [spirals](/plugins/spirals) sample,
 {% include github label="Adelson's squares"
-  org="fiji" repo="fiji" branch='master'
-  path="plugins/Scripts/File/Open_Samples/Adelsons_Squares.ijm" %}
+  org="fiji" repo="fiji"
+  path="scripts/File/Open_Samples/Adelsons_Squares.ijm" %}
+(available in Fiji via {% include bc path='File | Open Samples | Adelsons Squares' %})
 demonstrate that human vision and perception is error prone for quantitative
 measurements. In the natural context in which humans evolved, it makes sense to
 compensate for shadows. However, this makes us believe that the two squares

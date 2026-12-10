@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_4D_Viewer
 title: 3D Viewer › 4D Viewer
 nav-links: true
 nav-title: 4D Viewer

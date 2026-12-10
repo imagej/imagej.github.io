@@ -1,6 +1,6 @@
 ---
-mediawiki: 3D_Viewer
 title: 3D Viewer
+name: 3D Viewer
 project: /software/fiji
 categories: [3D, Visualization]
 artifact: sc.fiji:3D_Viewer
@@ -14,7 +14,7 @@ This plugin offers hardware-accelerated visualization possibilities for image st
 
 ## Screencasts
 
-Here you are a demo screencast separated into two different videos (\~15 min in total) showing many of the features of the 3D viewer:
+Here is a demo screencast separated into two different videos (\~15 min in total) showing many of the features of the 3D viewer:
 
 {% include video platform='youtube' id='cD3Hc3NYkaU'%} {% include video platform='youtube' id='GqG_RcK3kYg'%}
 
@@ -57,13 +57,13 @@ The Fiji Javadocs provide detailed information about the {% include javadoc pack
 
 If in the same window, it also says:
 
-```java
+```
 java.lang.NullPointerException:Canvas3D: null GraphicsConfiguration
 ```
 
 the reason is most likely that your graphics setup does not have any hardware 3D acceleration. This can happen e.g. when you run ImageJ via a remote X11 connection (3D acceleration works only when the graphics are displayed on the same machine as the program runs).
 
-Unfortunately, there is not workaround/fix for this situation yet, except to use ImageJ locally when you want to use the 3D Viewer.
+Unfortunately, there is no workaround/fix for this situation yet, except to use ImageJ locally when you want to use the 3D Viewer.
 
 ### Problem with Intel graphics cards
 
@@ -71,11 +71,11 @@ There is a known problem with older Windows drivers for some Intel graphics card
 
 ### The 3D Viewer simply crashes
 
-Unfortunately, there are quite a large number of possible reasons. Please help us by [debugging the issues](/develop/debugging#debugging-java3d-issues) and [contacting us](/discuss) with the information. You can also [report a bug](/discuss/bugs), which will provide a lot of additional, potentially useful information.
+Unfortunately, there are quite a large number of possible reasons. Please help us by [debugging the issues](/develop/debugging#debugging-java-3d-issues) and [contacting us](/discuss) with the information. You can also [report a bug](/discuss/bugs), which will provide a lot of additional, potentially useful information.
 
 ### Only a gray rectangle is shown by the 3D Viewer
 
-As with 3D Viewer crashes, there are quite a large number of possible reasons. Please help us by [debugging the issues](/develop/debugging#debugging-java3d-issues) and [contacting us](/discuss) with the information. You can also [report a bug](/discuss/bugs), which will provide a lot of additional, potentially useful information.
+As with 3D Viewer crashes, there are quite a large number of possible reasons. Please help us by [debugging the issues](/develop/debugging#debugging-java-3d-issues) and [contacting us](/discuss) with the information. You can also [report a bug](/discuss/bugs), which will provide a lot of additional, potentially useful information.
 
 ## Publication
 

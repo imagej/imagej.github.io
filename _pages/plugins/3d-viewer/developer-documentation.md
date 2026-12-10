@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Developer_Documentation
 title: 3D Viewer › Developer Documentation
 nav-links: true
 nav-title: Developer Docs

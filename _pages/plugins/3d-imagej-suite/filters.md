@@ -1,11 +1,13 @@
 ---
-mediawiki: 3D_Filters
 title: 3D Filters
+categories: [3D, Filtering]
 ---
 
 ## 3D Filters
 
 3D filtering using ellipsoidal neighbourhood, as part of the [3D ImageJ Suite](/plugins/3d-imagej-suite).
+
+Updated documentation is available on the [3D ImageJ Suite website](https://mcib3d.frama.io/3d-suite-imagej/plugins/Filters/3D-Fast-Filters/).
 
 ## Author
 
@@ -15,37 +17,20 @@ Matthias Labschütz contributed a fast version for isotropic kernels (for min, m
 
 ## Description
 
-The plugin performs 3D filtering on image stacks. The kernel is ellipsoidal, you can then select three radii for X, Y, and Z. Note that the plugin uses parallel implementation, and a very fast version using //rolling ball// algorithm is used for isotropic kernel (all three radii equal).
+The plugin performs 3D filtering on image stacks. The kernel is ellipsoidal, you can then select three radii for X, Y, and Z. Note that the plugin uses parallel implementation, and a very fast version using *rolling ball* algorithm is used for isotropic kernel (all three radii equal).
 
 The 3D filters mean, median, variance, min and max are implemented in ImageJ since version 1.47.
 
 Available filters :
 
 -   Mean and variance filtering
-
-<!-- -->
-
 -   Minimum and maximum filtering
-
-<!-- -->
-
 -   Local maxima
-
-<!-- -->
-
 -   TopHat transform (to detect spots-like objects)
-
-<!-- -->
-
 -   Sobel (simple edge detection)
-
-<!-- -->
-
 -   Adaptive Nagao-like
 
-![3d variance](/media/plugins/3d-imagej-suite/3d-variance.png)
-
-3D variance
+{% include img src='/media/plugins/3d-imagej-suite/3d-variance.png' alt='3D variance' caption='3D variance' %}
 
 ## Download
 
@@ -57,7 +42,7 @@ If you want fast version using GPU, please refer to [CLIJ](/plugins/clij).
 
 When using the *3D Filters* plugin for publication, please refer to :
 
-J. Ollion, J. Cochennec, F. Loll, C. Escudé, T. Boudier. (**2013**) TANGO: A Generic Tool for High-throughput 3D Image Analysis for Studying Nuclear Organization. *Bioinformatics* 2013 Jul 15;29(14):1840-1. [doi](http://dx.doi.org/10.1093/bioinformatics/btt276)
+{% include citation doi='10.1093/bioinformatics/btt276' %}
 
 ## License
 

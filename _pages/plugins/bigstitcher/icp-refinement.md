@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_ICP_refinement
 title: BigStitcher › Iterative Closest Point Refinement
 extensions: ["mathjax"]
 nav-links: true

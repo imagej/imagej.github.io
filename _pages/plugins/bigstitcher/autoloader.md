@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_AutoLoader
 title: BigStitcher › AutoLoader
 nav-links: true
 nav-title: AutoLoader
@@ -43,13 +42,7 @@ We are using [Bio-Formats](/formats/bio-formats) under the hood. In Bio-Formats,
 The automatic loader tries to assign the stacks to different channels, illuminations, tiles, angles and time points automatically and you can review the choices here.
 
 -   if there are multiple Bio-Formats-"channels", but we could not find metadata for them, you will have the option to either assign them to channels or illumination directions.
-
-<!-- -->
-
 -   if there are multiple "series", but we could not find metadata for them, you will have the option to manually assign them to angles or tiles here.
-
-<!-- -->
-
 -   time points, if present within files, will be detected automatically.
 
 ### Patterns in filenames
@@ -74,7 +67,7 @@ Leaves the tiles where they are. This will be selected by default if we could fi
 
 -   **Move Tiles to Grid (interactive)**
 
-Start **Move tiles to regular grid manually** once the dataset import has been completed. The process will be done **once per view angle**, if the angle contains more than one tile. This will be selected by default if we could not find tile loactions in the metadata.
+Start **Move tiles to regular grid manually** once the dataset import has been completed. The process will be done **once per view angle**, if the angle contains more than one tile. This will be selected by default if we could not find tile locations in the metadata.
 
 -   **Move Tile to Grid (Macro-scriptable)**
 
@@ -110,18 +103,9 @@ You will also be able to specify the **dataset save path**, i.e. the directory t
 
 If you chose to resave your dataset as HDF5 in the previous dialog, you will be presented with options for the creating the multi-resolution pyramid and saving it. For an in-depth explanation of the options, have a look at the [BigDataViewer documentation](/plugins/bdv#exporting-from-imagej-stacks).
 
--   **manual mipmap setup** allows you to specify the subampling factors in the form `{subsampling factor in x, subsampling factor in y, subsampling factor in z}`, e.g. `{1,1,1}` for the original images. The multiple subsampling factors have to separated by commas and placed between brackets. Furthermore, the data will be split into *chunks*, e.g. 16x16x16 pixels. You can specify the chunk size per subsampling level in the same format as the subsampling factors. Generally, we try to pick meaningful defaults here, so *you should not have to change these settings*.
-
-<!-- -->
-
+-   **manual mipmap setup** allows you to specify the subsampling factors in the form `{subsampling factor in x, subsampling factor in y, subsampling factor in z}`, e.g. `{1,1,1}` for the original images. The multiple subsampling factors have to separated by commas and placed between brackets. Furthermore, the data will be split into *chunks*, e.g. 16x16x16 pixels. You can specify the chunk size per subsampling level in the same format as the subsampling factors. Generally, we try to pick meaningful defaults here, so *you should not have to change these settings*.
 -   **split hdf5** allows saving the dataset to multiple files (by default, it is saved to one big file). You can choose the number of time points and setups (views within time points) per file here (`0` means no splitting). You can use this if your filesystem places limits on file sizes.
-
-<!-- -->
-
 -   You can tick to **use deflate compression** for **lossless** compression of your output. If your original data are uncompressed, this may greatly reduce the size of the written files, to a point that the resaved data are actually smaller than the original data (on the other hand, not compressing when you have compressed raw data will increase the output size). Since the performance hit of decompressing data is small and IO bandwidth is much likelier to be a bottleneck, we recommend you compress the HDF5 file
-
-<!-- -->
-
 -   Finally, you can choose the **export path**, i.e. the directory the .h5 file(s) are saved to.
 
 {% include notice icon="info" content='Be aware that re-saving a multi-terabyte dataset *may take several hours*. However, since most processing steps of BigStitcher can be done on downsampled versions of the data, this will save you a lot of time down the road.' %}

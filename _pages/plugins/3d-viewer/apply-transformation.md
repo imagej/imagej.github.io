@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Apply_Transformation
 title: 3D Viewer › Apply Transformation
 nav-links: true
 nav-title: Apply Transformation

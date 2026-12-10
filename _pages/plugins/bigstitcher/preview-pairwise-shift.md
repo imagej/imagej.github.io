@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Preview_Pairwise_shift
 title: BigStitcher › Preview Pairwise Shift
 nav-links: true
 nav-title: Preview Pairwise Shift
@@ -26,18 +25,9 @@ The Interactive Link Explorer allows you to to preview the pairwise links of a v
     -   Here, you can also filter links by correlation coefficient, shift dimensions or shift magnitude.
     -   Selecting a single view pair in the Link Explorer will highlight the two views in the BigDataViewer
     -   Right-clicking on a link in the link explorer brings up a menu that allows you to remove this specific link.
-
-<!-- -->
-
 -   In the link explorer window you can set a minimum and maximum value for the **cross correlation** of the shifts.
 -   You can also set filters for **maximum** shift in any dimension or the total shift magnitude.
-
-<!-- -->
-
 -   Apply your filtering criteria to the actual views by clicking **Apply Filter**.
-
-<!-- -->
-
 -   Once you are satisfied with the results, you can click **Apply & Run Global Optimization** to continue with the [global optimization](/plugins/bigstitcher/global-optimization) immediately.
 
 <img src="/media/plugins/bigstitcher/bigstitcher-stitch-4-1.png" alt="Stitch 4 1" width="1000"/>

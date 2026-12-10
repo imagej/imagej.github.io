@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Display_a_Stack
 title: 3D Viewer › Display a Stack
 nav-links: true
 nav-title: Display Stack
@@ -40,7 +39,7 @@ In this case, the stack is displayed as a volume rendering. Volume renderings ar
 There exist 4 types of Contents: Volume Renderings, Orthoslices, Isosurfaces and Surface Plots. Contents which were created from an ImagePlus can be transferred from one display type into another:
 
 ```java
-// Display the image as orthslices
+// Display the image as orthoslices
 c.displayAs(Content.ORTHO);
 ```
 

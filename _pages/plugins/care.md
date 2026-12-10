@@ -1,19 +1,22 @@
 ---
-mediawiki: CARE
 title: CARE
+name: CSBDeep (CARE)
 artifact: de.csbdresden:csbdeep
-categories: [Uncategorized]
+categories: [Deep Learning, Denoising]
+update-site: CSBDeep
+source-url: https://github.com/CSBDeep/CSBDeep_fiji
+team-founders: [Deborah Schmidt, Benjamin Wilhelm, Florian Jug]
 ---
 
 ## Install
 
 ### ImageJ update site
 
-The CSBDeep plugin can be installed from the ImageJ update site [1](http://sites.imagej.net/CSBDeep/). See the [CSBDeep Wiki Pages](https://github.com/CSBDeep/CSBDeep_website/wiki/CSBDeep-in-Fiji) for more details.
+The CSBDeep plugin can be installed by enabling the **CSBDeep** [update site](/update-sites/following). See the [CSBDeep Wiki Pages](https://github.com/CSBDeep/CSBDeep_website/wiki/CSBDeep-in-Fiji) for more details.
 
 ### From source
 
-1.  Clone this repository.
+1.  Clone the [CSBDeep_fiji repository](https://github.com/CSBDeep/CSBDeep_fiji).
 2.  Run the following command from inside the repo:
 
 ```shell

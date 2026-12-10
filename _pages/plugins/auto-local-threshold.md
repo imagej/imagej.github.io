@@ -1,18 +1,18 @@
 ---
-mediawiki: Auto_Local_Threshold
 title: Auto Local Threshold
+name: Auto Local Threshold
 project: /software/fiji
 categories: [Segmentation]
 artifact: sc.fiji:Auto_Local_Threshold
 ---
 
-This plugin binarises 8-bit images using various **local** thresholding methods. By 'local' here is meant that the threshold is computed for each pixel according to the image characteristings within a window of radius **r** (in pixel units) around it. The segmented phase is always shown as white (255).
+This plugin binarises 8-bit images using various **local** thresholding methods. By 'local' here is meant that the threshold is computed for each pixel according to the image characteristics within a window of radius **r** (in pixel units) around it. The segmented phase is always shown as white (255).
 
 For **global** thresholding rather than local, see the [Auto Threshold](/plugins/auto-threshold) plugin.
 
 ## Installation
 
-**ImageJ**: requires v1.42m or newer. Download [Auto_Threshold-X.Y.Z.jar](https://maven.scijava.org/service/local/artifact/maven/redirect?r=releases&g=sc.fiji&a=Auto_Threshold&v=RELEASE&e=jar) and copy it into the ImageJ/plugins folder and either restart ImageJ or run the {% include bc path='Help | Update Menus'%} command. After this a new command should appear in {% include bc path='Image | Adjust | Auto Local Threshold'%}.
+**ImageJ**: requires v1.42m or newer. Download the latest `Auto_Local_Threshold-X.Y.Z.jar` from the [SciJava Maven repository](https://maven.scijava.org/content/groups/public/sc/fiji/Auto_Local_Threshold/) and copy it into the ImageJ/plugins folder and either restart ImageJ or run the {% include bc path='Help | Refresh Menus'%} command. After this a new command should appear in {% include bc path='Image | Adjust | Auto Local Threshold'%}.
 
 **Fiji**: this plugin is part of the Fiji distribution, there is no need to download it.
 
@@ -54,18 +54,18 @@ Implements Bernsen's thresholding method. Note that this implementation uses cir
 
 The method uses a user-provided *contrast threshold*. If the *local contrast* (max-min) is above or equal to the *contrast threshold*, the *threshold* is set at the *local midgrey value* (the mean of the minimum and maximum grey values in the local window). If the *local contrast* is below the *contrast threshold* the neighbourhood is considered to consist only of one class and the pixel is set to object or background depending on the value of the midgrey.
 
-```python
+```java
 if ( local_contrast < contrast_threshold )
  pixel = ( mid_gray >= 128 ) ? object :  background  
 else
  pixel = ( pixel >= mid_gray ) ? object : background
 ```
 
-{% include citation doi='10.4236/oalib.1101203' %}
+Bernsen, J (1986), "Dynamic Thresholding of Grey-Level Images", Proc. of the 8th Int. Conf. on Pattern Recognition.
 
 {% include citation doi='10.1117/1.1631315' %}
 
-Based on ME Celebi's fourier_0.8 routines [1](http://sourceforge.net/projects/fourier-ipal) and [2](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Based on ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Contrast
 
@@ -87,7 +87,7 @@ pixel = ( pixel > mean - c ) ? object : background
 
 **Parameter 2**: not used, ignored.
 
-[http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm](http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm)
+See [HIPR2: Adaptive Thresholding](https://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm).
 
 ### Median
 
@@ -100,7 +100,7 @@ pixel = ( pixel > median - c ) ? object : background
 
 **Parameter 2**: not used, ignored.
 
-[http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm](http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm)
+See [HIPR2: Adaptive Thresholding](https://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm).
 
 ### MidGrey
 
@@ -113,7 +113,7 @@ pixel = ( pixel > ( ( max + min ) / 2 ) - c ) ? object : background
 
 **Parameter 2**: not used, ignored.
 
-[http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm](http://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm)
+See [HIPR2: Adaptive Thresholding](https://homepages.inf.ed.ac.uk/rbf/HIPR2/adpthrsh.htm).
 
 ### Niblack
 
@@ -126,9 +126,9 @@ pixel = ( pixel >  mean + k * standard_deviation - c) ? object : background
 
 **Parameter 2**: is the *C value*. This is an offset with a default value of 0. Any other number than 0 will change its value. This parameter was added in version 1.3 and is not part of the original implementation of the algorithm. The original algorithm is applied when C = 0.
 
-{% include citation last='Niblack' first='W' year='1986' journal='' title='An introduction to Digital Image Processing, Prentice-Hall' %} <!-- TODO: No doi for this book. Decide whether to hardcode AMA style, or do something fancier. -->
+Niblack, W (1986), *An introduction to Digital Image Processing*, Prentice-Hall.
 
-Ported from ME Celebi's fourier_0.8 routines [3](http://sourceforge.net/projects/fourier-ipal) and [4](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Otsu
 
@@ -170,4 +170,4 @@ pixel = ( pixel > mean * ( 1 + k * ( standard_deviation / r - 1 ) ) ) ? object :
 
 {% include citation doi='10.1016/S0031-3203(99)00055-2' %}
 
-Ported from ME Celebi's fourier_0.8 routines [5](http://sourceforge.net/projects/fourier-ipal) and [6](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).

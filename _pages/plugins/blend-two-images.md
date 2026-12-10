@@ -1,5 +1,4 @@
 ---
-mediawiki: Blend_two_images
 title: Blend two images
 categories: [Scripting]
 ---
@@ -55,5 +54,3 @@ The script is maintained by Albert Cardona.
 ## See also
 
 [Clojure Scripting](/scripting/clojure)
-
- 

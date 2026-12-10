@@ -1,11 +1,13 @@
 ---
-mediawiki: 3D_Mathematical_Morphology
 title: 3D Mathematical Morphology
+categories: [3D, Mathematical Morphology]
 ---
 
 ## 3D Mathematical Morphology
 
 Various algorithms for 3D Mathematical Morphology, as part of the [3D ImageJ Suite](/plugins/3d-imagej-suite).
+
+Updated documentation is available on the 3D ImageJ Suite website, e.g. for [3D Fill Holes](https://mcib3d.frama.io/3d-suite-imagej/plugins/Binary/3D-Fill-Holes/), [3D Distance Map and EVF](https://mcib3d.frama.io/3d-suite-imagej/plugins/Binary/3D-Distance-Map-EVF/) and [3D Close Labels](https://mcib3d.frama.io/3d-suite-imagej/plugins/Binary/3D-Close-Labels/).
 
 ## Author
 
@@ -41,11 +43,11 @@ For details go to the [3D ImageJ Suite](/plugins/3d-imagej-suite).
 
 When using the *3D Mathematical Morphology* plugins for publication, please refer to :
 
-J. Ollion, J. Cochennec, F. Loll, C. Escudé, T. Boudier. (**2013**) TANGO: A Generic Tool for High-throughput 3D Image Analysis for Studying Nuclear Organization. *Bioinformatics* 2013 Jul 15;29(14):1840-1. [doi](http://dx.doi.org/10.1093/bioinformatics/btt276)
+{% include citation doi='10.1093/bioinformatics/btt276' %}
 
 ## License
 
-GPL distribution (see [license](https://cecill.info/licences/Licence_CeCILL_V2.1-en.html)). Sources are available freely.
+GPL distribution (see [license](http://www.cecill.info/licences/Licence_CeCILL_V2.1-en.html)). Sources are available freely.
 
 ## Changelog
 

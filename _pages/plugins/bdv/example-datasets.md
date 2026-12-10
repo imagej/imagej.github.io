@@ -1,5 +1,4 @@
 ---
-mediawiki: BigDataViewer_Example_Datasets
 title: BigDataViewer Example Datasets
 ---
 
@@ -11,7 +10,7 @@ This is an excerpt from a large multi-view time-lapse of *Drosophila* embryogene
 
 ### His-YFP SPIM example
 
-Based on Stephan Preibisch's example dataset ([available here](http://fly.mpi-cbg.de/preibisch/nm/HisYFP-SPIM.zip)) of *Drosophila* embryo expressing His-YFP in all cells, acquired using the Zeiss Demonstrator B. The data comprises one timepoint of this seven-view dataset. The data was exported to HDF5, registered, fused, and deconvolved the dataset using Stephan Preibsich's [Multiview-Reconstruction](/plugins/multiview-reconstruction) plugins. The dataset has 9 views: the 7 original angles from the microscope, a content-based fusion of the registered angles, and a multi-view deconvolution of the registered angles. Download the XML and HDF5 files [HisYFP-SPIM.xml](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.xml) and [HisYFP-SPIM.h5](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.h5). Open the XML file with {% include bc path='Plugins | BigDataViewer | Open XML/HDF5'%} from the Fiji menu. (Additionally you may download this settings file [HisYFP-SPIM.settings.xml](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.settings.xml) which adjusts the brightness of the fused and deconvolved data. Just place it next to the HisYFP-SPIM.xml file.)
+Based on Stephan Preibisch's example dataset ([available here](http://fly.mpi-cbg.de/preibisch/nm/HisYFP-SPIM.zip)) of *Drosophila* embryo expressing His-YFP in all cells, acquired using the Zeiss Demonstrator B. The data comprises one timepoint of this seven-view dataset. The data was exported to HDF5, registered, fused, and deconvolved the dataset using Stephan Preibisch's [Multiview-Reconstruction](/plugins/multiview-reconstruction) plugins. The dataset has 9 views: the 7 original angles from the microscope, a content-based fusion of the registered angles, and a multi-view deconvolution of the registered angles. Download the XML and HDF5 files [HisYFP-SPIM.xml](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.xml) and [HisYFP-SPIM.h5](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.h5). Open the XML file with {% include bc path='Plugins | BigDataViewer | Open XML/HDF5'%} from the Fiji menu. (Additionally you may download this settings file [HisYFP-SPIM.settings.xml](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/HisYFP-SPIM.settings.xml) which adjusts the brightness of the fused and deconvolved data. Just place it next to the HisYFP-SPIM.xml file.)
 
 ### Remote HDF5
 
@@ -25,10 +24,8 @@ Electron microscopy dataset of 1.5 segments of the ventral nerve cord of a first
 
 This dataset was collected by **Albert Cardona** at Janelia Farm. The imaging was done by Albert Cardona and Wayne Pereanu. Rick Fetter prepared the sample and Julie Simpson funded the data collection through the HHMI Janelia farm visiting scientist program. The dataset was first introduced in this publication dealing with ssTEM elastic reconstruction:
 
-Saalfeld S., Fetter R., Cardona A., Tomancak P. (2012) **Elastic Volume Reconstruction from Series of Ultra-thin Microscopy Sections** *Nature Methods* 9(7), 717-720
+{% include citation doi='10.1038/nmeth.2072' %}
 
 The data are provided here for the sole purpose of demonstrating the visualisation capabilities of BDV and are to be considered strictly "viewing only".
 
 To view it in BigDataViewer, download [catmaid-abd1.5.xml](http://fly.mpi-cbg.de/~pietzsch/bdv-examples/catmaid-abd1.5.xml) and open with {% include bc path='Plugins | BigDataViewer | Open XML/HDF5'%} from the Fiji menu.
-
-

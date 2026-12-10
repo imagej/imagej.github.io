@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Highlight_Points
 title: 3D Viewer › Highlight Points
 nav-links: true
 nav-title: Highlight Points
@@ -72,57 +71,61 @@ pl.placePoint(pl.get(0), 190, 450, 170);
 
 Important methods are found in `Content.java` and `PointList.java`.
 
-<b>`Content.java:`</b>
+**`Content.java:`**
 
-        public void showPointList(boolean b);
+```java
+public void showPointList(boolean b);
 
-        public PointList getPointList();
+public PointList getPointList();
 
-        public void loadPointList();
+public void loadPointList();
 
-        public void savePointList();
+public void savePointList();
 
-        public float getLandmarkPointSize();
+public float getLandmarkPointSize();
 
-        public void setLandmarkPointSize(float r);
+public void setLandmarkPointSize(float r);
+```
 
-<b>`PointList.java`:</b>
+**`PointList.java`:**
 
-        public void add(BenesNamedPoint point);
+```java
+public void add(BenesNamedPoint point);
 
-        public void add(String name, double x, double y, double z);
+public void add(String name, double x, double y, double z);
 
-        public void add(double x, double y, double z);
+public void add(double x, double y, double z);
 
-        public void remove(BenesNamedPoint point);
+public void remove(BenesNamedPoint point);
 
-        public void remove(int i);
+public void remove(int i);
 
-        public void clear();
+public void clear();
 
-        public void rename(BenesNamedPoint point, String name);
+public void rename(BenesNamedPoint point, String name);
 
-        public void up(BenesNamedPoint point);
+public void up(BenesNamedPoint point);
 
-        public void down(BenesNamedPoint point);
+public void down(BenesNamedPoint point);
 
-        public void highlight(BenesNamedPoint p);
+public void highlight(BenesNamedPoint p);
 
-        public void placePoint(BenesNamedPoint point,
-                    double x, double y, double z);
+public void placePoint(BenesNamedPoint point,
+            double x, double y, double z);
 
-        public BenesNamedPoint get(int index);
+public BenesNamedPoint get(int index);
 
-        public int indexOf(BenesNamedPoint p);
+public int indexOf(BenesNamedPoint p);
 
-        public int indexOfPointAt(double x, double y, double z, double tol);
+public int indexOfPointAt(double x, double y, double z, double tol);
 
-        public BenesNamedPoint pointAt(double x, double y, double z, double tol);
+public BenesNamedPoint pointAt(double x, double y, double z, double tol);
 
-        public int size();
+public int size();
 
-        public BenesNamedPoint get(String name);
+public BenesNamedPoint get(String name);
 
-        public Iterator iterator();
+public Iterator iterator();
+```
 
 Both `Content.java` and `PointList.java` provide a `save()` and `load()` method, but it is highly recommended to use that of `Content.java`.

@@ -1,13 +1,12 @@
 ---
-mediawiki: BoneJ1
-name: "BoneJ 1.x"
 title: BoneJ1
-categories: [Uncategorized]
+name: BoneJ 1.x
+categories: [Analysis, 3D]
 doi: 10.1016/j.bone.2010.08.023
-website: "http://bonej.org/legacy"
-dev-status: "Legacy"
-team-maintainer: "@mdoube"
-team-founder: "@mdoube"
+website: https://bonej.org/legacy
+dev-status: Obsolete
+team-founders: "@mdoube"
+team-maintainers: "@mdoube"
 source-url: https://github.com/mdoube/BoneJ
 icon: /media/icons/bonej.png
 ---
@@ -24,7 +23,7 @@ There's a new modernized version of BoneJ available through the [ImageJ Updater]
 
 {% include icon name='Fiji' size='24px' %} BoneJ can be installed into [Fiji](/software/fiji), but you must **use the Java-6 version of Fiji, not the current Java-8 version**:
 
--   Download the final Java-6 version of Fiji labeled "2017 May 30" from [here](/software/fiji/downloads#java-6).
+-   Download the final Java-6 version of Fiji labeled "2017 May 30" from the [Life-Line Fiji versions](/software/fiji/downloads#life-line-fiji-versions).
 -   Unpack it somewhere beneath your home folder.
 -   Download and install `BoneJ_.jar` into that installation's `plugins` folder.
 -   Launch Fiji and run {% include bc path='Plugins | 3D Viewer'%} to trigger installation of the [3D Viewer](/plugins/3d-viewer).
@@ -34,7 +33,7 @@ For technical details about ImageJ and Fiji using Java 6 vs. Java 8, see the [Ja
 
 ## BoneJ and pQCT
 
-BoneJ and pQCT plug-ins are in the process of separation. The latter have their own [update site](/plugins/pqct), and they don't need BoneJ to work. However, if you download `BoneJ_.jar` from [bonej.org](http://bonej.org/legacy) it still includes older versions of the pQCT tools.
+BoneJ and pQCT plug-ins are in the process of separation. The latter have their own [update site](/plugins/pqct), and they don't need BoneJ to work. However, if you download `BoneJ_.jar` from [bonej.org](https://bonej.org/legacy) it still includes older versions of the pQCT tools.
 
 ## Publication
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Global_optimization
 title: BigStitcher › Global Optimization
 nav-links: true
 nav-title: Global Optimization
@@ -12,9 +11,6 @@ After calculating and previewing pairwise shift results you can proceed to the g
 Furthermore, we apply a few tweaks to improve the results:
 
 -   If the global optimization does not find an alignment with sufficiently low error, we will automatically drop disagreeing links from the tile-network and re-run the process. In the worst case, this is repeated until we end up with a *minimal spanning tree* of the link network.
-
-<!-- -->
-
 -   If there are multiple *connected components* in the link network (e.g. distant colonies of cells with large stretches of background between them where we cannot calculate reliable pairwise shifts), we will first align the components using the calculated pairwise shifts and then align the "islands" relative to each other using the locations defined in the metadata (or through manual pre-alignment).
 
 # Simple Mode

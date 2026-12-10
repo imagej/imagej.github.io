@@ -1,14 +1,13 @@
 ---
-mediawiki:
-- 3D_cyclorama
-- 3Dcyclorama
 title: 3D cyclorama
-categories: [3D, Digital Volume Unrolling, Digital Volume Flattening]
+name: 3D cyclorama
+categories: [3D, Visualization, Digital Volume Unrolling, Digital Volume Flattening]
 description: Fiji plugin to digitally unroll deformed tubes.
-author: Charalambos Rossides
+team-founders: '@HarryRos'
+team-maintainers: '@HarryRos'
 ---
 
-Fiji/Imagej plugin to unroll 3D deformed tubes within image stacks.
+Fiji/ImageJ plugin to unroll 3D deformed tubes within image stacks.
 
 Author: Charalambos Rossides, University of Southampton
 
@@ -284,7 +283,7 @@ C. Analysis
 			Under the "Invert ROIs" click the "Invert" button.
 			This will create a black mask stack with the same dimensions as the image stack and white cubes of 5 x 5 x 5 pixels at the corresponding (mapped) points of all the points currently existing in the ROI manager.
 
-<p style="text-align:center;"><img src="https://user-images.githubusercontent.com/20737950/131255975-c5f6bbd8-eafe-4d34-9770-65716e112b9e.png" alt="131255975 c5f6bbd8 eafe 4d34 9770 65716e112b9e" width="800"></p>
+![3D cyclorama](https://user-images.githubusercontent.com/20737950/131255975-c5f6bbd8-eafe-4d34-9770-65716e112b9e.png)
 
 ## ChangeLog
 ### v1.0.0

@@ -1,14 +1,12 @@
 ---
-mediawiki: 3Dscript
 name: "3Dscript"
 title: 3Dscript
 description: Create high-quality 3D/4D animations using a natural-language based syntax.
 categories: [Visualization, Scripting]
 doi: 10.1038/s41592-019-0359-1
-initial-release-date: "January 2019"
-dev-status: "active"
-team-maintainer: "@bene51"
-team-founder: "@bene51"
+dev-status: Active
+team-founders: "@bene51"
+team-maintainers: "@bene51"
 icon: /media/icons/3dscript.png
 source-url: https://github.com/bene51/3Dscript
 artifact: sc.fiji:3D_Animation

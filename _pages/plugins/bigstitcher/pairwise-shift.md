@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Pairwise_shift
 title: BigStitcher › Pairwise Shift
 nav-links: true
 nav-title: Pairwise Shift
@@ -8,9 +7,6 @@ nav-title: Pairwise Shift
 The first step in stitching a tiled dataset is determining the pairwise shifts between the views. In the **Stitching Mode** select the views for the pairwise shift calculation. Then right-click and select {% include bc path='Stitching Wizard|Stitch dataset...'%}. The **Stitching wizard** will guide you through the three steps of pairwise shift determination, link verification and global optimization.
 
 -   If you just want to determine pairwise shifts and skip the other steps, you can use {% include bc path='Step-by-step Stitching|Calculate Pairwise Shifts...|Phase Correlation'%}
-
-<!-- -->
-
 -   Aside from the default **Phase correlation** algorithm for shift determination, we also offer alignment via the Lucas-Kanade method or interest point registration, as well as expert view grouping options. For those advanced methods, refer to [BigStitcher\_Advanced\_stitching](/plugins/bigstitcher/advanced-stitching)
 
 <img alt="BigStitcher Stitch 0" src="/media/plugins/bigstitcher/bigstitcher-stitch-0.png" width="600"/>

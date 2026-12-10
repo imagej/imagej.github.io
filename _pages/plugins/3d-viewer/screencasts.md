@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Screencasts
 title: 3D Viewer › Screencasts
 nav-links: true
 nav-title: Screencasts

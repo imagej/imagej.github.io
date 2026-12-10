@@ -1,6 +1,6 @@
 ---
-mediawiki: bUnwarpJ
 title: bUnwarpJ
+name: bUnwarpJ
 project: /software/fiji
 categories: [Registration]
 artifact: sc.fiji:bUnwarpJ_
@@ -11,7 +11,7 @@ extensions: ["mathjax"]
 
 This ImageJ/Fiji plugin performs **2D image registration based on elastic deformations** represented by B-splines. The invertibility of the deformations is enforced through a consistency restriction.
 
-For a quick start, you can have a look at the [video tutorial](http://imagejdocu.list.lu/doku.php?id=video:aligning:bunwarpj_basic_tutorial) (awarded at the Second ImageJ User & Developer Conference).
+For a quick start, you can have a look at the [video tutorial](https://imagejdocu.list.lu/doku.php?id=video:aligning:bunwarpj_basic_tutorial) (awarded at the Second ImageJ User & Developer Conference).
 
 ## General Description
 
@@ -69,31 +69,11 @@ The "Mono" mode produces only results from the source to the target image.
 
 During the registration process, the current difference images and a mapping of the grid from the fixed images onto the moving images are shown:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/bridge-during-registration.png' title='Example of bUnwarpJ output during the registration process: difference image and grid on top of moving image.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/bridge-during-registration.png' title='Example of bUnwarpJ output during the registration process: difference image and grid on top of moving image.'%}
 
 During the registration process the toolbar will be changed to
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-when-registering.png' title='bUnwarpJ toolbar when the registration process has started.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-when-registering.png' title='bUnwarpJ toolbar when the registration process has started.'%}
 
 Click on the stop button to stop the process. The output at the current state of the optimization will be returned in the normal way.
 
@@ -101,59 +81,19 @@ Click on the stop button to stop the process. The output at the current state of
 
 When the plugin is called and before pressing "OK" in the main window, the toolbar changes its appearance and it is possible to manually add landmarks to the selected images:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-add-crosses.png' title='bUnwarpJ toolbar before starting registration.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-add-crosses.png' title='bUnwarpJ toolbar before starting registration.'%}
 
 The depressed button indicates that you may **add a landmark** now. Landmarks are added in either image. The landmark will be automatically placed in the same position on both images. The new landmark becomes the "current landmark" (indicated by a thicker \[+\] sign in the current image and a \[×\] sign in the other image, while all the rest are represented by \[+\] signs). To move any landmark, press on the "**Move crosses**" button:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-move-crosses.png' title='bUnwarpJ toolbar with "Move crosses" button selected.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-move-crosses.png' title='bUnwarpJ toolbar with "Move crosses" button selected.'%}
 
 Click and drag on any landmark to make it correspond to the same position in both images. Here goes an example of the two bridge images with corresponding landmarks:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/landmarks-example.png' title='Example of landmarks on moving and fixed images.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/landmarks-example.png' title='Example of landmarks on moving and fixed images.'%}
 
 Landmarks can be removed through the "**Remove crosses**" button:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-remove-crosses.png' title='bUnwarpJ toolbar with "Remove crosses" button selected so the user can remove landmarks.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-remove-crosses.png' title='bUnwarpJ toolbar with "Remove crosses" button selected so the user can remove landmarks.'%}
 
 This is the way of manually adding landmarks to the registration process. However, **since bUnwarpJ v2.0** there is the option as well of using automatic landmarks as explained in the section SIFT and MOPS support, **or manually adding point selections in both images before calling the plugin**. If the number of point selections is the same in both images, they will be transformed into landmarks.
 
@@ -163,36 +103,13 @@ This is the way of manually adding landmarks to the registration process. Howeve
 
 This program allows you using masks in **two mutually exclusive ways**. In the first way, masks are introduced together with the input images. In this mode, input images must be a stack of images (first slice: the image itself, second slice: the mask). In this way, the mask can have any shape. In the second way, the input images must not be stacks and simple polygonal masks can be used. These masks are defined using the two buttons ("**Draw an inner mask**" and "**Draw an outer mask**") shown below:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-draw-inner-mask.png' title='bUnwarpJ toolbar with "Draw an inner mask" button selected.'%}</p>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-draw-outer-mask.png' title='bUnwarpJ toolbar with "Draw an outer mask" button selected.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-draw-inner-mask.png' title='bUnwarpJ toolbar with "Draw an inner mask" button selected.'%}
+
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-draw-outer-mask.png' title='bUnwarpJ toolbar with "Draw an outer mask" button selected.'%}
 
 The inner mask keeps the information in the interior of the polygon, while the outer mask keeps the information in the exterior of the polygon. The thrown-out information is grayed. Here goes an example of an inner mask:
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/inner-mask-example.png' title='bUnwarpJ example of inner mask on bridge image.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/inner-mask-example.png' title='bUnwarpJ example of inner mask on bridge image.'%}
 
 Masks can be used for one of the images, both, or none. You can put a mask in one of the images and not in the other, you can put a mask (with different shapes) in both images, or you may not use masks at all. After calling the plugin, the masks are erased and the initial images are restored.
 
@@ -200,17 +117,7 @@ Masks can be used for one of the images, both, or none. You can put a mask in on
 
 When using the "**Input/Output Menu**" from the toolbar, we have the possibility of processing different input and output files that will affect the registration.
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include thumbnail src='/media/plugins/bunwarpj/toolbar-io-menu.png' title='bUnwarpJ toolbar with "Input/Output menu" button selected.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/bunwarpj/toolbar-io-menu.png' title='bUnwarpJ toolbar with "Input/Output menu" button selected.'%}
 
 {% include thumbnail src='/media/plugins/bunwarpj/io-menu.png' title='bUnwarpJ Input/Output menu.'%}
 
@@ -289,7 +196,7 @@ To use the main Input/Output options from a macro, there is a corresponding stat
 
 ##### Old methods
 
-Before bUnwarpJ v2.6.7, these calls were done using methods that work on image files (not open in ImageJ). For backward compatibility reasons, these methods are still usable: [elasticTransformImageMacro](http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#elasticTransformImageMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>)), \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#rawTransformImageMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) rawTransformImageMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#composeRawElasticTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) composeRawElasticTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#composeRawTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) composeRawTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#composeElasticTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) composeElasticTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#compareElasticRawTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) compareElasticRawTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#compareElasticTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) compareElasticTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#compareRawTransformationsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) compareRawTransformationsMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#convertToRawTransformationMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String>) convertToRawTransformationMacro\], \[<http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#adaptCoefficientsMacro(java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String,%20java.lang.String) adaptCoefficientsMacro\].
+Before bUnwarpJ v2.6.7, these calls were done using methods that work on image files (not open in ImageJ). For backward compatibility reasons, these methods are still usable: `elasticTransformImageMacro`, `rawTransformImageMacro`, `composeRawElasticTransformationsMacro`, `composeRawTransformationsMacro`, `composeElasticTransformationsMacro`, `compareElasticRawTransformationsMacro`, `compareElasticTransformationsMacro`, `compareRawTransformationsMacro`, `convertToRawTransformationMacro`, `adaptCoefficientsMacro` (see the [bUnwarpJ_ API documentation](https://javadoc.scijava.org/Fiji/bunwarpj/bUnwarpJ_.html)).
 
 Notice here that the input and output file names must include the path, since they are not taken from the list of images. For instance, if we want to apply an elastic deformation stored in the file *A\_direct\_transf.txt* to the source image *A.jpg* with target image *B.jpg* and save the result in *output.tif*, we call:
 
@@ -339,7 +246,7 @@ The latest stable distribution of bUnwarpJ can always be found included within F
 
 ### API documentation
 
-The API documentation can be reached [online](http://javadoc.imagej.net/Fiji/bunwarpj/package-summary.html).
+The API documentation can be reached [online](https://javadoc.scijava.org/Fiji/bunwarpj/package-summary.html).
 
 ### Installation
 
@@ -393,7 +300,7 @@ Unfortunately, **no**. If you call [bUnwarpJ](/plugins/bunwarpj) with two stacks
 
 ### How do I cite bUnwarpJ?
 
-The corresponding paper citation is on the [References](/plugins/bunwarpj#references).
+The corresponding paper citation is on the [References](#references-citation) section.
 
 ### Can I run bUnwarpJ without the graphical interface?
 
@@ -401,7 +308,7 @@ The corresponding paper citation is on the [References](/plugins/bunwarpj#refere
 
 -   You could call the program from the command line as explained in the [user manual](/plugins/bunwarpj#user-manual),
 -   or you can make a [macro call](/plugins/bunwarpj#macro-call) in batch mode,
--   or you could as well create a script and use any of the methods called \[http://javadoc.imagej.net/Fiji/bunwarpj/bUnwarpJ_.html#alignImagesBatch(ij.ImagePlus,%20ij.ImagePlus,%20ij.process.ImageProcessor,%20ij.process.ImageProcessor,%20int,%20int,%20int,%20int,%20double,%20double,%20double,%20double,%20double,%20double) bUnwarpJ\_.alignImagesBatch\].
+-   or you could as well create a script and use any of the methods called [`bUnwarpJ_.alignImagesBatch`](https://javadoc.scijava.org/Fiji/bunwarpj/bUnwarpJ_.html).
 
 ### My result images are 32-bit although my input images are 8-bit, is that a bug?
 
@@ -444,7 +351,7 @@ The related paper of the previous work ([UnwarpJ](/plugins/unwarpj)) is:
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
@@ -452,11 +359,11 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 [bUnwarpJ](/plugins/bunwarpj) has been developed during several years already and many people need to be acknowledged for:
 
-It started as an extension of [UnwarpJ](/plugins/unwarpj) from [Carlos O. S. Sorzano](http://biocomp.cnb.csic.es/~coss/) and thanks to him and [Jan Kybic](http://cmp.felk.cvut.cz/~kybic/) at the [Center for Machine Perception](http://cmp.felk.cvut.cz/) in Prague, [bUnwarpJ](/plugins/bunwarpj) was born in the summer 2005 and published online in 2006.
+It started as an extension of [UnwarpJ](/plugins/unwarpj) from Carlos O. S. Sorzano and thanks to him and [Jan Kybic](https://cmp.felk.cvut.cz/~kybic/) at the [Center for Machine Perception](http://cmp.felk.cvut.cz/) in Prague, [bUnwarpJ](/plugins/bunwarpj) was born in the summer 2005 and published online in 2006.
 
 Many of the plugin updates and improvements would have never been possible without the [hackathons](/events/hackathons) that took place in [Janelia Research Campus](/orgs/janelia) (Virginia, summer 2008) and the [Institute of Neuroinformatics](https://www.ini.uzh.ch/) (Zürich, winter 2008).
 
-[Albert Cardona](http://albert.rierol.net/) organized the hackathons and is responsible for the code parallelization and javascripting support.
+{% include person id='acardona' %} organized the hackathons and is responsible for the code parallelization and javascripting support.
 
 [Stephan Saalfeld](https://www.hhmi.org/scientists/stephan-saalfeld) made the SIFT/MOPS support possible.
 

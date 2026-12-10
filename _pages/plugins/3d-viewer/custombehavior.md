@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_CustomBehavior
 title: 3D Viewer › CustomBehavior
 nav-links: true
 nav-title: Custom Behavior
@@ -53,4 +52,4 @@ private class CustomBehavior extends InteractiveBehavior {
 In the example shown above, mouse presses with hold-down control key are captured. The universe's Picker object is used to obtain the picked point (i.e. the point where the mouse ray intersects the object). In the example, the point's coordinates are just displayed on the screen then.
 
 **Important:**  
-Be careful to call `super.process(...)` when necessary to retain normal (rotating, translating) behavior as desired.
+Be careful to call `super.doProcess(...)` when necessary to retain normal (rotating, translating) behavior as desired.

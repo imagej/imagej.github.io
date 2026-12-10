@@ -1,13 +1,11 @@
 ---
-mediawiki: Biomat
-name: "Biomat"
 title: Biomat
-categories: [Filtering, Mathematical Morphology]
+name: Biomat
+categories: [Filtering, Mathematical Morphology, 3D]
 extensions: ["mathjax"]
-release-date: "11/26/2024"
-initial-release-date: "03/26/2019"
-team-founder: 'Jiří Janáček'
-team-maintainer: 'Jiří Janáček | mailto:jiri.janacek_at_fgu.cas.cz'
+release-date: "2024-11-26"
+team-founders: 'Jiří Janáček'
+team-maintainers: 'Jiří Janáček | mailto:jiri.janacek_at_fgu.cas.cz'
 source-url: https://github.com/jiri-janacek/biomat
 ---
 
@@ -76,7 +74,7 @@ Example: [Stack of confocal microscopy images of capillaries in adipose tissue](
 
 {% include img align="center" name="adipose proc" src="https://raw.githubusercontent.com/jiri-janacek/biomat/b9b53126134ac7e9fbca9a29de66bc7f2b7c845e/media/capillaries_adipose_proc_3Dg.gif" caption="Processed data" %}
 
-**Vector Line 3D Filter** - enhances white fibers of varying width. Crossection of the fibers need not be circular. Parameter "sigma" in pixels corresponds to the largest diameter.
+**Vector Line 3D Filter** - enhances white fibers of varying width. Cross section of the fibers need not be circular. Parameter "sigma" in pixels corresponds to the largest diameter.
 
 {% include img align="center" name="heart" src="https://raw.githubusercontent.com/jiri-janacek/biomat/b9b53126134ac7e9fbca9a29de66bc7f2b7c845e/media/cardio,3-18_sp.2_rec0.5mov.gif" caption="Original data" %}
 

@@ -1,8 +1,9 @@
 ---
-mediawiki: BioVoxxel_Toolbox
 title: BioVoxxel Toolbox
+name: BioVoxxel Toolbox
 icon: https://www.biovoxxel.de/images/BioVoxxel_Logo.png
 categories: [Particle Analysis, Segmentation]
+update-site: BioVoxxel
 project: /plugins/biovoxxel-toolbox
 pom-url: https://raw.githubusercontent.com/biovoxxel/BioVoxxel-Toolbox/master/Biovoxxel_Plugins/pom.xml
 ---
@@ -49,7 +50,7 @@ Coefficient of variance (CoV) = \[intensity standard deviation\] / \[intensity m
 
 **The new version from 11th February 2018 (included from BioVoxxel\_Plugins-2.0.1) on contains 2 checkboxes which enable the choice between pixel and calibrated units in images which are spatially calibrated. The checkbox "Pixel units" is equivalent to the checkbox with the same label in the standard IJ Analyze Particels... function and uses pixels instead of calibrated units to limit the analysis with the respective parameters. The checkbox "output in pixels" gives the option to separately choose if the results table should be in specific units or pixels (depending on the image calibration). Older Macros should still run, while the keyword "pixel" needs to be shifted before the definition of the area parameter.**
 
-Form: plugin (recordable, *uses smart recording --&gt; records only fields which have been changed by the user while recording. Default entries will not be recorded. It is already sufficient to cut a zero after the comma without changing the actual parameter value to make the recorder recognize that the entry should be recorded!*)
+Form: plugin (recordable, *uses smart recording --> records only fields which have been changed by the user while recording. Default entries will not be recorded. It is already sufficient to cut a zero after the comma without changing the actual parameter value to make the recorder recognize that the entry should be recorded!*)
 
 Status: Maintenance active
 
@@ -75,7 +76,7 @@ Status: maintenance inactive, stable
 
 Purpose: Shape descriptors of the particles in an 8-bit binary image will be color coded (smallest to biggest values) and are shown in a stack containing the original image in the first slice and the "shape descriptor maps" in the consecutive ones. The respective shape descriptors are indicated in each slice. A calibration bar (LUT can be selected in the setup) enables easier overview and interpretation. The highest descriptor values can also be displayd as an orientation. When the checkbox "interactive plots" is enabled, the user can simply **double-click** on one of the slices in the color-coded output stack to receive a distrbution plot of the respective sorted shape descriptor. **To finally abort the macro when interactive plots is active "Esc" needs to be pressed**.
 
-The distribution might serve to find suitable cut-off sized which then can be used in the [Extended Particle Analyzer](https://imagej.net/plugins/biovoxxel-toolbox#extended-particle-analyzer)
+The distribution might serve to find suitable cut-off sized which then can be used in the [Extended Particle Analyzer](#extended-particle-analyzer)
 
 This macro helps to visually identify features in images according to their shape properties. Additionally, you can also use the color coded images for consecutive color thresholding after transfering them into RGB mode to extract specific features from the images, according to their coding color.
 
@@ -231,7 +232,7 @@ Status: maintenance active
 
 [Newer version for 2D and 3D images](https://biovoxxel.github.io/bv3dbox#flat-field-correction)
 
-Purpose: The macro enables to "subtract" background due to inequal lighting from grayscale and true color images. It either uses a previously taken flat-field image (&gt;Flat-field correction) or creates an artificial flat-field image (&gt;Pseudo flat-field correction) from the selected original image. For true color images this is done using the brightness channel of an HSB stack. The original image (brightness channel for true color images) is divided by the flat-field image and the brightness is normalized using the mean intensity of the original image.
+Purpose: The macro enables to "subtract" background due to inequal lighting from grayscale and true color images. It either uses a previously taken flat-field image (see Flat-field correction) or creates an artificial flat-field image (see Pseudo flat-field correction) from the selected original image. For true color images this is done using the brightness channel of an HSB stack. The original image (brightness channel for true color images) is divided by the flat-field image and the brightness is normalized using the mean intensity of the original image.
 
 How to: You need either choose the two images in the "Flat-field" version or specify a gaussian blurring radius for the "Pseudo flat-field correction" in a way to eliminate specific feature appearance but to keep the difference in shading/lighting. Therefore, rather big radii (sigma) are needed (potentially between 40-150, but this depends on image and feature size).
 

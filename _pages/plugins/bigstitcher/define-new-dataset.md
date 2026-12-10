@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Define_new_dataset
 title: BigStitcher › Define New Dataset
 nav-links: true
 nav-title: Define New Dataset

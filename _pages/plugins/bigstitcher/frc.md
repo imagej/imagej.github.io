@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_FRC
 title: BigStitcher › Fourier Ring Correlation
 extensions: ["mathjax"]
 nav-links: true
@@ -29,17 +28,11 @@ Many parameters are similar to [Image Fusion](/plugins/bigstitcher/fuse): You ca
 Parameters that are important to the actual quality estimation are:
 
 -   **Relative FRC** When this is activated we will not only integrate the FRC curve of the current image plane $$n$$ and it's neighbouring planes, but subtract a LOESS-smoothed FRC curve of planes $$n+5$$ and $$n-5$$ before integration. This reduces the effect of high-frequency fixed-pattern noise (e.g. sCMOS dark noise) on the quality metric. This means we have to calculate a second FRC curve, essentially doubling the computation time for this step.
-
-<!-- -->
-
 -   **Smooth Local FRC** To get a smoother estimate of Quality, we can not only calculate FRC between image planes $$(n,n+1)$$, but also $$(n,n-1)$$ and average the integrals of the two curves. This increases computation time since we have to calculate yet another FRC curve.
 
 The following two parameters essentially control the sampling of quality estimates in the images:
 
 -   **FRC FFT Size** Using the whole image planes for FRC calculation would give us *only one value per z position*. We therefore split the image planes into blocks and calculate FRC independently. This parameter controls the block size. Smaller blocks will give more localized quality information, but are also more susceptible to noise.
-
-<!-- -->
-
 -   **FRC stepsize (z)** Calculating (r)FRC at every plane of the images might is computationally expensive. We therefore only calculate quality at a subset of the image planes. Using this parameter, you can set the distance of planes at which a quality check is performend.
 
 After clicking **OK**, quality images will be generated and displayed or saved.

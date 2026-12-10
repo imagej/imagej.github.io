@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Content_Structure
 title: 3D Viewer › Content Structure
 nav-links: true
 nav-title: Content Structure
@@ -9,14 +8,14 @@ nav-title: Content Structure
 
 You can download example source code for this HowTo [here](/plugins/3d-viewer/example-code).
 
-The following figure shows a simplified class diagram which shows the class hierarchy and relationship of the most important classes for users ofthe API: {% include thumbnail src='/media/plugins/3d-viewer/3dviewer-class-diagram.png' title='Simplified class diagram showing the core classes of the 3D Viewer.'%}
+The following figure shows a simplified class diagram which shows the class hierarchy and relationship of the most important classes for users of the API: {% include thumbnail src='/media/plugins/3d-viewer/3dviewer-class-diagram.png' title='Simplified class diagram showing the core classes of the 3D Viewer.'%}
 
 ### The class hierarchy of the universe classes
 
 There exist three classes which together provide the functionality of the universe:
 
--   <b>`DefaultUniverse`</b> initializes the scene graph. It provides methods for retrieving the window in which the universe is shown, and the root `BranchGroup` of the Java3D scene graph, under which all objects are placed.
--   <b>`DefaultAnimatableUniverse`</b> extends `DefaultUniverse`. It provides functionality for animation and recording.
+-   **`DefaultUniverse`** initializes the scene graph. It provides methods for retrieving the window in which the universe is shown, and the root `BranchGroup` of the Java3D scene graph, under which all objects are placed.
+-   **`DefaultAnimatableUniverse`** extends `DefaultUniverse`. It provides functionality for animation and recording.
 -   <b>`Image3DUniverse`</b> in turn extends `DefaultAnimatableUniverse`. It provides methods for adding, deleting and selecting Contents.
 
 ### The relationship between `Content` and `Image3DUniverse`

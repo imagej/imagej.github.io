@@ -1,22 +1,22 @@
 ---
-mediawiki: Adiposoft
-name: "Adiposoft"
 title: Adiposoft
-categories: [Uncategorized]
-release-date: "January 2019"
-initial-release-date: "April 2012"
-dev-status: "stable, active"
-team-founder: 'CIMA | https://cima.cun.es/investigacion/plataformas-tecnologicas/plataforma-imagen/desarrollo-software'
-team-maintainer: 'Tomás Muñoz Santoro | mailto:tmsantoro@unav.es'
+name: Adiposoft
+categories: [Segmentation]
+doi: 10.1194/jlr.D023788
+release-url: https://drive.google.com/file/d/1TjfoogPQK2NB4VRpZxVn-BgcziCqrS8S/view?usp=sharing
+release-version: "1.16"
+release-date: "2019-04-08"
+team-founders: 'CIMA | https://cima.cun.es/investigacion/plataformas-tecnologicas/plataforma-imagen/desarrollo-software'
+team-maintainers: 'Tomás Muñoz Santoro | mailto:tmsantoro@unav.es'
 ---
-
-{% include info-box publications=' [JLR](http://www.jlr.org/content/53/12/2791.short)' category='Segmentation' %}
 
 <img src="/media/screenshot1.jpg" alt="Screenshot1" width="350"/>
 
-**Adiposoft** is an automated Open Source software for the analysis of adipose tissue cellularity in histological sections. Adiposoft has been developed as a plug-in for Fiji (advanced distribution of ImageJ) that can be run under Windows, Linux or macOS. The software, that can be downloaded and used with no license restrictions, was developed at the Imaging Unit of the Center for Applied Medical Research ([CIMA](https://cima.unav.edu/)), [University of Navarra](http://www.unav.edu/).
+**Adiposoft** is an automated Open Source software for the analysis of adipose tissue cellularity in histological sections. Adiposoft has been developed as a plug-in for Fiji (advanced distribution of ImageJ) that can be run under Windows, Linux or macOS. The software, that can be downloaded and used with no license restrictions, was developed at the Imaging Unit of the Center for Applied Medical Research ([CIMA](https://cima.cun.es/)), [University of Navarra](http://www.unav.edu/).
 
-A **paper validating Adiposoft** was published by [Journal of Lipid Research](http://www.jlr.org/content/53/12/2791.short) in 2012.
+A **paper validating Adiposoft** was published by [Journal of Lipid Research](https://doi.org/10.1194/jlr.D023788) in 2012:
+
+{% include citation %}
 
 ## Motivation
 

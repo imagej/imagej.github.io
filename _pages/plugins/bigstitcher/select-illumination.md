@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Select_illumination
 title: BigStitcher › Select Illumination
 nav-links: true
 nav-title: Select Illumination
@@ -10,9 +9,6 @@ When views have more than one illumination, you can select the best one by selec
 ![BigStitcher Illu 1](/media/plugins/bigstitcher/bigstitcher-illu-1.png)
 
 -   Ticking **Process only selection** will limit the illumination selection to the views currently selected in the main window. Select which views should be processed and if you want to review the selections before applying.
-
-<!-- -->
-
 -   In the **Selection method** you can choose by which method the best illumination is determined. Currently, we support the following selection methods:
 
 {% include thumbnail src='/media/plugins/bigstitcher/bigstitcher-illumselect-benchmark.png' title='**Figure 1:** Performance of the illumination selection methods on the images of a 2 angle, dual-illumination, 2x3 grid dataset. All methods correctly identify the right/left side illumination for the right and left images of the grid.'%}

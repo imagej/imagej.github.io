@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Volume_Rendering
 title: 3D Viewer › Volume Rendering
 nav-links: true
 nav-title: Volume Rendering

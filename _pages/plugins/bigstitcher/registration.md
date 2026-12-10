@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Registration
 title: BigStitcher › Registration
 extensions: ["mathjax"]
 nav-links: true

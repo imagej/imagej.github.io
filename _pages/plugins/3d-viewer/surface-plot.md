@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Surface_Plot
 title: 3D Viewer › Surface Plot
 nav-links: true
 nav-title: Surface Plot
@@ -24,7 +23,7 @@ Content c = univ.addSurfacePlot(imp);
 SurfacePlotGroup splot = (SurfacePlotGroup)c.getContent();
 
 // Scroll through the slices
-for(int i = 0; i &lt; 15; i++) {
+for(int i = 0; i < 15; i++) {
 	splot.setSlice(i + 1);
 }
 ```

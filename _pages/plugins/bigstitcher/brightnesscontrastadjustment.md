@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_BrightnessContrastAdjustment
 title: BigStitcher › Brightness/Contrast Adjustment
 extensions: ["mathjax"]
 nav-links: true
@@ -32,7 +31,7 @@ Below, you can set various regularization parameters for the intensity adjustmen
 
 $$\lambda2 * I(x) + (1-\lambda2) * (\lambda1 * (I(x) + \beta2) + (1 - \lambda1) * (I(x) * \alpha + \beta1) )$$
 
-The options at the bottom of the dialog set the values for \lambda1 and \lambda2:
+The options at the bottom of the dialog set the values for $$\lambda1$$ and $$\lambda2$$:
 
 -   **Affine intensity mapping (Scale & Offset)** enables a linear transform of the intensities instead of just an additive offset.
 -   **Offset only intensity regularization** corresponds to $$\lambda1$$. Higher values give more weight to an offset-correction vs. a scale and offset correction. Note that if **Affine intensity mapping** is deselected, $$\lambda1 = 1$$ automatically, so only an offset transform will be calculated.

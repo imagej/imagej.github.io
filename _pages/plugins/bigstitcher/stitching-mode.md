@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Stitching_Mode
 title: BigStitcher › Stitching Mode
 nav-links: true
 nav-title: Stitching Mode
@@ -12,21 +11,9 @@ After opening a XML file the main windows will appear in the **Stitching Mode**.
 <img alt="BigStitcher Overview 1" src="/media/plugins/bigstitcher/bigstitcher-overview-1.png" width="1000"/>
 
 -   At the top of the window **(1)**, you can switch between Stitching and MultiView mode.
-
-<!-- -->
-
 -   Also at the top of the window **(2)** the name of the currently open .XML will appear. **Info** shows extended information of all Views in the current XML file. The **Save** button saves all current changes done to the XML.
-
-<!-- -->
-
 -   In the center of the window a list **(3)** shows all available views for the selected Timepoint and Angle.
-
-<!-- -->
-
 -   The views can be grouped by different attributes **(5)**. In this case views are grouped by Channels and Illuminations.
-
-<!-- -->
-
 -   In Stitching mode, only one Timepoint and Angle is displayed. Different Timepoints or Angles are accessed by the drop-down menu at the bottom **(4)**.
 
 ### The BigDataViewer window

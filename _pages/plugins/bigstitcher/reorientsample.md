@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_ReorientSample
 title: BigStitcher › Reorient Sample
 extensions: ["mathjax"]
 nav-links: true

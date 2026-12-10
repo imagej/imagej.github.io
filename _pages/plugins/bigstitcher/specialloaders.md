@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_SpecialLoaders
 title: BigStitcher › Special Dataset Importers
 nav-links: true
 nav-title: Special Loaders

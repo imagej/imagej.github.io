@@ -1,6 +1,6 @@
 ---
-mediawiki: BAR
 title: BAR
+name: BAR
 categories: [Analysis,Filtering,Image Annotation,Scripting,Segmentation]
 doi: 10.5281/zenodo.28838
 tags: data analysis,annotation,segmentation,scripts
@@ -19,7 +19,7 @@ Run {% include bc path='Help|Update...'%} and choose {% include button label="Ma
 
 BAR files are accessible through a dedicated top-level menu subdivided in task-oriented categories. All routines should be documented on {% include github org='tferr' repo='Scripts' branch='master' path='README.md#ij-bar' label='GitHub' %}.
 
-Some of the scripts have a dedicated documentation page, others feature built-in help, while a handful were deemed too simple to require dedicated instructions. Nevertheless, all files contain useful commentary at the top of the source code file. **Remember:** You can open all the scripts using the [{% include key key='shift' %} key](#OpeningBAR).
+Some of the scripts have a dedicated documentation page, others feature built-in help, while a handful were deemed too simple to require dedicated instructions. Nevertheless, all files contain useful commentary at the top of the source code file. **Remember:** You can open all the scripts using the [{% include key key='shift' %} key](#accessing-bars).
 
 ### List of BARs
 
@@ -42,7 +42,7 @@ Some of the scripts have a dedicated documentation page, others feature built-in
 
 {% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#create-boxplot' label='Create Boxplot' %},
 {% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#create-polar-plot' label='Create Polar Plot' %},
-{% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#distribution-plotter' label='Distribution Plotter' %}, [Find Peaks](/plugins/find-peaks), [Fit Polynomial](/plugins/sholl-analysis#complementary-tools), {% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#interactive-plotting' label='Interactive Plotting' %}
+{% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#distribution-plotter' label='Distribution Plotter' %}, [Find Peaks](/plugins/find-peaks), {% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#fit-polynomial' label='Fit Polynomial' %}, {% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/README.md#interactive-plotting' label='Interactive Plotting' %}
 
 #### {% include github org='tferr' repo='Scripts' branch='master' path='README.md#image-segmentation' label='Segmentation' %}
 
@@ -72,7 +72,7 @@ Described in [Scripting BARs](#scripting-bars).
 
 ## Accessing BARs
 
-As with all ImageJ commands, BAR scripts can be accessed in multiple ways: 1) through the {% include bc path="BAR |" %} menu, 2) the [Context Menu](#context-menu), 3) [Keyboard Shortcuts](#keyboard-shortcuts), 3) the *Shortcuts Menu Tool* ({% include bc path="BAR | Tool Installers | Install Shortcuts Menu" %}), that registers frequently used commands in the ImageJ toolbar, 4) by [pressing](#ExpediteAccess) {% include key key='L' %}, or 5) from other [scripts, macros and plugins](#scripting-bars). 
+As with all ImageJ commands, BAR scripts can be accessed in multiple ways: 1) through the {% include bc path="BAR |" %} menu, 2) the [Context Menu](#context-menu), 3) [Keyboard Shortcuts](#keyboard-shortcuts), 4) the *Shortcuts Menu Tool* ({% include bc path="BAR | Tool Installers | Install Shortcuts Menu" %}), that registers frequently used commands in the ImageJ toolbar, 5) by [pressing](#keyboard-shortcuts) {% include key key='L' %}, or 6) from other [scripts, macros and plugins](#scripting-bars). 
 {% capture tip%}
 You can open any BAR script by holding {% include key key='Shift' %} while selecting its name from the {% include bc path="BAR |" %} menu. For pre-compiled java plugins, the source code is available through the {% include bc path="About BAR..." %} command.
 {% endcapture %}
@@ -91,11 +91,7 @@ The shuttling mechanism is not permanent, i.e., it will not be remembered across
 
 It may be wise to allow ImageJ enough time to register all scripts before triggering transfers to the context menu. This can be achieved through the built-in macro function [`wait()`](https://imagej.net/ij/developer/macro/functions.html#wait). For a slow setup requiring at least 1 second (1000 milliseconds), the pasted code would look something like this:
 
-<center>
-
-<img src="/media/plugins/startupbar.png" alt="Startupbar" width="380"/>
-
-</center>
+{% include img src='/media/plugins/startupbar.png' alt='Example startup macro calling wait() before moving a BAR menu' width='380' %}
 
 **Notes**
 
@@ -109,7 +105,7 @@ Since the majority of BARs are scripts stored in dedicated files, BAR features C
 
 It is a productivity tool that applies the principles of the [search bar](/learn#the-search-bar) to file browsing, providing instant access to files just by typing abbreviations of filenames. It serves two purposes: 1) to expedite the opening of files and 2) to produce filtered lists of directory contents. Features include: drag-and-drop support, interaction with native file manager, regex filtering, and a built-in console for common operations.
 
-<i>Console mode</i> is triggered by typing {% include key key='!' %}, which evokes a list of searchable commands so that all file navigation can be done exclusively with the keyboard. Some of these (`cd`, `ls`, `pwd`, etc.) are reminiscent of commands found in most command-line interfaces. Here are some examples:
+*Console mode* is triggered by typing {% include key key='!' %}, which evokes a list of searchable commands so that all file navigation can be done exclusively with the keyboard. Some of these (`cd`, `ls`, `pwd`, etc.) are reminiscent of commands found in most command-line interfaces. Here are some examples:
 
 * To access ImageJ's LUT folder: type `!LUT` and press {% include key key='Enter' %}
 * To access all JavaScript [lib files](#lib): type `!LIB` and press {% include key key='Enter' %}, then `.JS`
@@ -136,7 +132,11 @@ As [mentioned](#context-menu), such macros can then be pasted into the text area
 {% capture tip%}
 Two other expedite ways of retrieving commands include: 1) Pressing {% include key key='L' %}, the shortcut for the [search bar](/learn#the-search-bar) and 2) Pressing {% include key key='9' %}, the default shortcut for the *Recent Commands* list.
 {% endcapture %}
-{% include notice icon="tip" content=tip %}== Scripting BARs == Although BARs can be used as standalone commands, the scripts and plugins in BAR become more useful when incorporated into other routines.
+{% include notice icon="tip" content=tip %}
+
+## Scripting BARs
+
+Although BARs can be used as standalone commands, the scripts and plugins in BAR become more useful when incorporated into other routines.
 
 You can use BARs as a starting point for your own workflows. Whether you are just looking to automate a simple task or you are an advanced developer, you can use BAR to achieve your analysis goals more easily, by means of Snippets - source code templates - and libs - scripting additions to be shared across routines.
 
@@ -148,10 +148,10 @@ You can use BARs as a starting point for your own workflows. Whether you are jus
 {% include img src="snippetcreator" align="right" caption=snippetcreator-caption width="350" %}
 BAR contains a directory, `plugins/Scripts/BAR/Snippets/`, containing multi-language [examples](https://github.com/tferr/Scripts/tree/-/Snippets) that you can customize and recycle in your own scripts. You can, of course, also retrieve code and inspiration from the more complete BARs in the remaining `plugins/Scripts/BAR/` subdirectories. Any script or macro file stored in the *Snippets/*, folder with an underscore `_` in the filename will be listed in {% include bc path="BAR | Snippets |" %}. The {% include bc path="BAR | Snippets |" %} menu contains some utilities to help you manage your scripts:
 
-List Snippets:Prints a table listing all scripts in `plugins/Scripts/BAR/Snippets/`. Files can then be opened in the [Script Editor](/scripting/script-editor) by double-clicking on their filename.\\
-New Snippet: A java plugin that speeds up the creation of new scripts, pre-configured to use [BAR lib](#lib).\\
-Reveal Snippets:Opens `plugins/Scripts/BAR/Snippets/` in the file browser of the operating system.\\
-Search BAR: Searches the contents of BAR files.
+-   **List Snippets**: Prints a table listing all scripts in `plugins/Scripts/BAR/Snippets/`. Files can then be opened in the [Script Editor](/scripting/script-editor) by double-clicking on their filename.
+-   **New Snippet**: A java plugin that speeds up the creation of new scripts, pre-configured to use [BAR lib](#lib).
+-   **Reveal Snippets**: Opens `plugins/Scripts/BAR/Snippets/` in the file browser of the operating system.
+-   **Search BAR**: Searches the contents of BAR files.
 
 {% capture tip%}
 BAR provides several utility methods that simplify the creation of [snippets](#snippets) and [BAR lib](#bar-lib) usage. These are documented in the [BAR API](https://tferr.github.io/Scripts/apidocs/) , that can be accessed using {% include bc path='BAR|About BAR...'%}, which also provides links to several online resources including the [ImageJ Search Portal](https://search.imagej.net), [ImageJ Javadocs](https://javadoc.scijava.org) , and the [GitHub documentation](https://github.com/tferr/Scripts#ij-bar) of BAR.
@@ -160,7 +160,7 @@ BAR provides several utility methods that simplify the creation of [snippets](#s
 
 ### BAR lib
 
-{% include github org='tferr' repo='Scripts' branch='master' path='/lib/README.md#lib' label='BAR libs' %} (stored in the */BAR/lib/* directory) are centralized libraries ([BeanShell](/scripting/beanshell), [IJM](/scripting/macro) and [Python](/scripting/jython), etc.) that can be shared across files. These libraries serve as scripting additions to [Snippets](#Snippets) and other routines.
+{% include github org='tferr' repo='Scripts' branch='master' path='/lib/README.md#lib' label='BAR libs' %} (stored in the */BAR/lib/* directory) are centralized libraries ([BeanShell](/scripting/beanshell), [IJM](/scripting/macro) and [Python](/scripting/jython), etc.) that can be shared across files. These libraries serve as scripting additions to [Snippets](#snippets) and other routines.
 
 Do you find yourself copy and pasting functions from one file to the other? Do you keep on writing the same lines of code? Do you have some key code written across different languages? Would you like to make side-by-side comparisons of scripting languages? Then, BAR lib is for you.
 
@@ -187,7 +187,7 @@ Some of the scripts included in */BAR/Snippets/* are scripts that apply a [commo
 2.  Apply a series of operations to individual files of matched extension(s)
 3.  Save processed files as TIFF to a dedicated directory, so that no files are overwritten
 
-Typically each of these tasks is handled by separated functions so only the function processing single files needs to be edited. In the {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_PY.py' label='Python' %} and {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_IJM.ijm' label='IJM' %} implementation, this processing function is called `myRoutines()`. Note that when editing `myRoutines()` we do not need to worry about opening, closing or saving the image without overriding the original file, because those tasks are already performed by other functions. <span id="ProcessingFunction">
+Typically each of these tasks is handled by separated functions so only the function processing single files needs to be edited. In the {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_PY.py' label='Python' %} and {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_IJM.ijm' label='IJM' %} implementation, this processing function is called `myRoutines()`. Note that when editing `myRoutines()` we do not need to worry about opening, closing or saving the image without overriding the original file, because those tasks are already performed by other functions.
 
 #### Processing Functions
 
@@ -228,7 +228,7 @@ Note also that there is an [easier](/scripting/batch#option-1---process--batch--
 
 In this case, you only need to paste the contents of your `myRoutines()` function into the text area of the command. However, by default, {% include bc path="Process | Batch | Macro..." %} assumes you want to process *all* the files in a directory. If that is not the case, i.e., you want to restrict the processing to certain file types, you will have to use {% include wikipedia title='Regular expression' text='regex'%} to instruct the built-in command on the file extensions to be considered (see [Commander](#commander)'s built-in help for several regex examples). E.g., typing the following in the *File name contains* field of {% include bc path="Process | Batch | Macro..." %}, would restrict processing to `.tif`, `.stk` and `.oib` files (the default extensions specified in the `validExtension()` function of {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_IJM.ijm' label='Process_Folder_IJM.ijm' %}):
 ```
-(.*(\.(?i)(tif
+(.*(\.(?i)(tif|stk|oib))$)
 ```
 {% endcapture %}
 {% include notice icon="tip" content=tip %}
@@ -238,7 +238,7 @@ In this case, you only need to paste the contents of your `myRoutines()` functio
 The default task of both the Python and IJM implementation of {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/README.md#batch-processors' label='BAR' %} *Process Folder* scripts is filename randomization: 1) They copy images from one folder to another, 2) Rename their filenames using a random string and 3) Log changes to a CSV table (so that id of randomized filename can be traced back to the original file). This approach allows for blind analyses of datasets that are sensitive to user interpretation. Below are the descriptions of {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_PY.py' label='Process_Folder_PY.py' %} and {% include github org='tferr' repo='Scripts' branch='master' path='Snippets/Process_Folder_IJM.ijm' label='Process_Folder_IJM.ijm' %}.
 
 #### Python
-In Python we can use the [https://docs.python.org/library/uuid.html uuid module] to generate a random filename (rational [https://stackoverflow.com/a/10501355 here]). The result is an impressively succinct function:
+In Python we can use the [uuid module](https://docs.python.org/3/library/uuid.html) to generate a random filename (rationale [here](https://stackoverflow.com/a/10501355)). The result is an impressively succinct function:
 
 ```python
 def myRoutines(image):
@@ -275,7 +275,7 @@ def myRoutines(image):
     IJ.log(log_row)
 ```
 
-However, we can use the [csv module](http://docs.python.org/library/csv.html) to achieve a more robust implementation:
+However, we can use the [csv module](https://docs.python.org/3/library/csv.html) to achieve a more robust implementation:
 
 ```python
 import csv, os
@@ -302,7 +302,7 @@ Visit the {% include github org='tferr' repo='Scripts' label='BAR repository' %}
 
 #### IJ Macro Language
 
-In an ImageJ macro (IJM) we will need to define first a function that produces a random filename. The IJM language does not feature an equivalent to the UUID module used previously in the [Python implementation](#Python). So, we are left with two approaches: 1) call [java.util. randomUUID](http://javadoc.imagej.net/Java8/java/util/UUID.html#randomUUID--) directly, or 2) write an ad-hoc function.
+In an ImageJ macro (IJM) we will need to define first a function that produces a random filename. The IJM language does not feature an equivalent to the UUID module used previously in the [Python implementation](#python). So, we are left with two approaches: 1) call [java.util.UUID.randomUUID](https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html#randomUUID--) directly, or 2) write an ad-hoc function.
 
 For the former, we take advantage of the IJM language built-in [call()](https://imagej.net/ij/developer/macro/functions.html#call) function, that calls public static methods in any Java class that ImageJ is aware of:
 
@@ -358,7 +358,7 @@ function randomString(length, spacers) {
 }
 ```
 
-As such, calling `randomString(50, true)` would produce e.g., `E_ZXTQO_8E9XM_45WG7_8S39`. As with the [Python](#Python) implementation, we could also use [BAR lib](#lib) (in this case {% include github org='tferr' repo='Scripts' branch='master' path='lib/BARlib.ijm' label='BARlib.ijm' %}). First, we need to load the file [before running our macro](#faq:ijm-lib), using the code generated by {% include bc path="Bar | Snippets | New Snippet" %}:<span id="IJMlib"></span>
+As such, calling `randomString(50, true)` would produce e.g., `E_ZXTQO_8E9XM_45WG7_8S39`. As with the [Python](#python) implementation, we could also use [BAR lib](#lib) (in this case {% include github org='tferr' repo='Scripts' branch='master' path='lib/BARlib.ijm' label='BARlib.ijm' %}). First, we need to load the file [before running our macro](#faq:ijm-lib), using the code generated by {% include bc path="Bar | Snippets | New Snippet" %}:<span id="IJMlib"></span>
 
 ```javascript
 libPath = call('bar.Utils.getLibDir') + 'BARlib.ijm';
@@ -410,13 +410,13 @@ Yes, please do! If you have some suggestions on how to improve it, do {% include
 In a case of premature termination BARs tend to exit rather silently. The best way to have insights on an unexpected error is to run it directly from the [Script Editor](/scripting/script-editor): Open the script by holding {% include key key='Shift' %} while selecting it from the {% include bc path="BAR |" %} menu, press *Run* and have a look at the editors' s console, where all sort of useful messages will be printed to. Do {% include github org='tferr' repo='Scripts' branch='master' path='README.md#help' label='let us know' %} if you have found a bug.
 
 <span id="faq:ImageJ1"></span>**Does BAR work outside Fiji/ImageJ2?**\\
-Yes, but with limitations. The original ImageJ will only register scripts saved in the `plugins/` folder or on one of its immediate subfolders. For this reason, some of the {% include bc path='BAR|'%} submenus will appear as empty, and it may not be possible to navigate the *BAR/* directory using menu commands ([Commander](#Commander) could still be used, nevertheless). Another important aspect is that, without access to the [built-in updater](/plugins/updater), you will have to manually update BAR (by monitoring its {% include github org='tferr' repo='Scripts/releases' label='rpository' %}), and to manually install (and update) the dependencies (i.e., third-party plugins and third-party libraries) used by BAR).
+Yes, but with limitations. The original ImageJ will only register scripts saved in the `plugins/` folder or on one of its immediate subfolders. For this reason, some of the {% include bc path='BAR|'%} submenus will appear as empty, and it may not be possible to navigate the *BAR/* directory using menu commands ([Commander](#commander) could still be used, nevertheless). Another important aspect is that, without access to the [built-in updater](/plugins/updater), you will have to manually update BAR (by monitoring its {% include github org='tferr' repo='Scripts/releases' label='repository' %}), and to manually install (and update) the dependencies (i.e., third-party plugins and third-party libraries) used by BAR).
 
 **How do I uninstall BAR?**\\
-Run the [Updater](/plugins/updater) ({% include bc path='Help|Update...'%}). Choose *Advance Mode* then *Manage update sites*. Deactivate the *BAR* checkbox in the alphabetically-sorted list of update sites. Press *OK*, then *Apply changes*. All BAR files will be deleted. Note that you can install and uninstall BAR as you see fit. See [How to follow a 3rd party update site](/update-sites/following) for more details.
+Run the [Updater](/plugins/updater) ({% include bc path='Help|Update...'%}). Click *Manage update sites*. Deactivate the *BAR* checkbox in the alphabetically-sorted list of update sites. Press *OK*, then *Apply changes*. All BAR files will be deleted. Note that you can install and uninstall BAR as you see fit. See [How to follow a 3rd party update site](/update-sites/following) for more details.
 
 <span id="faq:ijm-lib"></span>**I get an error when I try to load BAR lib (IJM). Why?**\\
-Macro functions from a IJ macro [lib](#lib) may only be available once a new instance of the macro interpreter is initiated (this is not the case for other scripting languages). This means you have to call `ij.macro.Interpreter.setAdditionalFunctions` <u>before</u> running your macro. You can test this by running the default macro generated by {% include bc path="BAR | Snippets | New Snippet..." %}:
+Macro functions from a IJ macro [lib](#lib) may only be available once a new instance of the macro interpreter is initiated (this is not the case for other scripting languages). This means you have to call `ij.macro.Interpreter.setAdditionalFunctions` *before* running your macro. You can test this by running the default macro generated by {% include bc path="BAR | Snippets | New Snippet..." %}:
 
 ```javascript
 // Load BARlib.ijm
@@ -435,4 +435,4 @@ BAR scripts can be cited using the DOI associated with the repository:
 
 ## License
 
-These scripts are free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the [Free Software Foundation](http://www.gnu.org/licenses/gpl.txt). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+These scripts are free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the [Free Software Foundation](https://www.gnu.org/licenses/gpl.txt). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

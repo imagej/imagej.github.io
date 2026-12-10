@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Change_Attributes
 title: 3D Viewer › Change Attributes
 nav-links: true
 nav-title: Change Attributes

@@ -1,12 +1,11 @@
 ---
-mediawiki: Anaglyph_for_Red_Cyan_glasses
 title: Anaglyph for Red Cyan glasses
 categories: [Scripting,Unmaintained]
 ---
 
 ## Purpose
 
-This is an example JRuby script, which is described in the page on [JRuby Scripting](/scripting/jruby#example-generating-redyan-anaglyphs).
+This is an example JRuby script, which is described in the page on [JRuby Scripting](/scripting/jruby#example-generating-redcyan-anaglyphs).
 
 ## Code
 
@@ -77,5 +76,3 @@ run "RGB Merge...", merge_options
 ## See also
 
 [JRuby Scripting](/scripting/jruby)
-
-  

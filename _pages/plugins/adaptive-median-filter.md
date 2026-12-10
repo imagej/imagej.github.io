@@ -1,16 +1,14 @@
 ---
-mediawiki: Adaptive_Median_Filter
-name: "Adaptive Median Filter"
 title: Adaptive Median Filter
-categories: [Uncategorized]
-release-date: "v0.1.0 (18 Feb 2019)"
-dev-status: "Maintaining"
-team-founder: "@WeisongZhao"
-team-maintainer: "@WeisongZhao"
+name: Adaptive Median Filter
+categories: [Filtering]
+source-url: https://github.com/WeisongZhao/AdaptiveMedian.imagej
+release-url: https://github.com/WeisongZhao/AdaptiveMedian.imagej/releases/tag/v0.1.0
+release-version: "0.1.0"
+release-date: "2019-02-18"
+team-founders: "@WeisongZhao"
+team-maintainers: "@WeisongZhao"
 ---
-
-
-{% include info-box filename='Adaptive\_Median\_Filter-0.1.0.jar [\[1](https://github.com/WeisongZhao/AdaptiveMedian.imagej/releases//latest) \]' source='GitHub [\[2](https://github.com/jumpfunky/ij-nl-means) \]'  %}
 
 ## Motivation
 
@@ -22,13 +20,13 @@ This plugin ***Adaptive Median Filter*** (AMF) will handle this type of problems
 
 ## Installation
 
-1. Add the [Adaptive\_Median\_Filter-0.1.0.jar](https://github.com/WeisongZhao/AdaptiveMedian.imagej/releases/download/v0.1.0/Adaptive_Median_Filter-0.1.0.jar) to your imageJ plugin folder as usual and it will show up in {% include bc path="Process | Adaptive median filter" %}:
+1. Add the [Adaptive\_Median\_Filter-0.1.0.jar](https://github.com/WeisongZhao/AdaptiveMedian.imagej/releases/download/v0.1.0/Adaptive_Median_Filter-0.1.0.jar) to your ImageJ `plugins` folder as usual and it will show up in {% include bc path="Process | Adaptive median filter" %}:
 
 ![Amf plugin](/media/plugins/amf-plugin.png)
 
 The window and weight to filter the pulse pixels. Radius should be odd **3, 5 or 7**. Threshold should be **2\~20**.
 
-As the images visualized with imageJ is processed already with histogram equalization, it seems nothing serious to us (red arrows). However, as long as we want to further process the data, it will influence much to us.
+As the images visualized with ImageJ is processed already with histogram equalization, it seems nothing serious to us (red arrows). However, as long as we want to further process the data, it will influence much to us.
 
 If you save the image sequence (one by one) in windows (or Unix system), the image preview of OS (without histogram equalization) will show this problem clearly.
 

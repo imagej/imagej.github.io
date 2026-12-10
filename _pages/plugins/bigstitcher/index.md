@@ -1,6 +1,6 @@
 ---
-mediawiki: BigStitcher
 title: BigStitcher
+name: BigStitcher
 categories: [ImgLib, Registration, Stitching]
 extensions: ["mathjax"]
 nav-links: true
@@ -31,7 +31,7 @@ Specifically intended for lightsheet acquisitions of cleared samples (e.g. by CL
 
 A **beta**-Version of BigStitcher is available via the Fiji Updater. Just go to {% include bc path='Help | Update...'%}, click `Manage update sites` and select `BigStitcher` in the list. After applying the changes and restarting Fiji, BigStitcher will be available under {% include bc path='Plugins | BigStitcher | BigStitcher'%}.
 
-The source code is available {% include github org='PreibischLab' repo='BigStitcher' %}, please also report feature requests & bugs there.
+The source code is available {% include github org='JaneliaSciComp' repo='BigStitcher' %}, please also report feature requests & bugs there.
 
 ## Documentation
 
@@ -52,13 +52,7 @@ Once a dataset was defined and the XML file was saved, you can quickly load any 
 The BigStitcher can run in two modes depending on whether you want to align tiled images imaged from the same direction (Stitching mode) or align tiled acquisitions from different angles or time points (MultiView mode). The following sections give an overview of the UI in both modes:
 
 -   [Stitching mode](/plugins/bigstitcher/stitching-mode)
-
-<!-- -->
-
 -   [MultiView mode](/plugins/bigstitcher/multiview-mode)
-
-<!-- -->
-
 -   [Inspect Data using BigDataViewer or ImageJ](/plugins/bigstitcher/bdv)
 
 ### Pre-alignment
@@ -88,13 +82,7 @@ Stitching consists of aligning multiple overlapping image tiles using a translat
 The basic stitching pipeline consists of 3 steps:
 
 -   [Pairwise shift calculation](/plugins/bigstitcher/pairwise-shift)
-
-<!-- -->
-
 -   [Previewing and filtering pairwise shifts](/plugins/bigstitcher/preview-pairwise-shift)
-
-<!-- -->
-
 -   [Global optimization](/plugins/bigstitcher/global-optimization)
 
 Additionally, we offer the possibility to refine the alignment with a more complex affine transformation model using the iterative Closest Point (ICP) algorithm:
@@ -112,9 +100,6 @@ Once you have aligned the views imaged from the same angles to each other, you c
 This process consists of finding *interest points* such as nuclei or fiducial beads in the single views, matching corresponding interest points in other views and then aligning the views based on the corresponding interest points.
 
 -   [Interest point detection](/plugins/bigstitcher/interest-points)
-
-<!-- -->
-
 -   [Registration using interest points](/plugins/bigstitcher/registration)
 
 In MultiView mode, we also offer various ways of visualizing and managing interest points:
@@ -128,6 +113,8 @@ In some cases, especially when aligning images illuminated from different sides 
 The first improvement is to *split the images of the dataset into virtual blocks*, allowing for a more fine-grained registration using the same registration tools available for the whole images:
 
 -   [Virtual image splitting](/plugins/bigstitcher/image-splitting)
+
+Additionally, we support (moving least squares) non-rigid refinement during [Image Fusion](/plugins/bigstitcher/fuse). Since this is a time-consuming operation we implemented a quick virtual preview for inspection of the alignment in BigDataViewer.
 
 ### Fusion
 

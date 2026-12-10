@@ -1,16 +1,12 @@
 ---
-mediawiki: AplimTools
-name: "AplimTools"
 title: AplimTools
+name: AplimTools
 categories: [Analysis]
-initial-release-date: "March 23, 2020"
-dev-status: "unstable, active"
-team-founder: 'Romain Fernandez & Bamba Diop'
-team-maintainer: 'Romain Fernandez'
-source-url: https://github.com/Rocsg/AplimTools
+update-site-unlisted: https://sites.imagej.net/AplimTools/
+dev-status: Unstable
+team-founders: Romain Fernandez, Bamba Diop
+team-maintainers: Romain Fernandez
 ---
-
-
 
 AplimTools is a set of image processing tools for plants magnetic resonance analysis. These tools are developed in the context of the Aplim project (see the [project official page](https://umr-agap.cirad.fr/recherche/projets-de-recherche/aplim) ). Main features :
 
@@ -19,26 +15,23 @@ AplimTools is a set of image processing tools for plants magnetic resonance anal
 
 {% include img src="full-1" width="800" caption="Time-lapse exploration of parameters in a plant under drought stress" %}
 
-  
-  
+See also [FijiRelax](/plugins/fijirelax), a related tool for MRI relaxometry by the same author, which is distributed through the same update site.
 
 ## Installation
 
 In order to install AplimTools on your computer, please follow these simple steps:
 
-1\. (if needed) Download and install Fiji from https://fiji.sc/ ; start Fiji, and let it automatically update. Then restart Fiji.
+1\. (if needed) [Download and install Fiji](/software/fiji/downloads); start Fiji, and let it automatically update. Then restart Fiji.
 
-2\. Open Fiji, run the **Update manager** {% include bc path="Help | Update" %}. Click on "OK" to close the first popup windows, then click on the button **Manage update sites...**.
+2\. Open Fiji, run the **Update manager** {% include bc path="Help | Update..." %}. Click on "OK" to close the first popup windows, then click on the button **Manage update sites...**.
 
 3\. In this list, activate **ImageJ-ITK** by checking the corresponding checkboxes. Don't close the window, or reopen it you read this to late.
 
-4\. Add the **Fijiyama** repository (by clicking on the button **Add update site**, and filling the fields : name = "/plugins/fijiyama", site = https://sites.imagej.net/Fijiyama), then check the associated checkbox. Don't close the window, or reopen it you read this to late.
+4\. Add the **Fijiyama** repository (by clicking on the button **Add update site**, and filling the fields : name = "Fijiyama", site = `https://sites.imagej.net/Fijiyama/`), then check the associated checkbox. Don't close the window, or reopen it you read this to late.
 
-5\. Add the **AplimTools** repository (by clicking on the button **Add update site**, and filling the fields : name = "/plugins/aplimtools", site = https://sites.imagej.net/AplimTools), then check the associated checkbox. Now you can click on **Close**.
+5\. Add the **AplimTools** repository (by clicking on the button **Add update site**, and filling the fields : name = "AplimTools", site = `https://sites.imagej.net/AplimTools/`), then check the associated checkbox. Now you can click on **Close**.
 
 6\. Restart Fiji: a new **AplimTools** entry should be available in the menu {% include bc path="Plugins | Analyze" %}. If not, go back to the Update Manager, and check that the repositories **ImageJ-ITK**, **Fijiyama**, and **AplimTools** are correctly selected.
-
-  
 
 ## Aplim T1/T2/M0 maps importer
 
@@ -46,7 +39,7 @@ In order to install AplimTools on your computer, please follow these simple step
 
 This plugin compute M0, T1 and T2 maps pixelwise from a given set of spin-echo sequences, acquired with different repetition times and/or different echo times.
 
-First a 3d registration is computed to align precisely the successive images, using libraries of the \[Fijiyama\] plugin. Then the rice noise level is estimated, and the M0, T1 and T2 parameters are estimated, fitting mono or bi-exponential curves, corrected with the measured rice noise (reference : [https://onlinelibrary.wiley.com/doi/full/10.1002/mrm.22178 \[Raya et al., 2010](https://onlinelibrary.wiley.com/doi/full/10.1002/mrm.22178_[Raya_et_al.,_2010)\].
+First a 3d registration is computed to align precisely the successive images, using libraries of the [Fijiyama](/plugins/fijiyama) plugin. Then the rice noise level is estimated, and the M0, T1 and T2 parameters are estimated, fitting mono or bi-exponential curves, corrected with the measured rice noise (reference: [Raya et al., 2010](https://doi.org/10.1002/mrm.22178)).
 
 ### Preparing your data
 
@@ -64,7 +57,7 @@ The plugin ask for the SL\_RAW directory (see above), then an output directory t
 
 -   Register data ? Answer **No** means you are really confident about the exact positioning of the object. You should answer **Yes**
 -   Register T1 and T2 ? When providing T1 and T2 sequence, to get proper results and analyze, you should answer **Yes**, in order all the exported results (T2, M0 and T1 maps being aligned)
--   Register Manually ? Answer **Yes** if the data are really misaligned (angle &gt; 30 degrees, translation &gt; the object half-size)
+-   Register Manually ? Answer **Yes** if the data are really misaligned (angle > 30 degrees, translation > the object half-size)
 -   Register Dense ? Answer **Yes** if the object could undergo some deformations during experiments (growing, stretching in the antenna, drying...)
 -   Register successive T1 ? Answer **No** means you are really confident about the exact positioning of the object. You should answer **Yes**
 -   Use T2 in T1 sequence ? You should.
@@ -81,11 +74,8 @@ The output image is a 4D MR hyperimage. The "channels" slicer helps you to explo
 -   Channels 4,5, ..... NR-3 are the successive NR repetition times of the "T1 sequence", in increasing order.
 -   Channels NR-2,..... NR-2+NE are the successive NE echo times of the "T2 sequence", in increasing order.
 
-  
 Unit for the channels 2 and 3 are milliseconds, what mean you can use it like it, without any additional conversion.  
-For time-lapse experiments, one can compute such a 4D MR hyperimage at successive timepoints, and register and combine them in a 5D MR hyperimage (the same, with an additional slicer to walk through time). Registration and data combining can be done using the plugin \[Fijiyama\], using the Series registration mode .
-
-  
+For time-lapse experiments, one can compute such a 4D MR hyperimage at successive timepoints, and register and combine them in a 5D MR hyperimage (the same, with an additional slicer to walk through time). Registration and data combining can be done using the plugin [Fijiyama](/plugins/fijiyama), using the Series registration mode .
 
 ## Aplim T1/T2/M0 curves explorer
 
@@ -95,7 +85,7 @@ This plugin helps exploring the relaxation curves on a point, the neighbourhood 
 
 {% include img src="full-1" align="center" width="600" caption="Application panels" %}
 
-<center><strong>Panels details</strong></center>
+**Panels details**
 
 {% include img src='panel-1-1.jpg' align="center" caption="Left panels: spin echo images from T1 (top) and T2 (bottom) sequences. The yellow square shows the interest area where the tissue parameters are estimated. Its size and position can be modified dynamically." %}
 
@@ -119,27 +109,17 @@ The plugin ask for the MR hyperimage, and run the explorer.
 
 A window appear, that let you explore your data clicking on your images. Controls are explained in the help menu that opens when hitting the 'h' key of your keyboard.
 
-  
-
 ## References
 
 -   José G. Raya, Olaf Dietrich, Annie Horng, Jürgen Weber, Maximilian F. Reiser, Christian Glaser, 2010. « T2 measurement in articular cartilage: Impact of the fitting method on accuracy and precision at low SNR ». Magnetic Resonance in Medicine 63:181–193 (2010)
-
-  
 
 ## Software dependencies acknowledgements
 
 -   Johannes Schindelin et al for [Fiji](/software/fiji) (Schindelin et al., 2012)
 -   Karl Schmidt and Curtis Rueden for tips seen in the MRI Analysis Calculator and in the CurveFitters
 
-  
-
 ## License
 
-This program is an open-source **free software**: it can be redistributed and/or modified under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is an open-source **free software**: it can be redistributed and/or modified under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-------------------------------------------------------------------------
-
- 

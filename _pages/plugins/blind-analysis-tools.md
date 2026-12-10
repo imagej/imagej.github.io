@@ -1,14 +1,15 @@
 ---
-mediawiki: Blind_Analysis_Tools
-name: "Blind Analysis Tools"
 title: Blind Analysis Tools
-categories: [Uncategorized]
-dev-status: "Active"
+name: Blind Analysis Tools
+categories: [Analysis]
+update-site: Blind Analysis Tools
+source-url: https://github.com/ahtsaJ/Blind-Analysis-Tools
+release-url: https://github.com/ahtsaJ/Blind-Analysis-Tools/releases/tag/v1.0
+release-version: "1.0"
+dev-status: Active
 team-founders: ['@ahtsaJ', Holger Lorenz]
 team-maintainers: ['@ahtsaJ', Holger Lorenz]
 ---
-
-{% include info-box source=' [on GitHub](https://github.com/ahtsaJ/Blind-Analysis-Tools)' %}
 
 ## Introduction
 
@@ -22,14 +23,14 @@ To install on Fiji, check the update site called "**Blind Analysis Tools**". To 
 
 This tool copies randomly selected (image) files to a new subfolder (output folder, name: "BlindRandomFiles" + timestamp) with encrypted names. A mapping file (name: "Mappings" + timestamp) is also saved, which maps encrypted names to original names. The tool first asks to choose a directory containing files and to select file extensions of interest. Only the files with the selected extensions are considered hereafter. The number of available files (*n*) is displayed at the top. The tool offers basic and advance modes.
 
-1.  In **basic mode**, only one parameter i.e., the number of files to be copied/encrypted is required.
+-   In **basic mode**, only one parameter i.e., the number of files to be copied/encrypted is required.
 
 
-{% include img align="center" name="File Name Encrypter: Basic mode." src="filenameencrypterbasic" %}
+{% include img align="center" caption="File Name Encrypter: Basic mode." src="filenameencrypterbasic" %}
 
-1.  In **advance mode**, you can decide if files should be grouped. When grouping is set to "No", each file is treated as an independent entity. To group files, set the option to "Yes" and provide a substring.
+-   In **advance mode**, you can decide if files should be grouped. When grouping is set to "No", each file is treated as an independent entity. To group files, set the option to "Yes" and provide a substring.
 
-{% include img align="center" name="File Name Encrypter: Advance mode." src="filenameencrypteradvance" %}
+{% include img align="center" caption="File Name Encrypter: Advance mode." src="filenameencrypteradvance" %}
 
 Grouping comes in handy when, for example, different channels are saved in separate files with related names and you would like to keep the relation even with encrypted names. The tool will look for the first occurrence of the substring in the names of the available files to determine groups. The groups can be of different sizes. File names not containing the substring will be treated as independent entities. In the output folder, all file names in a group will start with the same cryptic string and will have different suffixes. For example, when the following six files are available:
 
@@ -43,14 +44,14 @@ Grouping comes in handy when, for example, different channels are saved in separ
 
 |File name | Part 1 | Part 2 |
 | :---: | :---: | :---: |
-|1404\_1\_w1TL-BF\_tub0 |1404\_1 |\_w1TL-BF\_tub0 \|
-|1404\_2\_w1TL-BF\_tub1 |1404\_2 |\_w1TL-BF\_tub1 \|
+|1404\_1\_w1TL-BF\_tub0 |1404\_1 |\_w1TL-BF\_tub0 |
+|1404\_2\_w1TL-BF\_tub1 |1404\_2 |\_w1TL-BF\_tub1 |
 |1404\_1\_w2SD-561 |1404\_1 |\_w2SD-561 |
 |1404\_1\_w3SD-488 |1404\_1 |\_w3SD-488 |
 |1404\_2\_w2SD-561 |1404\_2 |\_w2SD-561 |
 |1404\_2\_w3SD-488 |1404\_2 |\_w3SD-488 |
 
-Part 1 will determine the group and part 2 will determine the suffix of each file in the group. In the above example, all files in a group are shown in the same color.
+Part 1 will determine the group and part 2 will determine the suffix of each file in the group. In the above example, files sharing the same part 1 belong to the same group.
 
 In advance mode, you can freely choose how many files should be copied in the output folder. Note that repetition would be required to copy more than n files. You can control repetition with the following parameters under **Replicates**:
 
@@ -74,13 +75,13 @@ Following are some examples of different replicates parameter settings for *n*=6
 
 This tool facilitates blind image analysis by randomly opening an image and displaying it with an encrypted name. Therefore, the user does not see the original image name. You can provide **macro commands** to apply to each image before it is presented. This feature could be useful, for example, if you would like to remove a channel (because it is unnecessary or confusing for the analysis) prior to image display.
 
-{% include img align="center" name="Analyse & Decide" src="analyse-decidemain" %}
+{% include img align="center" caption="Analyse & Decide" src="analyse-decidemain" %}
 
 It is possible to make a **decision** about an opened image, for example, weak/medium/strong or small/large, etc. You can simply type your own decision choices at the beginning by pressing the "Set" button. Provide your decision choices as a comma-separated list and press OK. Note that once you press the "Open First Image" button, the "Set" button and the macro text box will be disabled.
 
-{% include img align="center" name="Analyse & Decide: Setting choices" src="analyse-decidesetchoices" %}
+{% include img align="center" caption="Analyse & Decide: Setting choices" src="analyse-decidesetchoices" %}
 
-Click on the "Open First/Next Image" button to open the next image for analysis. Once you have analyzed an adequate number of files (&lt;= *n*), press done to finish the analysis. During this analysis, macro commands are recorded in the background. A decisions file (name: "BlindAnalyse&Decide\_Log" + timestamp) and a log file (name: "BlindAnalyse&Decide\_Decisions" + timestamp) will be saved in the input folder containing a detailed report of your analysis including:
+Click on the "Open First/Next Image" button to open the next image for analysis. Once you have analyzed an adequate number of files (<= *n*), press done to finish the analysis. During this analysis, macro commands are recorded in the background. A decisions file (name: "BlindAnalyse&Decide\_Log" + timestamp) and a log file (name: "BlindAnalyse&Decide\_Decisions" + timestamp) will be saved in the input folder containing a detailed report of your analysis including:
 
 * Start and end time of the analysis
 

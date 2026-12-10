@@ -1,14 +1,13 @@
 ---
-mediawiki: Analyze_Stripes
-name: "Analyze\_Stripes"
 title: Analyze Stripes
-categories: [Analysis,Tutorials]
-release-date: "14 February 2019"
-initial-release-date: "9 August 2013"
-website: https://github.com/JBickford2/analyze_stripes
-dev-status: "stable"
-team-founder: 'Justin R. Bickford'
-team-maintainer: 'Justin R. Bickford'
+name: Analyze_Stripes
+categories: [Analysis, Tutorials]
+source-url: https://github.com/JBickford2/analyze_stripes
+release-url: https://github.com/JBickford2/analyze_stripes/blob/main/analyze_stripes_v2.6.ijm
+release-version: "2.6"
+dev-status: Stable
+team-founders: Justin R. Bickford
+team-maintainers: Justin R. Bickford
 ---
 
 ## Analyze Stripes
@@ -21,7 +20,7 @@ Analyze\_Stripes is a Fiji (or ImageJ) macro designed to automatically measure t
 
 ## Documentation
 
-Complete documentation may be found here [Analyze\_Stripes documentation](https://raw.githubusercontent.com/JBickford2/analyze_stripes/main/Analyze_Stripes%20Wiki%20page.pdf).
+Complete documentation may be found in the [Analyze\_Stripes documentation](https://raw.githubusercontent.com/JBickford2/analyze_stripes/main/Analyze_Stripes%20Wiki%20page.pdf).
 
 ## News
 

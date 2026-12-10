@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_MultiView_Mode
 title: BigStitcher › MultiView Mode
 nav-links: true
 nav-title: MultiView Mode
@@ -8,9 +7,6 @@ nav-title: MultiView Mode
 The **MultiView Mode** can be accessed by clicking the "MultiView" button in the main window.
 
 -   All the views from different angles, channels or time points will be shown.
-
-<!-- -->
-
 -   The views can be grouped by Illuminations or Tiles (they are grouped by default, but can be ungrouped by unticking the respective option at the bottom of the main window).
 
 ![BigStitcher Overview 4](/media/plugins/bigstitcher/bigstitcher-overview-4.png)

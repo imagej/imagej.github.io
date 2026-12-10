@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_manual_translation
 title: BigStitcher › Manual Translation
 nav-links: true
 nav-title: Manual Translation

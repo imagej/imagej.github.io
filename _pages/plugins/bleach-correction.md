@@ -1,13 +1,16 @@
 ---
-mediawiki: Bleach_Correction
 title: Bleach Correction
+name: Bleach Correction
 project: /software/fiji
-categories: [Uncategorized]
+categories: [Filtering]
 artifact: sc.fiji:CorrectBleach_
 doi: 10.12688/f1000research.27171.1
 ---
 
 ## History
+
+The plugin is available in Fiji via {% include bc path='Image | Adjust | Bleach Correction' %}.
+
 
 The plugin was made available by {% include person id='miura' %} and Jens Rietdorf and the full documentation is available [here](https://wiki.cmci.info/downloads/bleach_corrector). 
 
@@ -17,10 +20,10 @@ The plugin was made available by {% include person id='miura' %} and Jens Rietdo
 
 ## Details
 
-This plugin contains three different methods for correcting the intensity decay due to photobleaching. They all work with either 2D or 3D time series. In case of 3D time series, image properties should be appropriately set. If you are not sure, check your image header by \[Image → Properties\].
+This plugin contains three different methods for correcting the intensity decay due to photobleaching. They all work with either 2D or 3D time series. In case of 3D time series, image properties should be appropriately set. If you are not sure, check your image header by {% include bc path='Image | Properties...' %}.
 
 -   Simple Ratio Method:
-    -   Plugin version of [Jens Rietdorf's macro](https://www.embl.de/eamnet/html/bleach_correction.html), extended further with 3D time series
+    -   Plugin version of Jens Rietdorf's macro, extended further with 3D time series
 -   Exponential Fitting Method:
     -   Similar to the [description on the T-functions page](/imaging/t-functions#correcting-for-bleaching). Additionally, this plugin also works with 3D time series.
     -   [MBF ImageJ](/software/mbf-imagej) suggests to use "Exponential" equation for fitting, whereas this plugin uses "Exponential with Offset"

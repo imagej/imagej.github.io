@@ -1,15 +1,15 @@
 ---
-mediawiki: Atlas_Toolkit
-name: "Atlas Toolkit"
 title: Atlas Toolkit
-categories: [Registration]
+name: Atlas Toolkit
+categories: [Registration, 3D]
 doi: 10.1038/srep20732
-release-date: "1.0, May 6, 2015"
-initial-release-date: "November 16, 2015"
-website: "http://www.grocottlab.com/software"
-dev-status: "stable, active"
-team-maintainer: '@GrocottLab'
-team-founder: '@GrocottLab'
+release-version: "1.0"
+release-date: "2015-05-06"
+website: https://www.grocottlab.com/
+update-site-unlisted: https://sites.imagej.net/GrocottLab/
+dev-status: Stable
+team-founders: 'Grocott Lab | https://www.grocottlab.com/'
+team-maintainers: '@GrocottLab'
 source-url: https://github.com/GrocottLab/Atlas-Toolkit
 pom-url: https://raw.githubusercontent.com/GrocottLab/Atlas-Toolkit/master/pom.xml
 ---
@@ -18,9 +18,9 @@ The Atlas Toolkit plugin is a collection of tools developed to achieve group-wis
 
 ## Installation of the plugin
 
-The plugin can be quickly installed via the project's update site. Please refer to the [ **tutorial**](/update-sites) on how to add our update site to your Fiji installation. Our update site has the following URL:
+The plugin can be quickly installed via the project's update site. Please refer to the [**tutorial**](/update-sites/following) on how to add our update site to your Fiji installation. Our update site has the following URL:
 
-` `**`http://sites.imagej.net/GrocottLab/`**
+**`https://sites.imagej.net/GrocottLab/`**
 
 ## What's in the toolkit?
 
@@ -31,29 +31,11 @@ For those interested in 3D image registration, the most important tools will be 
 The complete list of tools is as follows:
 
 -   Extract Nuclear Signal
-
-<!-- -->
-
 -   Project to Segment Label
-
-<!-- -->
-
 -   [Label Registration 3D](#label-registration-3d)
-
-<!-- -->
-
 -   [Apply Label Registration](#apply-label-registration)
-
-<!-- -->
-
 -   Merge Registered Volumes
-
-<!-- -->
-
 -   Sample Volumes for Clustering
-
-<!-- -->
-
 -   Cluster Viewer
 
 ## Label Registration 3D
@@ -64,6 +46,50 @@ The following screencast demonstrates Label Registration 3D in use.
 
 {% include video platform='youtube' id='paUFYucNHa4' %}
 
+### Before starting...
+
+You will begin with a number of image stacks that you want to register together.
+
+Prior to registration, the particular tissue(s) or object(s) of interest must be distinguished from the rest of their image stack through the process of manual segmentation. This involves generating a new 8-bit image stack (a '.label' file) in which each tissue or region of interest is represented by a unique numerical value, usually visualised by a unique colour.
+
+The [Segmentation Editor](/plugins/segmentation-editor) plugin is a convenient tool for efficiently segmenting multiple tissues of interest from a single image stack.
+
+The resulting '.label' files can then be used to perform non-rigid registration of equivalent tissues or objects from different image stacks [using Label Registration 3D](#using-label-registration-3d).
+
+### Using "Label Registration 3D"
+
+Once you have your '.label' files, you can use Label Registration 3D to register them together.
+
+When you run this tool, it will keep prompting you for '.label' files. When you have told it where to find the last '.label' file, just click 'Cancel' to proceed to the registration.
+
+You will then be prompted to select some basic parameters:
+
+{% include img src='/media/labelregistration3d-1.png' alt='Label Registration 3D parameters dialog' %}
+
+-   "Select Channel (0 - 255):" allows you to select which of the labels (tissues/objects) within the '.label' files should be registered. Empty space/background will have a value of '0', while the first (possibly only) label will have a value of '1' and this is the default setting.
+-   "Number of iterations:" determines how many times the tool will attempt to register the '.label' files. More complex or dissimilar tissues/objects may require more iterations. Similarly, the more '.label' files you are registering, the more iterations may be required.
+-   "First Orthogonal Plane:" allows you to tell the tool which direction it should start from. Some tissues/objects may be more asymmetric in one particular plane and it may be advantageous to perform the first 2D registration in that plane.
+
+On clicking "OK" the tool will register the specified '.label' files, displaying its progress as it does so.
+
+Once the registration is complete, you will be prompted for a folder in which to store the results.
+
+The results consist of the following files:
+
+-   Multiple '.tif' files, each containing a transformed version of one tissue/object.
+-   A single 'consensus.tif' file, which contains the consensus morphology for all registered tissue/objects.
+-   Multiple '.ots' files, each containing instructions for reproducing the transformation of a particular tissue/object. These '.ots' files can be used with the [Apply Label Registration](#apply-label-registration) tool in order to reproduce a particular transformation, for example on the corresponding original image stack.
+
+## Apply Label Registration
+
+Once a set of '.label' files has been registered using [Label Registration 3D](#label-registration-3d), the resulting '.ots' files can be used to transform the original image stacks towards their shared consensus tissue/object morphology.
+
+### Video demonstration
+
+The following screencast demonstrates Apply Label Registration in use.
+
+{% include video platform='youtube' id='2JwRZm5dst8' %}
+
 ## Reference
 
 Please cite the following original research article in which the Atlas Toolkit is described:
@@ -72,10 +98,6 @@ Please cite the following original research article in which the Atlas Toolkit i
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-------------------------------------------------------------------------
-
-  

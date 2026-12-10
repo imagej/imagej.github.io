@@ -1,19 +1,14 @@
 ---
-mediawiki: ActogramJ
-name: "ActogramJ"
 title: ActogramJ
-categories: [Visualization]
+name: ActogramJ
+categories: [Visualization, Analysis]
 doi: 10.1177/0748730411414264
-initial-release-date: "2010"
-dev-status: "active"
-team-maintainer: "@bene51"
-team-founder: "@bene51"
+dev-status: Active
+team-founders: "@bene51"
+team-maintainers: "@bene51"
 source-url: https://github.com/bene51/ActogramJ
+website: https://bene51.github.io/ActogramJ
 ---
-
-
-
-
 
 **ActogramJ** - Visualizing and analyzing activity diagrams in behavioral experiments
 
@@ -24,5 +19,3 @@ source-url: https://github.com/bene51/ActogramJ
 ![Actogramj](/media/plugins/actogramj.png)
 
 More information is available at [https://bene51.github.io/ActogramJ](https://bene51.github.io/ActogramJ).
-
-  

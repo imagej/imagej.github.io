@@ -1,6 +1,6 @@
 ---
-mediawiki: 3D_Objects_Counter
 title: 3D Objects Counter
+name: 3D Objects Counter
 project: /software/fiji
 categories: [3D, Particle Analysis]
 artifact: sc.fiji:3D_Objects_Counter
@@ -34,15 +34,15 @@ As ImageJ's "Analyze Particles" function, 3D-OC also has a "redirect to" option,
 
 ## Plugin's manual
 
-The plugin's manual might be downloaded from [ImageJ's wiki.](http://imagejdocu.list.lu/lib/exe/fetch.php?media=plugin:analysis:3d_object_counter:3d-oc.pdf)
+The plugin's manual can be downloaded from the [ImageJ Documentation Wiki](https://imagejdocu.list.lu/lib/exe/fetch.php?media=plugin:analysis:3d_object_counter:3d-oc.pdf).
 
 ## Install/Update
 
-v2.0 plugin is now contained in Fiji; just use {% include bc path='Help | [Update Fiji](/plugins/updater)'%} to get it.
+The plugin is included in [Fiji](/software/fiji) as {% include bc path='Analyze | 3D Objects Counter' %}; use the [Updater](/plugins/updater) ({% include bc path='Help | Update...' %}) to get the latest version.
 
 ## Reference
 
-The original plugin was published here: [S. Bolte & F. P. Cordelières, A guided tour into subcellular colocalization analysis in light microscopy, Journal of Microscopy, Volume 224, Issue 3: 213-232](http://www3.interscience.wiley.com/cgi-bin/fulltext/118727584/PDFSTART)
+The original plugin was published here: [S. Bolte & F. P. Cordelières, A guided tour into subcellular colocalization analysis in light microscopy, Journal of Microscopy, Volume 224, Issue 3: 213-232](https://doi.org/10.1111/j.1365-2818.2006.01706.x)
 
 ## License
 

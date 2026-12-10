@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_StackLoader
 title: BigStitcher › Stack-based Dataset Import
 nav-links: true
 nav-title: StackLoader
@@ -46,7 +45,7 @@ For attributes for which you selected **YES (all ... in one file)**, please set 
 
 Furthermore, you can specify the **Calibration Type** i.e. whether the voxel size is the same for all views or different for each one.
 
-Then, you can specify the method of *' Calibration Definition*', i.e. whether to load voxel sizes from file metadata, manually define them or load from files and display for manual verification.
+Then, you can specify the method of **Calibration Definition**, i.e. whether to load voxel sizes from file metadata, manually define them or load from files and display for manual verification.
 
 You can choose which **ImgLib2 data container** to use. This is explained in detail in the dialog, but as a rule of thumb, use **ArrayImg** if all single images in the dataset are smaller than \~ 2 gigavoxels (width \* height \* depth) and **CellImg** if any one of them is bigger.
 

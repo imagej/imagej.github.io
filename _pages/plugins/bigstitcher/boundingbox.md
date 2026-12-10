@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_BoundingBox
 title: BigStitcher › Bounding Box
 extensions: ["mathjax"]
 nav-links: true
@@ -12,7 +11,7 @@ The Bounding Box Definition can be started by clicking **Define Bounding Box...*
 
 ## Bounding Box Definition
 
-In the first dialog, you can specify how to define you bounding box in the **Bounding Box** drop-down menu. The available options are explained in detail below. In addition, you can give your Bounding box a name under **Bounding Box Name**.
+In the first dialog, you can specify how to define your bounding box in the **Bounding Box** drop-down menu. The available options are explained in detail below. In addition, you can give your Bounding box a name under **Bounding Box Name**.
 
 The dialog will also list the currently **Existing Bounding Boxes**
 
@@ -24,7 +23,7 @@ First, you will be asked for the existing bounding box that you want to modify:
 
 <img alt="BigStitcher Bbox existing" src="/media/plugins/bigstitcher/bigstitcher-bbox-existing.png" width="400"/>
 
-In the next dialog, you can modify the bounding box by adjusting the sliders for the minima and maxima. The size and memory/disk space requirements of a fusion will also be previewed. Clicking **OK** will generate the new, modified Mounding Box.
+In the next dialog, you can modify the bounding box by adjusting the sliders for the minima and maxima. The size and memory/disk space requirements of a fusion will also be previewed. Clicking **OK** will generate the new, modified Bounding Box.
 
 <img alt="BigStitcher Bbox modify" src="/media/plugins/bigstitcher/bigstitcher-bbox-modify.png" width="600"/>
 
@@ -50,8 +49,8 @@ You will be asked for the following parameters:
 
 -   **Background intensity (%)**: relative intensity of background to the maximal intensity in the images, used for thresholding.
 -   **Size of objects to be discarded**: size of the box-minimum-filter that is applied to the image before thresholding, effectively removing isolated objects smaller than that.
--   **Downsampling**: by how much to downsample the fused image. Since fusion can be a time and memory-consuming process, we recommend to use a large ($$&gt;4$$) downsampling factor, especially if your dataset is big.
--   *' Display image used for segmentation*': selecting this will show the fused and the filtered images.
+-   **Downsampling**: by how much to downsample the fused image. Since fusion can be a time and memory-consuming process, we recommend to use a large ($$>4$$) downsampling factor, especially if your dataset is big.
+-   **Display image used for segmentation**: selecting this will show the fused and the filtered images.
 
 <img alt="BigStitcher Bbox auto" src="/media/plugins/bigstitcher/bigstitcher-bbox-auto.png" width="600"/>
 

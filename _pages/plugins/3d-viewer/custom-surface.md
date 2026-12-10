@@ -1,5 +1,4 @@
 ---
-mediawiki: 3D_Viewer:_Custom_Surface
 title: 3D Viewer › Custom Surface
 nav-links: true
 nav-title: Custom Surface
@@ -17,7 +16,7 @@ One strength of the viewer is to make displaying custom meshes very straightforw
 
 ```java
 // Create a set of points
-List&lt;Point3f&gt; mesh = new ArrayList&lt;Point3f&gt;();
+List<Point3f> mesh = new ArrayList<Point3f>();
 mesh.add(new Point3f(-100, -100, 50));
 mesh.add(new Point3f(100, -100, 50));
 mesh.add(new Point3f(0, 100, 50));
@@ -55,7 +54,7 @@ c.setTransparency(0.5f);
 ```
 ### More complex meshes, like spheres, tubes, etc
 
-There exist also convenience methods in `ImageJ3DUniverse` for adding custom meshes, so that it is not necessary create the `CustomMesh` oneself. The corresponding methods can be found below.
+There exist also convenience methods in `Image3DUniverse` for adding custom meshes, so that it is not necessary create the `CustomMesh` oneself. The corresponding methods can be found below.
 
 To create more complex meshes, one can use the helper methods of the class `Mesh_Maker`:
 
@@ -93,65 +92,75 @@ There is also another disadvantage; adding each sphere individually means that e
 
 ### Important methods
 
-<b>`Image3DUniverse:`</b>
+**`Image3DUniverse:`**
 
-    public Content addCustomMesh(CustomMesh mesh, String name);
+```java
+public Content addCustomMesh(CustomMesh mesh, String name);
 
-    public Content addLineMesh(List&lt;Point3f&gt; mesh, Color3f color, String name,
-            boolean strips);
+public Content addLineMesh(List<Point3f> mesh, Color3f color, String name,
+        boolean strips);
 
-    public Content addPointMesh(List&lt;Point3f&gt; mesh, Color3f color, String name);
+public Content addPointMesh(List<Point3f> mesh, Color3f color, String name);
 
-    public Content addQuadMesh(List&lt;Point3f&gt; mesh, Color3f color, String name);
+public Content addQuadMesh(List<Point3f> mesh, Color3f color, String name);
 
-    public Content addTriangleMesh(List&lt;Point3f&gt; mesh, Color3f color, String name);
+public Content addTriangleMesh(List<Point3f> mesh, Color3f color, String name);
+```
 
-<b>`CustomMesh:`</b>  
+**`CustomMesh:`**  
 The methods of `CustomMesh` are inherited by `CustomLineMesh`, `CustomPointMesh`,`CustomTriangleMesh` and `CustomQuadMesh`. They can be used next to similar functions which are provided by the `Content` class, once the wrapping `Content` is created, however, it is recommended to use the methods there.
 
-        public Color3f getColor();
+```java
+public Color3f getColor();
 
-        public void setColor(Color3f color);
+public void setColor(Color3f color);
 
-        public float getTransparency();
+public float getTransparency();
 
-        public void setTransparency(float transparency);
+public void setTransparency(float transparency);
 
-        public boolean isShaded();
+public boolean isShaded();
 
-        public void setShaded(boolean b);
+public void setShaded(boolean b);
+```
 
-<b>`CustomLineMesh:`</b>
+**`CustomLineMesh:`**
 
-        public void setPattern(int pattern);
-        
-        public void setAntiAliasing(boolean b);
-        
-        public void setLineWidth(float w);
+```java
+public void setPattern(int pattern);
 
-<b>`CustomPointMesh:`</b>
+public void setAntiAliasing(boolean b);
 
-        public void setPointSize(float pointsize);
-        
-        public void setAntiAliasing(boolean b);
+public void setLineWidth(float w);
+```
 
-<b>`CustomTriangleMesh:`</b>  
+**`CustomPointMesh:`**
+
+```java
+public void setPointSize(float pointsize);
+
+public void setAntiAliasing(boolean b);
+```
+
+**`CustomTriangleMesh:`**  
 no additional methods.
 
-<b>`CustomQuadMesh:`</b>  
+**`CustomQuadMesh:`**  
 no additional methods.
 
-<b>`Mesh_Maker:`</b>
+**`Mesh_Maker:`**
 
-        static public List createSphere(double x, double y, double z, double r);
+```java
+static public List createSphere(double x, double y, double z, double r);
 
-        static public List createSphere(double x, double y, double z, double r,
-                    int meridians, int parallels);
+static public List createSphere(double x, double y, double z, double r,
+            int meridians, int parallels);
 
-        static public List createTube(double[] x,  double[] y,  double[] z,
-                    double[] r,  int parallels,  boolean do_resample);
+static public List createTube(double[] x,  double[] y,  double[] z,
+            double[] r,  int parallels,  boolean do_resample);
 
-        static public List createDisc(double x, double y, double z,
-                    double nx, double ny, double nz,
-                    double radius,
-                    int edgePoints );
+static public List createDisc(double x, double y, double z,
+            double nx, double ny, double nz,
+            double radius,
+            int edgePoints );
+```

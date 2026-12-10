@@ -1,6 +1,6 @@
 ---
-mediawiki: Auto_Threshold
 title: Auto Threshold
+name: Auto Threshold
 project: /software/fiji
 categories: [Segmentation]
 artifact: sc.fiji:Auto_Threshold
@@ -12,7 +12,7 @@ For **local** thresholding rather than global, see the [Auto Local Threshold](/p
 
 ## Installation
 
-**ImageJ**: requires v1.42m or newer. Download [Auto_Threshold-X.Y.Z.jar](https://maven.scijava.org/service/local/artifact/maven/redirect?r=releases&g=sc.fiji&a=Auto_Threshold&v=RELEASE&e=jar) and copy it into the ImageJ/plugins folder and either restart ImageJ or run the {% include bc path='Help | Update Menus'%} command. After this a new command should appear in {% include bc path='Image | Adjust | Auto Threshold'%}.
+**ImageJ**: requires v1.42m or newer. Download the latest `Auto_Threshold-X.Y.Z.jar` from the [SciJava Maven repository](https://maven.scijava.org/content/groups/public/sc/fiji/Auto_Threshold/) and copy it into the ImageJ/plugins folder and either restart ImageJ or run the {% include bc path='Help | Refresh Menus'%} command. After this a new command should appear in {% include bc path='Image | Adjust | Auto Threshold'%}.
 
 **Fiji**: this plugin is part of the Fiji distribution, there is no need to download it.
 
@@ -30,7 +30,7 @@ It you are processing a stack, two additional options are available: **Stack** c
 
 **Important notes:**
 
-**1.** This plugin is accessed through the {% include bc path='Image | Auto Threshold'%} menu entry, however the thresholding methods were also partially implemented in ImageJ's thresholder applet accessible through the {% include bc path='Image | Adjust | Threshold...'%} menu entry. While the Auto Threshold plugin can use or ignore the extremes of the image histogram (Ignore black, Ignore white) the applet cannot: the 'default' method ignores the histogram extremes but the others methods do not. This means that applying the two commands to the same image can produce apparently different results. In essence, the Auto Threshold plugin, with the correct settings, can reproduce the results of the applet, but not the way round.
+**1.** This plugin is accessed through the {% include bc path='Image | Adjust | Auto Threshold'%} menu entry, however the thresholding methods were also partially implemented in ImageJ's thresholder applet accessible through the {% include bc path='Image | Adjust | Threshold...'%} menu entry. While the Auto Threshold plugin can use or ignore the extremes of the image histogram (Ignore black, Ignore white) the applet cannot: the 'default' method ignores the histogram extremes but the others methods do not. This means that applying the two commands to the same image can produce apparently different results. In essence, the Auto Threshold plugin, with the correct settings, can reproduce the results of the applet, but not the way round.
 
 **2.** From version 1.12 the plugin supports thresholding of 16-bit images. Since the Auto Threshold plugin processes the full greyscale space, it can be slow when dealing with 16-bit images. Note that the ImageJ thresholder applet also processes 16-bit images, but in reality ImageJ first computes a histogram with 256 bins. Therefore, there might be differences in the results obtained on 16-bit images when using the applet and the true 16-bit results obtained with this plugin. Note that for speeding up, the histogram is bracketed to include only the range of bins that contain data (and avoid processing empty histogram bins at both extremes).
 
@@ -66,9 +66,9 @@ This is the original method of auto thresholding available in ImageJ, which is a
 
 Implements Huang's fuzzy thresholding method. This uses Shannon's entropy function (one can also use Yager's entropy function).
 
-{% include citation doi='10.1016/0031-3203(94)E0043-K' %} ([PDF](http://www.ktl.elf.stuba.sk/study/vacso/Zadania-Cvicenia/Cvicenie_3/TimA2/Huang_E016529624.pdf))
+{% include citation doi='10.1016/0031-3203(94)E0043-K' %}
 
-Ported from ME Celebi's fourier_0.8 routines [1](http://sourceforge.net/projects/fourier-ipal) and [2](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Huang2
 
@@ -76,7 +76,7 @@ This is an alternative implementation of Huang's method by J. Schindelin with an
 
 ### Intermodes
 
-This assumes a bimodal histogram. The histogram is iteratively smoothed using a running average of size 3, until there are only two local maxima: j and k. The threshold t is then computed as (j+k)/2. Images with histograms having extremely unequal peaks or a broad and flat valley are unsuitable for this method. method
+This assumes a bimodal histogram. The histogram is iteratively smoothed using a running average of size 3, until there are only two local maxima: j and k. The threshold t is then computed as (j+k)/2. Images with histograms having extremely unequal peaks or a broad and flat valley are unsuitable for this method.
 
 {% include citation doi='10.1111/j.1749-6632.1965.tb11715.x' %}
 
@@ -102,11 +102,11 @@ Implements Li's Minimum Cross Entropy thresholding method based on the iterative
 
 {% include citation doi='10.1016/0031-3203(93)90115-D' %}
 
-{% include citation doi='10.1016/S0167-8655(98)00057-9' %} ([PDF](http://corkfits.net.temporary-domain.com/Articles/files/Li1998.pdf))
+{% include citation doi='10.1016/S0167-8655(98)00057-9' %}
 
 {% include citation doi='10.1117/1.1631315' %}
 
-Ported from ME Celebi's fourier_0.8 routines [3](http://sourceforge.net/projects/fourier-ipal) and [4](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### MaxEntropy
 
@@ -114,7 +114,7 @@ Implements Kapur-Sahoo-Wong (Maximum Entropy) thresholding method:
 
 {% include citation doi='10.1016/0734-189X(85)90125-2' %}
 
-Ported from ME Celebi's fourier_0.8 routines [5](http://sourceforge.net/projects/fourier-ipal) and [6](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Mean
 
@@ -130,17 +130,17 @@ This implementation seems to converge more often than the original. Nevertheless
 
 {% include citation doi='10.1016/0031-3203(86)90030-0' %}
 
-Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](http://www.cs.tut.fi/~ant/histthresh/) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
+Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](https://github.com/carandraug/histthresh) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
 
 ### Minimum
 
-Similarly to the Intermodes method, this assumes a bimodal histogram. The histogram is iteratively smoothed using a running average of size 3, until there are only two local maxima. The threshold t is such that yt−1 &gt; yt &lt;= yt+1.
+Similarly to the Intermodes method, this assumes a bimodal histogram. The histogram is iteratively smoothed using a running average of size 3, until there are only two local maxima. The threshold t is such that y<sub>t−1</sub> > y<sub>t</sub> ≤ y<sub>t+1</sub>.
 
 Images with histograms having extremely unequal peaks or a broad and flat valley are unsuitable for this method.
 
 {% include citation doi='10.1111/j.1749-6632.1965.tb11715.x' %}
 
-Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](http://www.cs.tut.fi/~ant/histthresh/) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
+Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](https://github.com/carandraug/histthresh) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
 
 ### Moments
 
@@ -148,7 +148,7 @@ Tsai's method attempts to preserve the moments of the original image in the thre
 
 {% include citation doi='10.1016/0734-189X(85)90133-1' %}
 
-Ported from ME Celebi's fourier_0.8 routines [7](http://sourceforge.net/projects/fourier-ipal) and [8](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Otsu
 
@@ -166,7 +166,7 @@ Assumes the fraction of foreground pixels to be 0.5.
 
 {% include citation doi='10.1145/321119.321123' %}
 
-Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](http://www.cs.tut.fi/~ant/histthresh/) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
+Ported from Antti Niemistö's [MATLAB](/scripting/matlab) code. See [here](https://github.com/carandraug/histthresh) for an excellent slide presentation and the original [MATLAB](/scripting/matlab) code.
 
 ### RenyiEntropy
 
@@ -174,13 +174,13 @@ Similar to the **MaxEntropy** method, but using Renyi's entropy instead.
 
 {% include citation doi='10.1016/0734-189X(85)90125-2' %}
 
-Ported from ME Celebi's fourier_0.8 routines [9](http://sourceforge.net/projects/fourier-ipal) and [10](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Shanbhag
 
 {% include citation doi='10.1006/cgip.1994.1037' %}
 
-Ported from ME Celebi's fourier_0.8 routines [11](http://sourceforge.net/projects/fourier-ipal) and [12](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).
 
 ### Triangle
 
@@ -188,9 +188,7 @@ This is an implementation of the Triangle method:
 
 {% include citation doi='10.1177/25.7.70454' %}
 
-Modified from Johannes Schindelin's plugin [Triangle_Algorithm](http://wbgn013.biozentrum.uni-wuerzburg.de/ImageJ/triangle-algorithm.html).
-
-See also: http://www.ph.tn.tudelft.nl/Courses/FIP/noframes/fip-Segmenta.html#Heading118
+Modified from Johannes Schindelin's plugin [Triangle_Algorithm](https://github.com/fiji/VIB/blob/main/src/main/java/Triangle_Algorithm.java).
 
 The Triangle algorithm, a geometric method, cannot tell whether the data is skewed to one side or another, but assumes a maximum peak (mode) near one end of the histogram and searches towards the other end. This causes a problem in the absence of information of the type of image to be processed, or when the maximum is not near one of the histogram extremes (resulting in two possible threshold regions between that max and the extremes). Here the algorithm was extended to find on which side of the max peak the data goes the furthest and searches for the threshold within that largest range.
 
@@ -202,4 +200,4 @@ Implements Yen's thresholding method from:
 
 {% include citation doi='10.1117/1.1631315' %}
 
-Ported from ME Celebi's fourier_0.8 routines [13](http://sourceforge.net/projects/fourier-ipal) and [14](http://www.lsus.edu/faculty/~ecelebi/fourier.htm).
+Ported from ME Celebi's [fourier_0.8 routines](https://sourceforge.net/projects/fourier-ipal/).

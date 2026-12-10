@@ -1,5 +1,4 @@
 ---
-mediawiki: BigStitcher_Advanced_stitching
 title: BigStitcher › Advanced Stitching
 nav-links: true
 nav-title: Advanced Stitching
@@ -17,14 +16,14 @@ If you want to proceed straight to the next steps after calculating the shifts, 
 
 We currently support three different ways of calculating pairwise shifts.
 
-{% include notice icon="info" content='We strongly advice to try the default **Phase Correlation** first, as it tends to give the most robust results in comparison to the more specialized methods below.' %}
+{% include notice icon="info" content='We strongly advise to try the default **Phase Correlation** first, as it tends to give the most robust results in comparison to the more specialized methods below.' %}
 
 ## Advanced phase correlation
 
 First, you will be asked for parameters for the phase correlation calculation:
 
 -   **number of peaks to check:** the output of the Fourier-based phase correlation is a phase correlation matrix (PCM) with, ideally, a single intensity peak corresponding to the shift vector between the input images. However, due to noise, there might actually be multiple peaks in the PCM. Each peak can also correspond to multiple (8) shifts due to the circular nature of the phase correlation, so we have to verify all possible shifts by calculating the cross correlation of the shifted images to determine the correct one. We can do the verification for not just the highest PCM-peak, but the *n* highest peaks. This parameter specifies how many peaks to consider. Increasing it might improve results in very noisy images, but it will also increase the computation time.
--   **minimal overlap:** when checking multiple possible shifts, we can immediately discard some of them if the resulting overlap is to big. You can increase this parameter to restrict the results to small shifts (minimal overlap of 100 would correspond to NO shift) if you already have a rough alignment of the views.
+-   **minimal overlap:** when checking multiple possible shifts, we can immediately discard some of them if the resulting overlap is too big. You can increase this parameter to restrict the results to small shifts (minimal overlap of 100 would correspond to NO shift) if you already have a rough alignment of the views.
 -   **subpixel accuracy:** whether to localize the peaks in the PCM with subpixel accuracy or not. This slightly increases the computational burden, but is especially important if you use **downsampled images**.
 -   **interpolate subpixel cross correlation:** when verifying subpixel-localized PCM-peaks, you can either calculate cross correlations with the nearest integer shift or, for maximum fidelity, on linearly interpolated images. Doing this on the fly increases the computational load quite a bit and the differences in results are typically negligible, so we recommend leaving this off.
 -   **show expert grouping options**: if you activate this, you will be asked which views to include in the calculation and how to group them in another dialog. See the [Advanced view grouping section below](/plugins/bigstitcher/advanced-stitching#advanced-view-grouping) for details.
@@ -35,7 +34,7 @@ Next, you will be asked how to treat grouped views and which downsampling of the
 
 ## Iterative alignment via Lucas-Kanade algorithm
 
-The Lucas-Kanade Algorithm can align two images by iteratively minimizing the difference between them via Gradient descent an the transformation parameters. It can in theory be used for more complex transformation models, such as affine transforms, but at the moment, we restrict it to a simple translation. Lucas-Kanade tends to produce good, subpixel-accurate alignments. It requires, however, that the images **are already roughly aligned**, otherwise the optimization often fails to determine the correct shift.
+The Lucas-Kanade Algorithm can align two images by iteratively minimizing the difference between them via Gradient descent on the transformation parameters. It can in theory be used for more complex transformation models, such as affine transforms, but at the moment, we restrict it to a simple translation. Lucas-Kanade tends to produce good, subpixel-accurate alignments. It requires, however, that the images **are already roughly aligned**, otherwise the optimization often fails to determine the correct shift.
 
 First, you will be asked for three parameters:
 
