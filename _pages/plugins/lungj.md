@@ -1,12 +1,15 @@
 ---
-mediawiki: LungJ
-name: "LungJ"
 title: LungJ
-categories: [Segmentation,Binary,Filtering,Image Annotation]
+name: LungJ
+categories: [Segmentation, Binary, Filtering, Image Annotation]
 doi: 10.5258/SOTON/401280
-initial-release-date: "Nov 10, 2016"
 icon: /media/icons/lungj.png
 pom-url: https://raw.githubusercontent.com/LWollatz/LungJ/master/pom.xml
+source-url: https://github.com/LWollatz/LungJ
+release-version: "0.5.1"
+release-date: "2016-11-10"
+team-founders: '@LWollatz'
+team-maintainers: '@LWollatz'
 ---
 
 LungJ is a plug-in for Fiji / ImageJ for segmenting images, too large to process in RAM at once as well as several other tools for image segmentation & processing.
@@ -21,7 +24,7 @@ LungJ is a plug-in for Fiji / ImageJ for segmenting images, too large to process
 
 4. Name: LungJ
 
-5. URL: http://sites.imagej.net/LungJ/
+5. URL: `https://sites.imagej.net/LungJ/`
 
 6. Close
 
@@ -89,9 +92,9 @@ Applies a Weka classifier based on the filename of an image and the filename of 
 
 Finds the average value or RGB of active ROIs. The expected value range is overlaid on the histogram of the active image. Error calculations are based on
 
-Keith Dear, "An Online Text in Introductory Statistics." (1999) University of Newcastle, Australia \[online\]. Was available at http://surfstat.newcastle.edu.au/ and
+Keith Dear, "An Online Text in Introductory Statistics." (1999) University of Newcastle, Australia \[online\]. Was available at `http://surfstat.newcastle.edu.au/` and
 
-Hans-Jürgen Andreß "Students T-Verteilung" (2001) \[online\]. Available at http://psydok.sulb.uni-saarland.de/volltexte/2004/268/html/surfstat/t.htm, last accessed: 22. July 2015.
+Hans-Jürgen Andreß "Students T-Verteilung" (2001) \[online\]. Was available at `http://psydok.sulb.uni-saarland.de/volltexte/2004/268/html/surfstat/t.htm`, last accessed: 22. July 2015.
 
 ### Colour by Segment (Colorize\_)
 

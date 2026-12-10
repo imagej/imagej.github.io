@@ -1,14 +1,15 @@
 ---
-mediawiki: Minimum_Cost_Z_surface_Projection
-name: "Min Cost Z Surface"
 title: Minimum Cost Z surface Projection
-categories: [Projection]
-initial-release-date: "03 August 2016"
-team-founder: "@benoalo"
-team-maintainer: "@benoalo"
+name: Min Cost Z Surface
+categories: [Projection, Segmentation]
+source-url: https://git.mpi-cbg.de/bioimage-informatics/MinCostSurface_Projection
+source-label: on MPI-CBG GitLab
+release-url: /media/mincostzsurface-1.1.0.jar.zip
+release-version: "1.1.0"
+release-date: "2016-08-03"
+team-founders: "@benoalo"
+team-maintainers: "@benoalo"
 ---
-
-{% include info-box filename='![Mincostzsurface 1.1.0.jar](/media/mincostzsurface-1.1.0.jar.zip)' source=' [MPI-CBG git](https://git.mpi-cbg.de/bioimage-informatics/MinCostSurface_Projection)' %}
 
 ## Introduction
 
@@ -16,21 +17,9 @@ This plugin detects minimum cost z-surface in a 3D volume. A z surface is a topo
 
 The detected surface can be used to remove signal close to the surface. For instance if the surface is occluding other objects of interest. Inversely, if one wants to visualize a surface ocluded by other object the signal far from the surface can be attenuated. Figure 1 and 2 are illustrate these use cases.
 
-![Mincostsurf ex2 surfaceselection](/media/mincostsurf-ex2-surfaceselection.png)
+{% include img src="/media/mincostsurf-ex2-surfaceselection.png" alt="Mincostsurf ex2 surfaceselection" caption="**Figure 1** shows the projection of a wing with and without the detection of a minimum cost z surface. The use of surface detection allows to remove signal degrading the details of the wing structure. Data credit: Andreas Sagner, Eaton lab, MPI-CBG, Dresden" %}
 
-<div align="center">
-
-**Figure 1** shows the projection of a wing with and without the detection of a minimum cost z surface. The use of surface detection allows to remove signal degrading the details of the wing structure. Data credit: Andreas Sagner, Eaton lab, MPI-CBG, Dresden
-
-</div>
-
-![Mincostsurf ex1 removesurface](/media/plugins/mincostsurf-ex1-removesurface.png)
-
-<div align="center">
-
-**Figure 2** shows how the surface of a drosophyla embryo can be virtually removed to ease the observation and analysis of internal organs. Data credit: Shradha Das, Knust Lab, MPI-CBG, Dresden
-
-</div>
+{% include img src="/media/plugins/mincostsurf-ex1-removesurface.png" alt="Mincostsurf ex1 removesurface" caption="**Figure 2** shows how the surface of a drosophyla embryo can be virtually removed to ease the observation and analysis of internal organs. Data credit: Shradha Das, Knust Lab, MPI-CBG, Dresden" %}
 
 ## Usage
 
@@ -38,13 +27,7 @@ Both examples illustrated in the previous section can be reproduced with the Min
 
 -   If your surface appears with high intensity value you need to duplicate it and invert it. With this manipulatiuon you should have a volume where your surface appears with low intensity. It will be used by the plugin to measure the cost of the surface. Any kind of preprocessing that can enhance the surface can be used to favor a good detection of the surface.
 
-![Mincostsurf inputimage](/media/plugins/mincostsurf-inputimage.png)
-
-<div align="center">
-
-Input image (left) and cost image (right) for the detection of fly winf with the min cost surface plugin
-
-</div>
+{% include img src="/media/plugins/mincostsurf-inputimage.png" alt="Mincostsurf inputimage" caption="Input image (left) and cost image (right) for the detection of fly wing with the min cost surface plugin" %}
 
 -   Start the plugin. an interface requesting parameters will open
     -   **input image**: image with the surface to extract
@@ -58,34 +41,22 @@ Input image (left) and cost image (right) for the detection of fly winf with the
     -   **Max distance between surfaces**: maximum distance in pixel between the 2 detected surfaces
     -   **Min distance between the surfaces**: minimum distance in pixel between the 2 detected surfaces
 
-![Mincostsurf gui](/media/plugins/mincostsurf-gui.png)
+{% include img src="/media/plugins/mincostsurf-gui.png" alt="Mincostsurf gui" caption="user interface of the plugin with the parameter used for this example" %}
 
-<div align="center">
-
-user interface of the plugin with the parameter used for this example
-
-</div>
-
--   the plugin will output3 images:
+-   the plugin will output 3 images:
     -   The downsampled cost image used for the calculation
     -   the altitude map of the surface with minimum cost. Altitude is in pixel between 0 and the number of slice of the original image
     -   A volume showing the intensity on the surface on the center slice. Other slice correspond to the intensity if the original image on tranlated version of the surface.
 
-![Mincostsurf output](/media/plugins/mincostsurf-output.png)
-
-<div align="center">
-
-Plugin output: an altitude map (left) and a volume showing intensity on the surface (right) moving the slider is equivalent to translating the surface
-
-</div>
+{% include img src="/media/plugins/mincostsurf-output.png" alt="Mincostsurf output" caption="Plugin output: an altitude map (left) and a volume showing intensity on the surface (right) moving the slider is equivalent to translating the surface" %}
 
 ## Methods and Implementation
 
-The initial development of the plugin was initially proposed by Dagmar Kainmueller (Myers lab MPI-CBG, Dresden ). The plugin was implemented after the method of Li et al. \[1\]. One can refer to that paper for the principle of the surface detection. The mincut maxflow problem is solved using the GraphCut solver implemented in Fiji [Graph\_Cut plugin by Jan Funke](https://fiji.sc/Graph_Cut).
+The initial development of the plugin was initially proposed by Dagmar Kainmueller (Myers lab MPI-CBG, Dresden ). The plugin was implemented after the method of Li et al. \[1\]. One can refer to that paper for the principle of the surface detection. The mincut maxflow problem is solved using the GraphCut solver implemented in Fiji [Graph Cut plugin by Jan Funke](/plugins/graph-cut).
 
 Also If the plugin allows to detect only two surface with one input function, the underlying class has more flexibility and can handle any number of surface and cost function. It also allow to add crossing or non crossing constraints on any pair of surfaces as described in Li et al.
 
-\[1\] Li, K., Wu, X., Chen, D. Z., & Sonka, M. (2006).[Optimal surface segmentation in volumetric images, a graph-theoretic approach](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2646122/). Pattern Analysis and Machine Intelligence, IEEE Transactions on, 28(1), 119-134.
+\[1\] Li, K., Wu, X., Chen, D. Z., & Sonka, M. (2006). [Optimal surface segmentation in volumetric images, a graph-theoretic approach](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2646122/). Pattern Analysis and Machine Intelligence, IEEE Transactions on, 28(1), 119-134.
 
 ## History
 
@@ -96,5 +67,3 @@ Also If the plugin allows to detect only two surface with one input function, th
 -   2 ops were added to the package to call 1 and 2 surface projection from script and 1 for image reslice.
 -   the reslicing from script uses linear interpolation.
 -   from script, a new relative surface weight can be used to support surface detection
-
- 

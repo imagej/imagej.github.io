@@ -1,16 +1,16 @@
 ---
-mediawiki: NanoTrackJ
-name: "NanoTrackJ"
 title: NanoTrackJ
-categories: [Uncategorized]
-release-date: "v1.0.3 (22 Feb 2016)"
-dev-status: "active"
-team-founder: "@thorstenwagner"
-team-maintainer: "@thorstenwagner"
+name: NanoTrackJ
+categories: [Particle Analysis, Tracking]
+source-url: https://github.com/thorstenwagner/ij-nanotrackj
+release-url: https://github.com/thorstenwagner/ij-nanotrackj/releases/latest
+release-version: "1.0.3"
+release-date: "2016-02-22"
+update-site: Biomedgroup
+doi: 10.1007/s11051-014-2419-x
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 ---
-
-
-{% include info-box filename='nanotrackj.jar [\[1](https://github.com/thorstenwagner/ij-nanotrackj/releases/latest) \]' source='Github [\[2](https://github.com/thorstenwagner/ij-nanotrackj) \]'  %}
 
 ## General
 
@@ -18,7 +18,9 @@ With NanoTrackJ it is possible to analyze videos of diffusing particles. It is m
 
 If you are using NanoTrackJ in a scientific publication, please cite:
 
-*Wagner, T., Lipinski, H.-G. & Wiemann, M., 2014. Dark field nanoparticle tracking analysis for size characterization of plasmonic and non-plasmonic particles. Journal of Nanoparticle Research, 16(5), p.2419.*
+{% include citation %}
+
+NanoTrackJ is available from the [Biomedgroup](https://sites.imagej.net/Biomedgroup/) update site (see [Following an update site](/update-sites/following)).
 
 ## Parameters
 
@@ -32,7 +34,7 @@ This is the recommended method and it is also usable with RGB image series. The 
 
 ![Spots](/media/spots.png) ![Spotsmax](/media/plugins/spotsmax.png)
 
-The *maxima method & gaussian fit* also utilizes the [{% include bc path="Process|Find Maxima" %}](https://imagej.net/ij/docs/menus/process.html#find-maxima) method of ImageJ but do an gaussian fit after that to improve the estimation qualtity. Theoretically it achieves sub-pixel accuracy. However, diffraction patterns often suffers from saturation and sometimes they do not even have a gaussian shape so that sub-pixel accuracy is not achievable.
+The *maxima method & gaussian fit* also utilizes the [{% include bc path="Process|Find Maxima" %}](https://imagej.net/ij/docs/menus/process.html#find-maxima) method of ImageJ but does a gaussian fit after that to improve the estimation quality. Theoretically it achieves sub-pixel accuracy. However, diffraction patterns often suffers from saturation and sometimes they do not even have a gaussian shape so that sub-pixel accuracy is not achievable.
 
 **Diffusion-Coefficient-Estimator:** Two methods are available: The regression method and the covariance method. The *regression method* is the most used in literature to estimate the diffusion coefficient. It evaluates the mean squared displacement for different time lags. Then it fits a regression line to the data points. This regression line is not constrained to go through the point of origin (0,0). The slope of this regression line is proportional to diffusion coefficient. This method is very simple but unfortunately error prone. Up to now its not clear, how many data points lead to the best estimate. Therefore, the plugin allows the user to determine what minimum and maximum time lag should be used.
 

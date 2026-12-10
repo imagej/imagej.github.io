@@ -1,23 +1,18 @@
 ---
-mediawiki: RETINA_Analysis_Toolkit
-name: "RETINA Analysis Toolkit"
+name: RETINA Analysis Toolkit
 title: RETINA Analysis Toolkit
 doi: 10.1167/iovs.15-17599
-categories: [Uncategorized]
-release-date: "July 21, 2016"
-initial-release-date: "August 18, 2015"
+categories: [Analysis]
+release-date: "2016-07-21"
 team-founders:
 - "@DanielMaidana"
-- "Demetrios G. Vavvas | https://www.masseyeandear.org/research/investigators/v/vavvas-demetrios-g"
-team-maintainer: "@DanielMaidana"
+- "Demetrios G. Vavvas"
+team-maintainers: "@DanielMaidana"
 website: "https://www.youtube.com/channel/UCqGMCPY9ViyAPWhYciRNuKQ"
-dev-status: "Active and validated with Fiji (ImageJ 1.51d)"
+source-url: https://github.com/DanielMaidana/TUNEL_Cell_Counter
 ---
 
-{% include info-box filename=' [TUNEL Cell Counter Macro](https://github.com/DanielMaidana/TUNEL_Cell_Counter/archive/master.zip)' source=' [TUNEL Cell Counter Repository](https://osf.io/9rveh/)' %}
-
-**RETINA Analysis Toolkit** is a free macro toolkit designed and developed for Fiji (ImageJ). The purpose of the RETINA Analysis Toolkit is to perform fast quantitation of digital RGB images from retina cryosections, acquired by fluorescent microscopes. The current components of these toolkit are: TUNEL Cell Counter and RETINA Cell Heatmap.
-
+**RETINA Analysis Toolkit** is a free macro toolkit designed and developed for Fiji (ImageJ). The purpose of the RETINA Analysis Toolkit is to perform fast quantitation of digital RGB images from retina cryosections, acquired by fluorescent microscopes. The current components of this toolkit are: TUNEL Cell Counter and RETINA Cell Heatmap.
 
 ----
 
@@ -30,10 +25,10 @@ TUNEL Cell Counter is a customizable tool that processes digital images from ret
 
 The following are required to execute this tool:
 
-1.  <b>TUNEL Cell Counter</b>: Macro should be installed in Fiji (ImageJ).
-2.  <b>Digital Image</b>: Files should be in TIFF format.
-3.  <b>Microscope Spatial Scale</b>: Pixels/microns.
-4.  <b>Minimum Cell Size & Maximum Cell Area (µm<sup>2</sup>)</b>: These values should be determined upfront, according to your image dataset. These measurements can be performed in Fiji with the freehand selection tool, after setting the spatial scale factor.
+1.  **TUNEL Cell Counter**: Macro should be installed in Fiji (ImageJ). [Download it here](https://github.com/DanielMaidana/TUNEL_Cell_Counter/archive/master.zip).
+2.  **Digital Image**: Files should be in TIFF format.
+3.  **Microscope Spatial Scale**: Pixels/microns.
+4.  **Minimum Cell Size & Maximum Cell Area (µm²)**: These values should be determined upfront, according to your image dataset. These measurements can be performed in Fiji with the freehand selection tool, after setting the spatial scale factor.
 
 ## How to Use: 2 Minute Tutorial
 
@@ -43,34 +38,23 @@ The following are required to execute this tool:
 
 {% include thumbnail src='/media/plugins/retina-cell-counter-dialog.png' title='**Settings Dialog**: Input the spatial scale obtained from the image metadata or microscope.'%} After importing a TIFF image and executing the counter, the following settings should be selected:
 
-1.  <b>Microscope Magnification</b>: Displays the working 20x objective magnification.
-2.  <b>Image Native Resolution</b>: Displays the imported image resolution.
-3.  <b>Native Spatial Scale</b>: Input the current image scale in pixels/microns.
-4.  <b>Image Rescaling Options</b>: If the image is larger that 1300 pixels width, it will be rescaled to speed up the processing. The rescaled image will be saved as a copy.
-5.  <b>Minimum and Maximum Cell Area</b>: Input the previously measured and selected cutoff values.
-6.  <b>Cell Roundness</b>: If "All" is selected, all thresholded cells will be counted (Circularity 0-1). If "Mostly rounded" is selected, mostly circular cells will be counted (Circularity 0.5-1.0). If "Mostly not rounded" is selected, mostly not circular cells will be counted (Circularity 0.0-0.5).
-7.  <b>Retina Area Selection</b>: Choose between automated ONL & INL segmentation or manual freehand selection.
-8.  <b>Threshold Sensitivity</b>: Choose between a standard and high sensitivity threshold, in case you need to detect cells with low intensity values.
-9.  <b>Channels</b>: Choose the cells of interest in either the green, red, or combined channels.
-10. <b>Help</b>: Links directly to this site.
+1.  **Microscope Magnification**: Displays the working 20x objective magnification.
+2.  **Image Native Resolution**: Displays the imported image resolution.
+3.  **Native Spatial Scale**: Input the current image scale in pixels/microns.
+4.  **Image Rescaling Options**: If the image is larger than 1300 pixels width, it will be rescaled to speed up the processing. The rescaled image will be saved as a copy.
+5.  **Minimum and Maximum Cell Area**: Input the previously measured and selected cutoff values.
+6.  **Cell Roundness**: If "All" is selected, all thresholded cells will be counted (Circularity 0-1). If "Mostly rounded" is selected, mostly circular cells will be counted (Circularity 0.5-1.0). If "Mostly not rounded" is selected, mostly not circular cells will be counted (Circularity 0.0-0.5).
+7.  **Retina Area Selection**: Choose between automated ONL & INL segmentation or manual freehand selection.
+8.  **Threshold Sensitivity**: Choose between a standard and high sensitivity threshold, in case you need to detect cells with low intensity values.
+9.  **Channels**: Choose the cells of interest in either the green, red, or combined channels.
+10. **Help**: Links directly to this site.
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>style="vertical-align:top"|{% include thumbnail src='/media/plugins/retina-cell-counter-roundness.png' title='**Cell Roundness**: Select the desired morphology for cells.'%}</p>
-      </td>
-      <td>
-        <p>style="vertical-align:top"|{% include thumbnail src='/media/plugins/retina-cell-counter-area.png' title='**Retina Area Selection**: Choose between automated or manual segmentation.'%}</p>
-      </td>
-      <td>
-        <p>style="vertical-align:top"|{% include thumbnail src='/media/plugins/retina-cell-counter-threshold.png' title='**Threshold Sensitivity**: Select the threshold protocol for cell counting.'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% capture retina-settings %}
+/media/plugins/retina-cell-counter-roundness.png | **Cell Roundness**: Select the desired morphology for cells.
+/media/plugins/retina-cell-counter-area.png | **Retina Area Selection**: Choose between automated or manual segmentation.
+/media/plugins/retina-cell-counter-threshold.png | **Threshold Sensitivity**: Select the threshold protocol for cell counting.
+{% endcapture %}
+{% include gallery content=retina-settings %}
 
 ## Results
 
@@ -88,25 +72,25 @@ A processed image is generated and saved in a new directory. Results are saved a
 
 To have an idea of suitable images for this macro, we recommend to review the image dataset used for validation:
 
-:\*[TUNEL Cell Counter Repository](https://osf.io/9rveh/)
+-   [TUNEL Cell Counter Repository](https://osf.io/9rveh/)
 
 ## FAQs
 
 1.  Q: Can I modify the source code?
     -   A: *Yes, you can modify the code to develop new macros or plugins. Please acknowledge previous work that helped or inspired you, and share your contribution with the scientific community!*  
 2.  Q: I used this tool for my research. How should I acknowledge it?
-    -   A: *Please cite or reference this work as follows: Maidana DE, Tsoka P, Tian B, Dib B, Matsumoto H, Kataoka K, Lin H, Miller JW, Vavvas DG. A Novel ImageJ Macro for Automated Cell Death Quantitation in the Retina. Invest Ophthalmol Vis Sci. 2015;56:6701–6708. <DOI:10.1167/> iovs.15-17599.*  
+    -   A: *Please cite the publication listed under [References](#references).*  
 3.  Q: I cannot get accurate segmentation or counting. Any advice?
     -   A: *Check your acquisition and post-processing parameters for the channel of interest. First, reduce background as much as possible to remove any fragments. Next, adjust saturation until cells are easily identifiable. Apply the same settings to the entire dataset if comparison is intended.*  
 
 ## Future Developments
 
 Yes, we know there is a lot to improve!  
-<b>In case you have any comments, suggestions, or any difficulties with your images, just send us a message!</b>
+**In case you have any comments, suggestions, or any difficulties with your images, just send us a message!**
 
 ## References
 
-1.  Maidana DE, Tsoka P, Tian B, Dib B, Matsumoto H, Kataoka K, Lin H, Miller JW, Vavvas DG. A Novel ImageJ Macro for Automated Cell Death Quantitation in the Retina.<i> Invest Ophthalmol Vis Sci</i>. 2015;56:6701–6708. <DOI:10.1167/> iovs.15-17599.
+{% include citation %}
 
 ------------------------------------------------------------------------
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: Microtubule_polarity_and_(+)_end_vs._(-)_end_tracking
 title: Microtubule polarity and (+) end vs. (-) end tracking
 ---
 

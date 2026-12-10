@@ -1,5 +1,4 @@
 ---
-mediawiki: MSER_parameters
 title: MSER parameters
 categories: [Uncategorized]
 ---
@@ -10,19 +9,11 @@ MSER detected regions as shown as red ellipses. The line along which each of the
 
 -   Threshold difference defines the resolution of the component tree, i.e. every how many intensity values a threshold is computed. A low value should be used when low intensity objects are to be recognized. Increasing the parameter value will only allow higher intensity objects to be recognized.
 
-<!-- -->
-
 -   Stability Score: is a threshold for the minimal stability of a region in the component space. For values close to 1 many regions will be deemed stable and for values close to 0 only very few extremely stable regions will be found.
-
-<!-- -->
 
 -   Min \# of pixels: This number vetoes the regions which have fewer pixels than this pre-set value and includes only the ellipses which carry more pixels than this value.
 
-<!-- -->
-
 -   Max \# of pixels (Advanced Mode): This number vetoes the regions which have more pixels than this pre-set value and only includes the ellipses which carry fewer pixels than this value. It is only available in the advanced mode and in the simple mode it is pre-set to image dimension in X times the image dimension in Y.
-
-<!-- -->
 
 -   Min diversity (Advanced Mode): The MSER algorithm creates a component tree and based on this parameter user can choose to keep all the regions or to exclude some of the regions. For values equal to 1 only the roots of the component trees would be kept as stable regions, by decreasing this value more MSER regions would show starting from regions which are closest to the roots in the component tree and for small values of the parameter even the regions which are farthest away from the roots of the component tree would show up. In the simple mode the value is kept at 1 and in the advanced mode this value can be chosen as per user discretion. For seed images a value of 1 is recommended. During tracking however, this parameter is helpful in avoiding miss-assignments by the optimizer if the microtubules collide for example, values above 0.75 are recommended in such cases.
 

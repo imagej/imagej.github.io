@@ -1,21 +1,13 @@
 ---
-mediawiki: Multi_Stack_Montage
-name: "Multi Stack Montage"
 title: Multi Stack Montage
+name: Multi Stack Montage
+artifact: ch.epfl.biop.montage:Multi_Stack_Montage
 categories: [Stacks, Montage, Visualization]
-release-date: "August 2015"
-initial-release-date: "August 2015"
-website: "http://biop.epfl.ch/INFO_Facility.html#staff"
-dev-status: "stable"
-team-founder: ['@lacan', '@romainGuiet']
-team-maintainer: '@lacan'
+website: https://www.epfl.ch/research/facilities/ptbiop/
+source-url: https://github.com/BIOP/ijp-multi-stack-montage
+team-founders: ['@lacan', '@romainGuiet']
+team-maintainers: '@lacan'
 ---
-
-
-{% capture source%}
-{% include github org='PTBIOP' repo='ijp-multi-stack-montage' %}
-{% endcapture %}
-{% include info-box filename='Multi\_Stack\_Montage.jar'  source=source %}
 
 ## Purpose
 
@@ -23,7 +15,7 @@ This plugin brings a bit more functionality that was not available using the **M
 
 ## Installation
 
-This plugin is available from the [PTBIOP Update Site](/list-of-update-sites) This places it in a "BIOP" Folder in the plugins directory of Fiji/ImageJ
+This plugin is available from the [PTBIOP update site](/list-of-update-sites). This places it in a "BIOP" Folder in the plugins directory of Fiji/ImageJ
 
 ## Use
 

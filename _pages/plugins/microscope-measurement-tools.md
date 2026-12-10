@@ -1,20 +1,14 @@
 ---
-mediawiki: Microscope_Measurement_Tools
-name: "Microscope Measurement Tools"
 title: Microscope Measurement Tools
-categories: [Registration]
-release-date: "2.3"
-initial-release-date: "Sept. 24, 2015"
-website: "https://github.com/demisjohn/Microscope-Measurement-Tools"
-dev-status: "beta"
-team-founder: "@demisjohn"
-team-maintainer: "@demisjohn"
+name: Microscope Measurement Tools
+categories: [Analysis]
+source-url: https://github.com/demisjohn/Microscope-Measurement-Tools
+release-url: https://github.com/demisjohn/Microscope-Measurement-Tools/releases/latest
+release-version: "2.3"
+release-date: "2019-05-24"
+team-founders: "@demisjohn"
+team-maintainers: "@demisjohn"
 ---
-
-{% capture source%}
-{% include github org='demisjohn' repo='Microscope-Measurement-Tools' %}
-{% endcapture %}
-{% include info-box filename=' [Download from GitHub/Releases](https://github.com/demisjohn/Microscope-Measurement-Tools/releases)' source=source  %}
 
 Recall saved calibrations for your microscope's measurement scale and create measurement annotations.
 
@@ -42,20 +36,12 @@ Three files are included:
 ## Installation & Usage Manual
 
 Please see the complete installation & usage instructions here:
-
-  
 [**Microscope Meas. - Calibration instructions.pdf**](https://github.com/demisjohn/Microscope-Measurement-Tools/blob/-/Microscope%20Meas.%20-%20Calibration%20instructions.pdf)
 
 Basic instructions are as follows.
 
-1\. Extract the .zip file linked at [GitHub/Releases](https://github.com/demisjohn/Microscope-Measurement-Tools/releases), and place the resulting *Analysis* folder inside
+1\. Extract the .zip file linked at [GitHub/Releases](https://github.com/demisjohn/Microscope-Measurement-Tools/releases), and place the resulting *Analysis* folder inside *Fiji / Plugins / Scripts*.
 
-  
-*Fiji / Plugins / Scripts*
-
-<!-- -->
-
-  
 (If an *Analysis* folder already exists, do Not overwrite it - you must have another Analysis plugin installed! Instead, merge the two folders.)
 
 ### Setting up your calibrations
@@ -68,39 +54,19 @@ Basic instructions are as follows.
 
 5\. Type in the known length in "*Known Distance*" and record the "**Scale**" value for this calibration.
 
-  
 Perform more calibrations (on other images) if desired, recording the Scale values for each.
 
-6\. Edit the File
-
-  
-*Fiji / plugins / Scripts / Analyze / Microscope Measurement Tools /*
-
-<!-- -->
-
-  
-  
-*Microscope\_Calibrations\_user\_settings.py*
+6\. Edit the file `Fiji/plugins/Scripts/Analyze/Microscope Measurement Tools/Microscope_Calibrations_user_settings.py`.
 
 7\. Type in the Calibration's Names & Scale values, making sure to match up the list of names with their corresponding calibrations.
 
-  
 This settings file is an actual python script, so you can edit the lists there using normal Python syntax. eg. functions like `myList.append( [ ] )` or `myList = ['cm'] * 5` etc. will work.
 
 Unfortunately, changes to the settings file may not be automatically picked up by Fiji. The workaround is to do the following:
 
 8\. Quit Fiji.
 
-9\. Delete the "*py.class*" file in the plugin's folder:
-
-  
-*Fiji / plugins / Scripts / Analyze / Microscope Measurement Tools /*
-
-<!-- -->
-
-  
-  
-*Microscope\_Calibrations\_user\_settings$py.class*
+9\. Delete the "*py.class*" file in the plugin's folder: `Fiji/plugins/Scripts/Analyze/Microscope Measurement Tools/Microscope_Calibrations_user_settings$py.class`
 
 10\. Open Fiji. It should have picked up the new settings now.
 
@@ -118,10 +84,9 @@ To draw a measurement annotation,
 
 2\. Select {% include bc path='Analyze | Microscope Measurement Tools | Draw Annotation - Line'%}.
 
-  
 The annotation will be drawn directly onto the image.
 
-It is recommended that you work on a copy of your file. Unfortunately there is currently no Undo feature. I may try to figure out ho to use the "Overlay" feature to make something like that possible.
+It is recommended that you work on a copy of your file. Unfortunately there is currently no Undo feature. I may try to figure out how to use the "Overlay" feature to make something like that possible.
 
 ### Adding a custom function to the Calibrations list
 
@@ -136,5 +101,3 @@ This simple python (jython) plugin was created by {% include person id='demisjoh
 I used the following plugins as inspiration: [Correct\_3D\_drift](/plugins/correct-3d-drift) and [Microscope Scale](https://imagej.net/ij/plugins/microscope-scale.html) (which sadly is no longer easily customizable).
 
 Please see the GitHub page for issues needing coding work, and ideas for improvement. You are always welcome to contribute code to the GitHub project, it is remarkably simple due to Fiji's excellent Python API!
-
- 

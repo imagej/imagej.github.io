@@ -1,8 +1,9 @@
 ---
-mediawiki: MVR-ResaveDataset
 title: MVR-ResaveDataset
-categories: [Uncategorized]
+categories: [Registration]
 ---
+
+This page is part of the [Multiview Reconstruction](/plugins/multiview-reconstruction) documentation.
 
 Resaving a dataset is a simple two step process:
 

@@ -1,22 +1,17 @@
 ---
-mediawiki: PixFRET
-name: "PixFRET"
+name: PixFRET
 title: PixFRET
 doi: 10.1002/jemt.20215
-categories: [Uncategorized]
-release-date: "1.5.2"
-initial-release-date: "2005"
-dev-status: "stable"
-team-maintainer: "@imagejan"
+categories: [Analysis]
+release-url: https://github.com/fmi-basel/pixfret/releases/latest
+release-version: "1.5.2"
+release-date: "2019-11-29"
+dev-status: Stable
+source-url: https://github.com/fmi-basel/pixfret
+update-site: PixFRET
+team-maintainers: "@imagejan"
 team-founders: [Jerome Feige, '@dasv74', Walter Wahli, Beatrice Desvergne, Laurent Gelman]
 ---
-
-
-
-{% capture source%}
-{% include github org='fmi-basel' repo='pixfret' %}
-{% endcapture %}
-{% include info-box source=source  category='Analysis' %}
 
 ## Installation
 

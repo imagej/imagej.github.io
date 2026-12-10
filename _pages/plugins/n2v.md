@@ -1,7 +1,11 @@
 ---
-mediawiki: N2V
 title: N2V
-categories: [Uncategorized]
+name: Noise2Void (N2V)
+categories: [Deep Learning, Denoising]
+artifact: de.csbdresden:n2v
+source-url: https://github.com/juglab/N2V_fiji
+update-site: CSBDeep
+doi: 10.1109/CVPR.2019.00223
 ---
 
 {% include thumbnail src='/media/plugins/n2v-teaser.png' title='Examples of N2V denoised images.'%}
@@ -21,6 +25,8 @@ This Fiji plugin is part of CSBDeep. A set of open source neural network algorit
 **Abstract**
 
 The field of image denoising is currently dominated by discriminative deep learning methods that are trained on pairs of noisy input and clean target images. Recently it has been shown that such methods can also be trained without clean targets. Instead, independent pairs of noisy images can be used, in an approach known as Noise2Noise (N2N). Here, we introduce Noise2Void (N2V), a training scheme that takes this idea one step further. It does not require noisy image pairs, nor clean target images. Consequently, N2V allows us to train directly on the body of data to be denoised and can therefore be applied when other methods cannot. Especially interesting is the application to biomedical image data, where the acquisition of training targets, clean or noisy, is frequently not possible. We compare the performance of N2V to approaches that have either clean target images and/or noisy image pairs available. Intuitively, N2V cannot be expected to outperform methods that have more information available during training. Still, we observe that the denoising performance of Noise2Void drops in moderation and compares favorably to training-free denoising methods.
+
+{% include citation %}
 
 **[Full-text](https://arxiv.org/abs/1811.10980)**
 
@@ -122,16 +128,16 @@ Alternatively, you can <b>use the N2V menu</b>: {% include thumbnail src='/media
 
 1.  Start Fiji
 2.  Open an image you want to denoise and for which you have a pretrained model available as ZIP file
-3.  Click `Plugins > N2V > N2V predict` and adjust the parameters as described above, with this addition:
+3.  Click `Plugins > CSBDeep > N2V > N2V predict` and adjust the parameters as described above, with this addition:
     -   <b>`Trained model file`</b> The ZIP file containing the pretrained model (it should end with `.bioimage.io.zip`)
 
 # Exporting trained models from Python to ImageJ / Fiji
 
 It's possible to train a Noise2Void neural network using Python. The required code and instructions can be found [here](https://github.com/juglab/n2v). The model that has been trained in Python, can be used in Fiji as well:
 
-1.  In Python, run this at the end of you training: `model.export_TF()`
+1.  In Python, run this at the end of your training: `model.export_TF()`
 2.  Locate the exported model file
-3.  Proceed as described in [Prediction](#Prediction)
+3.  Proceed as described in [Prediction](#prediction)
 
 # How to handle macros / scripts / models from the first early release of N2V for Fiji
 

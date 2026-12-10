@@ -1,6 +1,6 @@
 ---
-mediawiki: Miji
 title: Miji
+name: Miji
 project: /software/fiji
 categories: [Tutorials,MATLAB]
 ---
@@ -18,7 +18,7 @@ Miji;
 
 will start a Fiji inside [MATLAB](/scripting/matlab).
 
-{% include notice icon="warning" content='There are over 300 jar and plugin files that ship with Fiji, and depending on your operating system and configuration, you may run into **too many files open** errors (for example, on macOS [MATLAB](/scripting/matlab) seems to use the default soft limit for open files, which is typically 256). If this happens you will need to increase the open file limit per-session or system-wide. See [this guide](http://docs.basho.com/riak/latest/ops/tuning/open-files-limit/) for helpful instructions on doing so for macOS and Linux.' %}
+{% include notice icon="warning" content='There are over 300 jar and plugin files that ship with Fiji, and depending on your operating system and configuration, you may run into **too many files open** errors (for example, on macOS [MATLAB](/scripting/matlab) seems to use the default soft limit for open files, which is typically 256). If this happens you will need to increase the open file limit per-session or system-wide. See [this guide](https://docs.riak.com/riak/latest/ops/tuning/open-files-limit/) for helpful instructions on doing so for macOS and Linux.' %}
 
 # Getting started
 
@@ -34,7 +34,7 @@ imshow(E);
 MIJ.createImage('result', E, true);
 ```
 
-If you get an error saying that some Plugin related classes cannot be found, please update your Fiji with {% include bc path='Help | Update Fiji'%}!
+If you get an error saying that some Plugin related classes cannot be found, please update your Fiji with {% include bc path='Help | Update...'%}!
 
 ## Running ImageJ commands
 
@@ -46,7 +46,7 @@ run("Command", "key1=7 key2 key3=[C:\\Documents and Settings\\Fiji\\Test.png]");
 
 The first parameter to the `run()` method is the menu item's label which identifies the plugin to run (in this example, the label would read: *Command*).
 
-The second parameter is a String containing values the user specified via an [ImageJ dialog](http://javadoc.scijava.org/ImageJ1/ij/ij/gui/GenericDialog.html). Every value is identified by a label, and except for checkboxes (such as `key2` in the example above), they have values. If the values contain spaces, you need to enclose the value in square brackets (such as `key3` in the example above).
+The second parameter is a String containing values the user specified via an [ImageJ dialog](https://javadoc.scijava.org/ImageJ1/ij/gui/GenericDialog.html). Every value is identified by a label, and except for checkboxes (such as `key2` in the example above), they have values. If the values contain spaces, you need to enclose the value in square brackets (such as `key3` in the example above).
 
 Note that the backslash is a so-called *escape character*, i.e. it can be used to insert special characters such as line breaks or tabs. To insert a plain backslash, it has to be repeated therefore (as in the `key3` value: `C:\\Documents and Settings` becomes `C:\\\\Documents and Settings`).
 
@@ -75,7 +75,7 @@ MIJ.run('Open...', 'path=[C:\\Documents and Settings\\Fiji\\Test.png]');
 
 ## Using Fiji as a 3D viewer for MATLAB
 
-A set of demos made for [MATLAB](/scripting/matlab) users, and introducing how to install and use Fiji as a visualization tool for [MATLAB](/scripting/matlab) is published on the [fex](http://www.mathworks.com/matlabcentral/fileexchange/32344-hardware-accelerated-3d-viewer-for-matlab).
+A set of demos made for [MATLAB](/scripting/matlab) users, and introducing how to install and use Fiji as a visualization tool for [MATLAB](/scripting/matlab) is published on the [fex](https://www.mathworks.com/matlabcentral/fileexchange/32344-hardware-accelerated-3d-viewer-for-matlab).
 
 # Getting help
 
@@ -87,7 +87,6 @@ MIJ.help
 
 Further descriptions and example code can be found on [the home page for MIJ](https://bigwww.epfl.ch/sage/soft/mij/). Eventually, detailed documentation about the class MIJ can be found [here](https://bigwww.epfl.ch/sage/soft/mij/doc/index.html) (suitable if you have a bit of experience with Java).
 
-  
 ![Mij splash](/media/plugins/mij-splash.jpg)
 
 # Alternative: do not start the Fiji GUI
@@ -100,4 +99,4 @@ Miji(false);
 
 # Links
 
-A related project is [MatlabControl](http://code.google.com/p/matlabcontrol/) which allows you to start [MATLAB](/scripting/matlab) conveniently from within Java.
+A related project is [MatlabControl](https://github.com/jakaplan/matlabcontrol) which allows you to start [MATLAB](/scripting/matlab) conveniently from within Java.

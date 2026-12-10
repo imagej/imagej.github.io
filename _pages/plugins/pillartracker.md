@@ -1,13 +1,12 @@
 ---
-mediawiki: PillarTracker
-name: "PillarTracker"
+name: PillarTracker
 title: PillarTracker
-categories: [Tracking,Visualization,Analysis,Filtering]
-release-date: "**1.1.6 May 2018**"
-initial-release-date: "June 2017"
-dev-status: "stable, active"
+categories: [Tracking, Visualization, Analysis, Filtering]
+release-url: https://github.com/scottreen/PillarTracker/releases/latest
+release-version: "1.1.6"
 team-founders: [Xu Xiaochun, Felix Martin Margadant]
-team-maintainer: Xu Xiaochun
+team-maintainers: Xu Xiaochun
+update-site: PillarTracker
 source-url: https://github.com/scottreen/PillarTracker
 ---
 
@@ -15,9 +14,9 @@ PillarTracker enables users to track pillars with drift correction and visualize
 
 ## Installation
 
-It can be automatically downloaded and installed via the [ImageJ Updater](/plugins/updater) ({% include bc path="Help|Update..." %}). Activate the **PillarTracker** checkbox in *Manage update sites*. For more details about how to update Fiji in a most convenient way, please refer to our documentation here. However, if user doesn't want to use the updater for some reason, one can still download it from following link, and then install it manually.
+It can be automatically downloaded and installed via the [ImageJ Updater](/plugins/updater) ({% include bc path="Help|Update..." %}). Activate the **PillarTracker** checkbox in *Manage update sites*. See [Following an update site](/update-sites/following) for details. However, if user doesn't want to use the updater for some reason, one can still download it from following link, and then install it manually.
 
-Latest version: [Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar](https://github.com/scottreen/PillarTracker/releases/download/v1.1.6/Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar) (&lt;1 MB)
+Latest version: [Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar](https://github.com/scottreen/PillarTracker/releases/download/v1.1.6/Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar) (<1 MB)
 
 [PillarTracker_Documentation.pdf](https://github.com/scottreen/PillarTracker/releases/download/v1.1.6/documendation.pdf) (\~3 MB)
 
@@ -40,7 +39,7 @@ Latest version: [Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar](https://github.com/scott
 
     2. faster create movie.
 
-    3. performance improved for muliti-threading
+    3. performance improved for multi-threading
 
     4. add mean filter to detect maximas
 
@@ -81,7 +80,7 @@ Latest version: [Pillar_Tracker_GUI-1.1.6-SNAPSHOT.jar](https://github.com/scott
 
 ## Acknowledgement
 
-This work is funded by Mechanobiology Institute,Singapore.
+This work is funded by Mechanobiology Institute, Singapore.
 
 If you have any suggestion or comment, please email to:
 

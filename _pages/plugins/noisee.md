@@ -1,13 +1,11 @@
 ---
-mediawiki: NoiSee
-name: "NoiSee"
 title: NoiSee
+name: NoiSee
 categories: [Analysis]
-initial-release-date: "2018"
-dev-status: "active"
 icon: /media/logos/noisee.png
-team-founder: ["@CellKai", "@ehrenfeu"]
-team-maintainer: "@ehrenfeu"
+doi: 10.1038/s41598-018-37781-3
+team-founders: ["@CellKai", "@ehrenfeu"]
+team-maintainers: "@ehrenfeu"
 source-url: https://github.com/imcf/noisee
 update-site: NoiSee
 ---
@@ -23,9 +21,6 @@ NoiSee is an easy-to-use ImageJ macro suite for measuring SNR (signal-to-noise r
 NoiSee consists of two independent macros, one for each type of analysis:
 
 -   The **Beads Method** for a time-lapse acquisition of fluorescent beads. NOTE: this method will **NOT** work for sub-resolution beads! The beads should have a diameter of at least **ten** pixels in the acquired image.
-
-<!-- -->
-
 -   The **Fluorescein Method** for an acquisition of a fluorescent solution and a dark field (i.e. "*laser off*") image, both single frame (no Z-stack, no time-lapse).
 
 ## Bead Method
@@ -47,7 +42,7 @@ First, the parameters dialog will appear with the following input fields / optio
 -   Choose whether you wish to create kymographs. We recommend to do so as they are useful to inspect sample drift and bleaching.
 -   NoiSee can further save additional data (individual measurements per bead) as txt-files.
 -   All images and plots created by NoiSee can optionally be saved in a PDF report.
--   ROIs used for measurements are available from the ROI manger and can additionally be visualized as extra images.
+-   ROIs used for measurements are available from the ROI manager and can additionally be visualized as extra images.
 -   Press "*OK*" and wait for NoiSee to finish its calculations.
 -   A summary of all NoiSee results is automatically saved as a txt-file.
 
@@ -74,10 +69,13 @@ We provide a small set of [sample data](https://sites.imagej.net/NoiSee/samples/
 
 Running the beads macro on the above sample data will give the following results:
 
-{% include img src='noisee/beads-original-data' %}
-{% include img src='noisee/beads-snr' %}
-{% include img src='noisee/beads-kymographs' %}
-{% include img src='noisee/beads-plots' %}
+{% capture beads-gallery %}
+/media/plugins/noisee/beads-original-data.png | Beads Input Data
+/media/plugins/noisee/beads-snr.png | SNR
+/media/plugins/noisee/beads-kymographs.png | Kymographs
+/media/plugins/noisee/beads-plots.png | SNR Plots
+{% endcapture %}
+{% include gallery content=beads-gallery %}
 
 ## Fluorescein Method Example Results
 
@@ -86,15 +84,22 @@ Running the beads macro on the above sample data will give the following results
 
 Running the fluorescein macro on the above sample data will give the following results:
 
-{% include img src='noisee/fluorescein-original-data' %}
-{% include img src='noisee/fluorescein-darkfield' %}
-{% include img src='noisee/fluorescein-absolute-signal' %}
-{% include img src='noisee/fluorescein-histogram' %}
+{% capture fluorescein-gallery %}
+/media/plugins/noisee/fluorescein-original-data.png | Fluorescein Input Data
+/media/plugins/noisee/fluorescein-darkfield.png | Dark Field Input Data
+/media/plugins/noisee/fluorescein-absolute-signal.png | Absolute Signal
+/media/plugins/noisee/fluorescein-histogram.png | Histogram of the Absolute Signal
+{% endcapture %}
+{% include gallery content=fluorescein-gallery %}
 
 # Citation
 
 Please note that NoiSee is based on a publication. If you use it for related research please be so kind to cite our work:
 
 *Alexia Ferrand, Kai D Schleicher, Nikolaus Ehrenfeuchter, Wolf Heusermann, Oliver Biehlmaier*: **Signal-to-Noise ratio made easy: A tool to assess your confocal performance** [bioRxiv 291500](https://doi.org/10.1101/291500).
+
+The peer-reviewed version was published as:
+
+{% include citation %}
 
  

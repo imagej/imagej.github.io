@@ -1,5 +1,4 @@
 ---
-mediawiki: Read_more_about_Preprocessing
 title: Read more about Preprocessing
 ---
 
@@ -16,8 +15,6 @@ If the user chooses to upload their own preprocessed movie they can do so and up
 To do a pseudo-flat field correction in Fiji the user has to do the following steps:
 
 -   Open movie and duplicate it by selecting {% include bc path='Image|Duplicate|Duplicate Stack'%}.
-
-<!-- -->
 
 -   Apply a Gaussian blur on the duplicated movie by selecting {% include bc path='Process|Filters|Gaussian Blur'%}.
 

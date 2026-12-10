@@ -1,5 +1,4 @@
 ---
-mediawiki: PIV_analyser
 title: PIV analyser
 project: /software/fiji
 categories: [Optic Flow]
@@ -35,13 +34,13 @@ For us, the main interest of this technique is that it allows the computation of
 
 As stated before, this plugin implements a very naive and primitive algorithm, without a sense of subtlety, and exists mainly for educational purpose. It has a very pedestrian approach, that make it slow. For each pixel away from the border of the image, a block is extracted for the front image and the back image. The correlation matrix is then calculated from these two blocks, and the result is analyzed to produce a flow vector. This is a highly redundant process, for when the algorithm moves to the next pixel to the right, the blocks content change only a little (only one column is replaced actually, and the rest is shifted left), but the whole correlation matrix is recalculated from scratch (a lot of wasted CPU cycles).
 
-Typically, on a MacBook (grey model, 2009), for an 8-bit stack with a window size of 8x8, the plugin, the plugin can process a stack of 200x200 in approximately 1 second. I recommend downsampling the images, this would diminish the density of results, but make this plugin affordable.
+Typically, on a MacBook (grey model, 2009), for an 8-bit stack with a window size of 8x8, the plugin can process a stack of 200x200 in approximately 1 second. I recommend downsampling the images, this would diminish the density of results, but make this plugin affordable.
 
 The plugin is now multi-threaded, meaning that it will analyze multiple frame couples at once, depending how many CPUs it can find.
 
 ## Example
 
-The image to the right is made of 2000 small gaussian blobs (sigma=1), spawned randomly (you can get the original file [here](https://fiji.sc/tinevez/testpiv3.tif)). The second frame was obtained by adding a shift to each blob, given by:
+The image to the right is made of 2000 small gaussian blobs (sigma=1), spawned randomly (you can get the original file [here](https://web.archive.org/web/20121201081127/http://fiji.sc/tinevez/testpiv3.tif)). The second frame was obtained by adding a shift to each blob, given by:
 
 -   ΔY = α × (X-Xm)
 -   ΔX = α × (Y-Ym)
@@ -51,28 +50,32 @@ with α=25 and Xm and Ym half of the image width. This effectively generate a so
 Below is what the PIV analysis found, with a window of 64x64 (the max displacement the algorithm can find is given by half of the window size, so we had to go for at least 50x50), no masking and no interpolation. The color encode flow direction and magnitude, using the reference that can be seen in the color wheel.
 
 
-{% capture content%}
-
+{% capture gallery1 %}
+/media/plugins/testpiv3.gif | The original 2 frame sequence
+/media/testpiv3-fd.png | The resulting flow encoded in color
+/media/color-coded-orientation.png | Color coded orientation and magnitude
 {% endcapture %}
-{% include gallery content=content%}
+{% include gallery content=gallery1 %}
 
 
-Here are two other examples, taken from the [MatPIV page](http://www.math.uio.no/~jks/matpiv/) of J. Kristian Sveen. The first one depict a surface wave in water:
+Here are two other examples, taken from the [MatPIV page](https://web.archive.org/web/20100111120707/http://www.math.uio.no:80/~jks/matpiv/) of J. Kristian Sveen. The first one depict a surface wave in water:
 
 
-{% capture content%}
-
+{% capture gallery2 %}
+/media/surface-wave.gif | Consecutive images of small particles in water during wave propagation
+/media/surface-wave-fd.png | Result from analysis
 {% endcapture %}
-{% include gallery content=content%}
+{% include gallery content=gallery2 %}
 
 
 The second one depict the internal wave. Notice the shearing in the middle of the frame.
 
 
-{% capture content%}
-
+{% capture gallery3 %}
+/media/internal-wave.gif | Consecutive images of small particles in water during wave propagation
+/media/internal-wave-fd.png | Result from analysis
 {% endcapture %}
-{% include gallery content=content%}
+{% include gallery content=gallery3 %}
 
 
 ## Installation
@@ -88,14 +91,8 @@ The plugin is part of the Fiji distribution. You can find it in the {% include b
 Options are the following:
 
 -   **Window size**: sets the interrogation window size for analysis. That is the size of the blocks that will be compared to get a flow out of it. See below for insight on size choices.
-
-<!-- -->
-
 -   **Interpolate**: if checked, the analysis will perform for each pixel an additional step, allowing to get sub-pixel flow magnitude. The maximum of the correlation window will be interpolated (using Taylor expansion over a 3x3 neighborhood), giving a better estimate of its position.
-
-<!-- -->
-
--   **Do masking**: is set, results will be masked using the peak height value. For peak height values lower than **Masking level** × `max(pkh)`, the flow will be set to 0.
+-   **Do masking**: if set, results will be masked using the peak height value. For peak height values lower than **Masking level** × `max(pkh)`, the flow will be set to 0.
 
 ### ROI selection
 
@@ -103,7 +100,7 @@ If you want to restrain the analysis to only a certain portion of the image, sel
 
 ### Image features
 
-Tough you don't need to have traceable objects for PIV, there is still some requirements for it.
+Though you don't need to have traceable objects for PIV, there is still some requirements for it.
 
 PIV is based on a very simple pattern matching algorithm. This means that, to be effective, there must be some patterns in your image. Typically, the dotty structures of aggregate in a epi-fluorescence movie or the granularity that can be see on a brightfield image will do. As a rule of thumb if you can see something moving by eye, the PIV might be able to get it quantitatively; otherwise not of course.
 
@@ -113,7 +110,7 @@ Also keep in mind that (so far) it works only for a 2D plane. With optical secti
 
 To perform pattern matching, the image is spliced in small pieces. Since you want to have clear patterns to match, it is a good idea to choose you interrogation window size bigger than the image feature whose movement you interested in.
 
-Let us suppose that one one image, some structure can be found in the shape of 'grains' whose size is about 10-15 pixels. To always get at least a full one, a window of 32x32 pixels would be relevant.
+Let us suppose that on one image, some structure can be found in the shape of 'grains' whose size is about 10-15 pixels. To always get at least a full one, a window of 32x32 pixels would be relevant.
 
 ### Averaging
 
@@ -135,7 +132,7 @@ The peak height is just the value of the correlation peak for each pixels. This 
 
 ## Note & references
 
-{% include citation fn=1 last='Raffael' first='M.' last2='Willert' first2='C.' last3='Kompenhans' first3='J.' title='Particle Image Velocimetry: A Practical Guide' place='Berlin' publisher='Springer-Verlag' year='2007' volume='' edition='2nd' url='http://www.springer.com/new+%26+forthcoming+titles+(default)/book/978-3-540-72307-3' doi='' id='' isbn='978-3-540-72307-3' %} <!-- TODO: No doi for this book. Is there a way we can fill from ISBNs? -->
+{% include citation fn=1 doi='10.1007/978-3-540-72308-0' %}
 
 {% include citation fn=2 doi='10.1073/pnas.0405316102' %}
 

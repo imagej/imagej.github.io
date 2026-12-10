@@ -1,7 +1,6 @@
 ---
-mediawiki: PillarTracker_GUI
 title: PillarTracker GUI
-categories: [Uncategorized]
+categories: [Tracking]
 ---
 
-**PillarTracker GUI** is the graphical user interface(GUI) of [PillarTracker](/plugins/pillartracker)
+**PillarTracker GUI** is the graphical user interface (GUI) of [PillarTracker](/plugins/pillartracker).

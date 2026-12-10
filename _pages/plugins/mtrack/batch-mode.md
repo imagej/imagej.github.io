@@ -1,5 +1,4 @@
 ---
-mediawiki: Batch_mode(MTrack)
 title: Batch mode(MTrack)
 ---
 

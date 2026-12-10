@@ -1,46 +1,29 @@
 ---
-mediawiki: User:PhotonImaging
 title: PhotonImaging
-categories: [Uncategorized]
+name: PhotonImaging
+categories: [Analysis]
+update-site: PhotonImaging
+release-version: "1.0"
+source-url: https://web.archive.org/web/20201215025529/https://github.com/penuts7644/PhotonImaging
+source-label: on GitHub (archived)
+team-founders: [Lonneke Scheffer, Wout van Helvoirt]
 ---
 
-## Photon Imaging
+The **PhotonImaging** plugin for ImageJ is able to process single photon event data, by locating the center point of each photon and create a combined greyscale image with all found photons per pixel mapped to the correct pixel value.
 
-------------------------------------------------------------------------
+## Installation
 
-**About this project**
+Enable the *PhotonImaging* [update site](/update-sites/following) via {% include bc path="Help|Update..." %} and *Manage update sites*, then restart ImageJ. When correctly installed, you'll now have {% include bc path="Plugins|Photon Image Processor" %} available. If you have enabled the update site, you will automatically receive updates for the plugin when they are released.
 
-Authors: Lonneke Scheffer & Wout van Helvoirt
+The plugin requires at least Java 8. Developers who build the jar file with Maven can instead install it via {% include bc path="Plugins|Install PlugIn..." %}.
 
-Version: 1.0
+## Usage
 
-This plugin for ImageJ is able to process single photon event data, by locating the center point of each photon and create a combined greyscale image with all found photons per pixel mapped to the correct pixel value.
-
-The project can be found on GitHub via https://github.com/penuts7644/PhotonImaging.
-
-------------------------------------------------------------------------
-
-**Getting set up**
-
-This plugin requires at least Java 8 to function. Make sure that ImageJ is installed on your Windows/Mac/Linux device and that ImageJ uses Java 8. The source has been written in IntelliJ IDEA 2016 and the project uses Maven for package management and building.
-
-------------------------------------------------------------------------
-
-**How to install**
-
-There are two ways of installing the plugin. For developers, who cloned this project and build a jar file via maven, you can install the plugin in ImageJ via {% include bc path="Plugins|Install PlugIn..." %}. Users can enable the update site 'PhotonImaging' via {% include bc path="Update...|Manage update sites" %}. This will prompt you to download the plugin the next time ImageJ searches for updates.
-
-After you installed the plugin, restart ImageJ. When correctly installed, you'll now have {% include bc path="Plugins|Photon Image Processor" %} available. If you have enabled the update site, you will automatically receive updates for the plugin when their released.
-
-------------------------------------------------------------------------
-
-**How to use this plugin**
-
-**Open TIFF Files**
+### Open TIFF Files
 
 This option can be used to open all TIFF files in a directory, and the directories below, as virtual stack. The opened virtual stack can be used as input for 'Process Photon Images'.
 
-**Process Photon Images**
+### Process Photon Images
 
 This option can be used to process a stack of single photon event data (images containing single photon events), and create one high resolution output image. This output image might optionally be improved by 'Threshold Photon Count' and/or 'Reconstruct Image'. There are 3 different methods to choose from to calculate the coordinates of the exact midpoints of the light blobs in the images. The available calculations modes are:
 
@@ -50,13 +33,13 @@ This option can be used to process a stack of single photon event data (images c
 
 **Sub-pixel resolution** uses the accurate method to calculate the midpoints but creates an output image of a higher resolution (height \* 2 and width \* 2). This requires more input images and bigger light blobs in those input images to work successfully.
 
-**Threshold Photon Count**
+### Threshold Photon Count
 
 This option can be used to filter noise from the output image created by 'Process Photon Images', and optionally prepare for 'Reconstruct Image'. All pixels below the threshold value are set to 0, and the remaining pixels are scaled to new values.
 
-**Reconstruct Image**
+### Reconstruct Image
 
-This option can be used to reconstruct the output image created by 'Process Photon Images'. The input image is reconstructed using the algorithm of the article 'Imaging with a small number of photons', by P. A. Morris et al.
+This option can be used to reconstruct the output image created by 'Process Photon Images'. The input image is reconstructed using the algorithm of the article [Imaging with a small number of photons](https://doi.org/10.1038/ncomms6913) by P. A. Morris *et al.*
 
 The original image is blurred and random changes are made. A check is performed to test whether the random changes have improved the image. This check includes testing for the log likelihood of the new image, and the sparsity of the new image. If there are very few possible modifications left that could improve the image, the method for changing random pixels is altered, so the modifications become less extreme and the image is fine tuned. Parameter explanation and usage:
 

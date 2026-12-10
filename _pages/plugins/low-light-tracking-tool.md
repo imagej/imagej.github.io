@@ -1,13 +1,10 @@
 ---
-mediawiki: Low_Light_Tracking_Tool
-name: "Blob Tracking"
 title: Low Light Tracking Tool
+name: Low Light Tracking Tool
 categories: [Tracking]
-release-date: "May 22, 2013"
-initial-release-date: "May 22, 2013"
-dev-status: "PreRelease, active"
+release-date: "2013-05-22"
 team-founders: ["@alex-krull", "@damienrj"]
-team-maintainer: "@alex-krull"
+team-maintainers: ["@alex-krull", "@damienrj"]
 source-url: https://github.com/alex-krull/fiji
 doi: 10.1364/OE.22.000210
 ---
@@ -18,13 +15,13 @@ This software is a tool for the tracking of low-light sub-resolution objects in 
 
 # Installation of the plugin
 
-The plugin can be quickly installed via the projects update site. This is unfortunately may not possible if you are using a Fiji version installed via package management system. If you encounter this problem, please use the Fiji version obtainable [ here](/downloads).
+The plugin can be quickly installed via the projects update site. This is unfortunately may not possible if you are using a Fiji version installed via package management system. If you encounter this problem, please use the Fiji version obtainable [here](/downloads).
 
 ## Add the project's update site to your Fiji installation
 
-Please refer to the [ **tutorial**](/update-sites) on how to add our update site to your Fiji installation. Our update site has the following URL:
+Please refer to the [**tutorial**](/update-sites) on how to add our update site to your Fiji installation. Our update site has the following URL:
 
-` `**`http://sites.imagej.net/Alex-krull/`**
+**`https://sites.imagej.net/Alex-krull/`**
 
 ![LLTT update site items to install](/media/plugins/lltt-install4.jpg)
 
@@ -67,7 +64,7 @@ If you are using an EMCCD camera you should specify the mean **EMCCD gain** that
 Electrons per A/D count  
 Finally you have to provide the ratio at which the analog digital unit in your camera converts photo electrons into A/D counts.
 
-Please consult you camera's specs sheet to obtain this information. The **EMCCD gain** and **Electrons per A/D count** are required for tracking with the [ EMCCD-GaussianML method](/plugins/low-light-tracking-tool#emccd-gaussianml). The [ GaussianML method](/plugins/low-light-tracking-tool#gaussianml) uses these values to correct the measured flux of the object and background.
+Please consult you camera's specs sheet to obtain this information. The **EMCCD gain** and **Electrons per A/D count** are required for tracking with the [EMCCD-GaussianML method](#emccd-gaussianml). The [GaussianML method](#gaussianml) uses these values to correct the measured flux of the object and background.
 
 # The User Interface
 
@@ -77,9 +74,9 @@ When the plugin starts on a 2D image stack you have three windows and the contro
 
 ![LLTT main data window and kymographs](/media/plugins/opendatasmall.png) ![LLTT control window](/media/plugins/controlwindownew.png)
 
-If you would like the windows to become larger or smaller, change the size of the main data window and then select **Arrange Windows**, from the **View** menu. Alternatively you can use the [ hot-key](/plugins/low-light-tracking-tool#hot-keys) {% include key keys='Ctrl|W' %} (when the focus is on the control panel) or {% include key key='W' %} (when the focus is on one of the other windows). This will also organize the windows if they have become scattered.
+If you would like the windows to become larger or smaller, change the size of the main data window and then select **Arrange Windows**, from the **View** menu. Alternatively you can use the [hot-key](#hot-keys) {% include key keys='Ctrl|W' %} (when the focus is on the control panel) or {% include key key='W' %} (when the focus is on one of the other windows). This will also organize the windows if they have become scattered.
 
-If you close some of the windows you can bring them back using the **Windows** menu in the control panel. If you close the control panel, this will terminate the program. Don't forget to [ **Save**](/plugins/low-light-tracking-tool#saving-and-loading) your results before.
+If you close some of the windows you can bring them back using the **Windows** menu in the control panel. If you close the control panel, this will terminate the program. Don't forget to [**Save**](#saving-and-loading) your results before.
 
 ## Navigation
 
@@ -153,11 +150,11 @@ The table now contains more information, with the first frame of the trace, and 
 
 ## Saving and loading
 
-The tracking results are already saved automatically by default. You can turn that off by un-checking the **Auto Save** box. The results can than be saved using the **Save** button. They are by default stored in the directory of the image stack you are working on. The file format is described [ below](/plugins/low-light-tracking-tool#file-format). When you start the plugin again with the same data file your results will be automatically loaded. You can also reload previously tracked data and undo any unsaved changes by pressing the reload button. If you want to open data which is stored in a different location you can load it by clicking on the address bar and navigating to the data's location. You can then re-track, or examine the data.
+The tracking results are already saved automatically by default. You can turn that off by un-checking the **Auto Save** box. The results can than be saved using the **Save** button. They are by default stored in the directory of the image stack you are working on. The file format is described [below](#file-format). When you start the plugin again with the same data file your results will be automatically loaded. You can also reload previously tracked data and undo any unsaved changes by pressing the reload button. If you want to open data which is stored in a different location you can load it by clicking on the address bar and navigating to the data's location. You can then re-track, or examine the data.
 
 ## Deleting and manipulating traces and sessions
 
-Using the **Merge**, **Split**, **Trim** and **Delete** buttons allows you to edit your traces by combining or deleting them. Sessions can be deleted using the **'Delete Session**' button.
+Using the **Merge**, **Split**, **Trim** and **Delete** buttons allows you to edit your traces by combining or deleting them. Sessions can be deleted using the **Delete Session** button.
 
 Merging  
 One useful application for merging of two traces is if your object disappears periodically but you know that it is not a new object, and would like to combine the two separate traces you create. You have to select at least two traces to merge them.
@@ -245,13 +242,13 @@ This link contains the data used to generate this tutorial, and a two channel 3D
 
 # License
 
-This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation (http://www.gnu.org/licenses/gpl.txt).
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation (<https://www.gnu.org/licenses/gpl.txt>).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 ## Colt library
 
-We redistribute packages from the [colt](http://acs.lbl.gov/software/colt/) library. They have the following licenses:
+We redistribute packages from the [colt](https://dst.lbl.gov/software/colt/) library. They have the following licenses:
 
 Packages cern.colt\* , cern.jet\*, cern.clhep Copyright (c) 1999 CERN - European Organization for Nuclear Research.
 

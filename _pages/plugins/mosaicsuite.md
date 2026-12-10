@@ -1,20 +1,18 @@
 ---
-mediawiki: MOSAICsuite
-name: "MosaicSuite"
 title: MOSAICsuite
-categories: [Particle Analysis,Filtering,Colocalization,Deconvolution,Segmentation]
-initial-release-date: "2006"
-website: "http://mosaic.mpi-cbg.de/?q=downloads/imageJ"
-dev-status: "active"
-team-maintainer: "@krzysg"
+name: MosaicSuite
+categories: [Particle Analysis, Filtering, Colocalization, Deconvolution, Segmentation]
+website: https://sbalzarini-lab.org/MosaicSuiteDoc/index.html
+source-url: https://github.com/mosaic-group/MosaicSuite
+dev-status: Stable
+team-maintainers: "@krzysg"
 update-site: "MOSAIC ToolSuite"
-team-founder: 'MOSAIC Group | https://sbalzarini-lab.org/'
+team-founders: 'MOSAIC Group | https://sbalzarini-lab.org/'
 ---
 
+The **MosaicSuite** is a fully integrated suite of various plugins from the [MOSAIC Group](https://sbalzarini-lab.org/). It contains tools for 2D and 3D feature point-tracking, 2D and 3D image segmentation, colocalization analysis, interaction analysis, background subtraction, Point-Spread Function (PSF) estimation from images, and simulation of the image-formation process in fluorescence microscopes. The best way to install it is via the MOSAIC ToolSuite update site, as described in the [MosaicSuite documentation](https://sbalzarini-lab.org/MosaicSuiteDoc/install.html). After installation, the plugins are found under {% include bc path='Plugins | Mosaic' %}. The MOSAICsuite interconnects all the different methods from the MOSAIC Group to a coherent workflow package and also contains wizards to assist parameter tuning, as well as support for parallel processing on computer clusters.
 
-{% include info-box source=' [MPI-CBG git](https://git.mpi-cbg.de/mosaic/MosaicSuite)' %}
-
-The **MosaicSuite** is a fully integrated suite of various plugins from the [MOSAIC Group](http://mosaic.mpi-cbg.de). It contains tools for 2D and 3D feature point-tracking, 2D and 3D image segmentation, colocalization analysis, interaction analysis, background subtraction, Point-Spread Function (PSF) estimation from images, and simulation of the image-formation process in fluorescence microscopes. The best way to install it is via the MOSAIC Fiji Update site, as described on the [MOSAIC web page](http://mosaic.mpi-cbg.de/?q=downloads/imageJ). The MOSAICsuite interconnects all the different methods from the MOSAIC Group to a coherent workflow package and also contains wizards to assist parameter tuning, as well as support for parallel processing on computer clusters.
+According to its developers, MosaicSuite is still maintained to be bug free, but is no longer under development: no new features or plugins will be added.
 
 ## References
 

@@ -1,14 +1,15 @@
 ---
-mediawiki: MorphoLibJ
 title: MorphoLibJ
+name: MorphoLibJ
 categories: [Analysis, Filtering, Segmentation, Mathematical Morphology]
 doi: 10.1093/bioinformatics/btw413
 artifact: fr.inra.ijpb:MorphoLibJ_
+source-url: https://github.com/ijpb/MorphoLibJ
 extensions: ["mathjax"]
 team-founders: [Gaetan Lehmann, '@dlegland']
 ---
 
-MorphoLibJ is a collection of {% include wikipedia title='Mathematical morphology' text='mathematical morphology' %} methods and **plugins** for ImageJ, created at [INRA-IJPB Modeling and Digital Imaging lab](http://www-ijpb.versailles.inra.fr/en/bc/equipes/modelisation-imagerie/).
+MorphoLibJ is a collection of {% include wikipedia title='Mathematical morphology' text='mathematical morphology' %} methods and **plugins** for ImageJ, created at the INRA-IJPB Modeling and Digital Imaging lab.
 
 The library implements several functionalities that were missing in ImageJ, and that were not or only partially covered by other plugins. Namely:
 
@@ -26,7 +27,7 @@ The library implements several functionalities that were missing in ImageJ, and 
 ## Installation
 
 -   In [ImageJ 1.x](/software/imagej), download the [latest released jar](https://github.com/ijpb/MorphoLibJ/releases) into the *plugins* folder.
--   In [ImageJ2](/software/imagej2) (including [Fiji](/software/fiji)), you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins site to your list of update sites:
+-   In [ImageJ2](/software/imagej2) (including [Fiji](/software/fiji)), you just need to [add](/update-sites/following#add-update-sites) the IJPB-plugins site to your list of update sites:
     1.  Select {% include bc path='Help | Update...' %} from the menu to start the [updater](/plugins/updater).
     2.  Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
     3.  Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
@@ -37,9 +38,9 @@ The library implements several functionalities that were missing in ImageJ, and 
 
 Each [released version of MorphoLibJ](https://github.com/ijpb/MorphoLibJ/releases) comes with a [User Manual in PDF format](https://github.com/ijpb/MorphoLibJ/releases/download/MorphoLibJ_-1.6.5/MorphoLibJ-manual-v1.6.5.pdf).
 
-The main source code directory is on GitHub under [src/main/java/inra/ijpb](http://github.com/ijpb/MorphoLibJ/tree/-/src/main/java/inra/ijpb).
+The main source code directory is on GitHub under [src/main/java/inra/ijpb](https://github.com/ijpb/MorphoLibJ/tree/-/src/main/java/inra/ijpb).
 
-You can browse the [javadoc](http://ijpb.github.io/MorphoLibJ/javadoc/) for more information about its API.
+You can browse the [javadoc](https://ijpb.github.io/MorphoLibJ/javadoc/) for more information about its API.
 
 
 ## Citation
@@ -48,7 +49,7 @@ Please note that [MorphoLibJ](/plugins/morpholibj) is based on a publication. If
 
 {% include citation %}
 
-[MorphoLibJ](/plugins/morpholibj)'s code repository has its own [DOI](https://zenodo.org/badge/latestdoi/21349https://imagej.net/ijpb/MorphoLibJ).
+MorphoLibJ's code repository also has its own [DOI](https://doi.org/10.5281/zenodo.50694).
 
 
 ## Morphological filters
@@ -59,7 +60,7 @@ Morphological filters are defined according to a **structuring element** of a gi
 
 ### Principles
 
-The original idea was to define a methodology to describe shapes by using another shape as test probe (Serra, 1982[^1]). The most basic morphological filters are the **morphological dilation** and the **morphological erosion**. The principle of morphological dilation is to test for each point of the plane, if the structuring element centered on this point **intersects** the structure of interest (see figure below). It results in a set larger than the original set. The principle of morphological erosion is to test for each point of the plane if the structuring element centred on this point **is contained** within the original set. It results in a set smaller than original set.
+The original idea was to define a methodology to describe shapes by using another shape as test probe (Serra, 1982[^1]; Serra *et al.*, 1992[^16]). The most basic morphological filters are the **morphological dilation** and the **morphological erosion**. The principle of morphological dilation is to test for each point of the plane, if the structuring element centered on this point **intersects** the structure of interest (see figure below). It results in a set larger than the original set. The principle of morphological erosion is to test for each point of the plane if the structuring element centred on this point **is contained** within the original set. It results in a set smaller than original set.
 
 {% include img align='center' src='principle-of-morphological-dilation-and-erosion' caption='Principle of morphological dilation and erosion on a binary set, using a disk-shaped structuring element.' %}
 
@@ -325,7 +326,7 @@ For particles with complex shapes, the geodesic diameter may be of interest. It 
 
 #### Plugins
 
-Most MorphoLibJ plugins consider the current image as input, that must be either binary (only one region is considered), or label (typically the result of a connected components labeling, see [Utilities for binary images](/plugins/morpholibj#utilities-for-binary-images)). The output is a results table (ImageJ [Results table](https://imagej.net/ij/docs/guide/146-22.html)) containing one row for each label actually present within the image. The spatial calibration of the image is taken into account in all measurements. All plugins can be found under the {% include bc path='Plugins | MorphoLibJ | Analyze' %} menu.
+Most MorphoLibJ plugins consider the current image as input, that must be either binary (only one region is considered), or label (typically the result of a connected components labeling, see [Binary and label image utilities](#binary-and-label-image-utilities)). The output is a results table (ImageJ [Results table](https://imagej.net/ij/docs/guide/146-22.html)) containing one row for each label actually present within the image. The spatial calibration of the image is taken into account in all measurements. All plugins can be found under the {% include bc path='Plugins | MorphoLibJ | Analyze' %} menu.
 
 ##### Global geometry
 
@@ -346,9 +347,7 @@ This plugin computes for each label the largest disk that can be enclosed within
 -   **yi**: the y-coordinate of the inscribed circle.
 -   **radius**: the radius of the inscribed circle.
 
-{% include img align='right' src='longest-geodesic-path-drive' width='300' caption='Computation of the geodesic diameter on a segmented image from the DRIVE database (Staal *et al.*, 2004<sup><a href="#fn:14" class="footnote" rel="footnote">14</a></sup>). Each connected component was associated to a label, then the longest geodesic path within each connected component was computed and displayed as red overlay.' %}
-
-<span style="visibility: hidden"> Staal *et al.*, 2004[^14] </span> <!-- HACK: Force generation of footnote 14. -->
+{% include img align='right' src='longest-geodesic-path-drive' width='300' caption='Computation of the geodesic diameter on a segmented image from the DRIVE database (Staal *et al.*, 2004). Each connected component was associated to a label, then the longest geodesic path within each connected component was computed and displayed as red overlay.' %}
 
 ##### Geodesic diameter
 
@@ -361,6 +360,8 @@ This plugin computes several geodesic measures for each particle in a label imag
 -   **xi, yi**: coordinates of the largest inscribed circle.
 -   **x1, y1**: coordinates of one of the geodesic extremities of the particle.
 -   **x2, y2**: coordinates of another geodesic extremity of the particle.
+
+The figure on the right shows an example on an image from the DRIVE database (Staal *et al.*, 2004[^14]).
 
 ##### Analyze Regions 3D
 
@@ -472,7 +473,7 @@ Several methods exist for computing distance maps. The MorphoLibJ library implem
 
 In some cases it may be useful to restrict the propagation of distances to a specific region or mask. For example, one may be interested in the distance between two points in a vasculature network, while staying within the network. The **geodesic distance transform** consists in computing the distance from a given binary marker, while constraining the propagation of the distance within a binary mask. An illustration is given in the figure below:
 
-{% include img align='center' src='morpholibj-geodesic-distance-example' caption='Computation of the geodesic distance map on a binary image from the DRIVE database (Staal *et al.*, 2004<sup><a href="#fn:14" class="footnote" rel="footnote">14</a></sup>). Left: original image with marker superimposed in red. Right: result of geodesic distance map, hot colors correspond to large distances, cold colors correspond to small distances.' %}
+{% include img align='center' src='morpholibj-geodesic-distance-example' caption='Computation of the geodesic distance map on a binary image from the DRIVE database (Staal *et al.*, 2004). Left: original image with marker superimposed in red. Right: result of geodesic distance map, hot colors correspond to large distances, cold colors correspond to small distances.' %}
 
 -   **Geodesic Distance Map** computes the geodesic distance between each foreground pixel of a binary mask image to the closest pixel of a marker image, while staying within the particle represented by the mask image.
 -   **Interactive Geodesic Distance Map** computes the geodesic distance between each foreground pixel of a the currently selected image (considered the mask image) to the closest pixel of a marker image defined by the user ROIs, while staying within the particle represented by the mask image.
@@ -715,13 +716,13 @@ At the end of the script a dialog is shown to smooth the surfaces at will. Each 
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation (<https://www.gnu.org/licenses/gpl.txt>).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 ## References
 
-{% include citation fn=1 doi='10.1007/BF01189221' %}
+[^1]: Serra, J. (1982). *Image Analysis and Mathematical Morphology*, Volume 1. Academic Press.
 
 {% include citation fn=2 doi='10.1109/34.969120' %}
 
@@ -737,7 +738,7 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 {% include citation fn=8 doi='10.1002/9783527628308.ch4' %}
 
-{% include citation fn=9 title='Efficient N-Dimensional surface estimation using Crofton formula and run-length encoding' journal='Insight Journal' year='2012' pages='1-11' url='https://www.insight-journal.org/browse/publication/852' %} <!-- TODO: No doi for Insight Journal articles. Decide whether to hardcode AMA style, or do something fancier. -->
+[^9]: Lehmann, G., & Legland, D. (2012). Efficient N-Dimensional surface estimation using Crofton formula and run-length encoding. *The Insight Journal*, 1-11. <https://hdl.handle.net/10380/3342>
 
 {% include citation fn=10 doi='10.1111/j.1365-2818.1981.tb01197.x' %}
 
@@ -749,4 +750,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 {% include citation fn=14 doi='10.1109/TMI.2004.825627' %}
 
-{% include citation fn=15 doi='10.1007/BF01189221' %}
+[^15]: Tustison, N. J., & Gee, J. C. (2009). Introducing Dice, Jaccard, and other label overlap measures to ITK. *The Insight Journal*, 1-4. <https://hdl.handle.net/10380/3141>
+
+{% include citation fn=16 doi='10.1007/BF01189221' %}

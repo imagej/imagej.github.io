@@ -1,18 +1,13 @@
 ---
-mediawiki: Name_Landmarks_and_Register
-name: "Name Landmarks and Register"
 title: Name Landmarks and Register
-categories: [Uncategorized]
-dev-status: "stable"
-team-founder: '@mhl and Greg Jefferis'
-team-maintainer: '@mhl'
+name: Name Landmarks and Register
+artifact: sc.fiji:VIB_
+categories: [Registration, Neuroanatomy]
+source-url: https://github.com/fiji/VIB/blob/main/src/main/java/landmarks/Name_Points.java
+source-label: Name_Points.java
+team-founders: ['@mhl', '@jefferis']
+team-maintainers: '@mhl'
 ---
-
-
-{% capture source%}
-{% include github org='fiji' repo='VIB' branch='master' source='landmarks/Name_Points.java' %}
-{% endcapture %}
-{% include info-box filename='VIB\_.jar' source=source %}
 
 The *Name Landmarks and Register* plugin provides a simple interface for marking named points in images, and optionally to register two images based on the named points that occur in both. The following tutorial describes how to do this.
 
@@ -24,7 +19,7 @@ Registration is done to a template image, so if you wish to register a image to 
 
 ## Marking Points in a New Image
 
-To make points in a new image, open that image and start the plugin *Name Landmarks and Register*. You should see a dialog something like this:
+To make points in a new image, open that image and start the plugin *Name Landmarks and Register* ({% include bc path='Plugins | Landmarks | Name Landmarks and Register' %}). You should see a dialog something like this:
 
 ![Landmarks 00 no points yet](/media/plugins/landmarks-00-no-points-yet.png)
 
@@ -36,7 +31,7 @@ Now we need to set the position of that point. You do that by:
 
 1.  Choosing the "Point Selection" tool from the Fiji toolbar
 2.  Moving to the right slice in the stack and clicking on the point where you want to make the landmark
-3.  Clicking the button with the name of the point (in this case "most lateral part of mb (left)" in the Name\_Points dialog
+3.  Clicking the button with the name of the point (in this case "most lateral part of mb (left)" in the Name\_Points dialog)
 
 After the first two steps this should look something like this: (note the crosshairs in the image window)
 

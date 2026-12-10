@@ -1,14 +1,12 @@
 ---
-mediawiki: LUMoS_Spectral_Unmixing
-name: "LUMoS Spectral Unmixing"
 title: LUMoS Spectral Unmixing
-categories: [Color Processing,Colocalization]
-initial-release-date: "June 2019"
-team-founder: 'Tristan McRae'
-team-maintainer: 'Tristan McRae'
+name: LUMoS Spectral Unmixing
+categories: [Color Processing, Colocalization]
+source-url: https://github.com/tristan-mcrae-rochester/Multiphoton-Image-Analysis/blob/-/Spectral%20Unmixing/Code/ImageJ-FIJI/LUMoS_Spectral_Unmixing.java
+source-label: LUMoS_Spectral_Unmixing.java
+team-founders: 'Tristan McRae'
+team-maintainers: 'Tristan McRae'
 ---
-
-{% include info-box source=' [GitHub](https://github.com/tristan-mcrae-rochester/Multiphoton-Image-Analysis/blob/-/Spectral%20Unmixing/Code/ImageJ-FIJI/LUMoS_Spectral_Unmixing.java)' %}
 
 # Introduction
 
@@ -34,11 +32,11 @@ In the context of spectral unmixing, the inputs to *k*-means are individual pixe
 
 # Usage
 
-To install the plugin in your ImageJ or Fiji installation, add the update site LUMoS. The procedure to follow an update site [can be found here](/update-sites/following).
+To install the plugin in your ImageJ or Fiji installation, add the LUMoS update site (`https://sites.imagej.net/Tmcrae/`). The procedure to follow an update site [can be found here](/update-sites/following).
 
 Alternatively, a full Fiji distribution with LUMoS already packaged can be downloaded. Unlike the update site, this packaged download is PC only. [PC only download](https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/multiphoton-core/documents/Fiji-app-for-LUMoS-spectral-unmixing.zip).
 
-A user guide for this plugin with step by step instructions can be found [ here](/media/plugins/spectral-unmixing-user-guide.pdf).
+A user guide for this plugin with step by step instructions can be found [here](/media/plugins/spectral-unmixing-user-guide.pdf).
 
 # See Also
 
@@ -52,6 +50,6 @@ The following are alternative spectral unmixing ImageJ plugins. These plugins bo
 
 If you use this program to generate a publication, please cite the following:
 
-\[1\] McRae TD, Oleksyn D, Miller J, Gao Y-R (2019) Robust blind spectral unmixing for fluorescence microscopy using unsupervised learning. PLoS ONE 14(12): e0225410. https://doi.org/10.1371/journal.pone.0225410
+{% include citation doi='10.1371/journal.pone.0225410' %}
 
   

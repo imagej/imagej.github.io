@@ -1,13 +1,16 @@
 ---
-mediawiki: Nucleus_Counter
-name: "Nucleus Counter"
 title: Nucleus Counter
+name: Nucleus Counter
 categories: [Particle Analysis]
 project: /update-sites/cookbook
-dev-status: "unknown"
-team-founder: 'unknown'
+source-url: https://github.com/fiji/cookbook/blob/main/src/main/java/sc/fiji/cookbook/Nucleus_Counter.java
+source-label: Nucleus_Counter.java
 ---
 
-{% include info-box filename='part of [MBF ImageJ](/software/mbf-imagej) bundle' %}
+This plugin was originally part of the [MBF ImageJ](/software/mbf-imagej) bundle; its author, version history and status are unknown.
 
-This plugin is part of the [MBF ImageJ](/software/mbf-imagej) bundle. Author, version history and status is unknown.
+It is now available from the [Cookbook update site](/update-sites/cookbook), via
+{% include bc path='Cookbook | Particle Analysis | Nucleus Counter' %}.
+It counts and measures nuclei, with options for the particle size range, the
+threshold and smoothing methods, background subtraction, watershed separation
+of touching nuclei, and adding the detected particles to the ROI Manager.

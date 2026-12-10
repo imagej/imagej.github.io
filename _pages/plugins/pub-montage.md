@@ -1,31 +1,34 @@
 ---
-mediawiki: Pub_Montage
 title: Pub Montage
-categories: [Uncategorized]
+name: Pub Montage
+categories: [Visualization]
+update-site: TEM suite
 ---
 
-## **Overview**
+## Overview
+
+Pub Montage is part of the [TEM suite](/plugins/tem-suite), installable via the *TEM suite* [update site](/update-sites/following).
 
 This is a montaging plugin designed with figure submission to peer review journals in mind, however its versatility lends it to different applications. Peer review journals sometimes ask that your submitted figures uphold a certain ppi (pixels per inch), and to ensure that, you need to know the width of your image in both pixels and inches. Often collected images in a TEM or SEM do not save distance units in the metadata, and if they do the units are usually in nanometers or microns. This makes it hard to ensure your figures have the required ppi.
 
-Since imageJ can set the image scale to any unit you want, this plugin sets it to a distance in inches designated by the user. It can also scale the resolution of your images. Together these two properties determine the images ppi. It can also arrange multiple images into a single image montage, which is a nice way of showing different TEM and SEM images. It works with any file type that imageJ can read, and you can build pretty much any arrangement you want. In order to achieve a specific ppi, however, you must choose to save the montage as a file type that saves distance units in the metadata. Tagged image file format (.tiff) is a good choice.
+Since ImageJ can set the image scale to any unit you want, this plugin sets it to a distance in inches designated by the user. It can also scale the resolution of your images. Together these two properties determine the images ppi. It can also arrange multiple images into a single image montage, which is a nice way of showing different TEM and SEM images. It works with any file type that ImageJ can read, and you can build pretty much any arrangement you want. In order to achieve a specific ppi, however, you must choose to save the montage as a file type that saves distance units in the metadata. Tagged image file format (.tiff) is a good choice.
 
-## **Gallery**
+## Gallery
 
 <img src="/media/temp.jpg" alt="Pub Montage example output 1" width="1070"/> <img src="/media/plugins/temp2.jpg" alt="Pub Montage example output 2" width="1070"/>
 
-## **Directions**
+## Directions
 
 There are two objects upon which this plugin can operate:
 
 1.  A collection of open images.
 2.  An image stack.
 
-If you have a bunch of images open in imageJ, the plugin starts by converting those images into a stack. So basically, it needs a stack to create the montage. If you don't have one it will created one for you.
+If you have a bunch of images open in ImageJ, the plugin starts by converting those images into a stack. So basically, it needs a stack to create the montage. If you don't have one it will create one for you.
 
-This means that any stack can be used. For example, the fly brain stack that comes with the Fiji distribution of imageJ \[*File =&gt; Open Samples =&gt; Fly Brian (1MB)*\] is a pre-made stack consisting of 57 images that you can access to learn how to use this plugin.
+This means that any stack can be used. For example, the fly brain stack that comes with the Fiji distribution of ImageJ ({% include bc path='File | Open Samples | Fly Brain (1MB)' %}) is a pre-made stack consisting of 57 images that you can access to learn how to use this plugin.
 
-### **Main Window**
+### Main Window
 
 The main window is shown to the right. It puts the controls at your fingertips from the beginning. In most cases after you click "OK" on this window, the plugin will proceed directly to building your montage unless you have selected the "Yes" option for editing the stack order. <img src="/media/window1.jpg" alt="Pub Montage main window dialog" width="400"/>
 
@@ -40,13 +43,13 @@ The main window is shown to the right. It puts the controls at your fingertips f
 
 <img src="/media/plugins/window2.jpg" alt="Pub Montage labeling options dialog" width="100"/>
 
-### **Optional Stack Editing**
+### Optional Stack Editing
 
-The easiest way to open a bunch of images in imageJ is to drag and drop your selected bunch of images onto the imageJ user interface. However, if you do it this way, the order in which the stack is built will probably not be the order you want. This option lets you edit your stack before the plugin builds the montage. <img src="/media/plugins/window3.jpg" alt="Pub Montage stack editing window" width="200"/> The plugin is interrupted and two windows popup. One is an "Action Required" window that just pauses the plugin until you select "OK", i.e. after you are satisfied with the stack. The other window is a stack sorter that imageJ supplies. It has a lot of useful options, but the side facing arrows will move the active slice around in the stack, the first and last buttons move the active slice to the first or last position, and delete will delete the active slice. For more info on how to use it please click [here](http://www.optinav.info/Stack-Sorter.htm).
+The easiest way to open a bunch of images in ImageJ is to drag and drop your selected bunch of images onto the ImageJ user interface. However, if you do it this way, the order in which the stack is built will probably not be the order you want. This option lets you edit your stack before the plugin builds the montage. <img src="/media/plugins/window3.jpg" alt="Pub Montage stack editing window" width="200"/> The plugin is interrupted and two windows popup. One is an "Action Required" window that just pauses the plugin until you select "OK", i.e. after you are satisfied with the stack. The other window is a stack sorter that ImageJ supplies. It has a lot of useful options, but the side facing arrows will move the active slice around in the stack, the first and last buttons move the active slice to the first or last position, and delete will delete the active slice. For more info on how to use it please click [here](https://www.optinav.info/Stack-Sorter.htm).
 
 <img src="/media/plugins/window4.jpg" alt="Pub Montage stack sorter window" width="400"/>
 
-### **Fly Brain Example**
+### Fly Brain Example
 
 The image to the right displays the montage created by the setup shown above in the main window. Note that the fly brain stack contains images that are 256x256 pixels. The montage header shows the size of the montage, which is 3.20x4.82 inches. The montage width in pixels is now 517. That is: 256 + 256 + 5, or one image + another image + the border separating the images. The border is set to be 1/50 of the original image width, which is 256 / 50 = 5, in this example.
 
@@ -54,7 +57,7 @@ The ppi for this image is thus 517 pix / 3.2 inches = 162. This is rather low, b
 
 Therefore, the plugin allows you to present your images in the highest possible resolution, and the smallest possible file size. If the file size becomes extreme, however, you can downsize the images. Reducing the image resolution by 1/2 reduces the file size by 1/4.
 
-## **Tips**
+## Tips
 
 1.  The plugin usually remembers your previous choices in the main window.
 2.  Use like images for the montage, i.e. same size and aspect ratio.
@@ -62,6 +65,6 @@ Therefore, the plugin allows you to present your images in the highest possible 
 4.  You can make an odd montage (e.g. 5 images). Blank regions are allowed.
 5.  The label option supports up to 78 images. The list goes a, b, c,...; aa, bb, cc,...; aaa, bbb, ccc,...
 
-## **Image Requirements**
+## Image Requirements
 
-Any file type that imageJ can read can be used to build a montage.
+Any file type that ImageJ can read can be used to build a montage.

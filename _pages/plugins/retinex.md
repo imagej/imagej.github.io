@@ -1,19 +1,14 @@
 ---
-mediawiki: Retinex
-name: "Retinex"
+name: Retinex
 title: Retinex
+project: /software/fiji
 categories: [Tutorials]
-release-date: "02/08/2010"
-initial-release-date: "02/08/2010"
-team-founder: 'Francisco Jiménez Hernández'
-team-maintainer: 'Francisco Jiménez Hernández | mailto:jimenezf_at_fi.uaemex.mx'
+artifact: sc.fiji:Fiji_Plugins
+source-url: https://github.com/fiji/Fiji_Plugins/blob/-/src/main/java/Retinex_.java
+release-date: "2010-08-02"
+team-founders: 'Francisco Jiménez Hernández'
+team-maintainers: 'Francisco Jiménez Hernández'
 ---
-
-
-{% capture source%}
-{% include github org='fiji' repo='Fiji_Plugins' branch='master' source='Retinex_.java' %}
-{% endcapture %}
-{% include info-box source=source  %}
 
 ## Retinex
 
@@ -21,32 +16,23 @@ Retinex filtering is based on Land's theory of image perception, proposed to exp
 
 ## Usage
 
-**Level**  
-specifies distribution of the Gaussian blurring kernel sizes for Scale division values &gt; 2:
+The plugin is available via {% include bc path='Image | Color | Retinex' %}. Its options are:
 
-**Uniform**  
-tends to treat all image intensities similarly,
+**Level**
+: specifies distribution of the Gaussian blurring kernel sizes for Scale division values > 2:
 
-**Low**  
-enhances dark regions of the image,
+  - **Uniform**: tends to treat all image intensities similarly,
+  - **Low**: enhances dark regions of the image,
+  - **High**: enhances the bright regions of the image.
 
-**High**  
-enhances the bright regions of the image.  
+**Scale**
+: specifies the depth of the retinex effect.
 
-<!-- -->
+**Scale division**
+: specifies the number of iterations of the multiscale filter. Values larger than 2 exploit the "multiscale" nature of the algorithm.
 
-**Scale**  
-specifies the depth of the retinex effect.
-
-<!-- -->
-
-**Scale division**  
-specifies the number of iterations of the multiscale filter. Values larger than 2 exploit the "multiscale" nature of the algorithm.
-
-<!-- -->
-
-**Dynamic**  
-adjusts the colour of the result. Large values produce less saturated images..
+**Dynamic**
+: adjusts the colour of the result. Large values produce less saturated images.
 
 ## Example
 
@@ -57,5 +43,3 @@ After Retinex (default parameters): ![Photo1 retinex](/media/plugins/photo1-reti
 ## Homepage
 
 Please find the original page for the Retinex plugin [here](https://blog.bham.ac.uk/intellimic/g-landini-software/).
-
- 

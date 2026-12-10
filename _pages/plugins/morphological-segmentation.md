@@ -1,18 +1,14 @@
 ---
-mediawiki: Morphological_Segmentation
-name: "Morphological Segmentation"
 title: Morphological Segmentation
+name: Morphological Segmentation
+artifact: fr.inra.ijpb:MorphoLibJ_
 categories: [Segmentation, Mathematical Morphology]
-release-date: "July 23<sup>rd</sup>, 2019 ([MorphoLibJ](/plugins/morpholibj) v1.4.1)"
-initial-release-date: "July 3<sup>rd</sup>, 2014"
-dev-status: "stable, active"
 team-founders: ["@iarganda", "@dlegland"]
 team-maintainers: ["@iarganda", "@dlegland"]
 source-url: https://github.com/ijpb/MorphoLibJ
 ---
 
-{\| \|<span>  
-</span>style="vertical-align:top" \|{% include thumbnail src='/media/plugins/morphological-segmentation-animation-blobs.gif' title='Visual description of the different steps of the Morphological Segmentation plugin.'%} \|}
+{% include thumbnail src='/media/plugins/morphological-segmentation-animation-blobs.gif' title='Visual description of the different steps of the Morphological Segmentation plugin.'%}
 
 ## Introduction
 
@@ -98,82 +94,81 @@ The complete list of commands is as follows:
 
 -   Start the plugin:
 
-<!-- -->
-
-     
-    run("Morphological Segmentation"); 
+```javascript
+run("Morphological Segmentation");
+```
 
 -   Select input image:
 
-<!-- -->
-
-    // select as object image 
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "object");
-    // select as border image
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "border"); 
+```javascript
+// select as object image
+call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "object");
+// select as border image
+call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "border");
+```
 
 -   Run segmentation with specific options:
 
-<!-- -->
-
-     
-    call("inra.ijpb.plugins.MorphologicalSegmentation.segment", "tolerance=10",
-     "calculateDams=true", "connectivity=6");
+```javascript
+call("inra.ijpb.plugins.MorphologicalSegmentation.segment", "tolerance=10",
+ "calculateDams=true", "connectivity=6");
+```
 
 -   Toggle result overlay:
 
-<!-- -->
-
-     
-    call("inra.ijpb.plugins.MorphologicalSegmentation.toggleOverlay");
+```javascript
+call("inra.ijpb.plugins.MorphologicalSegmentation.toggleOverlay");
+```
 
 -   Set option to display gradient image:
 
-<!-- -->
-
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setShowGradient", "true");
+```javascript
+call("inra.ijpb.plugins.MorphologicalSegmentation.setShowGradient", "true");
+```
 
 -   Select display format:
 
-<!-- -->
-
-    // Overlaid basins
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid basins");
-    // Overlaid dams
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid dams");
-    // Catchment basins
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Catchment basins");
-    // Watershed lines 
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Watershed lines");
+```javascript
+// Overlaid basins
+call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid basins");
+// Overlaid dams
+call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid dams");
+// Catchment basins
+call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Catchment basins");
+// Watershed lines
+call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Watershed lines");
+```
 
 -   Create new image with the current result:
 
-<!-- -->
+```javascript
+call("inra.ijpb.plugins.MorphologicalSegmentation.createResultImage");
+```
 
-    call("inra.ijpb.plugins.MorphologicalSegmentation.createResultImage");
+#### Complete macro example
 
-#### Complete macro example:
-
-    // load the Blobs sample image
-    run("Blobs (25K)");
-    // run the plugin
-    run("Morphological Segmentation");
-    // wait for the plugin to load
-    wait(1000);
-    // select input image as "object"
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "object");
-    // set gradient radius as 1
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setGradientRadius", "1");
-    // run segmentation with tolerance 32, calculating the watershed dams, 
-    // 4-connectivity 
-    call("inra.ijpb.plugins.MorphologicalSegmentation.segment", "tolerance=32",
-     "calculateDams=true", "connectivity=4");
-    // display the overlaid dams
-    call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid dams");
+```javascript
+// load the Blobs sample image
+run("Blobs (25K)");
+// run the plugin
+run("Morphological Segmentation");
+// wait for the plugin to load
+wait(1000);
+// select input image as "object"
+call("inra.ijpb.plugins.MorphologicalSegmentation.setInputImageType", "object");
+// set gradient radius as 1
+call("inra.ijpb.plugins.MorphologicalSegmentation.setGradientRadius", "1");
+// run segmentation with tolerance 32, calculating the watershed dams,
+// 4-connectivity
+call("inra.ijpb.plugins.MorphologicalSegmentation.segment", "tolerance=32",
+ "calculateDams=true", "connectivity=4");
+// display the overlaid dams
+call("inra.ijpb.plugins.MorphologicalSegmentation.setDisplayFormat", "Overlaid dams");
+```
 
 ## Installation
 
-Morphological Segmentation is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
+Morphological Segmentation is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
 
 1. Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
 
@@ -189,17 +184,7 @@ You should now find the plugin under the sub-menu {% include bc path='Plugins | 
 
 ## Examples
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>style="vertical-align:top" |{% include thumbnail src='/media/plugins/arabidopsis-embryo-3d-animation.gif' title='3d reconstruction of an *Arabidopsis thaliana* embryo using the Morphological Segmentation plugin. Image courtesy of Jean-Christophe Palauqui (INRA-Versailles)'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include thumbnail src='/media/plugins/arabidopsis-embryo-3d-animation.gif' title='3d reconstruction of an *Arabidopsis thaliana* embryo using the Morphological Segmentation plugin. Image courtesy of Jean-Christophe Palauqui (INRA-Versailles)'%}
 
 ## Citation
 
@@ -207,7 +192,7 @@ If you need to cite the plugin, please do so by citing the following paper:
 
 {% include citation id="plugins/morpholibj" %}
 
-To cite the implementation, [MorphoLibJ](/plugins/morpholibj)'s code repository has its own [DOI](http://dx.doi.org/10.5281/zenodo.50694).
+To cite the implementation, [MorphoLibJ](/plugins/morpholibj)'s code repository has its own [DOI](https://doi.org/10.5281/zenodo.50694).
 
 ## References
 
@@ -218,8 +203,8 @@ To cite the implementation, [MorphoLibJ](/plugins/morpholibj)'s code repository 
 
 -   [Marker-controlled Watershed](/plugins/marker-controlled-watershed), a plugin to perform watershed by flooding from specific seed points or markers.
 -   [Classic Watershed](/plugins/classic-watershed), plugin implementing the original watershed algorithm to segment 2D/3D grayscale images.
--   [Serge Beucher's site](http://cmm.ensmp.fr/~beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
--   [G. Bertrand's Topological Watershed site](http://www.esiee.fr/~info/tw/index.html), with papers, lecture slides and source code.
+-   [Serge Beucher's site](https://people.cmm.minesparis.psl.eu/users/beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
+-   G. Bertrand's Topological Watershed site (formerly at `www.esiee.fr/~info/tw/`, no longer online), with papers, lecture slides and source code.
 
 ## License
 

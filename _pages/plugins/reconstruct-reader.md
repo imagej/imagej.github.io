@@ -1,12 +1,11 @@
 ---
-mediawiki: Reconstruct_Reader
 title: Reconstruct Reader
 project: /software/fiji
 categories: [TrakEM2]
 artifact: sc.fiji:Reconstruct_Reader
 ---
 
-The Reconstruct Reader plugin is a utility to transform [Reconstruct](http://synapses.clm.utexas.edu/tools/reconstruct/reconstruct.stm) projects directly into [TrakEM2](/plugins/trakem2) projects.
+The Reconstruct Reader plugin is a utility to transform [Reconstruct](https://synapseweb.clm.utexas.edu/software) projects directly into [TrakEM2](/plugins/trakem2) projects.
 
 ## Usage
 
@@ -14,7 +13,7 @@ Reconstruct projects consist of a folder containing a series file, a set of sect
 
 To translate a Reconstruct project into a TrakEM2 project, you may either open it through Fiji's {% include bc path='File | Open...'%} dialog, or through the {% include bc path='File | Import | Reconstruct Project...'%} dialog. Either one will prompt you to open a series file.
 
-The log output will show That the Reconstruct Translator has been created, and that translation has begun. Translation often takes only a handful of seconds, but generating mipmaps will often take quite some time.
+The log output will show that the Reconstruct Translator has been created, and that translation has begun. Translation often takes only a handful of seconds, but generating mipmaps will often take quite some time.
 
 ## Function
 
@@ -28,8 +27,4 @@ No changes are ever saved to the Reconstruct project. The new *.xml* file associ
 
 ## Contact
 
-The author of this plugin is {% include person id='larrylindsey' %}
-
-------------------------------------------------------------------------
-
- 
+The author of this plugin is {% include person id='larrylindsey' %}.

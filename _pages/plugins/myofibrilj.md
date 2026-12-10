@@ -1,12 +1,10 @@
 ---
-mediawiki: MyofibrilJ
-name: "MyofribilJ"
 title: MyofibrilJ
+name: MyofibrilJ
 categories: [Scripting,Analysis]
 tags: [Fourier analysis, autocorrelation]
-initial-release-date: "November 2017"
 team-founders: ["@giocard", Maria Spletter]
-team-maintainer: "@giocard"
+team-maintainers: "@giocard"
 source-url: https://github.com/giocard/MyofibrilJ
 ---
 
@@ -36,8 +34,6 @@ The sarcomere length is estimated by means of Fourier analysis. Because of the p
 
 An initial estimate of the diameter of the fibrils is obtained by finding the first minimum in the radial average profile of the autocorrelation image, while their position is determined by examining the peak intensities. This estimate is used to determine the optimal crop area around all the cross-sections in the image. All of the detected fibrils cross sections are then cropped from the image, the size of the crop being proportional to the the initial diameter estimate, and combined to obtain a noise-free average representation of the fibril section. The diameter is estimated from this average as the full width of its radial profile, where the intensity is 26% of the maximum range. In addition to their diameter, the level of clustering of the fibrils is characterized by nearest neighbor analysis and summarized by the Nearest Neighbor Index (NNI).
 
-## References
-
 ## Installation
 
 The easiest way to install *MyofibrilJ* is by [adding](/update-sites/following#add-update-sites) its update site. Specifically:
@@ -46,13 +42,11 @@ The easiest way to install *MyofibrilJ* is by [adding](/update-sites/following#a
 -   once the dialog window *ImageJ Updater* is opened, click on the *Manage update sites* button
 -   click on the *Add update site* button in the site management dialog, and a new, empty line will appear at the end of the list
 -   in the column *Name*, fill in a name of your choice, e.g. Myofibril
--   in the column *URL*, type http://sites.imagej.net/MyofibrilJ/
+-   in the column *URL*, type `https://sites.imagej.net/MyofibrilJ/`
 -   mark the check button at the beginning of the line, in order to subscribe
 -   click on the *Close* button and then on *Apply changes*
--   after the update process is completed, close Fji and reopen it. From the main menu you can now select *MyofibrilJ* and launch one of the scripts available.
+-   after the update process is completed, close Fiji and reopen it. From the main menu you can now select *MyofibrilJ* and launch one of the scripts available.
 
 ## License
 
-This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the [Free Software Foundation](http://www.gnu.org/licenses/gpl.txt). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-  
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the [Free Software Foundation](https://www.gnu.org/licenses/gpl.txt). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

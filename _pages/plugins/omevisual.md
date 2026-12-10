@@ -1,10 +1,10 @@
 ---
-mediawiki: OMEVisual
-name: "OMEVisual"
 title: OMEVisual
-categories: [OME]
-initial-release-date: "08/05/2016"
+name: OMEVisual
+categories: [OME, Visualization]
 artifact: sc.fiji:OMEVisual
+source-url: https://github.com/fiji/OMEVisual
+team-founders: '@hadim'
 ---
 
 OMEVisual is a Fiji plugin to easily visualize [OME](https://www.openmicroscopy.org/) metadata.
@@ -30,12 +30,10 @@ Please note that :
 
 ## Related links
 
--   Source code on GitHub : https://github.com/fiji/OMEVisual
+-   Source code on GitHub: <https://github.com/fiji/OMEVisual>
 
 ## Authors
 
-`OMEVisual` has been created by [Hadrien Mary](mailto:hadrien.mary@gmail.com).
+`OMEVisual` has been created by {% include person id='hadim' %}.
 
-This work started in 2016 at the [Gary Brouhard laboratory](http://brouhardlab.mcgill.ca/) at the University of McGill.
-
- 
+This work started in 2016 at the [Gary Brouhard laboratory](https://brouhardlab.mcgill.ca/) at the University of McGill.

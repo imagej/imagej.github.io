@@ -1,16 +1,16 @@
 ---
-mediawiki: ParticleSizer
-name: "ParticleSizer"
 title: ParticleSizer
-categories: [Uncategorized]
-release-date: "v1.0.7 (28. Ocotober 2016)"
-dev-status: "active"
-team-founder: "@thorstenwagner"
-team-maintainer: "@thorstenwagner"
+name: ParticleSizer
+categories: [Particle Analysis]
+source-url: https://github.com/thorstenwagner/ij-particlesizer
+release-url: https://github.com/thorstenwagner/ij-particlesizer/releases
+release-version: "1.0.8"
+release-date: "2017-02-06"
+doi: 10.5281/zenodo.594166
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 update-site: "Biomedgroup & ParticleSizer"
 ---
-
-{% include info-box filename='ParticleSizer\_.jar [\[1](https://github.com/thorstenwagner/ij-particlesizer/releases/latest) \]' source='Github [\[2](https://github.com/thorstenwagner/ij-particlesizer) \]'  %}
 
 # Purpose
 
@@ -18,15 +18,13 @@ The ParticleSizer script was developed to automatically measures the distributio
 
 # Installation
 
-The ParticleSizer script combines a number of different plugins. The most easy way (and at the moment the only way) is to [follow](/update-sites/following) Biomedgroup & ParticleSizer [update site](/update-sites).
+The ParticleSizer script combines a number of different plugins. The most easy way (and at the moment the only way) is to [follow](/update-sites/following) the *Biomedgroup* and *ParticleSizer* [update sites](/update-sites).
 
-It is recommended to install R to get better plots. When this point is skipped, a stripped-down plot will be shown:
+It is recommended to install R to get better plots. When this point is skipped, a stripped-down plot will be shown. To install R (instructions for Windows):
 
-You can now start the ParticleSizer via Plugins › NanoDefine - › ParticleSizer
-
-1.  Download the latest R 3.6 release: https://cran.r-project.org/bin/windows/base/old/3.6.3/
-    1.  Download the Rserver package: https://ftp.gwdg.de/pub/misc/cran/bin/windows/contrib/3.6/Rserve_1.7-3.1.zip
-    2.  Download the MASS package: https://ftp.gwdg.de/pub/misc/cran/bin/windows/contrib/3.6/MASS_7.3-54.zip
+1.  Download the latest R 3.6 release: <https://cran-archive.r-project.org/bin/windows/base/old/3.6.3/>
+    1.  Download the Rserve package: <https://cran-archive.r-project.org/bin/windows/contrib/3.6/Rserve_1.7-3.1.zip>
+    2.  Download the MASS package: <https://cran-archive.r-project.org/bin/windows/contrib/3.6/MASS_7.3-54.zip>
     3.  Start R and select the packages downloaded in 1. and 2. via {% include bc path="Start Packages | Install packages from local zip files" %}
 2.  Open Fiji, start the ParticleSizer Settings Manager and set the field `Set R install directory` to the R installation directory.
 
@@ -34,10 +32,12 @@ You can now start the ParticleSizer via {% include bc path="Plugins | NanoDefine
 
 # Settings
 
-**Segmentation:**![Psizer gui](/media/plugins/psizer-gui.png)
+![Psizer gui](/media/plugins/psizer-gui.png)
+
+**Segmentation:**
 
 -   Circular window radius: This is a parameter of the local thresholding technique. The ParticleSizer does not use a global threshold to binarize the image. Instead it uses a local threshold which is estimated for a specific circular region with the configured radius.
--   Rolling ball radius: The background is removed by rolling a ball with this radius over the surface (intensity interpreded as hight) of the image. It should be at least as large as the largest object in image which does not belongs to the background.
+-   Rolling ball radius: The background is removed by rolling a ball with this radius over the surface (intensity interpreted as height) of the image. It should be at least as large as the largest object in image which does not belongs to the background.
 -   Min. OTB intensity difference: Objects which have an object-to-background (OTB) intensity difference in the noise-reduced and background subtracted image lower than this threshold are considered as artefacts and are removed.
 -   Use watershed for irregular structures: If selected, the mode for irregular structures is used.
 -   Irregular watershed convexity threshold: The threshold determines, when splitted agglomerated is counted as "primary particle". If the convexity of particle is greater than this threshold, the splitting is stopped for this object. If the convexity is smaller than this value, then the ParticleSizer tries to split the particle again
@@ -62,9 +62,7 @@ You can now start the ParticleSizer via {% include bc path="Plugins | NanoDefine
 -   Smoothing factor: It sometimes occurs that the estimated standard deviation of the noise is lower than the true value. The smoothing factor is a multiplicative factor for the estimated standard deviation.
 -   Show binary result: If selected the ParticleSizer shows the binary result.
 -   Ask me to select a region: If selected, the software allows you to select a specific region to analyse.
--   Record process: If this checkbox is selected, a new image stack opens at the end of the analysis which contain images of every single step the particle
-
-sizer made. If an image stack is analysed, than only the only the processing of the first image is recorded.
+-   Record process: If this checkbox is selected, a new image stack opens at the end of the analysis which contain images of every single step the ParticleSizer made. If an image stack is analysed, then only the processing of the first image is recorded.
 
 ## How to find optimal settings
 
@@ -73,7 +71,7 @@ We distinguish two particle types:
 -   E: Ellipsoidal particles
 -   I: Irregular but convex particles
 
-These particles could show some overlapping. We destinguish four different classes:
+These particles could show some overlapping. We distinguish four different classes:
 
 -   N: No overlapping
 -   T: Touching
@@ -89,7 +87,7 @@ Combining both information, we could give the following advice (as a rule of thu
 
 # Use the ParticleSizer with the NanoDefiner e-tool
 
-The ParticleSizer supports the [NanoDefiner e-tool](https://labs.inf.fh-dortmund.de/NanoDefiner/?anchor=version#version). After the analysis of a dataset is finished, you can select the results table and export the cumulative mass function of the feret min diamater by {% include bc path="Results | Export CMF" %}. The exported file can be uploaded to the [NanoDefiner e-tool](https://labs.inf.fh-dortmund.de/NanoDefiner/?anchor=version#version).
+The ParticleSizer supports the [NanoDefiner e-tool](https://github.com/NanoDefiner/NanoDefiner). After the analysis of a dataset is finished, you can select the results table and export the cumulative mass function of the feret min diameter by {% include bc path="Results | Export CMF" %}. The exported file can be uploaded to the NanoDefiner e-tool.
 
 # Examples
 
@@ -113,7 +111,7 @@ The ParticleSizer supports the [NanoDefiner e-tool](https://labs.inf.fh-dortmund
 
 A publication is in preparation.
 
-You can use Zenodo to cite the lastest release of the ParticleSizer: https://zenodo.org/badge/latestdoi/18649/thorstenwagner/ij-particlesizer
+You can use Zenodo to cite the latest release of the ParticleSizer: <https://doi.org/10.5281/zenodo.594166>
 
 As example: Thorsten Wagner. (2016). ij-particlesizer: ParticleSizer 1.0.1. Zenodo. 10.5281/zenodo.56457
 

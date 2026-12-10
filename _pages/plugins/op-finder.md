@@ -1,11 +1,12 @@
 ---
-mediawiki: Op_Finder
 title: Op Finder
+name: Op Finder
 categories: [Ops]
 artifact: net.imagej:op-finder
+source-url: https://github.com/imagej/op-finder
 ---
 
-The Op Finder is a utility for the browsing, learning, and running of all available {% include github org='imagej' groupId='imagej-ops' label='Ops' %}. Because Ops are plugins and can be dynamically extended and specialized for particular inputs, it is not practical to have static documentation on a given Op. By using the Op Finder, you are able to explore the actual list of Ops available in *your* installation. The purpose of this guide is to familiarize yourself with the basic capabilities of the Op Finder, enabling you to learn and experiment with Ops.
+The Op Finder is a utility for the browsing, learning, and running of all available [Ops](/libs/imagej-ops). Because Ops are plugins and can be dynamically extended and specialized for particular inputs, it is not practical to have static documentation on a given Op. By using the Op Finder, you are able to explore the actual list of Ops available in *your* installation. The purpose of this guide is to familiarize yourself with the basic capabilities of the Op Finder, enabling you to learn and experiment with Ops.
 
 # Getting started
 
@@ -16,12 +17,11 @@ There are two ways to start up the Op Finder:
 
 # Parts of the Op Finder
 
-
 ![Labeledopfinder](/media/plugins/labeledopfinder.png)
 
 **Labeled components**
 
-1.  Search bar for [filtering](#Filtering) the list of Ops.
+1.  Search bar for [filtering](#filtering) the list of Ops.
 2.  Toggle button to change between a [user](#for-users) and [developer](#for-developers) view.
 3.  Play button for [running the selected Op](#running-ops).
 4.  Copy button to copy the selected cell contents.
@@ -48,7 +48,7 @@ Because of the extensibility of Ops, there is a lot of information to process wh
 Ops in this view are focused on answering the question "What can I do *right now* with Ops?" For example, in this example we see that we can call the `Convolve` Op with either a base image, or the base and kernel:
 
 
-<img src="/media/plugins/useropfinder.png" title="fig:UserOpFinder.png" width="800" alt="UserOpFinder.png" />
+<img src="/media/plugins/useropfinder.png" width="800" alt="Op Finder user view" />
 
 **User View Contents**
 
@@ -61,7 +61,7 @@ Ops in this view are focused on answering the question "What can I do *right now
 This view provides a comprehensive list of available Ops implementations. For example, contrasting with the [User view](#for-users), we see there are actually four concrete implementations of the `Convolve` Op, with a plethora of optional parameters.
 
 
-<img src="/media/plugins/devopfinder.png" title="fig:DevOpFinder.png" width="800" alt="DevOpFinder.png" />
+<img src="/media/plugins/devopfinder.png" width="800" alt="Op Finder developer view" />
 
 **Developer View Contents**
 
@@ -73,13 +73,13 @@ This view provides a comprehensive list of available Ops implementations. For ex
 
 ## Filtering
 
-The Op Finder includes [fuzzy filtering](Wikipedia_Approximate_string_matching) to find Ops of interest. When filtering:
+The Op Finder includes {% include wikipedia title='Approximate string matching' text='fuzzy filtering' %} to find Ops of interest. When filtering:
 
 -   Namespaces are hidden
 -   In [User view](#for-users), the complete simplified Op entry is filtered.
 -   In [Developer view](#for-developers), the Op namespaces + class name are filtered.
 
-<figure><img src="/media/plugins/filter-op-finder.png" title="Filter-op-finder.png" width="600" alt="Filter-op-finder.png" /><figcaption aria-hidden="true">Filter-op-finder.png</figcaption></figure>
+<img src="/media/plugins/filter-op-finder.png" width="600" alt="Filtering in the Op Finder" />
 
 ## Code Snippets
 
@@ -91,7 +91,7 @@ Code snippets are available in the [Developer view](#for-developers). These are 
 
 2\. In the [Script Editor](/scripting/script-editor) (the keyboard shortcut {% include key key='{' %} (open curly bracket) opens the editor), we need to add a reference to the `OpService` which will be our entry point for Op usage:
 
-```
+```python
 #@ OpService ops
 ```
 
@@ -99,53 +99,47 @@ Code snippets are available in the [Developer view](#for-developers). These are 
 
 3\. Now we need the code call for our Convolve Op, so we switch to the [Developer view](#for-developers). The code is long, but remember we can [copy](#parts-of-the-op-finder):
 
-
-<img src="/media/plugins/2-op-snippet.png" title="fig:2-op-snippet.png" width="1200" alt="2-op-snippet.png" />
-
-<!-- -->
-
+<img src="/media/plugins/2-op-snippet.png" width="1200" alt="Op Finder code snippet" />
 
 and paste:
 
-<!-- -->
+```python
+#@ OpService ops
 
-    #@ OpService ops
-
-    ops.run("filter.convolve", Img, Img, RandomAccessibleInterval, long[], OutOfBoundsFactory, OutOfBoundsFactory, RealType, ImgFactory)
+ops.run("filter.convolve", Img, Img, RandomAccessibleInterval, long[], OutOfBoundsFactory, OutOfBoundsFactory, RealType, ImgFactory)
+```
 
 4\. Looking at the Op call, we see that there are *a lot* of parameters. To get a better idea of what these are, we look at the `Op Signature` column of the Op Finder:
 
-
-<img src="/media/plugins/3-op-signature.png" title="fig:3-op-signature.png" width="1200" alt="3-op-signature.png" />
-
-<!-- -->
-
+<img src="/media/plugins/3-op-signature.png" width="1200" alt="Op Finder Op signature" />
 
 All of the parameters with a {% include key key='?' %} are **optional**. For our purposes, let's just work with the input image, kernel, and returned image:
 
-<!-- -->
+```python
+#@ OpService ops
 
-    #@ OpService ops
-
-    out = ops.run("filter.convolve", Img, RandomAccessibleInterval)
+out = ops.run("filter.convolve", Img, RandomAccessibleInterval)
+```
 
 5\. At this stage, we can not actually run our code yet. The pasted snippet serves as a guideline for what types of parameters are needed and produced. The next step is to ask the framework for instances of these parameters by adding [@Parameters](/scripting/parameters) to our script:
 
-    #@ OpService ops
-    #@ Dataset input
-    #@ Dataset kernel
-    #@ OUTPUT ImgPlus out
+```python
+#@ OpService ops
+#@ Dataset input
+#@ Dataset kernel
+#@ OUTPUT ImgPlus out
 
-    out = ops.run("filter.convolve", input, kernel)
+out = ops.run("filter.convolve", input, kernel)
+```
 
 {% capture minimum-class-requirement %}
-The types we copied and pasted (`Img` and `RandomAccessibleInterval`) represent a *minimum class requirement*. Open images can always be requested as `Dataset`s, which have a type hierarchy including {% include bc path='ImgPlus|Img|RandomAccessibleInterval' %}. `Dataset` is thus a good starting point as it can satisfy any of these parameters. If you want to have multiple input image parameters, you **must** use `#@ Dataset`.
+The types we copied and pasted (`Img` and `RandomAccessibleInterval`) represent a *minimum class requirement*. Open images can always be requested as `Dataset`s, which have a type hierarchy including `ImgPlus`, `Img` and `RandomAccessibleInterval`. `Dataset` is thus a good starting point as it can satisfy any of these parameters. If you want to have multiple input image parameters, you **must** use `#@ Dataset`.
 {% endcapture %}
 {% include notice icon="note" content=minimum-class-requirement %}
 
 6\. Our script is done! If we open a base image and kernel in ImageJ we can run our script. The `OpService` is populated automatically by the ImageJ framework, and an input window is automatically created to select the images:
 
-[border"1200px](File_4-run-op.png)
+<img src="/media/plugins/4-run-op.png" width="1200" alt="Running the Op script" />
 
 ## Running Ops
 

@@ -1,8 +1,12 @@
 ---
-mediawiki: NeuronDetector/
 title: NeuronDetector
+name: NeuronDetector
 doi: 10.5281/zenodo.1400718
-categories: [Uncategorized]
+categories: [Analysis, Neuroanatomy]
+update-site: NeuronDetector
+license-label: MIT
+source-url: https://github.com/vuillaut/neuronDetector
+team-founders: [Thomas Vuillaume, Marina Messina Aletheia]
 ---
 
 ## Neuron Detector
@@ -11,7 +15,7 @@ Simple macros for fiji to analyze videos and images of neurons activations.
 
 Authors: Thomas Vuillaume, Marina Messina Aletheia
 
-Source: http://sites.imagej.net/NeuronDetector/
+Update site: `https://sites.imagej.net/NeuronDetector/` (see [Following an update site](/update-sites/following))
 
 License: MIT
 
@@ -19,15 +23,20 @@ You may reproduce, modify and use this software freely.
 
 Please cite:
 
-<img src="https://zenodo.org/badge/DOI/10.5281/zenodo.1400718.svg" alt="DOI"> - https://doi.org/10.5281/zenodo.1400718
+{% include citation %}
 
 ------------------------------------------------------------------------
 
 ## Example
 
-Example video obtained with GCampf6 marker \| Processed video \| Object map obtained with [3D Objects Counter](/plugins/3d-objects-counter)
+{% capture example-gallery %}
+/media/plugins/example-neuron-activation-300.gif | Example video obtained with GCampf6 marker
+/media/plugins/example-neurons-activation-postprocessed-300.gif | Processed video
+/media/plugins/example-neurons-activation-objects-map-300.gif | Object map obtained with 3D Objects Counter
+{% endcapture %}
+{% include gallery content=example-gallery %}
 
-![Example neuron activation 300](/media/plugins/example-neuron-activation-300.gif) ![Example neurons activation postprocessed 300](/media/plugins/example-neurons-activation-postprocessed-300.gif) ![Example neurons activation objects map 300](/media/plugins/example-neurons-activation-objects-map-300.gif)
+The object map was obtained with [3D Objects Counter](/plugins/3d-objects-counter).
 
 ------------------------------------------------------------------------
 

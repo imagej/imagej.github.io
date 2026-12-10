@@ -1,13 +1,13 @@
 ---
-mediawiki: MultiThresholder
-name: "MultiThresholder"
 title: MultiThresholder
+name: MultiThresholder
 categories: [Segmentation]
-release-date: "25 January 2007"
-initial-release-date: "21 July 2005"
+release-url: https://imagej.net/ij/plugins/download/jars/Multi_Thresholder.jar
+release-version: Multi_Thresholder.jar
+release-date: "2007-01-25"
+source-label: Included in the .jar file
 website: "https://imagej.net/ij/plugins/multi-thresholder.html"
-dev-status: "unknown"
-team-founder: 'Kevin (Gali) Baler'
+team-founders: 'Kevin (Gali) Baler'
 ---
 
 {%- capture removed-from-fiji -%}
@@ -16,17 +16,15 @@ plugin from {% include person id='landinig' %} does a better job.
 {%- endcapture removed-from-fiji -%}
 {% include notice icon="info" content=removed-from-fiji %}
 
-{% include info-box filename=' [Multi_Thresholder.jar](https://imagej.net/ij/plugins/download/jars/Multi_Thresholder.jar) (30,729 Bytes)' source='in .jar file'  %}
-
 ## Purpose
 
 This plugin allows the user to apply four different automatic thresholding
 algorithms. The four algorithms are ImageJ's built in IsoData algorithm,
 [Maximum Entropy Threshold](/plugins/maximum-entropy-threshold),
-[Otsu Thresholding](Otsu_Thresholding), and
+[Otsu Thresholding](https://imagej.net/ij/plugins/otsu-thresholding.html), and
 [Mixture Modeling](/plugins/mixture-modeling-thresholding). More information
-about thresholding and the algorithms employed here can be found at the
-[Image Thresholding Tutorial](http://www.ph.tn.tudelft.nl/Courses/FIP/noframes/fip-Segmenta.html).
+about thresholding and the algorithms employed here can be found in the
+[Auto Threshold](/plugins/auto-threshold) documentation.
 
 ## Usage
 

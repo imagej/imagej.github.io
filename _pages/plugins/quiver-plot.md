@@ -1,13 +1,13 @@
 ---
-mediawiki: Quiver_Plot
-name: "Quiver Plot"
+name: Quiver Plot
 title: Quiver Plot
 categories: [Visualization]
-release-date: "March 17, 2017 (v0.2.0)"
-initial-release-date: "January 11, 2017"
-dev-status: "stable, active"
-team-founder: "@llamero"
-team-maintainer: "@llamero"
+release-version: "0.2.0"
+release-date: "2017-03-17"
+dev-status: Stable
+team-founders: "@llamero"
+team-maintainers: "@llamero"
+update-site: UCB Vision Sciences
 source-url: https://github.com/llamero/Quiver_Plot
 ---
 
@@ -31,19 +31,19 @@ This plugin is also recordable within ImageJ, and can be implemented as part of 
 
 ## Installing the Quiver Plot Plugin
 
-The Quiver Plot plugin is part of the [UCB Vision Sciences](UCB_Vision_Sciences) library. To install it, you just need to [ add](/update-sites/following#add-update-sites) the UCB Vision Sciences update site:
+The Quiver Plot plugin is part of the UCB Vision Sciences library. To install it, you just need to [add](/update-sites/following#add-update-sites) the UCB Vision Sciences update site:
 
 1\) Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
 
 2\) Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
 
-3\) Activate the [UCB Vision Sciences](UCB_Vision_Sciences) update site and close the dialog. Now you should see additional jar files for download.
+3\) Activate the *UCB Vision Sciences* update site and close the dialog. Now you should see additional jar files for download.
 
 4\) Click *Apply changes* and restart Fiji.
 
-You should now find the plugin under the sub-menu {% include bc path='Plugins |UCB Vision Sciences | Quiver Plot'%}.
+You should now find the plugin under the sub-menu {% include bc path='Plugins | UCB Vision Sciences | Quiver Plot'%}.
 
-**Note**: Quiver Plot is only one of the plugins included in the [UCB Vision Sciences](UCB_Vision_Sciences) suite. By following these installation steps, you will be installing as well the rest of plugins in the suite.
+**Note**: Quiver Plot is only one of the plugins included in the UCB Vision Sciences suite. By following these installation steps, you will be installing as well the rest of plugins in the suite.
 
 ## Acknowledgements
 
@@ -51,6 +51,6 @@ This plugin was developed as part of the University of California, Berkeley Visi
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation (<https://www.gnu.org/licenses/gpl.txt>).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

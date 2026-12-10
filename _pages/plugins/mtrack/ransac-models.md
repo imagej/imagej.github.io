@@ -1,5 +1,4 @@
 ---
-mediawiki: MTrack-RANSAC_models
 title: MTrack-RANSAC models
 ---
 
@@ -8,7 +7,5 @@ Ransac models used in the MTrack include the line and polynomial models to perfo
 The regularization parameter determines how much linearity is present in the polynomial function used for the fitting.
 
 -   Polynomial model y = ax^3 + bx^2 + cx + d, would be the form of polynomial used to find the inliers with the coefficients determined via regression. Once the inliers have been found a line model is fit onto the inliers via regression.
-
-<!-- -->
 
 -   Line model y = cx + d, is the form of line model used to fit on the inliers to determine the growth and shrinkage rates.

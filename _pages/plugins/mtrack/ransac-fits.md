@@ -1,5 +1,4 @@
 ---
-mediawiki: MTrack-Ransac_fits
 title: MTrack-Ransac fits
 ---
 

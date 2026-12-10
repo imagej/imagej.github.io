@@ -1,6 +1,6 @@
 ---
-mediawiki: Make_Fiji_Package
 title: Make Fiji Package
+name: Make Fiji Package
 project: /software/fiji
 categories: [Tutorials]
 artifact: sc.fiji:Fiji_Package_Maker
@@ -26,5 +26,3 @@ The packager includes files from the following subdirectories of *Fiji/*:
 -   scripts/
 
 It also includes the ImageJ launcher and the updater database including the current list of update sites.
-
- 

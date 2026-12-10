@@ -1,16 +1,14 @@
 ---
-mediawiki: Read_and_Write_Excel
-name: "Read and Write Excel"
+name: Read and Write Excel
 title: Read and Write Excel
 categories: [Import-Export]
-release-date: "1.1.7"
+release-version: "1.1.7"
+release-date: "2020-09-26"
 team-founders: [Anthony Sinadinos, Brenden Kromhout]
-team-maintainer: Anthony Sinadinos | https://forum.image.sc/u/antinos/
+team-maintainers: Anthony Sinadinos | https://forum.image.sc/u/antinos/
 source-url: https://github.com/antinos/Read_and_Write_Excel_Modified
+update-site: ResultsToExcel
 ---
-
-
-{% include video platform="youtube" id="dLkoB25MTIY" %}
 
 ## Introduction
 
@@ -24,7 +22,7 @@ Created in Eclipse IDE. Requires jre 1.8, which is current ImageJ compatible.
 | v1.0.0  | 19 Nov 2015 |      |
 | v1.0.1  | 25 Nov 2015 |      |
 | v1.0.2  | 10 Apr 2017 |      |
-| v1.1.0  | 27 Feb 2018 | <span style="font-size:80%; line-height: 0.9em;">This version contains many new features that have been added by <a href="https://github.com/bkromhout">Brenden Kromhout</a></span> |
+| v1.1.0  | 27 Feb 2018 | This version contains many new features that have been added by [Brenden Kromhout](https://github.com/bkromhout) |
 | v1.1.1  | 02 Jul 2018 |      |
 | v1.1.2  | 04 Nov 2018 |      |
 | v1.1.3  | Jan 2019    |      |
@@ -46,7 +44,7 @@ Created in Eclipse IDE. Requires jre 1.8, which is current ImageJ compatible.
 
 This plugin can be called from a macro using:
 
-```java
+```javascript
 run("Read and Write Excel");
 ```
 
@@ -60,7 +58,7 @@ Arguments will be parsed from the second argument string as follows.
 
 `dataset_label=` The label to write in the cell above the data in the excel file. Strings and numbers can also be fed to the custom title modifier from a macro/loop:
 
-```java
+```javascript
 run("Read and Write Excel", "dataset_label=[My new results data label]");
 //example with passed variable 'i'
 run("Read and Write Excel", "dataset_label=Table"+i);
@@ -68,31 +66,31 @@ run("Read and Write Excel", "dataset_label=Table"+i);
 
 `no_count_column` Prevents the plugin from adding a "Count" column automatically:
 
-```java
+```javascript
 run("Read and Write Excel", "no_count_column");
 ```
 
 `stack_results` Causes the plugin to export results data underneath pre-existing data (instead of adjacent to it). NOTE: The dataset label for the now stacked data will be that determined for the most recent import:
 
-```java
+```javascript
 run("Read and Write Excel", "stack_results");
 ```
 
 `file=` The path to the excel file to create and/or update (uses the default desktop file otherwise):
 
-```java
+```javascript
 run("Read and Write Excel", "file=[C:/Users/antinos/Desktop/My_file.xlsx]");
 ```
 
 `sheet=` Which sheet in the excel file to put the results in. For example, `sheet=banana` will create and/or append a sheet named `banana`:
 
-```java
+```javascript
 run("Read and Write Excel", "sheet=banana");
 ```
 
 Join arguments as follows:
 
-```java
+```javascript
 run("Read and Write Excel", "no_count_column file=[C:/Users/antinos/Documents/My_cool_file.xlsx] sheet=[Custom name here] dataset_label=[Custom data title here]");
 ```
 
@@ -102,19 +100,19 @@ run("Read and Write Excel", "no_count_column file=[C:/Users/antinos/Documents/My
 
 `file_mode=read_and_open` Will just load/open an excel file into computer memory (the one you specify with `file=`)...make sure you do `write_and_close` when you're done or you'll have problems:
 
-```java
+```javascript
 run("Read and Write Excel", "file=[C:/Users/antinos/Documents/My_cool_file.xlsx] file_mode=read_and_open");
 ```
 
 `file_mode=queue_write` Will queue something to be written to the excel file you've opened previously with `read_and_open:`
 
-```java
+```javascript
 run("Read and Write Excel", "file_mode=queue_write");
 ```
 
 `file_mode=write_and_close` Will write everything you've queued with `queue_write,` then close the excel file:
 
-```java
+```javascript
 run("Read and Write Excel", "file_mode=write_and_close");
 ```
 
@@ -153,7 +151,7 @@ I am aware that another Excel_Writer plugin exists but it did not work very well
 
 Since Brenden modified the plugin, the code is now a lot neater. Feel free to consult it as per your needs.
 
-(\*)This plugin uses the Apache POI api, which is distributed under the terms of the Apache Licence (available from https://poi.apache.org/legal.html). I believe this software to be free and open source.
+(\*)This plugin uses the Apache POI api, which is distributed under the terms of the Apache Licence (available from <https://poi.apache.org/legal.html>). I believe this software to be free and open source.
 
 ## Plugin technical details
 
@@ -177,12 +175,12 @@ Version 1.1.0 changes:
 
 1.  Brenden Kromhout added the optional argument features mentioned above and described on his [GitHub](https://github.com/bkromhout/Read_and_Write_Excel_Modified) repo
 2.  Data imported into an .xlsx file is now recognised as either text or numbers automatically
-3.  An imageJ progress bar is now visible for each export
+3.  An ImageJ progress bar is now visible for each export
 4.  Now using the latest Apache POI releases (3.17)
 
 Version 1.1.1 changes:
 
-1.  Fixed an error whereby the plugin would fail to export data if the 'Label' column of the results table contained empty cells. Empty cells are now replace with a "null" string/text upon export.
+1.  Fixed an error whereby the plugin would fail to export data if the 'Label' column of the results table contained empty cells. Empty cells are now replaced with a "null" string/text upon export.
 
 Version 1.1.2 changes:
 
@@ -206,7 +204,7 @@ Version 1.1.6 changes:
 
 Version 1.1.7 changes:
 
-1.   Feature added. `cell_ref` argument now allows data to be imported to the specified cell. User request from Stein Rørvik (steinr). NOTE: the plugin does not check to see if data is already present at the specified location, so overwriting is possible. Column headers are also not exported with the data.
+1.  Feature added. `cell_ref` argument now allows data to be imported to the specified cell. User request from Stein Rørvik (steinr). NOTE: the plugin does not check to see if data is already present at the specified location, so overwriting is possible. Column headers are also not exported with the data.
 
 {:.left}
 {% endcapture %}
@@ -228,7 +226,7 @@ Version 1.1.7 changes:
 
 ### Update site
 
-http://sites.imagej.net/ResultsToExcel
+`https://sites.imagej.net/ResultsToExcel/`
 
 ## Installation
 

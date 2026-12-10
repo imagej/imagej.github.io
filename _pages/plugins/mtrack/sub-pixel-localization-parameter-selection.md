@@ -1,5 +1,4 @@
 ---
-mediawiki: Sub-pixel_localization_parameter_selection
 title: Sub-pixel localization parameter selection
 ---
 

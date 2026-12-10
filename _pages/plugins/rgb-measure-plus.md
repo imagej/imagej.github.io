@@ -1,19 +1,14 @@
 ---
-mediawiki: RGB_Measure_Plus
-name: "RGB Measure Plus"
+name: RGB Measure Plus
 title: RGB Measure Plus
 categories: [Color Processing]
-release-date: "23 March 2005"
-initial-release-date: "23 March 2005"
-website: "https://imagej.net/ij/plugins/rgb-measure-plus.html"
-dev-status: "initial version"
-team-founder: '@dprodanov'
+release-date: "2005-03-23"
+website: https://imagej.net/ij/plugins/rgb-measure-plus.html
+source-url: https://imagej.net/ij/plugins/download/RGB_Measure_Plus.java
+source-label: RGB_Measure_Plus.java
+team-founders: '@dprodanov'
 ---
-
-{% include info-box filename='RGB\_Measure\_Plus.class' source=' [RGB\_Measure\_Plus.java](https://imagej.net/ij/plugins/download/RGB_Measure_Plus.java)'  %}
 
 ## Purpose
 
-This plugin separately measures the red, green and blue channels of an RGB image between user-definable threshold levels per channel. The aforementioned thresholds can be set using the [Threshold Colour](Threshold_Colour) plugin.
-
- 
+This plugin separately measures the red, green and blue channels of an RGB image between user-definable threshold levels per channel. The thresholds can be set using the Threshold Colour plugin, whose functionality is now built into ImageJ as {% include bc path='Image | Adjust | Color Threshold...' %}.

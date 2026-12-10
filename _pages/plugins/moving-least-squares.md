@@ -1,10 +1,13 @@
 ---
-mediawiki: Moving_Least_Squares
 title: Moving Least Squares
+name: Moving Least Squares registration
 project: /software/fiji
-categories: [Tutorials]
+categories: [Registration, Transform]
 doi: 10.1145/1179352.1141920
 artifact: sc.fiji:VIB_
+source-url: https://github.com/fiji/VIB/blob/main/src/main/java/Moving_Least_Squares.java
+source-label: Moving_Least_Squares.java
+team-founders: '@dscho'
 ---
 
 This plugin implements the algorithms described in (Schaefer 2006)[^1] to deform an image given a set of landmarks.
@@ -23,7 +26,7 @@ Duplicate the image ({% include bc path='Image | Duplicate...'%}), click on the 
 
 ![Mls new1](/media/plugins/mls-new1.jpg)
 
-Now, run the plugin:
+Now, run the plugin via {% include bc path='Plugins | Registration | Moving Least Squares' %}:
 
 ![Mls dialog](/media/plugins/mls-dialog.jpg)
 

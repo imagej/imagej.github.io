@@ -1,19 +1,14 @@
 ---
-mediawiki: Multifrac
-name: "Multifrac"
 title: Multifrac
+name: Multifrac
 categories: [Analysis, Feature Extraction, ImageJ2, Mathematical Morphology, Stacks]
 doi: 10.1016/j.softx.2020.100574
-release-date: "06.05.2020"
-initial-release-date: "06.05.2020"
-website: "/plugins/multifrac"
+release-date: "2020-05-06"
 update-site: "Multifrac"
-team-founder: 'Ivan G Torre | https://www.ivangtorre.com/'
-team-maintainer: 'Ivan G Torre | https://www.ivangtorre.com/'
+team-founders: 'Ivan G Torre | https://www.ivangtorre.com/'
+team-maintainers: 'Ivan G Torre | https://www.ivangtorre.com/'
 source-url: https://github.com/ivangtorre/multifrac
 ---
-
-
 
 **Multifrac** is an ImageJ plugin for fractal, multifractal and scaling analysis and characterization of 2D and 3D gray and B&W stack images. It has been particularly developed for the study of CT-scan images on soil science but it is recommended for complexity analysis in any kind of image.
 
@@ -32,11 +27,11 @@ Run {% include bc path='Help|Update...'%} and choose *Manage update sites*. Acti
 Multifrac is an ImageJ plugin for the analysis and characterization of 2D and 3D stack images. This tool is specifically designated for the analysis of soil pore structure and scaling behaviour and patterns therein. Main features of Multifrac are:
 
 -   Monofractal analysis of black and white images
--   Multifractal analysis with box counting and gliding box methodologies ofr gray images.
+-   Multifractal analysis with box counting and gliding box methodologies for gray images.
 -   Lacunarity analysis
 -   Characteristic length and configuration entropy analysis.
 
-This plugin has extensively used with real soil samples and results published in high impact factor journals.
+This plugin has been extensively used with real soil samples and results published in high impact factor journals.
 
 ## Changelog
 

@@ -1,15 +1,13 @@
 ---
-mediawiki: Parallel_Spectral_Deconvolution
-name: "Parallel Spectral Deconvolution 2D and 3D"
 title: Parallel Spectral Deconvolution
+name: Parallel Spectral Deconvolution 2D and 3D
 categories: [Deconvolution]
-release-date: "11 April 2009"
-initial-release-date: "27 September 2007"
-website: "http://sites.google.com/site/piotrwendykier/software/deconvolution/parallelspectraldeconvolution"
-team-founder: 'Piotr Wendykier'
+website: https://web.archive.org/web/20220808130839/https://sites.google.com/site/piotrwendykier/software/deconvolution/parallelspectraldeconvolution
+release-url: https://sourceforge.net/projects/spectraldeconv/files/
+release-version: "1.12"
+source-url: https://github.com/fiji/spectraldeconv
+team-founders: 'Piotr Wendykier'
 ---
-
-{% include info-box filename=' [parallel\_spectral\_deconvolution-1.9-bin.zip](http://sourceforge.net/project/downloading.php?group_id=260514&filename=parallel_spectral_deconvolution-1.9-bin.zip)' source=' [parallel\_spectral\_deconvolution-1.9-src.zip](http://sourceforge.net/project/downloading.php?group_id=260514&filename=parallel_spectral_deconvolution-1.9-src.zip)'  %}
 
 ## Purpose
 
@@ -21,7 +19,7 @@ The plugin code is based on the following book:
 
 {% include citation doi='10.1137/1.9780898718874' %}
 
-Please refer to the [website](http://sites.google.com/site/piotrwendykier/software/deconvolution/parallelspectraldeconvolution) for detail and examples.
+Please refer to the [website](https://web.archive.org/web/20220808130839/https://sites.google.com/site/piotrwendykier/software/deconvolution/parallelspectraldeconvolution) (archived copy) for detail and examples. The plugin can be downloaded from [SourceForge](https://sourceforge.net/projects/spectraldeconv/files/).
 
 ## Introduction
 
@@ -37,7 +35,7 @@ Parallel Spectral Deconvolution is an ImageJ plugin for spectral image deblurrin
 
 ## How to use
 
-<figure><img src="/media/plugins/parallelspectraldeconvolutiondialog.jpg" title="ParallelSpectralDeconvolutionDialog.jpg" width="500" alt="ParallelSpectralDeconvolutionDialog.jpg" /><figcaption aria-hidden="true">ParallelSpectralDeconvolutionDialog.jpg</figcaption></figure>
+<img src="/media/plugins/parallelspectraldeconvolutiondialog.jpg" width="500" alt="Parallel Spectral Deconvolution Dialog" />
 
 There are seven drop-down lists (combo-boxes) available in the GUI. From the Image list, you can choose a blurred image. PSF list is for selection of a point spread function image. The content of these two lists depends on what is currently open in ImageJ - if no image windows are displayed then both lists are empty. The next two lists (Method and Stencil) allow you to choose an algorithm used for deconvolution (Generalized Tikhonov, Tikhonov or TSVD) and a stencil (for Generalized Tikhonov only). The stencil is used for creating a regularization matrix (an approximation of a derivative operator). A detailed explanation of all algorithms can be found in Deblurring Images: Matrices, Spectra, and Filtering. In the Resizing combo-box you can choose whether the blurred image will be padded to the next power-of-two size before processing. This feature is available mainly for performance reasons (FFT works faster when the size of the data is a power-of-two number). Note that if the size of each dimension of a blurred image is already a power-of-two number, then the image will not be padded even if the Next power of two option is selected. To display a padded image, the Show padded image check-box needs to be selected. The Output list is used to specify the type of an output (reconstructed image). Finally, in the Precision combo-box you can choose a floating-point precision used in computations. Practice shows that a single precision is sufficient for most problems.
 
@@ -49,7 +47,7 @@ When deblurring an image, certain regularity conditions have to be enforced on t
 
 There are several ImageJ plugins for generating a theoretical point spread function:
 
--   [PSF Tool for ImageJ](http://www.mosaic.ethz.ch/downloads/psftool) by the ETH Computationnal Biophysics Lab
+-   [PSF Tool for ImageJ](http://www.mosaic.ethz.ch/downloads/psftool) by the ETH Computational Biophysics Lab
 -   [Diffraction PSF 3D](/plugins/diffraction-psf-3d) by Robert Dougherty
 -   [Deconvolution3D](https://bigwww.epfl.ch/demo/deconvolution3D/) by Pierre Besson.
 
@@ -59,21 +57,21 @@ To use these tools you need to know some parameters of your microscope setup and
 
 After opening the image to deconvolve and the image of the PSF, start {% include bc path='Plugins | Deconvolution | 2D Spectral Deconvolution...'%}
 
-<figure><img src="/media/plugins/parallelspectraldeconvolution2dexample.jpg" title="ParallelSpectralDeconvolution2DExample.jpg" width="800" alt="ParallelSpectralDeconvolution2DExample.jpg" /><figcaption aria-hidden="true">ParallelSpectralDeconvolution2DExample.jpg</figcaption></figure>
+<img src="/media/plugins/parallelspectraldeconvolution2dexample.jpg" width="800" alt="Parallel Spectral Deconvolution2 DExample" />
 
 Clicking on the Deconvolve button results in this:
 
-<figure><img src="/media/plugins/parallelspectraldeconvolution2dexampleresult.jpg" title="ParallelSpectralDeconvolution2DExampleResult.jpg" width="800" alt="ParallelSpectralDeconvolution2DExampleResult.jpg" /><figcaption aria-hidden="true">ParallelSpectralDeconvolution2DExampleResult.jpg</figcaption></figure>
+<img src="/media/plugins/parallelspectraldeconvolution2dexampleresult.jpg" width="800" alt="Parallel Spectral Deconvolution2 DExample Result" />
 
 ## 3D Example
 
 After opening the image to deconvolve and the image of the PSF, start {% include bc path='Plugins | Deconvolution | 3D Spectral Deconvolution...'%}
 
-<figure><img src="/media/plugins/parallelspectraldeconvolution3dexample.jpg" title="ParallelSpectralDeconvolution3DExample.jpg" width="800" alt="ParallelSpectralDeconvolution3DExample.jpg" /><figcaption aria-hidden="true">ParallelSpectralDeconvolution3DExample.jpg</figcaption></figure>
+<img src="/media/plugins/parallelspectraldeconvolution3dexample.jpg" width="800" alt="Parallel Spectral Deconvolution3 DExample" />
 
 Clicking on the Deconvolve button results in this:
 
-<figure><img src="/media/plugins/parallelspectraldeconvolution3dexampleresult.jpg" title="ParallelSpectralDeconvolution3DExampleResult.jpg" width="800" alt="ParallelSpectralDeconvolution3DExampleResult.jpg" /><figcaption aria-hidden="true">ParallelSpectralDeconvolution3DExampleResult.jpg</figcaption></figure>
+<img src="/media/plugins/parallelspectraldeconvolution3dexampleresult.jpg" width="800" alt="Parallel Spectral Deconvolution3 DExample Result" />
 
 ## See also
 
@@ -84,43 +82,29 @@ Clicking on the Deconvolve button results in this:
 -   1.0: September 28, 2007
     -   Initial release.
 
-<!-- -->
-
 -   1.1: January 6, 2008
     -   Fixed bug causing poor results in all 3D methods with reflexive boundary conditions.
     -   The plugin is updated to use Parallel Colt 0.2.
     -   Added benchmarks.
 
-<!-- -->
-
 -   1.2: February 15, 2008
     -   Added single precision.
     -   Added exceptions handling.
-
-<!-- -->
 
 -   1.3: February 27, 2008
     -   Memory optimization (all methods require less memory now).
     -   Added info displayed in the status bar.
     -   Changed the title of a deblurred image.
 
-<!-- -->
-
 -   1.4: March 1, 2008
     -   Added threshold option.
-
-<!-- -->
 
 -   1.5: March 11, 2008
     -   From now on Deconvolve, Update and Cancel buttons are disabled while deconvolution is in progress.
     -   From now on the main GUI window cannot be closed by using the button from the title bar.
 
-<!-- -->
-
 -   1.6: April 17, 2008
     -   The plugin is updated to use Parallel Colt 0.4.
-
-<!-- -->
 
 -   1.7: August 26, 2008
     -   Added support for macros.
@@ -129,15 +113,11 @@ Clicking on the Deconvolve button results in this:
     -   Bzip2 is used to compress tar archives.
     -   The plugin is updated to use Parallel Colt 0.5.
 
-<!-- -->
-
 -   1.8: November 21, 2008
     -   Fixed bug in all FFT-based methods: a blurred image was padded reflexive instead of periodic.
     -   Added resizing option (an image does not need to be padded to the next power of two size).
     -   Added output option (a deblurred image is automatically converted to the chosen type).
     -   The plugin is updated to use Parallel Colt 0.6.
-
-<!-- -->
 
 -   1.9: April 11, 2009
     -   Added SpectralDeconvolver interfaces and abstract classes for 2D and 3D spectral algorithms.
@@ -145,5 +125,3 @@ Clicking on the Deconvolve button results in this:
     -   Fixed bug causing NullPointerExceptinon when a blurred image or a PSF was renamed.
     -   Refactoring and cosmetic changes.
     -   The plugin is updated to use Parallel Colt 0.7.2.
-
- 

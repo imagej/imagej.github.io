@@ -1,14 +1,13 @@
 ---
-mediawiki: Manual_drift_correction_plugin
-name: "Manual drift correction"
 title: Manual drift correction plugin
+name: Manual drift correction
 categories: [Registration]
-initial-release-date: "22 March 2016"
-team-founder: "@benoalo"
-team-maintainer: "@benoalo"
+source-url: https://github.com/mpicbg-scicomp/Manual_drift_correction
+release-url: /media/plugins/manual-drift-correction-1.0.0.jar.zip
+release-version: "1.0.0"
+team-founders: "@benoalo"
+team-maintainers: "@benoalo"
 ---
-
-{% include info-box filename='![Manual drift correction 1.0.0.jar](/media/plugins/manual-drift-correction-1.0.0.jar.zip)' source=' [github](https://github.com/mpicbg-scicomp/Manual_drift_correction)' %}
 
 ## Goal of the plugin
 
@@ -18,7 +17,7 @@ Manual Drift Correction plugin allows to correct drift in an image sequence by u
 
 ### Installation
 
-To get started with the plugin first download it (![Manual drift correction 1.0.0.jar](/media/plugins/manual-drift-correction-1.0.0.jar.zip)), unzip it and install it (Fiji menu {% include bc path="Plugins|Install..." %}). Alternatively you can manually copy the unzipped file in <Fiji folder>/plugins.Once the file is installed, restart Fiji. A new entry will be available in the menu {% include bc path="Plugins|Registration|Manual drift correction" %} meaning that the plugin was properly installed.
+To get started with the plugin first download it ([Manual drift correction 1.0.0.jar](/media/plugins/manual-drift-correction-1.0.0.jar.zip)), unzip it and install it (Fiji menu {% include bc path="Plugins|Install..." %}). Alternatively you can manually copy the unzipped file into the `plugins` folder of your Fiji installation. Once the file is installed, restart Fiji. A new entry will be available in the menu {% include bc path="Plugins|Registration|Manual drift correction" %} meaning that the plugin was properly installed.
 
 ### Tutorial
 
@@ -44,7 +43,7 @@ Currently the plugin corrects drift only with 2D translation (but that could be 
 
 ## Processing description
 
-The plugin is relying on the [mpicbg library](http://javadoc.imagej.net/MPI-CBG/) that is part of Fiji distribution. This library is used for creating transformation from the landmarks and performing the actual transformation of the image.
+The plugin is relying on the [mpicbg library](https://github.com/axtimwalde/mpicbg) that is part of Fiji distribution. This library is used for creating transformation from the landmarks and performing the actual transformation of the image.
 
 The processing is successively:
 
@@ -65,5 +64,3 @@ This implementation could be improved. Here are a few feature that could be adde
 -   Allow to choose the transformation model (as provided by MPI-CBG library).
 -   Output transformations for analysis purpose.
 -   Allow to choose the dimension along which to register (Z, time or channel).
-
- 

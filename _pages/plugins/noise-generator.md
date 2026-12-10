@@ -1,30 +1,31 @@
 ---
-mediawiki: Noise_Generator
-name: "Noise Generator PlugIn"
 title: Noise Generator
+name: Noise Generator PlugIn
 categories: [Noise]
 extensions: ["mathjax"]
-release-date: "February 08, 2015"
-initial-release-date: "February 08, 2015"
-dev-status: "experimental, active"
-team-founder: "@acsenrafilho"
-team-maintainer: "@acsenrafilho"
+release-date: "2015-02-08"
+source-url: https://github.com/CSIM-Toolkits/ImageJ/tree/master/plugins/NoiseGenerator
+team-founders: "@acsenrafilho"
+team-maintainers: "@acsenrafilho"
 ---
-
-{% capture source%}
-{% include github org='CSIM-Toolkits' repo='ImageJ/tree/master/plugins/NoiseGenerator' label='GitHub CSIM-ImageJ Noise Generator repository' %}
-{% endcapture %}
-{% include info-box source=source  %}
 
 ## Noise Generator
 
-It is well know that in every image acquisition process exist a noise level always present by different sources. Each noise has its particular characteristics and the behavior on image acquisition plays an importanto role to quantify the reliability on further image manipulations such as registration and tissue segmentation.
+It is well known that in every image acquisition process exist a noise level always present by different sources. Each noise has its particular characteristics and the behavior on image acquisition plays an important role to quantify the reliability on further image manipulations such as registration and tissue segmentation.
 
 **Update notes:**
 
 -   *Feb-08-2015*: Available to produce additive noise on 2D images with some specific noise probability distributions. It is produced in the majority the MRI and complex noise distributions.
 
 ## Noise Distributions
+
+The following noise types are available (according to the plugin's source code):
+
+-   Uniform
+-   Salt and Pepper
+-   Gaussian
+-   Rayleigh
+-   Pink, Blue, Purple and Brown ($$1/f^\beta$$ noises)
 
 ## How to use
 

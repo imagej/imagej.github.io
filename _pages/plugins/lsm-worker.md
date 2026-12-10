@@ -1,7 +1,8 @@
 ---
-mediawiki: LSM_Worker
 title: LSM Worker
-categories: [Uncategorized]
+name: LSM Worker
+categories: [Segmentation, 3D]
+source-url: https://github.com/JmanJ/LSM_Worker
 ---
 
 # LSM-W2 manual
@@ -12,7 +13,7 @@ LSM-W2 extracts Leaf Surface Morphology from Laser Scanning Microscopy images.
 
 ## Installation
 
- You can [follow an update site](/update-sites/following) with URL http://sites.imagej.net/Bionet.nsc/ (LSM-W2 in the [Optional Update Sites](/list-of-update-sites)).
+You can [follow an update site](/update-sites/following) with URL `https://sites.imagej.net/Bionet.nsc/` (LSM-W2 in the [list of update sites](/list-of-update-sites)).
 
 **Description:** The plugin can work with multi-channel multi-frame 3D images in \*.lsm format obtained from a laser scanning microscope. The main functionality of the plugin includes:
 
@@ -238,7 +239,7 @@ C. Make a segmentation of resulting 2D image (Border Image) and count objects' v
 
 D. Make a "nuclei segmentation" of original 3D image (Object Image) and count volumes of segmented areas (C1 is a resulting table).
 
-    i. Mark the image with nuclei by the "Nucleus image" flag in the checkbox.
+i. Mark the image with nuclei by the "Nucleus image" flag in the checkbox.
 
 <figure><img src="/media/plugins/english-manual-uz-html-ae32c15.png" title="English_manual_uz_html_ae32c15.png" width="600" alt="English_manual_uz_html_ae32c15.png" /><figcaption aria-hidden="true">English_manual_uz_html_ae32c15.png</figcaption></figure>
 
@@ -248,11 +249,11 @@ E. Calculate the correspondence between cells and nuclei by pressing the button 
 
 G. Table columns:
 
-    1. cell number;
-    2. cell volume;
-    3. nucleus number;
-    4. nucleus volume;
-    5. fraction of pixels laying into the cell area. When there are mistakes in segmentation, the value P is less then one.
+1. cell number;
+2. cell volume;
+3. nucleus number;
+4. nucleus volume;
+5. fraction of pixels laying into the cell area. When there are mistakes in segmentation, the value P is less then one.
 
 ![English manual uz html m7446267b](/media/plugins/english-manual-uz-html-m7446267b.gif) , where k is quantitate of cell's pixels; n is quantitate of pixels into the inner cell area. In the case of incomplete overlapping of the nucleus region by the inner space of the cell *p* becomes less than one.
 

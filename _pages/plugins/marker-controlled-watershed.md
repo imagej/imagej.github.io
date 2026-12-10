@@ -1,11 +1,8 @@
 ---
-mediawiki: Marker-controlled_Watershed
-name: "Marker-controlled Watershed"
 title: Marker-controlled Watershed
+name: Marker-controlled Watershed
+artifact: fr.inra.ijpb:MorphoLibJ_
 categories: [Segmentation, Mathematical Morphology]
-release-date: "July 23<sup>rd</sup>, 2019 ([MorphoLibJ](/plugins/morpholibj) v1.4.1)"
-initial-release-date: "July 3<sup>rd</sup>, 2014"
-dev-status: "stable, active"
 team-founders: ["@iarganda", "@dlegland"]
 team-maintainers: ["@iarganda", "@dlegland"]
 source-url: https://github.com/ijpb/MorphoLibJ
@@ -42,15 +39,15 @@ Output:
 
 ## Installation
 
-The Marker-controlled Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
+The Marker-controlled Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
 
-1\) Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
+1. Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
 
-2\) Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
+2. Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
 
-3\) Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
+3. Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
 
-4\) Click *Apply changes* and restart Fiji.
+4. Click *Apply changes* and restart Fiji.
 
 You should now find the plugin under the sub-menu {% include bc path='Plugins | MorphoLibJ | Segmentation'%}.
 
@@ -60,15 +57,15 @@ You should now find the plugin under the sub-menu {% include bc path='Plugins | 
 
 1.  Fernand Meyer and Serge Beucher. "Morphological segmentation." Journal of visual communication and image representation 1.1 (1990): 21-46.
 2.  Soille, P., "Morphological Image Analysis: Principles and Applications", Springer-Verlag, 1999, pp. 170-171.
-3.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](http://bioinformatics.oxfordjournals.org/content/early/2016/07/19/bioinformatics.btw413). Bioinformatics 2016; 32 (22): 3532-3534. doi: 10.1093/bioinformatics/btw413
+3.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](https://doi.org/10.1093/bioinformatics/btw413). Bioinformatics 2016; 32 (22): 3532-3534. doi: 10.1093/bioinformatics/btw413
 
 ## See also
 
 -   [Interactive Marker-controlled Watershed](/plugins/interactive-marker-controlled-watershed), same idea as this plugin but with user-defined seed points.
 -   [Morphological Segmentation](/plugins/morphological-segmentation), a plugin with a graphical user interface to segment 2D/3D images based on morphological operations and the watershed algorithm.
 -   [Classic Watershed](/plugins/classic-watershed), plugin implementing the original watershed algorithm to segment 2D/3D grayscale images.
--   [Serge Beucher's site](http://cmm.ensmp.fr/~beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
--   [G. Bertrand's Topological Watershed site](http://www.esiee.fr/~info/tw/index.html), with papers, lecture slides and source code.
+-   [Serge Beucher's site](https://people.cmm.minesparis.psl.eu/users/beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
+-   G. Bertrand's Topological Watershed site (formerly at `www.esiee.fr/~info/tw/`, no longer online), with papers, lecture slides and source code.
 
 ## License
 

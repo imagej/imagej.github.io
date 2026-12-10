@@ -1,15 +1,14 @@
 ---
-mediawiki: Mixture_Modeling_Thresholding
-name: "Mixture Modeling"
 title: Mixture Modeling Thresholding
+name: Mixture Modeling
 categories: [Segmentation]
-initial-release-date: "15 December 2003"
 website: "https://imagej.net/ij/plugins/mixture-modeling.html"
-dev-status: "unknown"
+release-url: https://imagej.net/ij/plugins/download/jars/Mixture_Modeling.jar
+release-version: Mixture_Modeling.jar
+release-date: "2003-12-15"
+source-label: Included in the .jar file
 team-founders: [Christopher Mei, Maxime Dauphin]
 ---
-
-{% include info-box filename=' [Mixture\_Modeling.jar](https://imagej.net/ij/plugins/download/jars/Mixture_Modeling.jar) (18,454 Bytes)' source='in .jar file' %}
 
 ## Purpose
 
@@ -21,6 +20,4 @@ This algorithm separates the histogram of an image into two classes using a Gaus
 
 The plugin returns a histogram with the two Gaussians, the parameters obtained (average, standard deviation, threshold) and the thresholded image.
 
-It has the same drawbacks as the [Otsu Thresholding](Otsu_Thresholding) plugin (by the same author), which is that it behaves annoyingly with stacks.
-
- 
+It has the same drawbacks as the [Otsu Thresholding](https://imagej.net/ij/plugins/otsu-thresholding.html) plugin (by the same author), which is that it behaves annoyingly with stacks.

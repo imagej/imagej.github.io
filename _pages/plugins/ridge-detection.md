@@ -1,11 +1,10 @@
 ---
-mediawiki: Ridge_Detection
-name: "Ridge (Line) Detection Plugin"
+name: Ridge (Line) Detection Plugin
 title: Ridge Detection
+project: /software/fiji
 categories: [Filtering]
 extensions: ["mathjax"]
-release-date: "v1.4.0 (20 Aug 2017)"
-dev-status: "Unmaintained"
+source-url: https://github.com/thorstenwagner/ij-ridgedetection
 artifact: de.biomedical-imaging.imagej:ij_ridge_detect
 doi: 10.5281/zenodo.845874
 ---
@@ -20,7 +19,7 @@ This plugin implements **and extends** the ridge / line detection algorithm desc
 
 *Steger, C., 1998. An unbiased detector of curvilinear structures. IEEE Transactions on Pattern Analysis and Machine Intelligence, 20(2), pp.113–125.*
 
-It works with stacks, is parallelized, has a preview mode and is able to resolve overlapping lines. It depends on the [apache-commons-lang 3](http://commons.apache.org/proper/commons-lang/) library. For ImageJ, please copy it into plugins/jars.
+It works with stacks, is parallelized, has a preview mode and is able to resolve overlapping lines. It depends on the [apache-commons-lang 3](https://commons.apache.org/proper/commons-lang/) library. For ImageJ, please copy it into plugins/jars.
 
 ## Examples
 
@@ -30,7 +29,9 @@ This example shows the application of the plugin on images of carbon nanotubes (
 
 # Parameter Selection
 
-There are three parameters which **have to** be specified. These are the mandatory parameters. The optional parameters can be used to estimate the mandatory parameters <img src="/media/plugins/ridge-detection-parameters.png" title="Ridge_Detection_Parameters.png" width="200" alt="Ridge_Detection_Parameters.png" />
+There are three parameters which **have to** be specified. These are the mandatory parameters. The optional parameters can be used to estimate the mandatory parameters.
+
+<img src="/media/plugins/ridge-detection-parameters.png" width="200" alt="Ridge Detection parameters dialog" />
 
 ## Mandatory Parameters
 
@@ -38,7 +39,7 @@ There are three parameters which **have to** be specified. These are the mandato
 
 **Lower Threshold:** The lower hysteresis threshold. Line points with a response less than this threshold are rejected.
 
-**Upper Threshold:** The uppter hysteresis threshold. Line points with a response greater than this threshold are accepted. Points with a response less than this threshold but above the lower threshold are accepted **if** connected to an accepted point.
+**Upper Threshold:** The upper hysteresis threshold. Line points with a response greater than this threshold are accepted. Points with a response less than this threshold but above the lower threshold are accepted **if** connected to an accepted point.
 
 **Darkline:** (true/false) This parameter determines whether dark or bright lines are extracted.
 
@@ -60,11 +61,13 @@ $$T_{L}=\left\lfloor 0.17\cdot\frac{2\cdot b_{low}\cdot\frac{w}{2}}{\sqrt{2\pi}\
 
 ## Further options (true/false)
 
-<img src="/media/plugins/ridgedetectionwidth.png" title="Output if &quot;Estimated width&quot; is selected" width="140" alt="Output if &quot;Estimated width&quot; is selected" /> **Correct position:** Correct the line position if it has different contrast on each side of it.
+{% include img src="/media/plugins/ridgedetectionwidth.png" width="140" align="right" alt="Output if Estimate width is selected" caption='Output if "Estimate width" is selected' %}
+
+**Correct position:** Correct the line position if it has different contrast on each side of it.
 
 **Estimate width:** If this option is selected the width of the line is estimated.
 
-**Show junction points:** If this option is selected the junctions points will be displayed.
+**Show junction points:** If this option is selected the junction points will be displayed.
 
 **Show IDs:** The ID of each line will be shown.
 
@@ -72,7 +75,7 @@ $$T_{L}=\left\lfloor 0.17\cdot\frac{2\cdot b_{low}\cdot\frac{w}{2}}{\sqrt{2\pi}\
 
 **Display results:** If this option is selected, all contours and junctions are filled into a results table.
 
-**Add to Manager:** All lines and junctions points will be added to the roi manager.
+**Add to Manager:** All lines and junction points will be added to the ROI Manager.
 
 ## Overlap resolution
 
@@ -106,9 +109,9 @@ Successful ridge detection with slope-based overlap detection enabled. Line 134 
 
 # Installation
 
-Simply turn on the [Biomedgroup update site](/update-sites/following), which includes the ridge detection plugin.
+The plugin is included in [Fiji](/software/fiji); run it via {% include bc path='Plugins | Ridge Detection' %}.
 
-If you use ImageJ just copy the RidgeDetection.jar file in your plugins folder and copy the [apache-commons-lang 3](http://commons.apache.org/proper/commons-lang/) jar file into the plugins/jars folder.
+If you use ImageJ just copy the RidgeDetection.jar file in your plugins folder and copy the [apache-commons-lang 3](https://commons.apache.org/proper/commons-lang/) jar file into the plugins/jars folder.
 
 # Who used this plugin?
 
@@ -127,7 +130,5 @@ We think the best way is to cite the formal method and the used implementation:
 {% include citation doi="10.1109/34.659930" %}
 
 **Implementation**:
-
-<a href="https://zenodo.org/badge/latestdoi/18649/thorstenwagner/ij-ridgedetection"><img src="/media/plugins/ij-ridgedetection.svg" alt="DOI badge" width="174px"/></a>
 
 {% include citation %}

@@ -1,5 +1,4 @@
 ---
-mediawiki: Watershed_followed_by_MSER
 title: Watershed followed by MSER
 ---
 
