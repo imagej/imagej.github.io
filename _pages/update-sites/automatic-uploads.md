@@ -7,7 +7,7 @@ nav-title: Automatic Uploads
 ---
 
 {% include notice icon="info" content='This guide is intended for maintaining non-core update sites by automating builds with [GitHub Actions](https://docs.github.com/en/actions).
-- The [core update sites](/update-sites/core-uploads) are updated manually or automatically. Automated update is performed with [GitHub Actions](https://docs.github.com/en/actions).
+- The [core update site](/update-sites/core-uploads) is updated manually or automatically. Automated update is performed with [GitHub Actions](https://docs.github.com/en/actions).
 - GitHub Actions is useful because it can freely build any open source project with minimal effort.' %}
 
 ## Requirements
