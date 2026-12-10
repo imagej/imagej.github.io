@@ -5,11 +5,13 @@ nav-links: true
 nav-title: How to Help
 ---
 
+{% include notice icon="info" content="**The migration is complete.** As of December 2026, every page converted from the old MediaWiki has been vetted against its original, and the vetting machinery (the `mediawiki:` front matter field, the \"not yet vetted\" banner and the progress tracking) has been retired. This page is kept for historical purposes." %}
+
 {% include notice icon="info" content="This page describes how to review
   pages on this wiki, to ensure they look as good or better than they did
   on the old wiki. It was originally part of the \"Great Wiki Launch\" editing
-  sprint of June 1-4, 2021, but the instructions remain useful for vetting
-  pages that still have not been checked." %}
+  sprint of June 1-4, 2021, and was used until the last pages were vetted
+  in December 2026." %}
 
 ## Project goals
 
