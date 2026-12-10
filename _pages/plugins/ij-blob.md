@@ -1,26 +1,24 @@
 ---
-mediawiki: IJ_Blob
-name: "IJBlob"
 title: IJ Blob
+name: IJBlob
 doi: 10.5334/jors.ae
-categories: [Uncategorized]
+categories: [Particle Analysis, Feature Extraction]
 extensions: ["mathjax"]
-release-date: "v1.4.9 (4 July 2016)"
-dev-status: "active"
-team-founder: "@thorstenwagner"
-team-maintainer: "@thorstenwagner"
+source-url: https://github.com/thorstenwagner/ij-blob
+release-url: https://github.com/thorstenwagner/ij-blob/releases/latest
+release-version: "1.4.9"
+release-date: "2016-07-04"
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 ---
-
-
-{% include info-box filename='ij-blob.jar [\[1](https://github.com/thorstenwagner/ij-blob/releases/latest) \]' source='Github [\[2](https://github.com/thorstenwagner/ij-blob) \]'  %}
 
 ## Purpose
 
-The IJBlob library indentifying connected components in binary images. The algorithm used for connected component labeling is:
+The IJBlob library identifies connected components in binary images. The algorithm used for connected component labeling is:
 
-*Chang, F. (2004). A linear-time component-labeling algorithm using contour tracing technique. Computer Vision and Image Understanding, 93(2), 206–220. <doi:10.1016/j.cviu.2003.09.002>*
+*Chang, F. (2004). A linear-time component-labeling algorithm using contour tracing technique. Computer Vision and Image Understanding, 93(2), 206–220. [doi:10.1016/j.cviu.2003.09.002](https://doi.org/10.1016/j.cviu.2003.09.002)*
 
-A connected component is a set of pixels which are connected by its 8-neigherhood and is often called a "blob". An Example:
+A connected component is a set of pixels which are connected by its 8-neighborhood and is often called a "blob". An Example:
 
 ![Ijblob 1](/media/plugins/ijblob-1.jpg)
 
@@ -34,7 +32,7 @@ In addition ijblob identifies nested objects:
 
 If you are using IJBlob in a scientific publication, please cite:
 
-*Wagner, T and Lipinski, H 2013. IJBlob: An ImageJ Library for Connected Component Analysis and Shape Analysis. Journal of Open Research Software 1(1):e6, DOI: http://dx.doi.org/10.5334/jors.ae*
+*Wagner, T and Lipinski, H 2013. IJBlob: An ImageJ Library for Connected Component Analysis and Shape Analysis. Journal of Open Research Software 1(1):e6, DOI: [10.5334/jors.ae](https://doi.org/10.5334/jors.ae)*
 
 The [Shape Filter](/plugins/shape-filter) plugin uses the ij-blob library to characterize and filter objects in binary scenes by its shape. Therefore, several features are calculated as shown below.
 
@@ -80,13 +78,13 @@ private ManyBlobs allBlobs;
 ...
 public void someMethod(ImagePlus imp) {
     ManyBlobs allBlobs = new ManyBlobs(imp); // Extended ArrayList
-        allBlobs.setBackground(0); // 0 for black, 1 for 255
+    allBlobs.setBackground(0); // 0 for black, 1 for 255
     allBlobs.findConnectedComponents(); // Start the Connected Component Algorithm
     allBlobs.get(0).getPerimeter(); // Read the perimeter of a Blob
 }
 ```
 
-## Example 2: Example 2: Filter blobs by blob features
+## Example 2: Filter blobs by blob features
 
 In IJBlob 1.1 a filter framework was introduced. Each build-in blob feature has a static identifier (in this example "GETENCLOSEDAREA") which contains the method name.
 
@@ -167,12 +165,12 @@ for (int i = 0; i < allBlobs.size(); i++) {
 
 This is a list of publication who used ijblob / shape filter plugin:
 
-Kulbacka, J., Kulbacki, M., Segen, J., Chodaczek, G., Dubinska-Magiera, M., & Saczko, J. (2016). Cellular Nuclei Differentiation Evaluated by Automated Analysis of CLSM Images. Intelligent Information and Database Systems Lecture Notes in Computer Science, 407-416. <doi:10.1007/978-3-662-49390-8_40>
+Kulbacka, J., Kulbacki, M., Segen, J., Chodaczek, G., Dubinska-Magiera, M., & Saczko, J. (2016). Cellular Nuclei Differentiation Evaluated by Automated Analysis of CLSM Images. Intelligent Information and Database Systems Lecture Notes in Computer Science, 407-416. [doi:10.1007/978-3-662-49390-8_40](https://doi.org/10.1007/978-3-662-49390-8_40)
 
-Ullrich, M., Haša, J., Hanuš, J., Šoóš, M., & Štěpánek, F. (2016). Formation of multi-compartmental particles by controlled aggregation of liposomes. Powder Technology, 295, 115-121. <doi:10.1016/j.powtec.2016.03.021>
+Ullrich, M., Haša, J., Hanuš, J., Šoóš, M., & Štěpánek, F. (2016). Formation of multi-compartmental particles by controlled aggregation of liposomes. Powder Technology, 295, 115-121. [doi:10.1016/j.powtec.2016.03.021](https://doi.org/10.1016/j.powtec.2016.03.021)
 
-Kuleesha, Y., Puah, W. C., Lin, F., & Wasser, M. (2014). FMAj: A tool for high content analysis of muscle dynamics in Drosophila metamorphosis. BMC Bioinformatics, 15(Suppl 16). <doi:10.1186/1471-2105-15-s16-s6>
+Kuleesha, Y., Puah, W. C., Lin, F., & Wasser, M. (2014). FMAj: A tool for high content analysis of muscle dynamics in Drosophila metamorphosis. BMC Bioinformatics, 15(Suppl 16). [doi:10.1186/1471-2105-15-s16-s6](https://doi.org/10.1186/1471-2105-15-s16-s6)
 
-Cinquin, B., Maigre, L., Pinet, E., Chevalier, J., Stavenger, R. A., Mills, S., . . . Pagès, J. (2015). Microspectrometric insights on the uptake of antibiotics at the single bacterial cell level. Sci. Rep. Scientific Reports, 5, 17968. <doi:10.1038/srep17968>
+Cinquin, B., Maigre, L., Pinet, E., Chevalier, J., Stavenger, R. A., Mills, S., . . . Pagès, J. (2015). Microspectrometric insights on the uptake of antibiotics at the single bacterial cell level. Sci. Rep. Scientific Reports, 5, 17968. [doi:10.1038/srep17968](https://doi.org/10.1038/srep17968)
 
-Starborg, T., Kalson, N. S., Lu, Y., Mironov, A., Cootes, T. F., Holmes, D. F., & Kadler, K. E. (2013). Using transmission electron microscopy and 3View to determine collagen fibril size and three-dimensional organization. Nat Protoc Nature Protocols, 8(7), 1433-1448. <doi:10.1038/nprot.2013.086>
+Starborg, T., Kalson, N. S., Lu, Y., Mironov, A., Cootes, T. F., Holmes, D. F., & Kadler, K. E. (2013). Using transmission electron microscopy and 3View to determine collagen fibril size and three-dimensional organization. Nat Protoc Nature Protocols, 8(7), 1433-1448. [doi:10.1038/nprot.2013.086](https://doi.org/10.1038/nprot.2013.086)

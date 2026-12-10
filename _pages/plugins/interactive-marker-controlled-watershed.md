@@ -1,19 +1,13 @@
 ---
-mediawiki: Interactive_Marker-controlled_Watershed
-name: "Interactive Marker-controlled Watershed"
 title: Interactive Marker-controlled Watershed
+name: Interactive Marker-controlled Watershed
 categories: [Segmentation, Mathematical Morphology]
-release-date: "July 23<sup>rd</sup>, 2019 ([MorphoLibJ](/plugins/morpholibj) v1.4.1)"
-initial-release-date: "September 9, 2017"
-dev-status: "stable, active"
-team-maintainers: ["@iarganda", "@dlegland"]
-team-founders: ["@iarganda", "@dlegland"]
+artifact: fr.inra.ijpb:MorphoLibJ_
+update-site: IJPB-plugins
+dev-status: Stable
+team-founders: ['@iarganda', '@dlegland']
+team-maintainers: ['@iarganda', '@dlegland']
 ---
-
-{% capture source%}
-{% include github org='ijpb' repo='ijpb-plugins' %}
-{% endcapture %}
-{% include info-box software='IJPB-plugins' source=source  %}
 
 ## Introduction
 
@@ -27,13 +21,13 @@ The user can pan, zoom in and out, or scroll between slices (if the input image 
 
 ### Interactive markers
 
-In this plugin the markers are introduced interactively by the user using any of the selection tools. By default, the point selection tool will be enabled in the main ImageJ toolbar. To select markers on different slices, one option is to use the point selection tool and keep the SHIFT key pressed each time you click to set a new marker. Another possibility is to use the ROI Manager. In that case, all selected ROIs in the manager will be used as markers
+In this plugin the markers are introduced interactively by the user using any of the selection tools. By default, the point selection tool will be enabled in the main ImageJ toolbar. To select markers on different slices, one option is to use the point selection tool and keep the SHIFT key pressed each time you click to set a new marker. Another possibility is to use the ROI Manager. In that case, all selected ROIs in the manager will be used as markers.
 
 {% include thumbnail src='/media/plugins/interactive-marker-controlled-watershed-markers.png' title='Examples of ROIs used as markers by the plugin.'%}
 
 ### Watershed Segmentation panel
 
-<img src="/media/plugins/interactive-marker-controlled-watershed-ws-panel.png" title="fig:Watershed panel." width="250" alt="Watershed panel." />This panel is reserved to the parameters involved in the segmentation pipeline:
+<img src="/media/plugins/interactive-marker-controlled-watershed-ws-panel.png" width="250" alt="Watershed panel."/>This panel is reserved to the parameters involved in the segmentation pipeline:
 
 -   **Calculate dams**: un-check this option to produce segmentations without watershed lines.
 -   **Connectivity**: voxel connectivity (4-8 in 2D, and 6-26 in 3D). Selecting non-diagonal connectivity (4 or 6) usually provides more rounded objects.
@@ -42,7 +36,7 @@ In this plugin the markers are introduced interactively by the user using any of
 
 ### Results panel
 
-<img src="/media/plugins/morphological-segmentation-results-panel.png" title="fig:Results panel." width="250" alt="Results panel." />Only enabled after running the segmentation.
+<img src="/media/plugins/morphological-segmentation-results-panel.png" width="250" alt="Results panel."/>Only enabled after running the segmentation.
 
 -   **Display**: list of options to display the segmentation results.
     -   **Overlaid basins**: colored objects overlaying the input image (with or without dams depending on the selected option in the Watershed Segmentation panel).
@@ -56,9 +50,9 @@ In this plugin the markers are introduced interactively by the user using any of
 
 ### Post-processing panel
 
-<img src="/media/plugins/morphological-segmentation-post-processing-panel.png" title="fig:Post-processing panel." width="250" alt="Post-processing panel." />Similarly to the Results panel, this panel only gets enabled after running the segmentation pipeline.
+<img src="/media/plugins/morphological-segmentation-post-processing-panel.png" width="250" alt="Post-processing panel."/>Similarly to the Results panel, this panel only gets enabled after running the segmentation pipeline.
 
--   **Merge labels**: merge together labels selected by either the **"freehand" selection too**l (on a single slice) **or the point tool** (on single or multiple slices). The zero-value label belongs to the watershed dams, therefore it will ignored in case of being selected. The first selected label value will be assigned to the rest of selected labels, which will share its color.
+-   **Merge labels**: merge together labels selected by either the **"freehand" selection tool** (on a single slice) **or the point tool** (on single or multiple slices). The zero-value label belongs to the watershed dams, therefore it will be ignored in case of being selected. The first selected label value will be assigned to the rest of selected labels, which will share its color.
 
 {% include notice icon="note" content="To select labels on different slices, use the point selection tool and keep the SHIFT key pressed each time you click on a new label." %}
 
@@ -66,32 +60,29 @@ In this plugin the markers are introduced interactively by the user using any of
 
 ## Installation
 
-The Marker-controlled Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
+The Interactive Marker-controlled Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [enable](/update-sites/following) the IJPB-plugins update site:
 
-1\) Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
+1. Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
+2. Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
+3. Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
+4. Click *Apply changes* and restart Fiji.
 
-2\) Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
+You should now find the plugin at {% include bc path='Plugins | MorphoLibJ | Segmentation | Interactive Marker-controlled Watershed'%}.
 
-3\) Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
-
-4\) Click *Apply changes* and restart Fiji.
-
-You should now find the plugin under the sub-menu {% include bc path='Plugins | MorphoLibJ | Segmentation'%}.
-
-**Note**: Marker-controlled Watershed is only one of the plugins included in the [MorphoLibJ](/plugins/morpholibj) suite. By following these installation steps, you will be installing as well the rest of plugins in the suite.
+**Note**: Interactive Marker-controlled Watershed is only one of the plugins included in the [MorphoLibJ](/plugins/morpholibj) suite. By following these installation steps, you will be installing as well the rest of plugins in the suite.
 
 ## References
 
 1.  Fernand Meyer and Serge Beucher. "Morphological segmentation." Journal of visual communication and image representation 1.1 (1990): 21-46.
 2.  Soille, P., "Morphological Image Analysis: Principles and Applications", Springer-Verlag, 1999, pp. 170-171.
-3.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](http://bioinformatics.oxfordjournals.org/content/early/2016/07/19/bioinformatics.btw413). Bioinformatics 2016; 32 (22): 3532-3534. doi: 10.1093/bioinformatics/btw413
+3.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](https://doi.org/10.1093/bioinformatics/btw413). Bioinformatics 2016; 32 (22): 3532-3534.
 
 ## See also
 
 -   [Morphological Segmentation](/plugins/morphological-segmentation), a plugin with a graphical user interface to segment 2D/3D images based on morphological operations and the watershed algorithm.
 -   [Classic Watershed](/plugins/classic-watershed), plugin implementing the original watershed algorithm to segment 2D/3D grayscale images.
--   [Serge Beucher's site](http://cmm.ensmp.fr/~beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
--   [G. Bertrand's Topological Watershed site](http://www.esiee.fr/~info/tw/index.html), with papers, lecture slides and source code.
+-   [Serge Beucher's site](https://people.cmm.minesparis.psl.eu/users/beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
+-   [G. Bertrand's Topological Watershed site](https://perso.esiee.fr/~dpt-it/tw/index.html), with papers, lecture slides and source code.
 
 ## License
 

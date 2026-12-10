@@ -1,9 +1,10 @@
 ---
-mediawiki: Image5D
 title: Image5D
+name: Image5D
 project: /software/fiji
 categories: [Visualization]
 artifact: sc.fiji:Image_5D
+team-founders: Joachim Walter
 ---
 
 This page supersedes the [original Image5D page](https://imagej.net/ij/plugins/image5d.html) from the ImageJ documentation.
@@ -12,11 +13,11 @@ This page supersedes the [original Image5D page](https://imagej.net/ij/plugins/i
 
 ## Installation
 
-Image5D is distributed as part of [Fiji](/software/fiji), so no installation is necessary beyond that. If you do not wish to [enable the Fiji update site](/update-sites), you can download the Image5D JAR file to the plugins folder, restart ImageJ, and there will be new commands (*New Image5D*, *Open Image5D*, etc.) in the {% include bc path='Plugins|Image5D'%} submenu. Image5D requires ImageJ 1.37b or later.
+Image5D is distributed as part of [Fiji](/software/fiji), so no installation is necessary beyond that. Alternatively, you can download the Image5D JAR file to the plugins folder of ImageJ, restart ImageJ, and there will be new commands (*New Image5D*, *Open Image5D*, etc.) in the {% include bc path='Plugins|Image5D'%} submenu. Image5D requires ImageJ 1.37b or later.
 
 ## Description
 
-<img src="/media/plugins/image5d-color.jpg" title="fig:Image5D-color.jpg" width="374" alt="Image5D-color.jpg" /> <img src="/media/plugins/image5d-gray.jpg" title="fig:Image5D-gray.jpg" width="374" alt="Image5D-gray.jpg" /> <img src="/media/plugins/image5d-overlay.jpg" title="fig:Image5D-overlay.jpg" width="374" alt="Image5D-overlay.jpg" />
+<img src="/media/plugins/image5d-color.jpg" width="374" alt="Image5D in color mode"/> <img src="/media/plugins/image5d-gray.jpg" width="374" alt="Image5D in gray mode"/> <img src="/media/plugins/image5d-overlay.jpg" width="374" alt="Image5D in overlay mode"/>
 
 These plugins extend image stacks to 5 dimensions: x, y, channel (color), slice (z), frame (t). Unlike the [HyperVolume Browser](https://imagej.net/ij/plugins/hypervolume-browser.html), an Image5D has a "true" 5D format. That way plugins working on stacks should usually work as expected on the currently displayed stack of an Image5D (just try a z-projection to see what this means). Image5Ds are displayed in a window with two scrollbars for slice and time below the image and a panel with controls to change the current channel and its color to the right of the image. A dropdown menu allows to change the display of the channels. Options are one channel in gray, one channel in color and an overlay of selected channels.
 
@@ -39,7 +40,7 @@ See the [GitHub issue tracker](https://github.com/fiji/Image_5D/issues)
 
 ### Sample data
 
-A sample 5D data set [is available](https://imagej.net/ij/images/Spindly-GFP.zip). In consists of HeLa cells with an H2B-GFP construct to stain the chromatin imaged in fluorescence and transmission. A large part of the GFP fluorescence is bleached in the second frame and the cells go through mitosis, later. It has 2 channels, 24 slices and 7 frames. The file (Spindly-GFP.zip) is a TIFF stack contained in a ZIP archive. To view it with Image5D, open it using {% include bc path="File|Open" %} or drag and drop, then convert it to an Image5D using {% include bc path='Plugins|Image5D|Stack to Image5D'%}.
+A sample 5D data set [is available](https://imagej.net/ij/images/Spindly-GFP.zip). It consists of HeLa cells with an H2B-GFP construct to stain the chromatin imaged in fluorescence and transmission. A large part of the GFP fluorescence is bleached in the second frame and the cells go through mitosis, later. It has 2 channels, 24 slices and 7 frames. The file (Spindly-GFP.zip) is a TIFF stack contained in a ZIP archive. To view it with Image5D, open it using {% include bc path="File|Open" %} or drag and drop, then convert it to an Image5D using {% include bc path='Plugins|Image5D|Stack to Image5D'%}.
 
 A sample [16-bit RGB data set](https://imagej.net/ij/macros/images/MyoblastCells.zip) of triple labeled cloned myoblast cells is also available. To view it with Image5D, open it using {% include bc path="File|Open" %} or drag and drop, then convert it to an Image5D using {% include bc path='Plugins|Image5D|Stack to Image5D' %}. This image is courtesy of Dr. Angelica Keller and Juliette Peltzer, Faculte des Sciences et Technologies, Universite Paris 12 Val de Marne, France.
 
@@ -47,10 +48,8 @@ A sample [16-bit RGB data set](https://imagej.net/ij/macros/images/MyoblastCells
 
 -   [Sync Windows](/plugins/sync-windows)
 -   [Spectral Unmixing Plugins](https://imagej.net/ij/plugins/spectral-unmixing.html)
--   [TransformJ](http://www.imagescience.org/meijering/software/transformj/), [FeatureJ](http://www.imagescience.org/meijering/software/featurej/), [RandomJ](http://www.imagescience.org/meijering/software/randomj/) and [MTrackJ](http://www.imagescience.org/meijering/software/mtrackj/)
+-   [TransformJ](https://imagescience.org/meijering/software/transformj/), [FeatureJ](https://imagescience.org/meijering/software/featurej/), [RandomJ](https://imagescience.org/meijering/software/randomj/) and [MTrackJ](https://imagescience.org/meijering/software/mtrackj/)
 
 ## History
 
-See the {% include github org='imagej' repo='image5d' branch='master' path='doc/Image5D-changes.txt' label='release notes' %} for details on changes.
-
- 
+See the {% include github org='fiji' repo='Image_5D' branch='main' path='doc/Image5D-changes.txt' label='release notes' %} for details on changes.

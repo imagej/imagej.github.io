@@ -1,15 +1,13 @@
 ---
-mediawiki: Dithering
-name: "Dithering"
 title: Dithering
+name: Dithering
 categories: [Segmentation]
-release-date: "v1.0 (17 May 2009)"
-dev-status: "active"
-team-founder: '@landinig'
-team-maintainer: '@landinig (G.Landini at bham. ac. uk)'
+source-label: See below
+release-version: "1.0"
+release-date: "2009-05-17"
+team-founders: '@landinig'
+team-maintainers: '@landinig'
 ---
-
-{% include info-box filename='Dithering_.txt' source='See below'  %}
 
 ## Purpose
 
@@ -19,7 +17,7 @@ In the case of 24 bit RGB images the macro lets you either apply dithering to th
 
 ## Installation
 
-Copy the source code below and save it into a file called "Dithering_.txt" somewhere in the /Plugins folder. Restarting Fiji or ImageJ will show a new command called "/plugins/dithering".
+Copy the source code below and save it into a file called "Dithering_.txt" somewhere in the `plugins` folder. Restarting Fiji or ImageJ will show a new command called "Dithering".
 
 ## Available methods
 
@@ -33,13 +31,12 @@ The following images have been magnified by a factor of 2 to show the individual
 
 ## Macro code
 
-
-```python
+```javascript
 // Dithering
 // G. Landini at bham. ac. uk
 // 17/ May 2009
 
-Dialog.create("/plugins/dithering");
+Dialog.create("Dithering");
 items=newArray("Floyd-Steinberg", "Atkinson", "Jarvis-Judice-Ninke","Stucki",
         "Bayer_2x2", "Bayer_4x4", "Bayer_8x8", "Clustered_4x4", "Random");
 doColour = false;

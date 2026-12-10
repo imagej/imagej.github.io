@@ -1,8 +1,7 @@
 ---
-mediawiki: Help_on_Menu_Item
 title: Help on Menu Item
 project: /software/fiji
-categories: [Help]
+categories: [Utilities]
 artifact: sc.fiji:Fiji_Plugins
 ---
 

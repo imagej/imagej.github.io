@@ -1,20 +1,12 @@
 ---
-mediawiki: Distance_Transform_Watershed
-name: "Distance Transform Watershed (2D and 3D)"
 title: Distance Transform Watershed
+name: Distance Transform Watershed (2D and 3D)
+artifact: fr.inra.ijpb:MorphoLibJ_
 categories: [Segmentation, Mathematical Morphology]
 extensions: ["mathjax"]
-release-date: "July 23<sup>rd</sup>, 2019 ([MorphoLibJ](/plugins/morpholibj) v1.4.1)"
-initial-release-date: "August 25, 2016"
-dev-status: "stable, active"
-team-founders: [iarganda, dlegland]
-team-maintainers: [iarganda, dlegland]
+team-founders: ['@iarganda', 'David Legland']
+team-maintainers: ['@iarganda', 'David Legland']
 ---
-
-{% capture source%}
-{% include github org='ijpb' repo='ijpb-plugins' %}
-{% endcapture %}
-{% include info-box software='IJPB-plugins' source=source  %}
 
 ## Introduction
 
@@ -22,7 +14,7 @@ A classic way of separating touching objects in binary images makes use of the d
 
 {% include thumbnail src='/media/plugins/morpholibj-distance-transform-watershed-basics.png' title='**Basics of the Distance Transform Watershed algorithm**. From left to right: sample image of touching DAPI stained cell nuclei from a confocal laser scanning microscope, binary mask calculated after filtering and thresholding input image, inverse of the distance transform applied to the binary mask (Chamfer distance map using normalized Chessknight weights and 32-bit output) and resulting labeled image after applying watershed to the inverse distance image using the binary mask (dynamic of 1 and 4-connectivity).'%}
 
-[MorphoLibJ](/plugins/morpholibj) provides two plugins under the {% include bc path='Plugins | MorphoLibJ | Binary Images...'%} menu to apply this strategy on 2D and 3D images:
+[MorphoLibJ](/plugins/morpholibj) provides two plugins under the {% include bc path='Plugins | MorphoLibJ | Binary Images'%} menu to apply this strategy on 2D and 3D images:
 
 ## Distance Transform Watershed
 
@@ -47,7 +39,7 @@ The plugin parameters are divided between the distance transform and the watersh
     -   **Dynamic**: same as in the Morphological Segmentation plugin, this is the dynamic of intensity for the search of regional minima in the inverse of the distance transform image. Basically, by increasing its value there will be more object merges and by decreasing it there will be more object splits.
     -   **Connectivity**: pixel connectivity (4 or 8). Selecting non-diagonal connectivity (4) usually provides more rounded objects.
 
-Finally, the result with the current plugin configuration can be visualize clicking on the Preview option.
+Finally, the result with the current plugin configuration can be visualized by clicking on the Preview option.
 
 **Result**: 2D 32-bit label image (one index value per object).
 
@@ -77,29 +69,29 @@ As it is usual in ImageJ, no preview is provided here since we are dealing with 
 
 ## Installation
 
-The Distance Transform Watershed plugins (2D and 3D) are part of the [MorphoLibJ](/plugins/morpholibj) library. To install them, you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
+The Distance Transform Watershed plugins (2D and 3D) are part of the [MorphoLibJ](/plugins/morpholibj) library. To install them, you just need to [enable](/update-sites/following) the IJPB-plugins update site:
 
-1\) Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
+1. Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
 
-2\) Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
+2. Click on *Manage update sites*. This brings up a dialog where you can activate additional update sites.
 
-3\) Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
+3. Activate the IJPB-plugins update site and close the dialog. Now you should see an additional jar file for download.
 
-4\) Click *Apply changes* and restart Fiji.
+4. Click *Apply changes* and restart Fiji.
 
-You should now find the plugin under the sub-menu {% include bc path='Plugins |MorphoLibJ | Segmentation'%}.
+You should now find the plugins under the sub-menu {% include bc path='Plugins | MorphoLibJ | Binary Images'%}.
 
 **Note**: the Distance Transform Watershed plugins are only two of the plugins included in the [MorphoLibJ](/plugins/morpholibj) suite. By following these installation steps, you will be installing as well the rest of plugins in the suite.
 
 ## References
 
-1.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](http://bioinformatics.oxfordjournals.org/content/early/2016/07/19/bioinformatics.btw413). Bioinformatics 2016; 32 (22): 3532-3534. doi: 10.1093/bioinformatics/btw413
+1.  David Legland, Ignacio Arganda-Carreras, Philippe Andrey; [MorphoLibJ: integrated library and plugins for mathematical morphology with ImageJ](https://doi.org/10.1093/bioinformatics/btw413). Bioinformatics 2016; 32 (22): 3532-3534. doi: 10.1093/bioinformatics/btw413
 
 ## See also
 
 -   [Marker-controlled Watershed](/plugins/marker-controlled-watershed), a plugin to perform watershed by flooding from specific seed points or markers.
 -   [Morphological Segmentation](/plugins/morphological-segmentation), a plugin with a graphical user interface to segment images based on morphological operations and the watershed algorithm.
--   [Serge Beucher's site](http://cmm.ensmp.fr/~beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
+-   [Serge Beucher's site](https://people.cmm.minesparis.psl.eu/users/beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
 -   [G. Bertrand's Topological Watershed site](https://perso.esiee.fr/~dpt-it/tw/index.html), with papers, lecture slides and source code.
 
 ## License

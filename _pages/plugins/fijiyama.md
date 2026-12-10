@@ -1,22 +1,20 @@
 ---
-mediawiki: Fijiyama
-name: "Fijiyama"
 title: Fijiyama
+name: Fijiyama
 categories: [Registration]
 description: Registration and alignment of 3D image series
-initial-release-date: "February 10, 2020"
-dev-status: "stable, active"
-team-founder: 'Romain Fernandez & Cédric Moisy'
-team-maintainer: 'Romain Fernandez'
+dev-status: Active
+team-founders: Romain Fernandez, Cédric Moisy
+team-maintainers: Romain Fernandez
 source-url: https://github.com/Rocsg/Fijiyama
-maven-repo: https://search.maven.org/artifact/io.github.rocsg/fijiyama/
+doi: 10.1093/bioinformatics/btaa846
 ---
 
 [![javadoc](https://javadoc.io/badge2/io.github.rocsg/fijiyama/javadoc.svg)](https://javadoc.io/doc/io.github.rocsg/fijiyama)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.rocsg/fijiyama.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22io.github.rocsg%22%20AND%20a:%22fijiyama%22)
 [![Downloads](https://img.shields.io/badge/Users%20-+18000%20downloads-orange.svg)](https://img.shields.io/badge)
 
-<i>Current Fijiyama version : Handsome Honeysuckle (last release : October 16<sup>th</sup>, 2022).</i>
+*Current Fijiyama version: Handsome Honeysuckle (last release: October 16, 2022).*
 
 The plugin **Fijiyama** (Yet Another Matching and Alignment tool for Fiji) is a generic tool for registration and alignment of 3D image series collected from various imaging modalities (MRI, X-rays, Microscopy, Photography, ...).
 
@@ -36,7 +34,7 @@ This work was supported by the French Ministry of Agriculture, France AgriMer, C
 
 ## Dataset with DOI for testing purpose
 
-A comprehensive dataset can be found at [this link](https://zenodo.org/record/3695736#.Xl6JaEpCdhE) on dryad.
+A comprehensive dataset can be found on [Zenodo](https://doi.org/10.5281/zenodo.3695736).
 
 ## Demo
 
@@ -51,24 +49,24 @@ The following video shows an example of Fijiyama application: the registration o
 -   Composition of successive ITK transformations into a single transformation
 -   Transformation of a 3D image (or a 4D / 5D hyperimage) with an ITK transformation
 
-In order to address the complex task of multi-modal registration, computation is based on the Block Matching algorithm (Ourselin <i>et al.</i>, 2000), a generic purpose registration algorithm, developed in the field of medical imaging. Algorithms from ITK and Simple ITK (Elastix algorithms) are available in the plugin as an option. To learn more about the algorithmic bases of the plugin, see section "The maths behind".
+In order to address the complex task of multi-modal registration, computation is based on the Block Matching algorithm (Ourselin *et al.*, 2000), a generic purpose registration algorithm, developed in the field of medical imaging. Algorithms from ITK and Simple ITK (Elastix algorithms) are available in the plugin as an option. To learn more about the algorithmic bases of the plugin, see section "The maths behind".
 
 ## Installation
 
 In order to install Fijiyama on your computer, please follow these simple steps:
 Window users, warning. You have specific operations to run at the end of this section.
 
-1\. (if needed) Download and install Fiji from https://fiji.sc/ ; start Fiji, and let it automatically update. Then restart Fiji.
+1. (if needed) [Download and install Fiji](/downloads); start Fiji, and let it automatically update. Then restart Fiji.
 
-2\. Open Fiji, run the **Update manager** {% include bc path="Help | Update" %}. Click on "OK" to close the first popup windows, then click on the button **Manage update sites...**.
+2. Open Fiji, run the **Update manager** {% include bc path="Help | Update..." %}. Click on "OK" to close the first popup windows, then click on the button **Manage update sites...**.
 
-3\. In this list, activate **ImageJ-ITK** by checking the corresponding checkboxes. Do the same for **IJPB-plugins**
+3. In this list, activate **ImageJ-ITK** by checking the corresponding checkboxes. Do the same for **IJPB-plugins**
 
-and add the **Fijiyama** repository (by clicking on the button **Add update site**, and filling the fields : name = "/plugins/fijiyama", site = https://sites.imagej.net/Fijiyama), then check the associated checkbox.
+and add the **Fijiyama** repository (by clicking on the button **Add update site**, and filling the fields: name = "Fijiyama", site = `https://sites.imagej.net/Fijiyama/`), then check the associated checkbox.
 
-4\. Restart Fiji: a new **Fijiyama** entry should be available in the menu {% include bc path="Plugins | Registration" %}. If not, go back to the Update Manager, and check that the repositories **ImageJ-ITK**, and **Fijiyama** are correctly selected.
+4. Restart Fiji: a new **Fijiyama** entry should be available in the menu {% include bc path="Plugins | Registration" %}. If not, go back to the Update Manager, and check that the repositories **ImageJ-ITK**, and **Fijiyama** are correctly selected.
 
-5\. For Windows users, there is a compatibility problem with the JAVA package supplied with ImageJ, so you must install a different version of JAVA. For more information on this issue, see doc at https://imagej.net/learn/faq#on-windows.
+5. For Windows users, there is a compatibility problem with the JAVA package supplied with ImageJ, so you must install a different version of JAVA. For more information on using a different Java, see [How do I launch ImageJ with a different version of Java?](/learn/faq#how-do-i-launch-imagej-with-a-different-version-of-java).
 To solve the problem:
 - a) Download and install the latest version (.msi installer file) of OpenJDK 8 from the OpenLogic website (https://www.openlogic.com/openjdk-downloads).
 - b) During installation, click on the red cross in front of the "Define JAVA_HOME variable" option and select the "Install on local disk" option (it changes the red cross to a hard disk icon).
@@ -90,8 +88,8 @@ In order to register your data, Fijiyama needs properly formatted dataset:
   
 Before starting registration, check your images calibration:
 
--   **Intensities: ** verify there is a proper contrast between your object of interest and the background when opened in Fiji/ImageJ. If needed, use {% include bc path="Image | Adjust | Brightness / Contrast" %}, and set the min and max values, then close the Brightness / Contrast window.
--   **Voxel sizes: ** using ImageJ, check the image properties {% include bc path="Image | Properties..." %} and correct the 4 central values, if needed. Unit of length **should have another value than "pixel" ** (it can be "mm", "cm", "µm" for example). Check coherence of pixel width / height / depth according to your unit of length. If needed, open the "info" menu (Image | Show info...), to get dicom parameters, or any other parameters. To visualize if the voxel depth is coherent with the pixel size, along X and Y axis, you can render your object as a 3D volume using the 3D viewer (plugins | 3D viewer).
+-   **Intensities:** verify there is a proper contrast between your object of interest and the background when opened in Fiji/ImageJ. If needed, use {% include bc path="Image | Adjust | Brightness / Contrast" %}, and set the min and max values, then close the Brightness / Contrast window.
+-   **Voxel sizes:** using ImageJ, check the image properties {% include bc path="Image | Properties..." %} and correct the 4 central values, if needed. Unit of length **should have another value than "pixel" ** (it can be "mm", "cm", "µm" for example). Check coherence of pixel width / height / depth according to your unit of length. If needed, open the "info" menu (Image | Show info...), to get dicom parameters, or any other parameters. To visualize if the voxel depth is coherent with the pixel size, along X and Y axis, you can render your object as a 3D volume using the 3D viewer (plugins | 3D viewer).
 
 Once signal intensity and voxel sizes have been checked, save your modified images. Then run Fijiyama, and select the **two images registration** mode or the **series registration** mode.
 
@@ -107,7 +105,7 @@ Once signal intensity and voxel sizes have been checked, save your modified imag
 
 <!-- -->
 
--   The action buttons : the first line (<b>Start</b>, <b>Abort</b>, and <b>Undo</b>) drives the lifecycle of the current action, defined by the menus and the current settings. <b>Save</b> can be used to save the progress made in the registration, as a "checkpoint". <b>Export</b> computes the resulting aligned 3D images, according with the succession of transformations performed. <b>Help</b> can be used at any time to open a contextual help message.
+-   The action buttons : the first line (**Start**, **Abort**, and **Undo**) drives the lifecycle of the current action, defined by the menus and the current settings. **Save** can be used to save the progress made in the registration, as a "checkpoint". **Export** computes the resulting aligned 3D images, according with the succession of transformations performed. **Help** can be used at any time to open a contextual help message.
 
 <!-- -->
 
@@ -117,13 +115,13 @@ Once signal intensity and voxel sizes have been checked, save your modified imag
 
 In order to achieve an efficient registration of two 3D images, we recommend the following procedure:
 
--   **Step 1 : ** Prepare your data or download the example set: [case study 1, two-images registration](/media/plugins/test-dataset-01-vine-crops.zip)
--   **Step 2 : ** Select **'Manual registration**' in the first menu and run it. Superimpose roughly the two volumes manually (centers should be roughly aligned, with angle &lt; 15 degrees). Press on **'Position ok**' (green button) when ready. This first step will help Fijiyama finding the correct orientation.
--   **Step 3 : ** Select **'Automatic registration**' with default parameters (Block matching). If you want to monitor the registration during the run, select the **'Display automatic registration**' in the "Manual registration viewer" menu. Before starting this action, notice the *estimated time* required to complete the action (calculated from your computer settings).
--   **Step 3-bis **(optional, depending on the data) : Select **'Automatic registration**' with default parameters (Block matching), and select "Vector field" in the "Transformation to estimate" menu.
--   **Step 4 : ** Select **'Align both images with XYZ**' with default parameters. Turn the scene to improve its orientation, if needed for a more convenient representation of your data (production of figures or analyses). In the example dataset, we choose to align the red cylinder with the white lines (Z axis), and align the wounding point (a hole in the surface) with the axis X or Y.
--   **Step 5 : ** Save the final transformation using the **'Save current state**' button.
--   **Step 6 : ** Export the registered 3D images in the "output/Exported\_data" directory previously selected, using the **'Export results**' button.
+-   **Step 1:** Prepare your data or download the example set: [case study 1, two-images registration](/media/plugins/test-dataset-01-vine-crops.zip)
+-   **Step 2:** Select **Manual registration** in the first menu and run it. Superimpose roughly the two volumes manually (centers should be roughly aligned, with angle < 15 degrees). Press on **Position ok** (green button) when ready. This first step will help Fijiyama finding the correct orientation.
+-   **Step 3:** Select **Automatic registration** with default parameters (Block matching). If you want to monitor the registration during the run, select the **Display automatic registration** in the "Manual registration viewer" menu. Before starting this action, notice the *estimated time* required to complete the action (calculated from your computer settings).
+-   **Step 3-bis** (optional, depending on the data): Select **Automatic registration** with default parameters (Block matching), and select "Vector field" in the "Transformation to estimate" menu.
+-   **Step 4:** Select **Align both images with XYZ** with default parameters. Turn the scene to improve its orientation, if needed for a more convenient representation of your data (production of figures or analyses). In the example dataset, we choose to align the red cylinder with the white lines (Z axis), and align the wounding point (a hole in the surface) with the axis X or Y.
+-   **Step 5:** Save the final transformation using the **Save current state** button.
+-   **Step 6:** Export the registered 3D images in the "output/Exported\_data" directory previously selected, using the **Export results** button.
 
 ## Tutorial 2 : Multimodal time-series registration
 
@@ -131,14 +129,14 @@ Once comfortable with the "two images registration" module, try a "series regist
 
 {% include video platform='youtube' id='DVr3LBH5ayY'%}
 
--   **Step 1 : ** Prepare your data or download the example data set : [case study 4, times series registration](/media/plugins/test-dataset-04-time-series.zip)
+-   **Step 1:** Prepare your data or download the example data set : [case study 4, times series registration](/media/plugins/test-dataset-04-time-series.zip)
 
 Data names should respect a generic form, for example : img\_t{Time}\_mod{ModalityName}.tif , where {Time} represents the successive values for each time point, and {ModalityName} represents the name of each modality. In the example dataset, this is already done, since the image names are : MRI\_D0.tif , MRI\_D1.tif , MRI\_D2.tif , MRI\_D3.tif, which corresponds to a monomodal series with the generic expression MRI\_D{Time}.tif .
 
--   **Step 2 : ** Use the "Two images" training module to identify the best pipeline of actions for registering your images, from a modality to another, or from an observation time to another.
--   **Step 3 : ** Start the module **'Series registration**', and follow the instructions. The manager will ask the pipeline for inter-time registration, then for inter-modalities registration. Once done, it will compose these steps into a full pipeline and process. You can repeatedly press on **'start this action**', and execute all the steps.
--   **Step 4 : ** Once all actions needing human intervention are performed, use the **'Chain run**' button to ask Fijiyama to execute successively all the steps automatically.
--   **Step 5 : ** Run the last actions. The manual alignment step will set the reference geometry in the image axis, and the save and export steps will stores the actions and the results. The results are saved in the *output/Exported\_data* directory.
+-   **Step 2:** Use the "Two images" training module to identify the best pipeline of actions for registering your images, from a modality to another, or from an observation time to another.
+-   **Step 3:** Start the module **Series registration**, and follow the instructions. The manager will ask the pipeline for inter-time registration, then for inter-modalities registration. Once done, it will compose these steps into a full pipeline and process. You can repeatedly press on **start this action**, and execute all the steps.
+-   **Step 4:** Once all actions needing human intervention are performed, use the **Chain run** button to ask Fijiyama to execute successively all the steps automatically.
+-   **Step 5:** Run the last actions. The manual alignment step will set the reference geometry in the image axis, and the save and export steps will stores the actions and the results. The results are saved in the *output/Exported\_data* directory.
 
 ## Complementary features
 
@@ -152,7 +150,7 @@ Guessing you already computed :
 
 You may want to align Image1 with Image3 in order to compare the three 3D images altogether. However, applying successive transformations will result in a strong blurring effect. In order to avoid this blur, you may want to combine the two transformation steps into a single one.
 
-Use the <b>compose transformations function</b> to run in one go the successive transformations to be composed (in the example T12 then T23), and produce the resulting combined transform.
+Use the **compose transformations function** to run in one go the successive transformations to be composed (in the example T12 then T23), and produce the resulting combined transform.
 
 ### Apply a transformation to a 3d/4d/5d Image
 
@@ -178,15 +176,14 @@ Major updates include new features released, or major refactoring, while minor u
 
 Major updates are symbolized with a change in the plugin version name. For minor updates, only the release time is modified.
 
-<figure><img src="/media/plugins/versioning-fijiyama.jpeg" title="Versioning_Fijiyama.jpeg" width="700" alt="Versioning_Fijiyama.jpeg" /><figcaption aria-hidden="true">Versioning_Fijiyama.jpeg</figcaption></figure>
+<img src="/media/plugins/versioning-fijiyama.jpeg" alt="Fijiyama versioning" width="700"/>
 
-|                                               |                      |                     |                                                                                                                                                                                                                 |                                                                                                                                                                         |
+| Version name                           | First release | Last release | Integration of new features                                                                                                                                                                              | Modifications causing reproducibility issues                                                                                                                     |
 |-----------------------------------------------|----------------------|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <b>Version name</b>                           | <b>First release</b> | <b>Last release</b> | <b>Integration of new features</b>                                                                                                                                                                              | <b>Modifications causing reproducibility issues</b>                                                                                                                     |
-| <b>Elastic Eucalyptus</b>                     | 2020/02/10           | 2020/02/20          | Integration of the multimodal series registration feature. Redefinition of default settings in the settings editor.                                                                                             | Default settings changes in the settings editor                                                                                                                         |
-| <b>Felicity Ficus</b>                         | 2020/02/20           | 2020/03/02          | Integration of the time-lapse multimodal series feature. Versioning of serialized files                                                                                                                         | 1th march: versioning of serialized files starts. Previously serialized files are then open with default values for level min, level max and block matching iterations. |
-| <b>Gorgeous grapevine</b>                     | 2020/03/20           | 2020/03/20          | Hyperimage support (registration of 4D / 5D multi-channels or multi-time images                                                                                                                                 |                                                                                                                                                                         |
-| <b>Handsome Honeysuckle (Future release) </b> | Mid-june 2020        | ...                 | New transformation models : Rigid 2D, Similarity 2D, Dense 2D. Support of extensive grandeurs (images which intensity have to raise when it is shrinked). Support of hyperimage with varying number of channels | ...                                                                                                                                                                     |
+| **Elastic Eucalyptus**                      | 2020/02/10           | 2020/02/20          | Integration of the multimodal series registration feature. Redefinition of default settings in the settings editor.                                                                                             | Default settings changes in the settings editor                                                                                                                         |
+| **Felicity Ficus**                          | 2020/02/20           | 2020/03/02          | Integration of the time-lapse multimodal series feature. Versioning of serialized files                                                                                                                         | 1th march: versioning of serialized files starts. Previously serialized files are then open with default values for level min, level max and block matching iterations. |
+| **Gorgeous grapevine**                      | 2020/03/20           | 2020/03/20          | Hyperimage support (registration of 4D / 5D multi-channels or multi-time images                                                                                                                                 |                                                                                                                                                                         |
+| **Handsome Honeysuckle (Future release)**  | Mid-june 2020        | ...                 | New transformation models : Rigid 2D, Similarity 2D, Dense 2D. Support of extensive grandeurs (images which intensity have to raise when it is shrinked). Support of hyperimage with varying number of channels | ...                                                                                                                                                                     |
 
 ## Possible issues and recommendations
 
@@ -222,17 +219,17 @@ For more details about transformation, check the supplementary data of the offic
 
 Common categories of registration optimizers, associated with different registration strategies :
 
--   **[ITK](https://itk.org/about/)** (Yoo <i>et al.</i> 2002)*' iconic algorithm*' optimizes iteratively a transformation. The optimization process is guided by the superposition improvement measured using a global similarity measure between the two 3D images. Choosing this measure, we assume a relationship between intensities of reference and moving images, and that this relationship is valid and identical in any point of the image. That weak assumption can lead to robustness issues when dealing with multi-modal registration.
--   **The Block-Matching algorithm** [(Ourselin <i>et al.</i> 2000)](https://link.springer.com/content/pdf/10.1007/978-3-540-40899-4_57.pdf) is a hybrid method, using a similarity measure to establish correspondences between subparts of images, then using these correspondences to compute a global transformation for the whole image. Assuming that the relationship between intensities of reference and moving images can be valid in a local neighborhood, blockmatching uses it to compare subparts of the 3D images to identify correspondences. This algorithm is the default one in Fijiyama.
+-   **[ITK](https://itk.org/about/)** (Yoo *et al.* 2002) *iconic algorithm* optimizes iteratively a transformation. The optimization process is guided by the superposition improvement measured using a global similarity measure between the two 3D images. Choosing this measure, we assume a relationship between intensities of reference and moving images, and that this relationship is valid and identical in any point of the image. That weak assumption can lead to robustness issues when dealing with multi-modal registration.
+-   **The Block-Matching algorithm** [(Ourselin *et al.* 2000)](https://link.springer.com/content/pdf/10.1007/978-3-540-40899-4_57.pdf) is a hybrid method, using a similarity measure to establish correspondences between subparts of images, then using these correspondences to compute a global transformation for the whole image. Assuming that the relationship between intensities of reference and moving images can be valid in a local neighborhood, blockmatching uses it to compare subparts of the 3D images to identify correspondences. This algorithm is the default one in Fijiyama.
 -   Fijiyama does not have a "geometric" registration algorithm yet. Principle of such algorithms is to extract features from each image, and to establish correspondences between extracted features. Such approach can lead to faster but less robust algorithms as it is difficult to define a feature extraction method that is modality-independent, object-independent, and scale-independent. But for monomodal registration, such algorithms can provide great success, like [BigStitcher](/plugins/bigstitcher) with microscopy images
 
 ## Limitations
 
-For large datasets (15 and more timepoints) or images (1GB+), specific tools should be used. Here is a non-exhaustive list of plugins for [ImageJ](/software/imagej) and/or [Fiji](/software/fiji), available for 3D registration of large datasets: [BigStitcher](/plugins/bigstitcher), [Atlas\_Toolkit](/plugins/atlas-toolkit), [TrakEM2](/plugins/trakem2) or [Elastix](/plugins/elastix) wrapping plugin. Outside from the ImageJ world, for people who are not afraid to script, [Elastix](http://elastix.isi.uu.nl/) is a proper tool for series, and [Slicer](https://www.slicer.org/) can also do a great job. Limited to two-images registration, [MedInria](https://med.inria.fr/) is a very powerful and popular tool for medical images, which shares a lot of algorithmic basis with Fijiyama.
+For large datasets (15 and more timepoints) or images (1GB+), specific tools should be used. Here is a non-exhaustive list of plugins for [ImageJ](/software/imagej) and/or [Fiji](/software/fiji), available for 3D registration of large datasets: [BigStitcher](/plugins/bigstitcher), [Atlas\_Toolkit](/plugins/atlas-toolkit), [TrakEM2](/plugins/trakem2) or [Elastix](/plugins/elastix) wrapping plugin. Outside from the ImageJ world, for people who are not afraid to script, [Elastix](https://elastix.lumc.nl/) is a proper tool for series, and [Slicer](https://www.slicer.org/) can also do a great job. Limited to two-images registration, [MedInria](https://med.inria.fr/) is a very powerful and popular tool for medical images, which shares a lot of algorithmic basis with Fijiyama.
 
 ## Citing this work
 
--   R. Fernandez and C. Moisy, (2020) Fijiyama: a registration tool for 3D multimodal time-lapse imaging. *Bioinformatics*
+{% include citation %}
 
 
 ## Hall of fame: the Fijiyama community

@@ -1,17 +1,13 @@
 ---
-mediawiki: Fourier_Ring_Correlation_Plugin
-name: "Fourier Ring Correlation"
 title: Fourier Ring Correlation Plugin
-categories: [Uncategorized]
-release-date: "July 2018"
-initial-release-date: "September 2016"
-website: "http://biop.epfl.ch/INFO_Facility.html#staff"
-dev-status: "stable"
-team-founder: ['@lacan', Alex Herbert]
-team-maintainer: '@lacan'
+name: Fourier Ring Correlation
+artifact: ch.epfl.biop:FRC_
+categories: [Analysis]
+source-url: https://github.com/BIOP/ijp-frc
+website: https://www.epfl.ch/research/facilities/ptbiop/
+team-founders: ['@lacan', Alex Herbert]
+team-maintainers: '@lacan'
 ---
-
-{% include info-box filename='FRC\_-1.0.2.jar'  source=' [github page](https://github.com/BIOP/ijp-frc)' %}
 
 # Updates
 
@@ -35,7 +31,7 @@ If you are using FRC to compare different images or conditions, and your images 
 
 ### June 2019
 
-A remark from Brian Patton, University of Strathclyde, Glasgow says that the original computation for the numerator was wrong, namely: `code|numerator[i] = dataA1[i] * dataA2[i] + dataB1[i] * dataB2[i];` And should be instead: `abs((FFT(Image1)*Complex_Conj(FFT(Image2)))`
+A remark from Brian Patton, University of Strathclyde, Glasgow says that the original computation for the numerator was wrong, namely: `numerator[i] = dataA1[i] * dataA2[i] + dataB1[i] * dataB2[i];` And should be instead: `abs((FFT(Image1)*Complex_Conj(FFT(Image2)))`
 
 # Purpose
 
@@ -51,7 +47,7 @@ There are three threshold methods currently implemented
 2.  **Half-bit**: Threshold method where the intersection of the threshold curve with the FRC defines the point where there is 1/2 bit of information per pixel.
 3.  **Three sigma**: The intersection of the FRC curve with this threshold defines the value where the FRC begins primarily representing high frequency noise.
 
-Please see the publication **van Hell and Schatz, Fourier shell correlation threshold criteria, Journal of Structural Biology 151, 2005**[^2] for more information on the calculation of these criteria.
+Please see the publication **van Heel and Schatz, Fourier shell correlation threshold criteria, Journal of Structural Biology 151, 2005**[^2] for more information on the calculation of these criteria.
 
 ## Image Calibration
 
@@ -59,7 +55,7 @@ We recommend you use a calibrated image so that your results are in calibrated u
 
 # Installation
 
-This plugin is available from the [PTBIOP Update Site](/list-of-update-sites) This places it in a "BIOP" Folder in the plugins directory of Fiji/ImageJ
+This plugin is available from the *PTBIOP* [update site](/update-sites/following). This places it in a "BIOP" Folder in the plugins directory of Fiji/ImageJ
 
 # Use
 
@@ -97,7 +93,7 @@ In the case of batch processing, if *Save Plot* is checked, the plugin creates a
 
 Making use of the GenericDialog class, the plugin is macro-recordable. An example is shown below
 
-```java
+```javascript
 run("FRC Calculation...", "image_1=[first_image.tif] image_2=[second_image.tif] resolution=[Fixed 1/7] display");
 
 //Example with batch
@@ -114,7 +110,6 @@ import ch.epfl.biop.frc.FRC;
 
 And then use the FRC Class
 
-
 ```java
 FRC frc = new FRC();
 
@@ -122,7 +117,7 @@ FRC frc = new FRC();
 double fire = frc.calculateFireNumber(ip1, ip2, FRC.FIXED_1_OVER_7);
 ```
 
-There are other methods to get the FRC curve, see the [FRC.java file](https://c4science.ch/diffusion/988/browse/master/src/main/java/ch/epfl/biop/frc/FRC.java), which was very well documented.
+There are other methods to get the FRC curve, see the [FRC.java file](https://github.com/BIOP/ijp-frc/blob/master/src/main/java/ch/epfl/biop/frc/FRC.java), which was very well documented.
 
 # Notes
 

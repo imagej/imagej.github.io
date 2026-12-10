@@ -1,31 +1,23 @@
 ---
-mediawiki: Gabriel_Graph
-name: "Gabriel Graph"
 title: Gabriel Graph
-categories: [Uncategorized]
-release-date: "July 2017"
-initial-release-date: "August 2015"
-website: "http://biop.epfl.ch/INFO_Facility.html#staff"
-dev-status: "stable"
-team-founder: '@lacan'
-team-maintainer: '@lacan'
+name: Gabriel Graph
+categories: [Analysis]
+source-url: https://github.com/BIOP/ijp-gabriel-graph
+release-version: Gabriel_Graph-1.0.0.jar
+website: https://www.epfl.ch/research/facilities/ptbiop/
+team-founders: '@lacan'
+team-maintainers: '@lacan'
 ---
-
-
-{% capture source%}
-{% include github org='ptbiop' repo='ijp-gabriel-graph' %}
-{% endcapture %}
-{% include info-box filename='Gabriel\_Graph-1.0.0.jar'  source=source %}
 
 ## Purpose
 
 {% include wikipedia title="Gabriel graph" %} implementation for ImageJ/Fiji.
 
-<figure><img src="/media/plugins/gabriel-graph-dialog.png" title="Gabriel_Graph_Dialog.png" width="200" alt="Gabriel_Graph_Dialog.png" /><figcaption aria-hidden="true">Gabriel_Graph_Dialog.png</figcaption></figure>
+<img src="/media/plugins/gabriel-graph-dialog.png" alt="Gabriel Graph dialog" width="200"/>
 
 ## Details
 
-The algorithm goes through each pair of points and looks for the shortest distance between two points that does not contain any other point within the circle whose diameter is defined by the two points being queried. It is built to run in parallel as per the implementation of [Albert Cardona's ImageJ Tutorials](http://albert.rierol.net/imagej_programming_tutorials.html)
+The algorithm goes through each pair of points and looks for the shortest distance between two points that does not contain any other point within the circle whose diameter is defined by the two points being queried. It is built to run in parallel as per the implementation of [Albert Cardona's ImageJ Tutorials](https://albert.rierol.net/imagej_programming_tutorials.html).
 
 ## Use
 
@@ -43,7 +35,7 @@ If selected, it will overlay the Gabriel Graph onto the image.
 
 Making use of the GenericDialog class, the plugin is macro-recordable.
 
-```
+```javascript
 run("Gabriel Graph...", "results overlay parallel");
 ```
 
@@ -51,14 +43,14 @@ run("Gabriel Graph...", "results overlay parallel");
 
 What you need to run this in a plugin is
 
-```
-import ch.epfl.biop.GabrielGraph;
+```java
+import ch.biop.epfl.GabrielGraph;
 ```
 
 And then call the static method
 
-```
-ResultsTable results = GabrielGraph.getGabrielGraph(final ImagePlus imp, final boolean is_show_overlay, final boolean is_parallel);
+```java
+ResultsTable results = GabrielGraph.getGabrielGraph(final ImagePlus imp, final ArrayList<Point2D> positions, final boolean is_show_overlay, final boolean is_parallel);
 ```
 
 ## Notes

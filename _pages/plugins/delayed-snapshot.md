@@ -1,5 +1,4 @@
 ---
-mediawiki: Delayed_Snapshot
 title: Delayed Snapshot
 categories: [Scripting]
 ---
@@ -10,7 +9,9 @@ As simple as that: a dialog opens to ask for a time delay (in seconds).
 
 After such delay, a screenshot of the desktop is taken.
 
-The script is maintained by Albert Cardona.
+The script ships with Fiji, and is available via {% include bc path='Plugins | Examples | Delayed Snapshot' %}.
+
+The script is maintained by {% include person id='acardona' %}.
 
 ## Code
 

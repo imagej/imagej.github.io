@@ -1,20 +1,20 @@
 ---
-mediawiki: Graph_Cut
 title: Graph Cut
+name: Graph Cut
 project: /software/fiji
 categories: [Segmentation,Tutorials]
 artifact: sc.fiji:Graph_Cut
 ---
 
- <img src="/media/plugins/mito-sample.png" alt="Mito sample" width="350"/>
+<img src="/media/plugins/mito-sample.png" alt="Mito sample" width="350"/>
 
 The Graph Cut plugin provides a way to obtain a globally smooth binary segmentation. As input, you have to provide a gray-scale image that represents the pixel affinities for belonging to the foreground. Via a single parameter you can adjust the smoothness of the segmentation.
 
 ## Publication
 
-This plugin is based on a reimplementation of Kolmogorov's [maxflow v3.01](http://pub.ist.ac.at/~vnk/software.html#maxflow) library, which was written in C++. If you intend to use it for a publication, please cite:
+This plugin is based on a reimplementation of Kolmogorov's [maxflow v3.01](https://pub.ista.ac.at/~vnk/software.html#maxflow) library, which was written in C++. If you intend to use it for a publication, please cite:
 
-Yuri Boykov and Vladimir Kolmogorov, <b>An Experimental Comparison of Min-Cut/Max-Flow Algorithms for Energy Minimization in Computer Vision.</b>, In IEEE Transactions on Pattern Analysis and Machine Intelligence, September 2004.
+Yuri Boykov and Vladimir Kolmogorov, **An Experimental Comparison of Min-Cut/Max-Flow Algorithms for Energy Minimization in Computer Vision**, In IEEE Transactions on Pattern Analysis and Machine Intelligence, September 2004. [doi:10.1109/TPAMI.2004.60](https://doi.org/10.1109/TPAMI.2004.60)
 
 The plugin can be found under {% include bc path='Plugins|Segmentation|Graph Cut'%}.
 

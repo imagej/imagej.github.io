@@ -1,9 +1,13 @@
 ---
-mediawiki: Level_Sets
 title: Level Sets
+name: Level Sets
 project: /software/fiji
-categories: [Uncategorized]
+categories: [Segmentation]
 artifact: sc.fiji:level_sets
+source-url: https://github.com/fiji/level_sets
+source-label: on GitHub
+team-founders: Erwin Frise
+team-maintainers: '@ctrueden'
 extensions: ["mathjax"]
 ---
 
@@ -25,7 +29,7 @@ The speedy fast marching can be used as input for the slower active contours. If
 
 ### Algorithmic details
 
-The fast marching algorithm expands from a seed point the to the object boundary until it encounters a pre-set difference in the pixels intensities.
+The fast marching algorithm expands from a seed point to the object boundary until it encounters a pre-set difference in the pixels intensities.
 
 Active contours evolve an initial contour in time according to multiple intrinsic geometric measures of the image. In the plugin implementation the measures are an edge based constraint, a grey value penalty and a curvature constraint which prevents them from leaking the object boundary at areas of poor edges. During curve evolution the active contours in this implementation can split and merge and thus be used to detect even multiple objects. The algorithm in the plugin is based on a state-of-the-art very memory efficient and fast sparse-field computation (Terry S. Yoo, Insight into Images, Chapter 8) which can be easily extended to other variations of the active contour/level set algorithms.
 
@@ -35,56 +39,36 @@ $$\Phi(i) = \Delta T g(i) ( W_a F_a |\nabla\Phi| + W_c F_c |\nabla\Phi| )$$
 
 with
 
-  
 $$g(I) = \frac{1}{1 + ({\nabla I}^* + g) \cdot 2}$$
 
-<!-- -->
+where
 
-  
-  
-$$\nabla I^*$$ = difference of smoothened (gaussian blurred) image
+-   $$\nabla I^*$$ = difference of smoothened (gaussian blurred) image
+-   $$g = \begin{cases} 0 & \text{if gray value } < \text{ preset gray value.}\\ \text{gray value } & \text{otherwise.} \end{cases}$$
 
-<!-- -->
+and
 
-  
-  
-$$g = \\begin{cases} 0 & \\text{if gray value } &lt; \\text{ preset gray value.}\\\\
-
-\\text{gray value }&\\text{otherwise.} \\end{cases}$$
-
-  
-$$\Delta T = \frac{1}{6 \cdot W_a \cdot W_c}$$
-
-<!-- -->
-
-  
-$$\Phi(i)$$ = iso surface at current iteration i
-
-<!-- -->
-
-  
-$$W_a$$ = Advection weight
-
-$$F_a$$ = Advection force
-
-$$W_c$$ = Curvature weight
-
-$$F_c$$ = Curvature force
+-   $$\Delta T = \frac{1}{6 \cdot W_a \cdot W_c}$$
+-   $$\Phi(i)$$ = iso surface at current iteration i
+-   $$W_a$$ = Advection weight
+-   $$F_a$$ = Advection force
+-   $$W_c$$ = Curvature weight
+-   $$F_c$$ = Curvature force
 
 A more detailed explanation of the algorithm can be found at following links:
 
--   Book: [Insight Into Images Principles and Practice for Segmentation, Registration and Image Analysis](http://www.akpeters.com/product.asp?ProdCode=2175)
--   [ITK online documentation](http://www.itk.org/ItkSoftwareGuide.pdf), Chapter 9.3
+-   Book: [Insight Into Images: Principles and Practice for Segmentation, Registration and Image Analysis](https://doi.org/10.1201/b10657)
+-   [ITK Software Guide](https://itk.org/ItkSoftwareGuide.pdf), section on level set segmentation
 -   {% include wikipedia title='Fast marching' text='Wikipedia Fast Marching'%}
 -   {% include wikipedia title='Level set' text='Wikipedia Level Sets'%}
 
-An upcoming future implementation will add geodesic active contours as described by Caselles et.al.
+The plugin also includes an experimental implementation of geodesic active contours as described by Caselles et al. (see [Parameters](#parameters) below).
 
 ### Tutorial
 
-**Fast Marching**
+#### Fast Marching
 
-Open the example image "Dot Blot (7k)" in the menu File, Open Samples
+Open the example image {% include bc path='File | Open Samples | Dot Blot' %}.
 
 ![Dot Blot sample image](/media/plugins/dot-blot.jpg)
 
@@ -96,7 +80,7 @@ Selecting a point is very similar to selecting a location for filling an object 
 
 ![Seed point selected inside a dot for fast marching](/media/plugins/fm.1.seed.png)
 
-Go to the Level Sets dialog, deselect the Level Sets option and select the Fast Marching option. Keep the parameters the same:
+Go to the Level Sets dialog ({% include bc path='Plugins | Segmentation | Level Sets' %}), deselect the Level Sets option and select the Fast Marching option. Keep the parameters the same:
 
 ![Level Sets dialog with Fast Marching option selected](/media/plugins/fm.0.dialog.png)
 
@@ -106,11 +90,11 @@ Progress: ![Fast Marching segmentation progress with green segmented points](/me
 
 Result: ![Fast Marching segmentation result](/media/plugins/fm.3.result.png)
 
-**Level Sets**
+#### Level Sets
 
-Open the example image "Dot Blot (7k)" in the menu File, Open Samples
+Open the example image {% include bc path='File | Open Samples | Dot Blot' %}.
 
-Using an object selector, select an approximate shape inside or outside the object. In the first example, a oval inside one of the Dots is selected.
+Using an object selector, select an approximate shape inside or outside the object. In the first example, an oval inside one of the Dots is selected.
 
 ![Oval seed selection inside a dot for Level Sets](/media/plugins/ls.1.seed.png)
 
@@ -146,7 +130,7 @@ The "Grey seed" is the value derived from the region of interest. The "Greyscale
 
 More important is the output of the convergence. If the convergence in the dialog is set too high, the segmentation may terminate prematurely. If it's set too low, the boundary may expand to infinity or contract to nothing. If this happens, note the last good convergence value, set a value a bit higher in the dialog and try again.
 
-In the following example, the contour will advance to the inside with a rectangular selection as starting point. Note, that with Level Set segmentation, several objects can be selected at the same time. During the contour advancement, the contour will separate into the separate objects. Select a rectangular region outside the object of interest:
+In the following example, the contour will advance to the inside with a rectangular selection as starting point. Note that with Level Set segmentation, several objects can be selected at the same time. During the contour advancement, the contour will separate into the separate objects. Select a rectangular region outside the object of interest:
 
 ![Rectangular seed selection outside the dots for Level Sets](/media/plugins/ls.1b.seed.png)
 
@@ -162,52 +146,34 @@ Result: ![Level Sets segmentation result with all three dots segmented](/media/p
 
 All three dots were segmented into distinct objects.
 
-The shape of the initial selection is not particularly important but it is important the the selection is either completely inside the object or completely outside the object. The segmentation will not work if the selection crosses the object boundary.
+The shape of the initial selection is not particularly important but it is important that the selection is either completely inside the object or completely outside the object. The segmentation will not work if the selection crosses the object boundary.
 
 Hint: If the contour "leaks" because of an interruption or fuzzy part of the object boundary, try increasing the curvature value. This will increase the strength of the elastic boundary and helps mitigate those leaks.
 
 ### Parameters
 
-The "Preprocessing" option is used for calculation the differences of neighboring pixels. Currently it will always default to Gaussian. A future implementation may have anisotropic filtering as an option.
+The "Preprocessing" option is used for calculating the differences of neighboring pixels. Currently it will always default to Gaussian. A future implementation may have anisotropic filtering as an option.
 
-**Fast Marching**
+#### Fast Marching
 
--   **Gray value threshold**:
+-   **Gray value threshold**: This is used to determine the stopping point for the expansion as the gray value difference between boundary pixels and the seed point(s). Increase it if the image has stronger contrasts, decrease it if the contrast is not strong.
 
-This is used to determine the stopping point for the expansion as the gray value difference between boundary pixels and the seed point(s). Increase it if the image has stronger contrasts, decrease it if the contrast is not strong.
+-   **Distance threshold**: How much the selection is permitted to expand in one iteration. Increasing it will speed up the process but desensitize it.
 
--   **Distance threshold**:
+#### Level Sets
 
-How much the selection is permitted to expand in one iteration. Increasing it will speed up the process but desensitize it.
+-   **Method**: "Active Contours" or "Geodesic Active Contours". "Active Contours" is the algorithm as described above. "Geodesic Active Contours" are an implementation of the algorithm as described by Caselles et al. (International Journal of Computer Vision 22:61) and implemented in the GeodesicActiveContour class of ITK. Geodesic active contours can find Canny-type edges in the region of interest, while also introducing a smoothing term. This implementation is still experimental and not completely vetted. Use with caution. There will be a more complete description once it is feature complete. The convergence value should be lowered for Geodesic Active Contours.
 
-**Level Sets**
+-   **Advection**: Essentially the speed the contour progresses. Increasing the value will speed up the segmentation but it may advance too fast and miss the boundary.
 
--   **Method**:
+-   **Propagation**: This number determines the expansion (propagation) of the contour. Only used for Geodesic Active Contours.
 
-"Active Contours" or "Geodesic Active Contours". "Active Contours" is the algorithm as described above. "Geodesic Active Contours" are an implementation of the algorithm as described by Caselles et.al. (International Journal of Computer Vision 22:61) and implemented in the in the GeodesicActiveContour class of ITK. Geodesic active contours can find Canny-type edges in the region of interest, while also introducing a smoothing term. This implementation is still experimental and not completely vetted. Use with caution. There will be a more complete description once it is feature complete. The convergence value should be lowered for Geodesic Active Contours.
+-   **Curvature**: This number determines the weight of the curvature in progressing the contour.
 
--   **Advection**:
+-   **Grayscale tolerance**: During contour evolution the gray values of the current contour are compared to the next progression of the contour. If they exceed the value set here, a penalty is introduced.
 
-Essentially the speed the contour progresses. Increasing the value will speed up the segmentation but it may advance too fast and miss the boundary.
+-   **Convergence**: The value here is used as criterion for converging. If the changes in the contour between two iterations are lower than that value, the algorithm will stop. Increase the value if the contour doesn't stop at the boundary and/or collapses completely or decrease it if it stops too early.
 
--   **Propagation**:
-
-This number determines the expansion (propagation) of the contour. Only used for Geodesic Active Contours.
-
--   **Curvature**:
-
-This number determines the weight of the curvature in progressing the contour.
-
--   **Grayscale tolerance**:
-
-During contour evolution the gray values of the current contour are compared to the next progression of the contour. If they exceed the value set here, a penalty is introduced.
-
--   **Convergence**:
-
-The value here is used as criterion for converging. If the changes in the contour between two iterations are lower than that value, the algorithm will stop. Increase the value if the contour doesn't stop at the boundary and/or collapses completely or decrease it if it stops to early.
-
--   **Region expands to**:
-
-As described in the tutorial, this setting determines if the contour will evolve to the inside of the selection or the outside.
+-   **Region expands to**: As described in the tutorial, this setting determines if the contour will evolve to the inside of the selection or the outside.
 
  

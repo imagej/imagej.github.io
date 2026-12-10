@@ -1,16 +1,15 @@
 ---
-mediawiki: Ellipse_split
-name: "Ellipse Splitting Plugin"
 title: Ellipse split
+name: Ellipse Splitting Plugin
 doi: 10.5281/zenodo.834339
-categories: [Uncategorized]
-release-date: "v0.4.0 (15 May 2016)"
-dev-status: "active"
-team-founder: "@thorstenwagner"
-team-maintainer: "@thorstenwagner"
+categories: [Segmentation, Particle Analysis]
+source-url: https://github.com/thorstenwagner/ij-ellipsesplit
+release-url: https://github.com/thorstenwagner/ij-ellipsesplit/releases/latest
+release-version: "0.5.0"
+release-date: "2016-06-22"
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 ---
-
-{% include info-box filename='ij-ellipsesplit.jar [\[1](https://github.com/thorstenwagner/ij-ellipsesplit/releases/latest) \]' source='Github [\[2](https://github.com/thorstenwagner/ij-ellipsesplit) \]'  %}
 
 ## Purpose
 
@@ -18,7 +17,7 @@ The ellipse splitting plugin splits binary objects which could approximated by a
 
 *A. Fitzgibbon, M. Pilu, and R. B. Fisher, "Direct least square fitting of ellipses," IEEE Trans. Pattern Anal. Mach. Intell., vol. 21, no. 5, pp. 476–480, May 1999.*
 
-Here we used the implementation of [BoneJ](https://fiji.sc/BoneJ).
+Here we used the implementation of [BoneJ](/plugins/bonej).
 
 The general approach of the ellipse fitting plugin is as follows:
 
@@ -35,7 +34,7 @@ The general approach of the ellipse fitting plugin is as follows:
 
 Suppose you have the following input image:
 
-<figure><img src="/media/plugins/ellipsesplit-input.png" title="Ellipsesplit_input.png" width="300" alt="Ellipsesplit_input.png" /><figcaption aria-hidden="true">Ellipsesplit_input.png</figcaption></figure>
+<img src="/media/plugins/ellipsesplit-input.png" alt="Ellipsesplit input" width="300"/>
 
 Then the watershed approach ({% include bc path="Process | Binary | Watershed" %}) would give this result:
 
@@ -69,10 +68,10 @@ Furthermore it outputs several important features:
 
 ## Installation
 
-Simply turn on the [Biomedgroup update site](https://fiji.sc/How_to_follow_a_3rd_party_update_site), which includes the ellipse splitting plugin.
+Simply turn on the *Biomedgroup* [update site](/update-sites/following), which includes the ellipse splitting plugin.
 
-If you use ImageJ just copy the ij-ellipessplit.jar file in your plugins folder and copy the [GPCJ 2.2.0](http://sourceforge.net/projects/geom-java/files/gpcj/) and the latest [ij-blob](https://fiji.sc/IJ_Blob) jar file into the plugins/jars folder.
+If you use ImageJ just copy the ij-ellipsesplit jar file in your plugins folder and copy the [GPCJ 2.2.0](https://sourceforge.net/projects/geom-java/files/gpcj/) and the latest [ij-blob](/plugins/ij-blob) jar file into the plugins/jars folder.
 
 ## How to cite
 
-Please get the lastest DOI for this plugin here: https://zenodo.org/badge/latestdoi/18649/thorstenwagner/ij-ellipsesplit
+Please cite the latest version of this plugin, which you can find via its Zenodo DOI: [10.5281/zenodo.594185](https://doi.org/10.5281/zenodo.594185)

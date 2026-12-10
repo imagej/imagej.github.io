@@ -1,6 +1,6 @@
 ---
-mediawiki: Distance_Analysis
 title: Distance Analysis
+name: DiAna
 categories: [Analysis,Colocalization]
 pom-url: https://raw.githubusercontent.com/JeffGilles/DiAna/master/pom.xml
 ---
@@ -120,7 +120,7 @@ Choose the parameters that will be measured for each objects
 
 **Resolution infos** Image calibration has to be given for the measurements to be calibrated. If images opened are already calibrated, the plugin reads the calibration (otherwise it will ask you to inter the values).
 
-### The plugin retrieves :
+### The plugin retrieves
 
 -   Objects from image A and B are listed in a ROI Manager.
 -   Number of objects and number of co-localizing objects are given in the log window.
@@ -129,24 +129,26 @@ Choose the parameters that will be measured for each objects
 -   Curve of the shuffle (cumulative distances)
 -   OtherMeasuresResults-A/B gives measurements on each objects from images A and B.
 
-### Batch :
+### Batch
 
-if the recorder has a problem, here are some examples of macro line:
+If the recorder has a problem, here are some examples of macro lines:
 
--   run("DiAna\_Segment", "img=imageName.tif filter=median rad=1.0 thr=739-3-2000-true-false");
--   run("DiAna\_Segment", "img=C0.tif peaks=2.0-2.0-50.0 spots=30-10-1.5-3-2000-true");
--   run("DiAna\_Segment", "img=C0.tif iter=3-2000-20-30-true");
--   run("DiAna\_Analyse", "img1=imageA.tif img2=imageB.tif lab1=segA.tif lab2=segB.tif coloc distc=50.0 adja kclosest=1 dista=50.0 measure");
+```javascript
+run("DiAna_Segment", "img=imageName.tif filter=median rad=1.0 thr=739-3-2000-true-false");
+run("DiAna_Segment", "img=C0.tif peaks=2.0-2.0-50.0 spots=30-10-1.5-3-2000-true");
+run("DiAna_Segment", "img=C0.tif iter=3-2000-20-30-true");
+run("DiAna_Analyse", "img1=imageA.tif img2=imageB.tif lab1=segA.tif lab2=segB.tif coloc distc=50.0 adja kclosest=1 dista=50.0 measure");
+```
 
-To compute closest borders, use a 'b' after the number of closest objects: ... adja kclosest=1b
+To compute closest borders, use a 'b' after the number of closest objects: `... adja kclosest=1b`
 
 ## Installation
 
 - In ImageJ 1.x:
-  1.  Download and copy the following jar in your plugins folder [Diana\_1.54.jar](https://github.com/JeffGilles/DiAna/releases/download/v1.54/DiAna_1.54.jar)
+  1.  Download and copy the following jar in your plugins folder [DiAna\_1.54.jar](https://github.com/JeffGilles/DiAna/releases/download/v1.54/DiAna_1.54.jar)
   2.  You have also to manually download and copy into your plugins directory the [3D ImageJ Suite](https://mcib3d.frama.io/3d-suite-imagej/).
 
-- In Fiji, [ add](/update-sites/following#add-update-sites) the DistanceAnalysis site to your list of update sites:
+- In Fiji, [add](/update-sites/following#add-update-sites) the DistanceAnalysis site to your list of update sites:
     1.  Select {% include bc path='Help | Update...' %} from the menu to start the [updater](/plugins/updater).
     2.  Click on *Manage update sites*. 
     3.  Activate the DistanceAnalysis update site and close the dialog. 
@@ -154,13 +156,13 @@ To compute closest borders, use a 'b' after the number of closest objects: ... a
 
 ## Citation
 
-Gilles J-F, Dos Santos M, Boudier T, Bolte S, Heck N. DiAna, an ImageJ tool for object-based 3D co-localization and distance analysis. Methods 2016 Nov 24. [1](http://www.sciencedirect.com/science/article/pii/S1046202316304649)
+{% include citation doi='10.1016/j.ymeth.2016.11.016' %}
 
-The spot segmentation method is based on : Heck N, Dos Santos M, Amairi B, Salery M, Besnard A, Herzog E, Boudier T, Vanhoutte P, Caboche J. A new automated 3D detection of synaptic contacts reveals the formation of cortico-striatal synapses upon cocaine treatment in vivo. Brain Struct Funct. 2014 Jul 8. DOI 10.1007/s00429-014-0837-2. [2](http://link.springer.com/article/10.1007%2Fs00429-014-0837-2)
+The spot segmentation method is based on : Heck N, Dos Santos M, Amairi B, Salery M, Besnard A, Herzog E, Boudier T, Vanhoutte P, Caboche J. A new automated 3D detection of synaptic contacts reveals the formation of cortico-striatal synapses upon cocaine treatment in vivo. Brain Struct Funct. 2014 Jul 8. DOI [10.1007/s00429-014-0837-2](https://doi.org/10.1007/s00429-014-0837-2).
 
 ## License
 
-GPL distribution (see [3](http://www.cecill.info/index.en.html%7Clicence)). Sources for plugins are available freely.
+GPL distribution (see [licence](http://www.cecill.info/index.en.html)). Sources for plugins are available freely.
 
 ## Change log
 

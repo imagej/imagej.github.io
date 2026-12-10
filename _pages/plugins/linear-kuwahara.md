@@ -1,12 +1,16 @@
 ---
-mediawiki: Linear_Kuwahara
 title: Linear Kuwahara
+name: Linear Kuwahara
 project: /software/fiji
-categories: [Tutorials]
+categories: [Filtering]
 artifact: sc.fiji:Linear_Kuwahara
+source-url: https://github.com/fiji/Linear_Kuwahara
+source-label: on GitHub
+team-founders: '@tischi'
+team-maintainers: '@ctrueden'
 ---
 
-This plugin extends the idea of the [original Kuwahara](https://imagej.net/ij/plugins/kuwahara.html) filter from rectangular kernels to (straight) linear ones.
+This plugin, available at {% include bc path='Process | Filters | Linear Kuwahara' %}, extends the idea of the [original Kuwahara](/plugins/kuwahara-filter) filter from rectangular kernels to (straight) linear ones.
 
 You can specify how large the generated kernels should be, and for how many different angles they are generated. Additionally, you can specify what criterion is used to select the best orientation.
 

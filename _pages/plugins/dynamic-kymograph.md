@@ -1,14 +1,11 @@
 ---
-mediawiki: Dynamic_Kymograph
-name: "Dynamic\_Kymograph"
 title: Dynamic Kymograph
-categories: [Uncategorized]
-initial-release-date: "26 July 2018"
-team-founder: "@rudyzhou"
-team-maintainer: "@rudyzhou"
+name: Dynamic_Kymograph
+categories: [Analysis, Kymograph]
+team-founders: "@rudyzhou"
+team-maintainers: "@rudyzhou"
 source-url: https://github.com/rudyzhou/Dynamic_Kymograph
 ---
-
 
 Dynamic\_Kymograph is a plugin for ImageJ that generates kymographs from stack videos using key-framing and linear interpolation.
 
@@ -26,7 +23,7 @@ See [https://github.com/rudyzhou/Dynamic_Kymograph](https://github.com/rudyzhou/
 
 ## Authors
 
--   Rudy Zhou - \[rudyzhou\](https://github.com/rudyzhou)
+-   {% include person id='rudyzhou' %}
 
 ## License
 

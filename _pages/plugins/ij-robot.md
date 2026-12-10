@@ -1,16 +1,15 @@
 ---
-mediawiki: IJ_Robot
 title: IJ Robot
+name: IJ Robot
 project: /software/fiji
-categories: [Uncategorized]
+categories: [Automation]
 artifact: sc.fiji:IJ_Robot
+team-founders: '@landinig'
 ---
 
 This plugin calls the Robot Java class. The purpose of the plugin is to allow the macro language to control other programs via clicking and key presses.
 
-See also:
-
-{% include link-banner url="https://blog.bham.ac.uk/intellimic/g-landini-software/" %}
+See also the [GitHub repository of Gabriel Landini's ImageJ software](https://github.com/landinig).
 
 ## Use
 
@@ -18,7 +17,7 @@ When running the plugin one must specify an 'order' to the robot and some parame
 
 **Move**: moves the mouse to a particular position (x, y) on the screen.
 
-**\[Left\|Middle\|Right\]\_Click**: Clicks the mouse at a given (x, y) postion with the chosen button.
+**\[Left\|Middle\|Right\]\_Click**: Clicks the mouse at a given (x, y) position with the chosen button.
 
 **Delay**: this is the time in milliseconds that the button is down during a click.
 
@@ -30,7 +29,7 @@ When running the plugin one must specify an 'order' to the robot and some parame
 
 To emulate the \[enter\] key, type the exclamation mark '!'. Other characters are converted to '.' Note that in macOS with an AZERTY keyboard, the typed string does not get interpreted correctly. Be also aware that some OS do not support some key presses.
 
-**GetPixel**: reports to the Log window the r,g,b values of the pixel at the specified postion (requires x, y coordinates). It will also return the Width and Height of the screen, as well as the coordinates of the pixel.
+**GetPixel**: reports to the Log window the r,g,b values of the pixel at the specified position (requires x, y coordinates). It will also return the Width and Height of the screen, as well as the coordinates of the pixel.
 
 **CaptureScreen**: this is similar to the IJ function {% include bc path='Plugins | Utilities | Capture Screen'%}.
 
@@ -48,6 +47,4 @@ The included demo, seems to work fine in various platforms. Make sure that there
 
 ## Menu Path
 
-{% include bc path='Plugins | Utilities (2nd on the list!) | IJ Robot'%}
-
-
+{% include bc path='Plugins | Utilities | IJ Robot'%}

@@ -1,5 +1,4 @@
 ---
-mediawiki: List_all_threads
 title: List all threads
 categories: [Scripting,Unmaintained]
 ---
@@ -45,12 +44,12 @@ Threads:
 ## Code
 
 ```python
+from ij import IJ
 from jarray import zeros
-from java.lang import *
+from java.lang import Thread, ThreadGroup
 
 def findRootThreadGroup():
     tg = Thread.currentThread().getThreadGroup()
-    root_tg = tg.getParent()
     root_tg = tg
     parent = root_tg.getParent()
     while None != parent:
@@ -79,6 +78,7 @@ for thread in listThreadNames():
     IJ.log(str(i) + ": " + thread)
     i += 1
 ```
+
 ## See also
 
 [Jython Scripting](/scripting/jython)

@@ -1,7 +1,7 @@
 ---
-mediawiki: DHM_Utilities/Reconstruction
 title: DHM Utilities › Reconstruction
 project: /plugins/dhm-utilities
+categories: [Microscopy]
 name: Reconstruction
 source-url: https://github.com/sudgy/reconstruction
 license-url: /licensing/lgpl
@@ -69,7 +69,7 @@ The Filter plugin acquires and applies a filter on the Fourier transform of the 
 
 ### Polynomial Tilt Correction
 
-The Polynomial Tilt Correction plugin performs tilt correction using a polynomial fit to the phase, as specified in [this](https://www.osapublishing.org/ao/abstract.cfm?uri=ao-45-5-851) paper. The gist of the algorithm is that you find horizontal and vertical lines that <em>should</em> be flat, then find a polynomial fit to those lines, and subtract those polynomials from the phase. When you use this plugin, on the dialog it will ask for the polynomial degree to use. In our use, the only issues we have had were a linear tilt from a bad selection for the filter, but you may use whatever you wish.
+The Polynomial Tilt Correction plugin performs tilt correction using a polynomial fit to the phase, as specified in [this](https://opg.optica.org/ao/abstract.cfm?uri=ao-45-5-851) paper. The gist of the algorithm is that you find horizontal and vertical lines that *should* be flat, then find a polynomial fit to those lines, and subtract those polynomials from the phase. When you use this plugin, on the dialog it will ask for the polynomial degree to use. In our use, the only issues we have had were a linear tilt from a bad selection for the filter, but you may use whatever you wish.
 
 The flat line determination is the interesting part. This is configurable through plugins, with three defaults:
 
@@ -94,7 +94,7 @@ The Manual plugin lets the user input their own lines. Because the edges of the 
 
 ### Reference Hologram
 
-The Reference Hologram plugin corrects noise issues using a reference hologram as specified in [this](https://www.osapublishing.org/oe/abstract.cfm?uri=oe-14-10-4300) paper. The plugin also has support for using the reference hologram to deal with amplitude noise as well, as specified in [this](https://iopscience.iop.org/article/10.1088/0957-0233/19/7/074007/pdf) paper. When the reference hologram is enabled, you have the option to use it to cancel phase and/or amplitude. There still seems to be a few issues with the amplitude reference hologram, so use it at your own discretion. Also, for most reference hologram algorithms, there is the option to use the same ROI. Checking this box will make the reference hologram use the same filter as everything else.
+The Reference Hologram plugin corrects noise issues using a reference hologram as specified in [this](https://opg.optica.org/oe/abstract.cfm?uri=oe-14-10-4300) paper. The plugin also has support for using the reference hologram to deal with amplitude noise as well, as specified in [this](https://iopscience.iop.org/article/10.1088/0957-0233/19/7/074007/pdf) paper. When the reference hologram is enabled, you have the option to use it to cancel phase and/or amplitude. There still seems to be a few issues with the amplitude reference hologram, so use it at your own discretion. Also, for most reference hologram algorithms, there is the option to use the same ROI. Checking this box will make the reference hologram use the same filter as everything else.
 
 The method of acquiring the reference hologram is configurable through plugins, with several defaults:
 

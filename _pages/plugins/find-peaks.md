@@ -1,29 +1,20 @@
 ---
-mediawiki: Find_Peaks
-name: "Find Peaks"
 title: Find Peaks
-categories: [Scripting,Analysis]
+name: Find Peaks
+categories: [Scripting, Analysis]
 tags: [local maxima,local minima,extrema,inflection point, signal processing, spectral analysis]
-initial-release-date: "February 2014"
-team-founder: "@tferr"
-team-maintainer: "@tferr"
+source-url: https://github.com/tferr/Scripts/blob/master/BAR/src/main/resources/scripts/BAR/Data_Analysis/Find_Peaks.bsh
+source-label: Find_Peaks.bsh
+team-founders: "@tferr"
+team-maintainers: "@tferr"
 ---
-
-{% capture filename%}
-{% include github org='tferr' repo='Scripts' branch='master' path='BAR/src/main/resources/scripts/BAR/Data_Analysis/Find_Peaks.bsh' %}
-{% endcapture %}
-
-{% capture source%}
-{% include github org='tferr' repo='Scripts' branch='master' path='README.md\#data-analysis' %}
-{% endcapture %}
-{% include info-box filename=filename source=source category='Analysis, Scripting' %}
 
 A [BAR](/plugins/bar) script (written in [BeanShell](/scripting/beanshell)) that retrieves local maxima and minima from an ImageJ plot. The easiest way to install *Find Peaks* is by [subscribing](/plugins/bar#installation) to the BAR [update site](/list-of-update-sites).
 
 ## Options
 
 {%- capture FindPeaksSnapshot-title -%}
-Analysis of synthetic data plotted from a .csv file. CSV files can be imported into ImageJ by drag and drop, or by using {% include bc path="File | Import | Results" %}. Once [options](#options) are specified, coordinates of retrieved peaks are logged to the table of a new plot window'
+Analysis of synthetic data plotted from a .csv file. CSV files can be imported into ImageJ by drag and drop, or by using *File › Import › Results...*. Once [options](#options) are specified, coordinates of retrieved peaks are logged to the table of a new plot window.
 {%- endcapture -%}
 {% include thumbnail src='/media/plugins/findpeakssnapshot.png' title=FindPeaksSnapshot-title %}
 
@@ -57,15 +48,19 @@ If active, the Plot's table will be displayed (as frontmost window), allowing va
 
 <!-- -->
 
-    // From an ImageJ macro
-    run("Find Peaks", "min._peak_amplitude=35 min._peak_distance=0 min._value=NaN max._value=NaN list");
-    saveAs("Results", "/Path/to/Output/Directory/Plot Values.csv");
-    run("Close");
+```javascript
+// From an ImageJ macro
+run("Find Peaks", "min._peak_amplitude=35 min._peak_distance=0 min._value=NaN max._value=NaN list");
+saveAs("Results", "/Path/to/Output/Directory/Plot Values.csv");
+run("Close");
+```
 
-    // From a script
-    IJ.run("Find Peaks", "min._peak_amplitude=35 min._peak_distance=0 min._value=NaN max._value=NaN list");
-    IJ.saveAs("Results", "/Path/to/Output/Directory/Plot Values.csv");
-    WindowManager.getActiveWindow().close()
+```java
+// From a script
+IJ.run("Find Peaks", "min._peak_amplitude=35 min._peak_distance=0 min._value=NaN max._value=NaN list");
+IJ.saveAs("Results", "/Path/to/Output/Directory/Plot Values.csv");
+WindowManager.getActiveWindow().close()
+```
 
 ## Notes
 
@@ -74,15 +69,15 @@ If active, the Plot's table will be displayed (as frontmost window), allowing va
 -   Peak coordinates are logged according to the following layout: \[*X0,Y0*\]: Original data; \[*X1,Y1*\]: Maxima; \[*X2,Y2*\]: Minima
 -   *Min. peak distance* can be used for peak width filtering
 -   Use *Scientific notation* and *Decimal places* in {% include bc path='Analyze|Set Measurements...'%} to improve the representation of values that are too big or too small to be displayed in the decimal form
--   Find Peaks was initially though as a [complementary tool](/plugins/sholl-analysis#complementary-tools) for [Sholl Analysis](/plugins/sholl-analysis) but it that can be applied to any dataset. For this reason, it is now part of [BAR](/plugins/bar)
+-   Find Peaks was initially thought of as a [complementary tool](/plugins/snt/comp-tools) for [Sholl Analysis](/plugins/sholl-analysis) but it can be applied to any dataset. For this reason, it is now part of [BAR](/plugins/bar)
 
 ## Related Resources
 
 Analysis of 1D-signals was discussed in March 2014 on the [ImageJ mailing list](https://list.nih.gov/cgi-bin/wa.exe?A1=ind1403&L=IMAGEJ#32). That discussion highlighted the following alternatives to *Find Peaks*:
 
--   [PeakFinder Tool](http://simon.bio.uva.nl/objectj/examples/PeakFinder/peakfinder.html) by Norbert Vischer, a [macro](/scripting/macro) tool that retrieves intensity peaks along a straight line ROI.
+-   [PeakFinder Tool](https://sils.fnwi.uva.nl/bcb/objectj/examples/PeakFinder/peakfinder.html) by Norbert Vischer, a [macro](/scripting/macro) tool that retrieves intensity peaks along a straight line ROI.
 -   [Multi-Peak fitting using R](https://wiki.cmci.info/documents/120206pyip_cooking/python_imagej_cookbook#rmulti-peak_fitting_using_r) by Kota Miura, a [Jython](/scripting/jython) script that calls the [R](http://www.r-project.org) package [Peaks](http://cran.r-project.org/web/packages/Peaks/index.html). Requires [Rserve](http://www.rforge.net/Rserve/doc.html) ([instructions](https://wiki.cmci.info/documents/101105ij_r_jython#using_r_from_imagej_via_rserve))
--   [Fast Filters plugin](http://imagejdocu.list.lu/doku.php?id=plugin:filter:fast_filters:start) by Michael Schmid, a collection of unidirectional filters that can be applied to to rows or columns in an image ([instructions](https://list.nih.gov/cgi-bin/wa.exe?A2=ind1403&L=IMAGEJ&F=&S=&P=136934)).
+-   [Fast Filters plugin](http://imagejdocu.list.lu/doku.php?id=plugin:filter:fast_filters:start) by Michael Schmid, a collection of unidirectional filters that can be applied to rows or columns in an image ([instructions](https://list.nih.gov/cgi-bin/wa.exe?A2=ind1403&L=IMAGEJ&F=&S=&P=136934)).
 
 ## Installation
 
@@ -91,5 +86,3 @@ The easiest way to install *Find Peaks* is by [subscribing to the BAR update sit
 ## License
 
 This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the [Free Software Foundation](http://www.gnu.org/licenses/gpl.txt). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-  

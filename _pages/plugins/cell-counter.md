@@ -1,6 +1,6 @@
 ---
-mediawiki: Cell_Counter
 title: Cell Counter
+name: Cell Counter
 project: /software/fiji
 categories: [Particle Analysis]
 artifact: sc.fiji:Cell_Counter

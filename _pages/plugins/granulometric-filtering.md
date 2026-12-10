@@ -1,16 +1,15 @@
 ---
-mediawiki: Granulometric_Filtering
-name: "Granulometric Filtering"
 title: Granulometric Filtering
-categories: [Particle Analysis]
+name: Granulometric Filtering
+categories: [Particle Analysis, Mathematical Morphology]
 doi: 10.1016/j.jneumeth.2005.07.011
-release-date: "21 May 2005"
-website: "https://imagej.net/ij/plugins/gran-filter.html"
-dev-status: "unknown"
-team-founder: '@dprodanov'
+release-url: https://imagej.net/ij/plugins/download/jars/Gran_Filter.jar
+release-version: Gran_Filter.jar
+release-date: "2005-05-21"
+source-label: In .jar file
+website: https://imagej.net/ij/plugins/gran-filter.html
+team-founders: '@dprodanov'
 ---
-
-{% include info-box filename=' [Gran_Filter.jar](https://imagej.net/ij/plugins/download/jars/Gran_Filter.jar) (39,559 Bytes)' source='in .jar file' %}
 
 ## Purpose
 
@@ -18,7 +17,7 @@ This plugin can be used to identify and select structure of a certain size in a 
 
 ## Documentation
 
-The figure is sieved with a structuring element of increasing size. Each sieving step removes structures with sizes that matches or are smaller that the structuring element size. Individual size disks are obtained by subtracting derived images (e.g. to obtain 10 px radius size, one subtract the image obtained after sieving by a structuring element of size 10 by the image sieved with size 9).
+The figure is sieved with a structuring element of increasing size. Each sieving step removes structures with sizes that match or are smaller than the structuring element size. Individual size disks are obtained by subtracting derived images (e.g. to obtain 10 px radius size, one subtract the image obtained after sieving by a structuring element of size 10 by the image sieved with size 9).
 
 **Plugin parameters**
 
@@ -28,10 +27,21 @@ The figure is sieved with a structuring element of increasing size. Each sieving
 
 For example, to detect all circular shapes whose radii are between 10 and 12 pixels, one would select *circle*, *10*, *2* respectively as parameters.
 
-The plugin also works on grayscale images, tough it gives difficult to interpret results.
+The plugin also works on grayscale images, though it gives difficult to interpret results.
 
 ## Publication
 
 This plugin and technique is described by its author (and colleagues) in the following paper, where more documentation can be found:
 
 {% include citation %}
+
+## Example
+
+{% include gallery content=
+"
+/media/gran-an-example-1.png | Original segmented image
+/media/gran-an-example-2.png | Selecting blobs of radius 10 to 12 px
+/media/gran-an-example-3.png | Selecting blobs of radius 5 to 7 px
+/media/gran-an-example-4.png | The three images merged
+"
+%}

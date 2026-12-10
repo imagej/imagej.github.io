@@ -1,5 +1,4 @@
 ---
-mediawiki: Find_Dimension_of_Raw_Image
 title: Find Dimension of Raw Image
 categories: [Scripting]
 ---
@@ -13,6 +12,8 @@ This script serves two purposes:
 
 To use it, open the raw image with {% include bc path='File | Import | Raw...'%} choosing a width and height that should roughly be the correct one. Then start this script, which will open a dialog box with a slider, with which you can interactively test new widths -- the pixels in the image window will be updated accordingly.
 
+The script ships with Fiji, and is available via {% include bc path='Plugins | Examples | Find Dimension of Raw Image' %}.
+
 The script is maintained by {% include person id='dscho' %}.
 
 ## Code
@@ -25,7 +26,7 @@ The script is maintained by {% include person id='dscho' %}.
 # - to find the width of an image you know is uncompressed, but do not know
 #   the dimensions.
 #
-    # To use it, open the raw image with {% include bc path='File | Import | Raw...'%} choosing a width and
+# To use it, open the raw image with File>Import>Raw... choosing a width and
 # height that should roughly be the correct one.  Then start this script,
 # which will open a dialog box with a slider, with which you can interactively
 # test new widths -- the pixels in the image window will be updated accordingly.
@@ -62,11 +63,8 @@ gd.showDialog()
 if gd.wasCanceled():
     pixels[0:width * height] = pixelsCopy
     image.updateAndDraw()
-
 ```
 
 ## See also
 
 -   [Jython Scripting](/scripting/jython)
-
- 

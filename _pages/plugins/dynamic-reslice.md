@@ -1,20 +1,14 @@
 ---
-mediawiki: Dynamic_Reslice
-name: "Dynamic Reslice"
 title: Dynamic Reslice
-categories: [Uncategorized]
-release-date: "v1.2 (23 April 2009)"
-initial-release-date: "22 April 2009"
-dev-status: "active"
-team-founder: '@tinevez & @acardona from an ImageJ class'
-team-maintainer: '@tinevez (<tinevez_at_mpi-cbg_dot_de>)'
+name: Dynamic Reslice
+project: /software/fiji
+artifact: sc.fiji:Fiji_Plugins
+source-url: https://github.com/fiji/Fiji_Plugins/blob/main/src/main/java/fiji/stacks/Dynamic_Reslice.java
+source-label: Dynamic_Reslice.java
+categories: [Visualization]
+team-founders: ['@tinevez', '@acardona']
+team-maintainers: '@tinevez'
 ---
-
-
-{% capture source%}
-{% include github org='fiji' repo='Fiji_Plugins' branch='master' source='fiji/stacks/Dynamic_Reslice.java' %}
-{% endcapture %}
-{% include info-box software='[Fiji\_Plugins](/plugins/fiji-plugins)' filename=' [Dynamic\_Reslice.jar](https://fiji.sc/tinevez/Dynamic_Reslice.jar)' source=source  %}
 
 ## Purpose
 
@@ -22,13 +16,7 @@ This plugin is simply a dynamic version of the Reslice command as it is in Image
 
 ## Installation
 
-### ImageJ
-
-Download the jar file [Dynamic\_Reslice.jar](https://fiji.sc/tinevez/Dynamic_Reslice.jar) and drop it into the *plugins* menu. The plugin will appear in the {% include bc path='Plugins | Dynamic_Reslice'%} menu.
-
-### Fiji
-
-The plugin is part of the Fiji distribution, as a member of the [Fiji\_Plugins](/plugins/fiji-plugins) package. You can find it in the {% include bc path='Image | Stacks'%} menu.
+The plugin is part of the Fiji distribution, as a member of the [Fiji\_Plugins](/plugins/fiji-plugins) package. You can find it at {% include bc path='Image | Stacks | Dynamic Reslice'%}.
 
 ## Usage
 
@@ -37,7 +25,7 @@ Open a stack and draw a line roi on it (any line roi will do it: straight line, 
 -   *Flip vertically* will cause the source slices to be processed from bottom to top.
 -   *Rotate 90°* will cause the result display to be rotated by 90°.
 
-The reslice window is drawn. Now change the roi shape or move it with the mouse. The result window refreshes automatically. Is is possible to change roi type on the fly.
+The reslice window is drawn. Now change the roi shape or move it with the mouse. The result window refreshes automatically. It is possible to change roi type on the fly.
 
 ## Scripting
 
@@ -55,7 +43,9 @@ Created on Apr 23, 2009
 @author: Jean-Yves Tinevez
 '''
 
-import fiji
+from ij import IJ
+from ij.gui import Line
+from fiji.stacks import Dynamic_Reslice
 import time
 
 xstart = 40
@@ -63,14 +53,14 @@ ystart = 50
 
 
 # Fetch the t1-head stack from URL
-source_imp = IJ.openImage('/ij/images/t1-head.zip')
+source_imp = IJ.openImage('https://imagej.net/ij/images/t1-head.zip')
 source_imp.show()
 
 # Select middle slice (does not matter)
 source_imp.setSlice(60)
 
 # Instantiate the Dynamic_Reslice plugin
-dr = fiji.stacks.Dynamic_Reslice(source_imp)
+dr = Dynamic_Reslice(source_imp)
 
 # Set up the plugin so that it will rotate the resulting image, and will 
 # parse slices from bottom to top

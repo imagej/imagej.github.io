@@ -1,12 +1,7 @@
 ---
-mediawiki: Importing_Image_Files
 title: Importing Image Files
 categories: [Cookbook,Tutorials,Import-Export]
 ---
-
-
-
-
 
 ## The {% include bc path="File | Import" %} submenu
 
@@ -18,7 +13,7 @@ Fiji primarily uses TIFF as the image file format. The menu command {% include b
 
 ## Bio-Formats
 
-Many more file formats can be imported via Fiji plugins. One plugin is called [Bio-Formats](/formats/bio-formats). This will import and export a wide number of file formats along with their important metadata. They can be accessed directly via the menu command {% include bc path='File | Import | Bio-Formats'%} or indirectly via the {% include bc path='File | Open'%} menu command which will use the Bio-Formats plugin if needed. See the [list of supported file formats](http://openmicroscopy.org/site/support/bio-formats5/supported-formats.html) on the Bio-Formats website for the complete list (135 as of this writing).
+Many more file formats can be imported via Fiji plugins. One plugin is called [Bio-Formats](/formats/bio-formats). This will import and export a wide number of file formats along with their important metadata. They can be accessed directly via the menu command {% include bc path='File | Import | Bio-Formats'%} or indirectly via the {% include bc path='File | Open'%} menu command which will use the Bio-Formats plugin if needed. See the [list of supported file formats](https://bio-formats.readthedocs.io/en/stable/supported-formats.html) in the Bio-Formats documentation for the complete list.
 
 If Bio-Formats is used, you will be prompted with a big dialog and your preferences remembered.
 
@@ -34,19 +29,19 @@ There are several different Bio-Formats commands for importing data into Fiji:
 
 ## Zeiss LSM panel
 
-The LSM panel plugin duplicates the Zeiss LSM file import function of the LOCI Bio-Format Importer, but will also extensively catalogue the LSM metadata. The *[LSM Toolbox](/formats/lsm)* is activated by the menu command {% include bc path='File | Import | LSM.'%} Once you select LSM the panel will appear.
+The LSM panel plugin duplicates the Zeiss LSM file import function of the LOCI Bio-Format Importer, but will also extensively catalogue the LSM metadata. The *[LSM Toolbox](/formats/lsm)* is activated by the menu command {% include bc path='Plugins | LSM Toolbox | Show LSMToolbox'%}, which brings up the panel.
 
-Images are opened as 8-bit color images with the "no-palette" pseudo color from the LSM acquisition software. Each channel is imported as a separate image/stack. Lambda stacks are therefore imported as multiple images, not a single stack. They can be converted to a stack with the menu command: {% include bc path='Image | Stacks | Images to stack.'%}
+Images are opened as 8-bit color images with the "no-palette" pseudo color from the LSM acquisition software. Each channel is imported as a separate image/stack. Lambda stacks are therefore imported as multiple images, not a single stack. They can be converted to a stack with the menu command: {% include bc path='Image | Stacks | Images to Stack'%}.
 
 Once opened, the file information can be accessed and the information can be irreversibly stamped into the images or exported.
 
 ## Multiple files from a folder
 
-Each time point of an experiment acquired with software such as Perkin Elmer's UltraVIEW or Scion Image's time lapse macro is saved by the acquisition software as a single TIF. The experimental sequence can be imported to Fiji via the menu command {% include bc path='File | Import | Image Sequence.'%}
+Each time point of an experiment acquired with software such as Perkin Elmer's UltraVIEW or Scion Image's time lapse macro is saved by the acquisition software as a single TIF. The experimental sequence can be imported to Fiji via the menu command {% include bc path='File | Import | Image Sequence...'%}.
 
-Locate the directory, click on the first image in the sequence and OK all dialogs. (You may get a couple of error messages while Fiji tries to open any non-image files in the experimental directory.) The stack will "interleave" the multiple channels you recorded, and can be de-interleaved via {% include bc path='Plugins | Stacks - Shuffling | Deinterleave'%}
+Locate the directory, click on the first image in the sequence and OK all dialogs. (You may get a couple of error messages while Fiji tries to open any non-image files in the experimental directory.) The stack will "interleave" the multiple channels you recorded, and can be de-interleaved via {% include bc path='Image | Stacks | Tools | Deinterleave'%}.
 
-Selected images that are not the same size can be imported as individual images windows using {% include bc path="File|Import" %} and select each individual image you want imported into Fiji. Then you can put those images into a stack by {% include bc path='Image | Stacks | Images to stack'%} Unlike the {% include bc path='File | Import | Image Sequence'%} function, the images don't need to be the same dimensions. If memory is limited, stacks can be opened as Virtual-Stacks with most of the stack remaining on the disk until it is required.
+Selected images that are not the same size can be imported as individual images windows using {% include bc path="File|Import" %} and select each individual image you want imported into Fiji. Then you can put those images into a stack by {% include bc path='Image | Stacks | Images to Stack'%}. Unlike the {% include bc path='File | Import | Image Sequence'%} function, the images don't need to be the same dimensions. If memory is limited, stacks can be opened as Virtual-Stacks with most of the stack remaining on the disk until it is required.
 
 ## Multi-RAW sequence from a folder
 
@@ -60,7 +55,7 @@ To form an image, Fiji needs to know the image dimensions, bit-depth, slice numb
     -   Offset = 0, number of image = 1, gap = 0, 'white' is zero = off
     -   'Little-endian byte order' = on, 'open all files in folder' = on to open all files in folder.
 
-Non-images will also be opened and may appear as blank images and need deleting: {% include bc path='Image | Stacks | Delete slice'%}. The stack will "interleave" the multiple channels you recorded, and can be de-interleaved via {% include bc path='Plugins | Stacks - Shuffling | DeInterleave'%}.
+Non-images will also be opened and may appear as blank images and need deleting: {% include bc path='Image | Stacks | Delete slice'%}. The stack will "interleave" the multiple channels you recorded, and can be de-interleaved via {% include bc path='Image | Stacks | Tools | Deinterleave'%}.
 
 ## AVI and MOV files
 
@@ -68,7 +63,7 @@ There are two plugins which can open uncompressed AVIs and some types of MOV fil
 
 ## Other Import functions
 
-Animated GIF- This plugin opens animated GIF files as an RGB stack. Also opens single GIF images.
+Animated GIF: this plugin opens animated GIF files as an RGB stack. Also opens single GIF images.
 
 ## Fiji Extensions
 
@@ -76,17 +71,15 @@ Animated GIF- This plugin opens animated GIF files as an RGB stack. Also opens s
 -   **Biorad...**: Open a Biorad (.pic) confocal stack.
 -   **Psychomorph .tem Reader**
 -   **Show Amira Surface**: Open in a 3D Window Amira .surf surface files (3D meshes).
--   **DF3...**: Open a [POV-Ray density file](http://www.povray.org/documentation/view/3.6.1/374/).
--   **MRC Leginon ...**: Open an .mrc image (8, 16 and 32-bit) generated by [Leginon](http://ami.scripps.edu/software/leginon/) (software for automated imaging in transmission electron microscopy).
+-   **DF3...**: Open a [POV-Ray density file](https://www.povray.org/documentation/view/3.6.1/374/).
+-   **MRC Leginon ...**: Open an .mrc image (8, 16 and 32-bit) generated by Leginon (software for automated imaging in transmission electron microscopy).
 -   **PDF ...**: Open a .pdf file. Optionally specify which page (or all) and at which scale (from 100% to 1000%). Note that when opening from {% include bc path="File | Open" %}, {% include bc path="File | Import | URL" %} or from a `ij.io.Opener().open()` method call, this plugin will by default open all pages at 100% magnification.
 -   **[Extract Images From PDF...](/formats/pdf)**: Extract all images from a PDF file, in their original resolution.
 -   **DAT EMMENU ...**: Open a .dat image file from EMMENU software for imaging with transmission electron microscopes.
 -   **DM3 Reader...**: Open a .dm3 image file from Gatan cameras, with all its metadata (transmission electron microscopy).
--   **TorstenRaw GZ Reader...**: Open the files generated by the registration tools from http://flybrain.stanford.edu/
+-   **TorstenRaw GZ Reader...**: Open the files generated by the registration tools from the Stanford flybrain project (formerly at `http://flybrain.stanford.edu/`, no longer online).
 -   **IPLab Reader...**
 -   **Animated Gif...**: Open an animated .gif file as a stack.
--   **Amira as TrakEM2...**: Open an amira .am image stack file as a [TrakEM2](http://www.ini.uzh.ch/~acardona/trakem2.html) project. The labels file will be asked for. All calibrations and parameters are set to streamline the process.
+-   **Amira as TrakEM2...**: Open an amira .am image stack file as a [TrakEM2](/plugins/trakem2) project. The labels file will be asked for. All calibrations and parameters are set to streamline the process.
 -   **Analyze...**
--   **[ Show LSM Toolbox](/formats/lsm)**: Open the LSM Toolbox window, from which LSM files can be opened, viewed in multi dimensions, montaged, their metadata directly inspected, time and z stamped and more.
-
-   
+-   **[Show LSM Toolbox](/formats/lsm)**: Open the LSM Toolbox window, from which LSM files can be opened, viewed in multi dimensions, montaged, their metadata directly inspected, time and z stamped and more.

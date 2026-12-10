@@ -1,22 +1,20 @@
 ---
-mediawiki: Elastic_Alignment_and_Montage
-name: "Elastic Align and Montage"
 title: Elastic Alignment and Montage
-categories: [Registration,TrakEM2]
-release-date: "October 22, 2011"
-initial-release-date: "March 11, 2011"
-dev-status: "experimental, active"
-team-founder: "@axtimwalde"
-team-maintainer: "@axtimwalde"
+name: Elastic Align and Montage
+artifact: mpicbg:mpicbg_
+source-url: https://github.com/axtimwalde/mpicbg/tree/master/mpicbg_/src/main/java/mpicbg/ij/plugin
+categories: [Registration, TrakEM2]
+team-founders: "@axtimwalde"
+team-maintainers: "@axtimwalde"
 ---
 
-{% include info-box source='https://fiji.sc/cgi-bin/gitweb.cgi?p=mpicbg.git;a=tree;f=mpicbg/ij/plugin'  category='Registration' %}
+## Citation
 
-== Citation == Please note that the elastic alignment and montage plugin available through Fiji, is based on a publication. If you use it successfully for your research please cite our work:
+Please note that the elastic alignment and montage plugin available through Fiji, is based on a publication. If you use it successfully for your research please cite our work:
 
-S. Saalfeld, R. Fetter, A. Cardona and P. Tomancak (2012) "Elastic volume reconstruction from series of ultra-thin microscopy sections, *Nature Methods*, 9(7), 717-720 [Webpage](http://www.nature.com/nmeth/journal/vaop/ncurrent/full/nmeth.2072.htmll) [PDF](/media/plugins/saalfeld-nmeth.2072.pdf) [Supplement](/media/plugins/saalfeld-nmeth.2072-s1.pdf)
+S. Saalfeld, R. Fetter, A. Cardona and P. Tomancak (2012) "Elastic volume reconstruction from series of ultra-thin microscopy sections", *Nature Methods*, 9(7), 717-720 [Webpage](https://doi.org/10.1038/nmeth.2072) [PDF](/media/plugins/saalfeld-nmeth.2072.pdf) [Supplement](/media/plugins/saalfeld-nmeth.2072-s1.pdf)
 
-Supplementary videos demonstrating the performance of the method are available [here](http://fly.mpi-cbg.de/elastic).
+Supplementary videos demonstrating the performance of the method were formerly available at `fly.mpi-cbg.de/elastic`, which is no longer online.
 
 ## Introduction
 
@@ -28,7 +26,9 @@ Example 2: Example for elastic alignment and montaging. 7 serial TEM sections of
 {% capture title%}
 Example 1: Example for elastic alignment and montaging. 7 serial TEM sections of the neuropil of a *Drosophila melanogaster* first instar larva, downscaled by a factor of 12. Image courtesy of {% include person id='acardona' %}.
 {% endcapture %}
-{% include thumbnail src='/media/plugins/aligned-series-512.gif' title=title %} We describe here our elastic alignment method for series or groups of overlapping 2d-images. The method is accessible through the plugins **Elastic Stack Alignment** and **Elastic Montage** and incorporated in the **[TrakEM2](/plugins/trakem2)** software. Applications are:
+{% include thumbnail src='/media/plugins/aligned-series-512.gif' title=title %}
+
+We describe here our elastic alignment method for series or groups of overlapping 2d-images. The method is accessible through the plugins **Elastic Stack Alignment** and **Elastic Montaging** (in the {% include bc path='Plugins | Registration | Elastic' %} menu) and incorporated in the **[TrakEM2](/plugins/trakem2)** software. Applications are:
 
 Elastic Montage  
 montaging mosaics from overlapping tiles where the tiles have non-linear relative deformation
@@ -43,11 +43,13 @@ Images are warped such that corresponding regions overlap optimally. The warp fo
 
 ## Elastic Deformation with Spring Meshes
 
-{% include thumbnail src='/media/mesh.png' title='Fig. 1: Triangular section mesh with a resolution of 5 vertices per each long row.'%} We achieve this globally minimized deformation by simulating the alignment as an elastic system of spring connected vertices. Zero-length springs connect corresponding locations between two overlapping images and warp the images towards perfect overlap. Non-zero length springs within the image preserve each images shape at locally rigid transformation. That way, the system penalizes arbitrary warp and distributes the deformation evenly among all images.
+{% include thumbnail src='/media/mesh.png' title='Fig. 1: Triangular section mesh with a resolution of 5 vertices per each long row.'%}
+
+We achieve this globally minimized deformation by simulating the alignment as an elastic system of spring connected vertices. Zero-length springs connect corresponding locations between two overlapping images and warp the images towards perfect overlap. Non-zero length springs within the image preserve each images shape at locally rigid transformation. That way, the system penalizes arbitrary warp and distributes the deformation evenly among all images.
 
 Each image is tessellated into a mesh of regular triangles with each vertex being connected to its neighboring vertices by a spring (see Fig. 1). A triangle of springs has two families of cost minima in the plane: 1) at rigid transformations and 2) at rigid transformations flipped. That is, for all local deformations smaller than the size of a triangle, the mesh will drag towards a rigid transformation. For larger deformation, it may fold. The vertices of a triangle define an affine transformation for all pixels in the triangle.
 
-For those vertices of a source image overlapping a target image, we identify its corresponding location in the target image. The vertex is then connected into the target mesh by a zero-length spring with its target end being located at an arbitrary place in a triangle of the target mesh. This \`passive' end does not contribute to the deformation of the target mesh. During simulation, it moves according to the affine transformation defined by the target triangle. Vice versa, vertices of the target image are connected to their corresponding location in the source image with their \`passive' ends being moved by the respective affine transformation of a source triangle.
+For those vertices of a source image overlapping a target image, we identify its corresponding location in the target image. The vertex is then connected into the target mesh by a zero-length spring with its target end being located at an arbitrary place in a triangle of the target mesh. This 'passive' end does not contribute to the deformation of the target mesh. During simulation, it moves according to the affine transformation defined by the target triangle. Vice versa, vertices of the target image are connected to their corresponding location in the source image with their 'passive' ends being moved by the respective affine transformation of a source triangle.
 
 ## Linear Initialization
 
@@ -59,7 +61,9 @@ Both relaxing the system of meshes and identifying corresponding locations betwe
 {% capture title%}
 Fig. 2: Match filter based on the correlation surface. Starting from an approximate alignment (e.g. affine), for each vertex of the spring mesh, an offset is searched calculating the PMCC coefficient r of a block at all possible x,y translations in a given local vicinity over the overlapping image. The above windows display six examples of such correlation surfaces for translations in a square region with the origin in the middle. The {% include wikipedia title='Pearson product-moment correlation coefficient' text='PMCC coefficent'%} r is grey-coded in the range from -0.7 to 0.7. The candidate for the translational offset is the translation with maximal r. Candidates are rejected if either r was too low (not similar), there was more than one maximum with very similar r (ambiguous), the maximum is not well localized in both dimensions (an edge pattern that fits everywhere alongside the edge). 
 {% endcapture %}
-{% include thumbnail src='/media/correlation.png' title=title %} Corresponding locations are searched through block matching. Initialized from an approximate linear pairwise alignment that is estimated using [local image features](/plugins/feature-extraction), the local vicinity around each vertex is inspected for an optimal match. We use the The {% include wikipedia title='Pearson product-moment correlation coefficient' text='PMCC coefficent'%} *r* of a patch around the vertex and the overlapping patch in the other image as the quality measure for a match. The location with maximal *r* specifies the offset of the vertex relative to the initial linear alignment.
+{% include thumbnail src='/media/correlation.png' title=title %}
+
+Corresponding locations are searched through block matching. Initialized from an approximate linear pairwise alignment that is estimated using [local image features](/plugins/feature-extraction), the local vicinity around each vertex is inspected for an optimal match. We use the {% include wikipedia title='Pearson product-moment correlation coefficient' text='PMCC coefficent'%} *r* of a patch around the vertex and the overlapping patch in the other image as the quality measure for a match. The location with maximal *r* specifies the offset of the vertex relative to the initial linear alignment.
 
 We perform block matching at a reasonably down-scaled version of the images. The ideal scaling factor depends on the application and quality of the signal. To overcome the reduced accuracy of the estimated offset, we use Brown's method[^2] to estimate an approximate sub-pixel offset. Furthermore, in order to reject wrong matches, three local filters based on the correlation surface are in place:
 
@@ -95,7 +99,7 @@ You can choose whether to **interpolate** the result or not. **Visualize** check
 Block Matching  
 Here you specify the **scale** factor at which matching is performed. Choose this size such that 1) high level noise is effectively invisible, 2) for series alignment such that a pixel is approximately as large as (or larger than) the section thickness. All further distances are specified in pixels of the *original image size*. The **search radius** for block matching must include the largest non-linear deformation expected relative to an approximate linear alignment. At the same time it should be kept as small as possible to increase speed and to prevent false matches. Similarly, the **block radius** should be large enough to include recognizable texture but not too large. Usually, setting both radii to similar values is a good choice. **Resolution** specifies the number of vertices in a long row of the spring mesh as depicted in Fig. 1. [TrakEM2](/plugins/trakem2) does not require all image tiles in a montage to have the same size. Therefore, it asks for the side-length of a triangle in the mesh to be specified. That way, the individual mesh resolution for each image can be calculated such that all tiles are modeled by meshes of approximately equal resolution.
 
-{% include thumbnail src='/media/filters.jpg' title='Fig. 4: The effect of block matching filters. (ssTEM image data courtesy of [Richard Fetter](http://janelia.org/people/scientist/richard-fetter))'%}
+{% include thumbnail src='/media/filters.jpg' title='Fig. 4: The effect of block matching filters. (ssTEM image data courtesy of [Richard Fetter](https://www.janelia.org/fetter-lab))'%}
 
 Correlation Filters  
 The threshold for **minimal PMCC *r*** can be higher for montaging (same signal) than for series alignment (changing signal). Higher values will lead to more matches rejected and thus less false positives. The **maximal curvature ratio** is the threshold for edge responses as depicted in Figs. 2 and 3. The value must be &gt;1.0. Higher values will accept more matches alongside elongated structures and thus lead to potentially more false positives. **maximal second best *r* / best *r*** is the maximal threshold for non-ambiguous detections. Higher values will accept more potentially ambiguous matches that may be false positives.
@@ -118,7 +122,7 @@ In the *montage plugin*, all images are compared to each other. This is prohibit
 Optimization  
 **Approximate optimization** is used to initialize the alignment for block matching. The iterative optimizer stops latest after **maximal iterations** but not earlier than **maximal plateauwidth** even if the square transfer error is not further decreasing, the same parameters need to be specified for **spring mesh** simulation. Usually, only *translation* and *rigid* transformations will result in a reasonable configuration because both *similarity* and *affine* transforms have their global optimum at zero-size collapsed state.
 
-For *series alignment*, springs across sections have a spring constant of 1.0/distance with distance being the absolute index difference in the series. For *montage*, all springs between overlapping images have a spring constant of 1.0. The constant of springs in the mesh is specified through **stiffness**. Larger values will result in less deformed, less perfectly aligned results. Very small values may result in unevenly distributed deformation due to premature \`relaxation' of the simulation. You can specify the maximal stretch of springs after which they will disrupt. We have not experimented with this extensively yet.
+For *series alignment*, springs across sections have a spring constant of 1.0/distance with distance being the absolute index difference in the series. For *montage*, all springs between overlapping images have a spring constant of 1.0. The constant of springs in the mesh is specified through **stiffness**. Larger values will result in less deformed, less perfectly aligned results. Very small values may result in unevenly distributed deformation due to premature 'relaxation' of the simulation. You can specify the maximal stretch of springs after which they will disrupt. We have not experimented with this extensively yet.
 
 ## Future Work
 

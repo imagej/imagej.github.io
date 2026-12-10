@@ -1,24 +1,21 @@
 ---
-mediawiki:
-- Linear_Distance
-- LinearDistance
 title: LinearDistance
-name: "Linear Distance"
-categories: [Uncategorized]
-release-date: "29/12/2016"
-initial-release-date: "15/04/2016"
-dev-status: "Alpha"
-team-founder: 'Simon Klein'
-team-maintainer: 'Simon Klein'
-source-url: https://github.com/kleinsimon/PointAnalysis
+name: Linear Distance
+categories: [Analysis]
+release-date: "2016-12-29"
+dev-status: Unstable
+update-site: SimonKlein
+team-founders: Simon Klein
+team-maintainers: Simon Klein
+source-url: https://github.com/kleinsimon/LinearDistance
+source-label: on GitHub
 ---
-
 
 Plugin for ImageJ to measure linear distances in images in X and Y direction. At this time, two methods are implemented: First, the automatic scan of a binarized, two phased image. Second, the interactive placement of marks which will be measured afterwards (Linear Interception).
 
-More information on github.
+More information [on GitHub](https://github.com/kleinsimon/LinearDistance).
 
-For automatic installation in Fiji, add update site SimonKlein.
+For automatic installation in Fiji, [enable](/update-sites/following) the *SimonKlein* update site.
 
 ## LinearDistance
 
@@ -28,17 +25,17 @@ Plugin for ImageJ to measure linear distances in binary images in X and Y direct
 
 Used for the calculation of mean free paths in a two phase material.
 
-## Dependecies
+## Dependencies
 
-tested with ImageJ 1.50e and Fiji
+Tested with ImageJ 1.50e and Fiji.
 
 ## Installation
 
-Copy the File **LinearDistance\_.jar** in the plugins/jars folder. When using Fiji, you can simply add the update site **LinearDistance**.
+Copy the file **LinearDistance\_.jar** into the plugins/jars folder. When using Fiji, you can simply [enable](/update-sites/following) the *SimonKlein* update site.
 
 ## Usage
 
-Open one or more binary (black/white) images or binarize an image. Start the plugin by selecting {% include bc path="Plugins|Analyze|Measure linear distances" %} and select the results you want to obtain.
+Open one or more binary (black/white) images or binarize an image. Start the plugin by selecting {% include bc path="Plugins|Analyze|Measure linear distances (two phases, 8 bit)" %} and select the results you want to obtain.
 
 ## Available Options
 
@@ -54,4 +51,4 @@ Open one or more binary (black/white) images or binarize an image. Start the plu
 
 ## Source
 
-Source available at [https://github.com/kleinsimon/LinearDistance/](https://github.com/kleinsimon/LinearDistance/)
+Source available at [https://github.com/kleinsimon/LinearDistance](https://github.com/kleinsimon/LinearDistance).

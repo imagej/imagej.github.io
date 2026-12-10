@@ -1,11 +1,11 @@
 ---
-mediawiki: FlowJ
 title: FlowJ
+name: FlowJ
 project: /software/fiji
 description: Core optic flow algorithms for 2D images.
-section: 
 categories: [Optic Flow]
 artifact: sc.fiji:FlowJ_
+team-founders: Michael Abràmoff
 ---
 
 FlowJ is a plugin that implements the main gradient-based optical flow techniques, such as Lucas and Kanade, Uras, Fleet and Jepson and Singh algorithms.
@@ -43,7 +43,7 @@ The flow field is always shown as a grayscale (float) stack with separated x and
 
 ### Usage
 
-You can run the plugin from the following menu location: _Plugins > BIJ > FlowJ_. 
+You can run the plugin from the following menu location: {% include bc path='Plugins | BIJ | FlowJ' %}. 
 
 A dialog will open with the following options:
 
@@ -77,7 +77,7 @@ The parameters refer to the differing algorithms (LK = Lucas and Kanade, U = Ura
 
 Barron, J.L., Fleet, D.J. & Beauchemin, S.S. [Performance of optical flow techniques](https://doi.org/10.1007/BF01420984). Int J Comput Vision 12, 43–77 (1994). 
 
-- Recently discovered the Carnegie Mellon University image database with many good motion sequences, available at http://vasc.ri.cmu.edu/idb/html/motion/index.html
+- Recently discovered the Carnegie Mellon University image database with many good motion sequences, formerly available at `vasc.ri.cmu.edu/idb/html/motion/` (no longer online).
 
 ### References
 

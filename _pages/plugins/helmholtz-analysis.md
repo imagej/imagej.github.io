@@ -1,14 +1,15 @@
 ---
-mediawiki: Helmholtz_Analysis
 title: Helmholtz Analysis
+name: Helmholtz Analysis
 project: /software/fiji
-categories: [Uncategorized]
+categories: [Analysis]
 artifact: sc.fiji:Helmholtz_Analysis
+team-founders: Bob Dougherty
 ---
 
-This plugin allows to analyze local direction and frequency of sinusoidal waves. The output are optionally smoothed *lambda* (inversely proportional to the frequency) and *phi* (direction in degrees).
+This plugin, available via {% include bc path='Analyze | Helmholtz Analysis' %}, allows to analyze local direction and frequency of sinusoidal waves. The output are optionally smoothed *lambda* (inversely proportional to the frequency) and *phi* (direction in degrees).
 
-See also http://www.optinav.info/Helmholtz_Analysis.htm
+See also <https://www.optinav.info/Helmholtz_Analysis.htm>.
 
 ### Example
 
@@ -22,10 +23,8 @@ and parameters like this:
 
 the Helmholtz Analysis plugin produces the local estimates:
 
-<img src="/media/plugins/helmholtzanalysisoutput.png" alt="Helmholtzanalysisoutput" width="750"/>
+<img src="/media/plugins/helmholtzanalysisoutput.png" alt="Helmholtz Analysis output" width="750"/>
 
 and the smoothed versions thereof:
 
-<img src="/media/plugins/helmholtzanalysisaverageoutput.png" alt="Helmholtzanalysisaverageoutput" width="750"/>
-
-
+<img src="/media/plugins/helmholtzanalysisaverageoutput.png" alt="Helmholtz Analysis smoothed output" width="750"/>

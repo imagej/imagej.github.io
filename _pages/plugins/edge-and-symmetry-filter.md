@@ -1,7 +1,9 @@
 ---
-mediawiki: Edge_and_symmetry_filter
 title: Edge and symmetry filter
-categories: [Uncategorized]
+name: Edge and Symmetry filter
+categories: [Filtering, 3D]
+project: /plugins/3d-imagej-suite
+team-founders: Thomas Boudier
 ---
 
 ## Edge and Symmetry filter
@@ -36,9 +38,9 @@ For details go to the [3D ImageJ Suite](/plugins/3d-imagej-suite).
 
 When using the plugin for publication, please refer to :
 
-J. Ollion, J. Cochennec, F. Loll, C. Escudé, T. Boudier. (**2013**) TANGO: A Generic Tool for High-throughput 3D Image Analysis for Studying Nuclear Organization. *Bioinformatics* 2013 Jul 15;29(14):1840-1. [(doi)](http://dx.doi.org/10.1093/bioinformatics/btt276)
+J. Ollion, J. Cochennec, F. Loll, C. Escudé, T. Boudier. (**2013**) TANGO: A Generic Tool for High-throughput 3D Image Analysis for Studying Nuclear Organization. *Bioinformatics* 2013 Jul 15;29(14):1840-1. [(doi)](https://doi.org/10.1093/bioinformatics/btt276)
 
-A. Gertych *et al.*, **Computers in Biology and Medecine**, 2015 ([doi](http://dx.doi.org/10.1016/j.compbiomed.2015.04.025))
+A. Gertych *et al.*, **Computers in Biology and Medecine**, 2015 ([doi](https://doi.org/10.1016/j.compbiomed.2015.04.025))
 
 ## License
 

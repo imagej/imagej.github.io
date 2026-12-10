@@ -1,15 +1,18 @@
 ---
-mediawiki: DeformationTracker
 title: DeformationTracker
-artifact: net.imagej:ETrack
-categories: [Uncategorized]
+name: ETrack
+source-url: https://github.com/kapoorlab/ETrack
+categories: [Analysis, Tracking]
+team-founders: ['@kapoorlab', Ozge Ozguc]
 ---
 
- ETrack is a tool, which computes the deformation of elliptically shaped deformed cells such as Embryo cells, imaged by either bright-field or fluorescent microscopy.
+ETrack is a tool, which computes the deformation of elliptically shaped deformed cells such as Embryo cells, imaged by either bright-field or fluorescent microscopy.
 
 For using ETrack you have to provide a superpixel segmentation map of your cells in the timelapse image along with the original timelapse images coming out of the microscope.
 
 ## Installation
+
+{% include notice icon="warning" content='The *ETrack* update site described below no longer exists. The source code of ETrack is available [on GitHub](https://github.com/kapoorlab/ETrack).' %}
 
 1.  Click {% include bc path="Help | Update..." %}.
 2.  Click the *Manage update sites* button.
@@ -38,14 +41,12 @@ As an example, for Embryo cells the user can select the actin channel image from
 
 Embryo cells with Actin, Membrane channel and segmentation mask image respectively:
 
-<img src="/media/ch1.png" alt="Ch1" width="300"/><img src="/media/ch2.png" alt="Ch2" width="300"/><img src="/media/seg.png" alt="Seg" width="300"/>
+<img src="/media/ch1.png" alt="Actin channel" width="300"/><img src="/media/ch2.png" alt="Membrane channel" width="300"/><img src="/media/seg.png" alt="Segmentation mask" width="300"/>
 
 Please run the program at least once before running it in batch mode over a directory of such timelapse images.
 
 The microscope parameters are read from the channel 1 image and are displayed in the Pixel calibration boxes in the microscope parameters panel box in the welcome screen (shown above). If the parameters can not be read from the metadata, the user can input the pixel size and timeframe to second conversion.
 
-Press "start ETrack" to proceed. The main ETrack panel will appear and the first time frame of the timelapse image would be displayed. All other open images in Fiji will close. By default, the distance method of deformation measuring tool will run on the first frame of the image. <img src="/media/main.png" alt="Main" width="800"/>
+Press "start ETrack" to proceed. The main ETrack panel will appear and the first time frame of the timelapse image would be displayed. All other open images in Fiji will close. By default, the distance method of deformation measuring tool will run on the first frame of the image.
 
-#### Distance method
-
-#### Circle Fits method
+<img src="/media/main.png" alt="Main ETrack panel" width="800"/>

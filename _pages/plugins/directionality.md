@@ -1,19 +1,17 @@
 ---
-mediawiki: Directionality
 title: Directionality
+name: Directionality
 project: /software/fiji
 categories: [Analysis]
 artifact: sc.fiji:Directionality_
 extensions: ["mathjax"]
 ---
 
- 
-
 ## Usage
 
 <img src="/media/plugins/directionality-example.png" alt="Directionality example" width="600"/>
 
-This plugin is used to infer the preferred orientation of structures present in the input image. It computes a histogram indicating the amount of structures in a given direction. Images with completely isotropic content are expected to give a flat histogram, whereas images in which there is a preferred orientation are expected to give a histogram with a peak at that orientation.
+This plugin, available via {% include bc path='Analyze | Directionality' %}, is used to infer the preferred orientation of structures present in the input image. It computes a histogram indicating the amount of structures in a given direction. Images with completely isotropic content are expected to give a flat histogram, whereas images in which there is a preferred orientation are expected to give a histogram with a peak at that orientation.
 
 For instance, in the pine tree branch pictured above, the needle shaped leaves exist in 2 populations, one with a preferred orientation at about 45°, and another one with preferred orientation around -45°. This is well detected by the plugin, which reports two main peaks at 60° and -60°. On top of that, a minor peak can be seen around 0°, reporting the main branch orientation.
 
@@ -75,10 +73,10 @@ To generate the orientation map image, a HSB image is made by taking
 
 ## Test images
 
-Here is two images stack made to test the plugin accuracy:
+Here are two image stacks made to test the plugin accuracy (the links point to archived copies, as their original location is no longer online):
 
--   [VaryingDirection.tif, 2.5MB](https://fiji.sc/tinevez/directionality/VaryingDirection.tif)
--   [VaryingAmount.tif, 2.5MB](https://fiji.sc/tinevez/directionality/VaryingAmount.tif)
+-   [VaryingDirection.tif, 2.5MB](https://web.archive.org/web/20121201095527id_/http://fiji.sc/tinevez/directionality/VaryingDirection.tif)
+-   [VaryingAmount.tif, 2.5MB](https://web.archive.org/web/20121201095506id_/http://fiji.sc/tinevez/directionality/VaryingAmount.tif)
 
 `VaryingDirection.tif` is a 5 slices 16-bit stack made of artificial structures. Each slice is 512x512 pixels, and contains 2000 rods of length 100 pixels in average. 1000 of these rods have a random orientation, the others 1000 have an orientation varying from -60° to 60° from the first slice to the last one. The image is blurred by a gaussian of std 1, and corrupted by Poisson noise. You can use it to determine the accuracy of angle detection. The amount should be close and below 50%.
 
@@ -90,11 +88,13 @@ This plugin is written as a classical ImageJ plugin. It implements *PlugInFilter
 
 String arguments can be passed to it, using the *setup(String, ImagePlus)* method. For instance:
 
-     ImagePlus imp = IJ.openImage("./TwoLines.tif");
-     imp.show();
-     Directionality_ da = new Directionality_();
-     String command = "/plugins/directionality";
-     new PlugInFilterRunner(da, command, "nbins=60, start=-90, method=gradient");
+```java
+ImagePlus imp = IJ.openImage("./TwoLines.tif");
+imp.show();
+Directionality_ da = new Directionality_();
+String command = "Directionality";
+new PlugInFilterRunner(da, command, "nbins=60, start=-90, method=gradient");
+```
 
 
 ## Scripting
@@ -193,13 +193,13 @@ fitParams = dnlty. getFitParameters()
 rt = ResultsTable()
 index = 1;
 for param in fitParams:
-rt.incrementCounter()
-rt.addLabel(imp.getStack().getShortSliceLabel(index))
-rt.addValue('a', param[0])
-rt.addValue('b', param[1])
-rt.addValue('c', param[2])
-rt.addValue('d', param[3])
-index = index + 1;
+    rt.incrementCounter()
+    rt.addLabel(imp.getStack().getShortSliceLabel(index))
+    rt.addValue('a', param[0])
+    rt.addValue('b', param[1])
+    rt.addValue('c', param[2])
+    rt.addValue('d', param[3])
+    index = index + 1;
 
 rt.show('Fit param for y = a + (b-a)*exp(-(x-c)*(x-c)/(2*d*d)') 
 ```

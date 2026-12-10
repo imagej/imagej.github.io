@@ -1,7 +1,8 @@
 ---
-mediawiki: User:Rerger
 title: Fuzzy Set Intensity Transformations
-categories: [Uncategorized]
+name: Fuzzy Set
+categories: [Filtering]
+team-founders: [Robert Erger, Beverly Baird, Pavan Kumar]
 ---
 
 # Fuzzy Set Intensity Transformations User Guide
@@ -14,9 +15,7 @@ We began developing a GUI based java application separate from the Fiji platform
 
 Our application employs the principle of fuzzy sets to transform pixels with the hope of enhancing an image.  The Fuzzy Set plugin inputs the pixels from an image into an array.  The user provides, through the use of an input window, numbers that correspond to values (except z0) in the following equation.
 
-<div style="text-align: center;" markdown=1>
 ![Fuzzy set transformation formula](/media/plugins/fuzzysetformula.gif)
-</div>
 
 All images utilize the gray levels of the image; therefore, limiting the range of output values from "0-255" ("0" corresponds to totally black, likewise "255" corresponds to totally white).
 
@@ -26,29 +25,17 @@ We would like to take this time to thank our professor, Dr. Nikolay Sirakov.  Dr
 
 ## Software Installation
 
-To use our software to transform images, the user must install the software onto their own device. We assume that our users are experienced computer users and have some familiarity with using a browser software such as Google Chrome to link to the fiji website. We would also like to note that every computer will behave somewhat independently and the use of these instructions must be applied with some flexibility and adaptability. Begin by opening a browser window on your device. Connect to the fiji website via the URL address: http://fiji.sc/. Navigate to the appropriate download to meet your operating system requirements, and follow the directions from the website. Notes when downloading ImageJ:  
-
-1. You will need to know whether you have a 32- or 64-bit operating system, according to the website, Fiji can run on:
-
--   Windows XP, Vista, 7, 8, 10, 11, etc.
--   Mac OS X 10.8 "Mountain Lion" or later
--   Linux on amd64 and x86 architectures
-
-2. Once it is installed you will need to unzip the file and double click on the FiJi .exe file. It may take a few moments to open.
+To use our software to transform images, the user must install the software onto their own device. We assume that our users are experienced computer users and have some familiarity with using a browser software such as Google Chrome to link to the fiji website. We would also like to note that every computer will behave somewhat independently and the use of these instructions must be applied with some flexibility and adaptability. Begin by [downloading and installing Fiji](/downloads).
 
 ## Plugin Installation
 
-Once the Fiji application has successfully installed, navigate to the help menu on the toolbar.  Select Update from the drop down menu.  A window will pop up entitled "ImageJ Updater".  Select "Manage update sites" from the button on the lower left side.  This will list several sites to various "plugins" as well as providing the user to keep java and imageJ updated.  Navigate to the site "Fuzzy Sets".  Select the box on the left side to obtain the "plugin" and also keep the site updated.  Choose "close".  Finally the Fiji application must be restarted to apply the changes and/or add the plugin into the user's Fiji application.
+Once the Fiji application has successfully installed, select {% include bc path='Help | Update...' %}. A window will pop up entitled "ImageJ Updater". Select "Manage update sites" and [add](/update-sites/following#add-update-sites) the unlisted update site `https://sites.imagej.net/Rerger/`. Apply the changes. Finally the Fiji application must be restarted to add the plugin into the user's Fiji application.
 
 ## Opening an Image
 
 Launch the Fiji application until the following window appears.
 
-<div style="text-align: center;">
-
 ![Fiji application main window](/media/plugins/openinganimage.jpg)
-
-</div>
 
 Under File, select Open from the drop-down menu and navigate to a location of an image on your computer that you wish to transform.
 
@@ -56,21 +43,13 @@ Under File, select Open from the drop-down menu and navigate to a location of an
 
 Select the Plugin from the application window. See diagram below.
 
-<div style="text-align: center;">
-
 ![Launching the Fuzzy Set plugin from Plugins menu](/media/plugins/launchingplugin.jpg)
 
 ![Fuzzy Set plugin in the Plugins menu list](/media/plugins/launchingplugin2.jpg)
 
-</div>
-
 A user may now set the appropriate user defined values.
 
-<div style="text-align: center;">
-
 ![Fuzzy Set control panel for entering transformation values](/media/plugins/selectvalues.jpg)
-
-</div>
 
 The Following Windows will appear after selecting the values from the control panel.
 
@@ -78,31 +57,19 @@ The Following Windows will appear after selecting the values from the control pa
 
 Below is an example of a histogram window.
 
-<div style="text-align: center;">
-
 ![Histogram window showing pixel distribution of original image](/media/plugins/histogramwindow.jpg)
-
-</div>
 
 ## Modified Histogram Window
 
 Below is an example of the modified Histogram
 
-<div style="text-align: center;">
-
 ![Modified histogram window after fuzzy set transformation](/media/plugins/modifiedhistogramwindow.jpg)
-
-</div>
 
 ## Modified Image Window
 
 Following is an example of the Modified Image Window (image supplied by author)
 
-<div style="text-align: center;">
-
 ![Modified image window showing transformed result](/media/plugins/modifiedwindow.jpg)
-
-</div>
 
 ## Saving Results
 
@@ -110,24 +77,18 @@ The user of the application can save results using the save as feature under the
 
 ## Demo
 
-We did many experiments with the application, but to show case one such result, we have included a demo below. ![Demo original image](/media/2.jpg) ![Demo transformed image](/media/plugins/modae.jpg)
+We did many experiments with the application, but to show case one such result, we have included a demo below.
 
-<div>
+![Demo original image](/media/2.jpg) ![Demo transformed image](/media/plugins/modae.jpg)
 
 ![Histogram of image before transformation](/media/plugins/hist2.jpg) Histogram of Image Before Transformation
-
-</div>
 
 ![Histogram of image after transformation](/media/plugins/histmod.jpg) Histogram of Image After Transformation
 
 ## Acknowledgements
 
-<div style="text-align: center;">
-
 ![Dr. Nikolay Sirakov](/media/dr.jpg)
 
-</div>
-
-We would like to thank our professor [Dr. Nikolay Sirakov](http://faculty.tamuc.edu/nsirakov/), [Texas A&M-Commerce](http://www.tamuc.edu/). Under his tutelage and guidance we were able to transform a class project into a shared application for the ImageJ community. Special thanks to [Pavan Kumar](mailto:pavan.kumar.pic@gmail.com), our coding partner, who developed the application for the plugin. In addition, we wish to thank Robert Erger and Beverly Baird, the math team, for assistance in developing the algorithm and providing the documentation.
+We would like to thank our professor [Dr. Nikolay Sirakov](http://faculty.tamuc.edu/nsirakov/), [Texas A&M-Commerce](https://www.etamu.edu/). Under his tutelage and guidance we were able to transform a class project into a shared application for the ImageJ community. Special thanks to [Pavan Kumar](mailto:pavan.kumar.pic@gmail.com), our coding partner, who developed the application for the plugin. In addition, we wish to thank Robert Erger and Beverly Baird, the math team, for assistance in developing the algorithm and providing the documentation.
 
 Contact Person: [Email Robert Erger](mailto:rerger@leomail.tamuc.edu)

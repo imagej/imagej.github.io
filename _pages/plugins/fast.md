@@ -1,7 +1,9 @@
 ---
-mediawiki: FAST
 title: FAST
-categories: [Analysis,Segmentation]
+name: FAST
+categories: [Analysis, Segmentation]
+team-founders: '@cyrilturies'
+team-maintainers: '@cyrilturies'
 ---
 
 ## **F**luorescence image **A**nalysi**S** **T**ool: FAST
@@ -13,12 +15,12 @@ This ImageJ macro automates tasks (open, set threshold, save Region Of Interest,
 ## Installation
 
 * Download the [Fiji](/software/fiji) distribution of [ImageJ](/software/imagej)/[ImageJ2](/software/imagej2).
-* Use the [ImageJ Updater](/learn/updater) to [follow](/update-sites/following) the FAST update site.
+* Use the [ImageJ Updater](/plugins/updater) to [follow](/update-sites/following) the FAST update site.
 * New commands should then appear in the {% include bc path='Plugins | FAST'%} menu.
 
 ## Image Processing
 
-[<img src="/media/plugins/fast-processing.png" alt="Fast processing" title="Description of the Image processing pipeline of FAST macro." width="450" align="right"/>] (https://imagej.net/media/plugins/fast-processing.png)
+{% include img src="/media/plugins/fast-processing.png" align="right" width="450" caption="Description of the Image processing pipeline of FAST macro." %}
 
 ### Step 1: Auto processing of images within the selected work directory
 
@@ -70,7 +72,7 @@ If you selected to *redefine area manually*, a new dialog box is displayed to ge
 
 Select the appropriate tool in ImageJ toolbar: ![Freehand](/media/freehand.png) Freehand (default) OR ![Wand tool](/media/plugins/wand-tool.png) Wand tool.
 
--   To remove non-specific fluorescence, use selected tool and hold {% include key key='Alt' %} while unwanted area to remove it from ROI.
+-   To remove non-specific fluorescence, use selected tool and hold {% include key key='Alt' %} while selecting unwanted area to remove it from ROI.
 -   To add area to the previously selected ROI, hold {% include key key='Shift' %} while selecting new area to add.
 
 Click {% include button label='OK' %} to confirm the new ROI. Fluorescence is then measured and the ROI zip file is automatically updated.

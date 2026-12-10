@@ -1,21 +1,21 @@
 ---
-mediawiki: Colour_Deconvolution
 title: Colour Deconvolution
+name: Colour Deconvolution
 project: /software/fiji
 categories: [Color Processing]
 artifact: sc.fiji:Colour_Deconvolution
 ---
 
-Similarly to the command {% include bc path='Image | Color | RGB split' %}, this plugin unmixes an RGB image produced by subtractive mixing (inks, histological dyes) into separate channels corresponding to up to 3 determined colors. This is useful e.g. to do pigment separation.
+Similarly to the command {% include bc path='Image | Color | Split Channels' %}, this plugin unmixes an RGB image produced by subtractive mixing (inks, histological dyes) into separate channels corresponding to up to 3 determined colors. This is useful e.g. to do pigment separation.
 
 ## Documentation
 
-See [Gabriel Landini webpage](https://blog.bham.ac.uk/intellimic/g-landini-software/colour-deconvolution-2/) for an updated version of the plugin.
-You can install an updated version in Fiji via the Colour Deconvolutio2 update site.
+See [Colour Deconvolution 2](https://github.com/landinig/IJ-Colour_Deconvolution2) by {% include person id='landinig' %} for an updated version of the plugin.
+You can install the updated version in Fiji via the *Colour Deconvolution2* [update site](/update-sites/following).
 
 This plugin implements the method described in the following paper:
 
-{% include citation last='Ruifrok' first='A.C.' last2='Johnston' first2='D.A.' title='Quantification of histochemical staining by color deconvolution' journal='Anal. Quant. Cytol. Histol.' volume='23' pages='291-299' year='2001' PMID='11531144' %} <!-- TODO: No doi for this article. Decide whether to hardcode AMA style, or do something fancier. -->
+Ruifrok, A. C., & Johnston, D. A. (2001). Quantification of histochemical staining by color deconvolution. *Analytical and Quantitative Cytology and Histology*, 23(4), 291–299. PMID: [11531144](https://pubmed.ncbi.nlm.nih.gov/11531144/)
 
 ## Version history
 

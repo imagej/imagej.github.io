@@ -1,14 +1,13 @@
 ---
-mediawiki: Celsius_to_fahrenheit
 title: Celsius to fahrenheit
 categories: [Scripting,Unmaintained]
 ---
 
 ## Purpose
 
-An example [Clojure](/scripting/clojure) script illustrating how to use a GenericDialog and how to show information to the user.
+An example [Clojure](/scripting/clojure) script illustrating how to build a simple Swing dialog and how to show information to the user.
 
-The example is taken from the [Clojure](http://clojure.org) website.
+The example is taken from the [Clojure](https://clojure.org) website.
 
 ## Code
 

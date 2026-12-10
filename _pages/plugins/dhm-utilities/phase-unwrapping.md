@@ -1,7 +1,7 @@
 ---
-mediawiki: DHM_Utilities/Phase_Unwrapping
 title: DHM Utilities › Phase Unwrapping
 project: /plugins/dhm-utilities
+categories: [Microscopy]
 name: Phase Unwrapping
 source-url: https://github.com/sudgy/phase-unwrapping
 license-url: /licensing/lgpl
@@ -64,7 +64,7 @@ The `Quality` interface includes several default methods that you may want to ov
 
 ## Double Wavelength Unwrapping
 
-The double wavelength unwrapping algorithm is based off of the double wavelength algorithm described in many places in the literature. Given two images of the same thing in different wavelengths, the two images are subtracted, than anything less than zero is increased by one wavelength. This result is called the coarse map. This, in effect, changes the phase image into a phase image of a longer "beat frequency". The idea is that sometimes the shortness of the wavelengths is an issue when it comes to unwrapping, and by producing a phase image of a longer wavelength, those issues can be avoided. The algorithm is also much faster than other unwrapping algorithms.
+The double wavelength unwrapping algorithm is based off of the double wavelength algorithm described in many places in the literature. Given two images of the same thing in different wavelengths, the two images are subtracted, then anything less than zero is increased by one wavelength. This result is called the coarse map. This, in effect, changes the phase image into a phase image of a longer "beat frequency". The idea is that sometimes the shortness of the wavelengths is an issue when it comes to unwrapping, and by producing a phase image of a longer wavelength, those issues can be avoided. The algorithm is also much faster than other unwrapping algorithms.
 
 However, there are a few issues with the algorithm. The first is that it amplifies the noise present in the original images. To compensate for this, the algorithm can be extended. The coarse map can be rounded to one of the individual wavelengths, and then the original image of that wavelength can be added. This result is called the fine map. In theory, this works well, but in practice, the coarse map never really lines up with one of the original images, and doing this process causes the whole image to be rounded and have sudden small jumps.
 

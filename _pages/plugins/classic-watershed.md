@@ -1,26 +1,14 @@
 ---
-mediawiki: Classic_Watershed
-name: "Classic Watershed"
 title: Classic Watershed
+name: Classic Watershed
+artifact: fr.inra.ijpb:MorphoLibJ_
 categories: [Segmentation, Mathematical Morphology]
 extensions: ["mathjax"]
-release-date: "July 23<sup>rd</sup>, 2019 ([MorphoLibJ](/plugins/morpholibj) v1.4.1)"
-initial-release-date: "July 3<sup>rd</sup>, 2014"
-dev-status: "stable, active"
-team-maintainer: "@iarganda"
-team-founder: ["@iarganda", "@dlegland"]
+team-founders: ['@iarganda', 'David Legland']
+team-maintainers: ['@iarganda']
 ---
 
-
-
-
-{% capture source%}
-{% include github org='ijpb' repo='ijpb-plugins' %}
-{% endcapture %}
-{% include info-box software='IJPB-plugins' source=source  %}
-
-{\| \|<span>  
-</span>style="vertical-align:top" \|{% include thumbnail src='/media/plugins/classic-watershed-lines-blur-blobs.png' title='Overlay of watershed lines on blurred blobs.'%} \|}
+{% include thumbnail src='/media/plugins/classic-watershed-lines-blur-blobs.png' title='Overlay of watershed lines on blurred blobs.' %}
 
 ## Introduction
 
@@ -40,7 +28,9 @@ The Classic Watershed plugin runs on any **grayscale image (8, 16 and 32-bit) in
 
 At least one image needs to be open in order to run the plugin.
 
-{% include thumbnail src='/media/plugins/classic-watershed-dialog.png' title='Main dialog of the Classic Watershed plugin'%} Image parameters:
+{% include thumbnail src='/media/plugins/classic-watershed-dialog.png' title='Main dialog of the Classic Watershed plugin'%}
+
+Image parameters:
 
 -   **Input** image: grayscale image to flood, usually the gradient of an image.
 -   **Mask** image (optional): binary image of the same dimensions as the input image which can be used to restrict the areas of application of the algorithm. Set to "None" to run the method on the whole input image.
@@ -83,11 +73,17 @@ run("Classic Watershed", "input=blobs-blur mask=None use min=0 max=150");
 run("3-3-2 RGB");
 ```
 
-Image:Blobs-blur.png\|Gaussian-blurred blobs image used as input (radius = 3). Image:Blobs-watershed-no-preprocessing.png\|Watershed segmentation on original image (Min h = 0, Max h = 150) Image:Blobs-blur-watershed.png\|Watershed segmentation on Gaussian-blurred original image (radius = 3, Min h = 0, Max h = 150)
+{% include gallery content=
+"
+/media/plugins/blobs-blur.png | Gaussian-blurred blobs image used as input (radius = 3).
+/media/blobs-watershed-no-preprocessing.png | Watershed segmentation on original image (Min h = 0, Max h = 150).
+/media/blobs-blur-watershed.png | Watershed segmentation on Gaussian-blurred original image (radius = 3, Min h = 0, Max h = 150).
+"
+%}
 
 ## Installation
 
-The Classic Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [ add](/update-sites/following#add-update-sites) the IJPB-plugins update site:
+The Classic Watershed plugin is part of the [MorphoLibJ](/plugins/morpholibj) library. To install it, you just need to [enable](/update-sites/following) the IJPB-plugins update site:
 
 1. Select {% include bc path='Help | Update...'%} from the Fiji menu to start the updater.
 
@@ -105,8 +101,8 @@ You should now find the plugin under the sub-menu {% include bc path='Plugins |M
 
 -   [Marker-controlled Watershed](/plugins/marker-controlled-watershed), a plugin to perform watershed by flooding from specific seed points or markers.
 -   [Morphological Segmentation](/plugins/morphological-segmentation), a plugin with a graphical user interface to segment images based on morphological operations and the watershed algorithm.
--   [Serge Beucher's site](http://cmm.ensmp.fr/~beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
--   [G. Bertrand's Topological Watershed site](http://www.esiee.fr/~info/tw/index.html), with papers, lecture slides and source code.
+-   [Serge Beucher's site](https://people.cmm.minesparis.psl.eu/users/beucher/wtshed.html), with graphic descriptions and animations of the watershed algorithms.
+-   [G. Bertrand's Topological Watershed site](https://perso.esiee.fr/~dpt-it/tw/index.html), with papers, lecture slides and source code.
 
 ## License
 

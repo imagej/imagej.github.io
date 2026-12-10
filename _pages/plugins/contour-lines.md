@@ -1,21 +1,26 @@
 ---
-mediawiki: Contour_Lines
-name: "ContourLines"
 title: Contour Lines
-categories: [Uncategorized]
-release-date: "07 March 2019"
-initial-release-date: "07 March 2019"
-website: "https://github.com/ekatrukha/ContourLines"
-dev-status: "stable"
-team-founder: '@ekatrukha'
-team-maintainer: '@ekatrukha'
+name: ContourLines
+categories: [Visualization]
+source-url: https://github.com/UU-cellbiology/ContourLines
+release-url: https://github.com/UU-cellbiology/ContourLines/raw/master/target/ContourLines_-0.0.4.jar
+release-version: "0.0.4"
+release-date: "2019-03-07"
+dev-status: Stable
+team-founders: '@ekatrukha'
+team-maintainers: '@ekatrukha'
 ---
 
-{% include info-box filename=' [ContourLines\_.jar](https://github.com/ekatrukha/ContourLines/blob/-/target/ContourLines_-0.0.4.jar?raw=true)' source=' [github](https://github.com/ekatrukha/ContourLines)'  %}
-
-Plugin generating contour lines with equal spacing on top of an image (using overlay). Based/inspired by [streamlines](https://github.com/anvaka/streamlines) project by [anvaka](https://github.com/anvaka) and [this publication](http://web.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Jobard.pdf) (use it for citation).
+Plugin generating contour lines with equal spacing on top of an image (using overlay). Based/inspired by [streamlines](https://github.com/anvaka/streamlines) project by [anvaka](https://github.com/anvaka) and [this publication](https://web.cs.ucdavis.edu/~ma/SIGGRAPH02/course23/notes/papers/Jobard.pdf) (use it for citation).
 
 ![CL2](https://katpyxa.info/software/ContourLines/CL2.gif)
+
+## Installation
+
+In Fiji, [add](/update-sites/following#add-update-sites) the unlisted update site `https://sites.imagej.net/Ekatrukha/`, apply the changes and restart Fiji.
+Alternatively, download [ContourLines_-0.0.4.jar](https://github.com/UU-cellbiology/ContourLines/raw/master/target/ContourLines_-0.0.4.jar) into the `plugins` folder of your ImageJ installation and restart ImageJ.
+
+The plugin then appears in the {% include bc path='Plugins' %} menu as *Contour Lines 0.0.4*.
 
 ## Parameters
 
@@ -25,7 +30,7 @@ After plugin launch, rendering parameters window will appear
 
 ### Smoothing radius
 
-To find the "vector field of an image", plugin calculates convolution of image with [derivative of Gaussian](http://campar.in.tum.de/Chair/HaukeHeibelGaussianDerivatives) in \*x\* and \*y\* to estimate intensity gradient at each point. You can specify smoothing radius (SD of Gaussian). The larger the value, less small intensity details are available. For example, here are two images, the left one is build with smoothing radius of 2.0, while the right one with smoothing radius of 10.0 pixels.
+To find the "vector field of an image", plugin calculates convolution of image with derivative of Gaussian in *x* and *y* to estimate intensity gradient at each point. You can specify smoothing radius (SD of Gaussian). The larger the value, less small intensity details are available. For example, here are two images, the left one is build with smoothing radius of 2.0, while the right one with smoothing radius of 10.0 pixels.
 
 ![Smoothing 2 line 0.05 distance 3](https://katpyxa.info/software/ContourLines/smoothing_2_line_0.05_distance_3.png) ![Smoothing 10 line 0.05 distance 3](https://katpyxa.info/software/ContourLines/smoothing_10_line_0.05_distance_3.png)
 

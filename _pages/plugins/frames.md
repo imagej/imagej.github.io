@@ -1,17 +1,17 @@
 ---
-mediawiki: Frames
 title: Frames
-categories: [Import-Export]
+categories: [Analysis]
 project: /software/imagej
 name: "Frames"
+release-url: /media/frames.zip
+release-version: Frames.zip
 release-date: "2020-04-01"
-initial-release-date: "2019-04-01"
-dev-status: "stable"
-team-founder: 'Fred Damen'
-team-maintainer: 'Fred Damen'
+dev-status: Stable
+team-founders: Fred Damen
+team-maintainers: Fred Damen
 ---
 
-These are a set of plugins that are used to work with data in the frame direction. The F\_Project plugin projects the images in the frame direction into a lower dimension using different methods. The F\_Profiler pulgin plots the contents of an ROI through the frame direction. The Frame\_Slider provides sliders to step though the frames of a hyperstacks based on the variable/values in the slice labels.
+These are a set of plugins that are used to work with data in the frame direction. The F\_Project plugin projects the images in the frame direction into a lower dimension using different methods. The F\_Profiler plugin plots the contents of an ROI through the frame direction. The Frame\_Slider provides sliders to step though the frames of a hyperstacks based on the variable/values in the slice labels.
 
 ## F\_Project
 
@@ -154,8 +154,8 @@ ImagePlus aslAcquired = . . .
 ImagePlus tag = F_Project.mean(aslAcquired,"all","1-100-2");
 ImagePlus ctl = F_Project.mean(aslAcquired,"all","2-100-2");
 ImagePlus asl = ctl.duplicate();
-(new ImageCaculator()).run("Subtract 32-bit stack", asl, tag);
-(new ImageCaculator()).run("Divide 32-bit stack", asl, ctl);
+(new ImageCalculator()).run("Subtract 32-bit stack", asl, tag);
+(new ImageCalculator()).run("Divide 32-bit stack", asl, ctl);
 ```
 
 #### ADC - MRI
@@ -188,10 +188,10 @@ ImagePlus[] pimp = F_Project.compute(imp, new F_Project.Compute() {
    }, mask, new ImagePlus[0]);
 ```
 
-## F\_Profilier
+## F\_Profiler
 
 <img src="/media/plugins/f-profiler-screenshot.jpg" alt="F profiler screenshot" width="400"/>  
-Given a Hyperstack image, draw an ROI and start plugin. Manipulate the ROI and the plot changes. Check out Interactive\_Fitting plugin.
+Given a Hyperstack image, draw an ROI and start plugin. Manipulate the ROI and the plot changes. Check out the [Interactive Fitting](/plugins/interactive-fitting) plugin.
 
 ## Frame\_Slider
 

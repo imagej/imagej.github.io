@@ -1,17 +1,19 @@
 ---
-mediawiki: Descriptor-based_registration_(2d/3d)
-name: "Descriptor-based registration"
 title: Descriptor-based registration (2d/3d)
-categories: [Uncategorized]
-release-date: "30/11/2011"
-initial-release-date: "30/11/2011"
-team-maintainer: StephanPreibisch
-team-founder: '@StephanPreibisch'
-source-url: https://github.com/fiji/Descriptor_based_registration
+name: Descriptor-based registration
+artifact: sc.fiji:Descriptor_based_registration
+categories: [Registration]
+team-founders: '@StephanPreibisch'
+team-maintainers: '@StephanPreibisch'
 ---
 
-
-
+The **Descriptor-based registration (2d/3d)** plugin, available via
+{% include bc path='Plugins | Registration | Descriptor-based registration (2d/3d)' %},
+registers two 2D or 3D images to each other using geometric descriptors of
+detected interest points (for example, fluorescent beads or nuclei).
+The companion command
+{% include bc path='Plugins | Registration | Descriptor-based series registration (2d/3d + t)' %}
+registers all images of a time series.
 
 I uploaded two HowTos to YouTube that illustrate the basic usage of the plugin, which makes use of the algorithms implemented in [BigStitcher](/plugins/bigstitcher).
 

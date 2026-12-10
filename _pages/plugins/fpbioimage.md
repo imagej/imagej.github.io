@@ -1,19 +1,16 @@
 ---
-mediawiki: Fpbioimage
-name: "FPBioimage Helper Plugin"
 title: Fpbioimage
-categories: [Uncategorized]
+name: FPBioimage Helper Plugin
+categories: [Visualization]
 icon: /media/icons/fpb.png
+source-url: https://github.com/fpBioImage/FPBioimageHelper-FIJI
+website: https://fpb.ceb.cam.ac.uk/
 team-founders:
-- FPBioimage | http://fpb.ceb.cam.ac.uk
+- FPBioimage | https://fpb.ceb.cam.ac.uk/
 - Marcus Fantham
+team-maintainers: Marcus Fantham
+doi: 10.1038/nphoton.2016.273
 ---
-
-
-{% capture source%}
-{% include github org='fpBioimage' repo='FPBioimageHelper-FIJI' %}
-{% endcapture %}
-{% include info-box Maintainer='Marcus Fantham' source=source %}
 
 FPBioimage is an interactive tool for viewing volumetric data in the web browser. To quickly share 3D data with your collaborators using FPBioimage, we provide this useful plugin for ImageJ and Fiji.
 
@@ -22,16 +19,20 @@ FPBioimage is an interactive tool for viewing volumetric data in the web browser
 
 Add FPBioimage to your 'Update' sites:
 
-1.  Launch the updater by selecting **Update** from the **Help** menu.
+1.  Launch the updater by selecting {% include bc path='Help | Update...' %}.
 2.  Click the **Manage update sites** button.
-3.  Tick the **FPBioimage** box: <img src="/media/plugins/fpb-manage-update-sites.png" title="fig:FPB-manage-update-sites.png" width="700" alt="FPB-manage-update-sites.png" />
-4.  Click the **Close** button. The updater should now want to install or update some files: <img src="/media/plugins/fpb-jars-to-update.png" title="fig:FPB-jars-to-update.png" width="700" alt="FPB-jars-to-update.png" />
+3.  Tick the **FPBioimage** box:
+
+    <img src="/media/plugins/fpb-manage-update-sites.png" width="700" alt="FPBioimage in the Manage update sites dialog"/>
+4.  Click the **Close** button. The updater should now want to install or update some files:
+
+    <img src="/media/plugins/fpb-jars-to-update.png" width="700" alt="FPBioimage files to install in the updater"/>
 5.  Click the **Apply changes** button.
 6.  Restart Fiji when prompted.
 
 ### Manual Installation
 
-If you want to install FPBioimage manually, copy the [.jar release](https://github.com/fpBioImage/FPBioimageHelper-FIJI/releases%7Clatest) to the Fiji/plugins folder.
+If you want to install FPBioimage manually, copy the [.jar release](https://github.com/fpBioImage/FPBioimageHelper-FIJI/releases/latest) to the Fiji/plugins folder.
 
 ## Usage
 
@@ -65,10 +66,10 @@ macro "FPB Upload Action Tool - C111F00ffCeeeD21D24D71D81Dc1Dd1De1CfffL3137L393e
 
 ## Source code
 
-The source code for the FPBioimage Fiji plugin is {% include github org='fpbioimage' repo='FPBioimageHelper-FIJI' %}.
+The source code for the FPBioimage Fiji plugin is {% include github org='fpBioImage' repo='FPBioimageHelper-FIJI' label='on GitHub' %}.
 
-The source code for the FPBioimage web app can also be accessed {% include github org='fpbioimage' repo='unity' %}.
+The source code for the FPBioimage web app can also be accessed {% include github org='fpBioImage' repo='unity' label='on GitHub' %}.
 
 ## Publication
 
--   Fantham, M. and Kaminski, C.F. (2017). [A new online tool for visualization of volumetric data](https://www.nature.com/articles/nphoton.2016.273). Nature photonics, 11(2), 69.
+{% include citation %}

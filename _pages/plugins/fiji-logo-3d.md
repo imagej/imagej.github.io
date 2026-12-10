@@ -1,24 +1,25 @@
 ---
-mediawiki: Fiji_Logo_3D
 title: Fiji Logo 3D
 categories: [Scripting]
 ---
 
 ## Purpose
 
-This [javascript](/scripting/javascript) code displays the Fiji logo in 3D, within the [3D Viewer](/plugins/3d-viewer), and illustrate how to create and display 3D objects from a script, using Fiji facilities.
+This [javascript](/scripting/javascript) code displays the Fiji logo in 3D, within the [3D Viewer](/plugins/3d-viewer), and illustrates how to create and display 3D objects from a script, using Fiji facilities.
+
+The script ships with Fiji, and is available via {% include bc path='Plugins | Examples | Fiji Logo 3D' %}.
 
 The script is maintained by {% include person id='dscho' %}.
 
 ## Code
 
-```java
+```javascript
 importClass(Packages.ij3d.Image3DUniverse);
 
 importClass(Packages.java.util.ArrayList);
 
-importClass(Packages.javax.vecmath.Color3f);
-importClass(Packages.javax.vecmath.Point3f);
+importClass(Packages.org.jogamp.vecmath.Color3f);
+importClass(Packages.org.jogamp.vecmath.Point3f);
 
 /*
  * This function assumes that the rectangle is parallel to exactly two axes,
@@ -29,26 +30,26 @@ importClass(Packages.javax.vecmath.Point3f);
  * transparent from one side.
  */
 function addRectangle(array, x1, y1, z1, x2, y2, z2) {
-    var x3, y3, z3, x4, y4, z4;
-    if (x1 == x2) {
-        x3 = x4 = x1;
-        y3 = y1; y4 = y2;
-        z3 = z2; z4 = z1;
-    } else if (y1 == y2) {
-        x3 = x1; x4 = x2;
-        y3 = y4 = y1;
-        z3 = z2; z4 = z1;
-    } else {
-        x3 = x1; x4 = x2;
-        y3 = y2; y4 = y1;
-        z3 = z4 = z1;
-    }
-    array.add(new Point3f(x1, y1, z1));
-    array.add(new Point3f(x2, y2, z2));
-    array.add(new Point3f(x3, y3, z3));
-    array.add(new Point3f(x1, y1, z1));
-    array.add(new Point3f(x4, y4, z4));
-    array.add(new Point3f(x2, y2, z2));
+	var x3, y3, z3, x4, y4, z4;
+	if (x1 == x2) {
+		x3 = x4 = x1;
+		y3 = y1; y4 = y2;
+		z3 = z2; z4 = z1;
+	} else if (y1 == y2) {
+		x3 = x1; x4 = x2;
+		y3 = y4 = y1;
+		z3 = z2; z4 = z1;
+	} else {
+		x3 = x1; x4 = x2;
+		y3 = y2; y4 = y1;
+		z3 = z4 = z1;
+	}
+	array.add(new Point3f(x1, y1, z1));
+	array.add(new Point3f(x2, y2, z2));
+	array.add(new Point3f(x3, y3, z3));
+	array.add(new Point3f(x1, y1, z1));
+	array.add(new Point3f(x4, y4, z4));
+	array.add(new Point3f(x2, y2, z2));
 }
 
 /*
@@ -56,12 +57,12 @@ function addRectangle(array, x1, y1, z1, x2, y2, z2) {
  * to one axis.
  */
 function addCuboid(array, x1, y1, z1, x2, y2, z2) {
-    addRectangle(array, x1, y1, z2, x2, y2, z2);
-    addRectangle(array, x2, y1, z1, x2, y2, z2);
-    addRectangle(array, x2, y1, z1, x1, y2, z1);
-    addRectangle(array, x1, y2, z1, x1, y1, z2);
-    addRectangle(array, x1, y1, z1, x2, y1, z2);
-    addRectangle(array, x2, y2, z1, x1, y2, z2);
+	addRectangle(array, x1, y1, z2, x2, y2, z2);
+	addRectangle(array, x2, y1, z1, x2, y2, z2);
+	addRectangle(array, x2, y1, z1, x1, y2, z1);
+	addRectangle(array, x1, y2, z1, x1, y1, z2);
+	addRectangle(array, x1, y1, z1, x2, y1, z2);
+	addRectangle(array, x2, y2, z1, x1, y2, z2);
 }
 
 /*
@@ -90,6 +91,7 @@ addCuboid(mesh, 6, 2, 0, 7, 4, 1);
  */
 var universe = new Image3DUniverse();
 universe.addMesh(mesh, blue, "Fiji", 0);
+universe.rotateX(Math.PI);
 universe.show();
 ```
 

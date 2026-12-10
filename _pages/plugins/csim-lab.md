@@ -1,25 +1,22 @@
 ---
-mediawiki: CSIMLab
 title: CSIMLab
 section: Contribute:Organizations
 categories: [Filtering, Noise]
 extensions: ["mathjax"]
 name: "CSIM Laboratory ImageJ"
 release-date: "2015-02-01"
-initial-release-date: "2015-02-01"
 source-url: https://github.com/CSIM-Toolkits/ImageJ
-dev-status: "experimental, active"
-team-maintainer: "@acsenrafilho"
-team-founder: "@acsenrafilho"
+team-founders: "@acsenrafilho"
+team-maintainers: "@acsenrafilho"
 ---
 
 Promote plugins, macros and scripts created by the Computing in Signal and Image in Medicine research group (CSIM). All the code implemented here have a specific applications, where are related with the basic image analysis such as image filtering, registration, feature extraction and others. Please, be free to install our plugins, macros and scripts from the ImageJ Updater or even contribute with our codes on GitHub repository ({% include github org='CSIM-Toolkits' repo='ImageJ' label='GitHub CSIM-ImageJ repository' %}).
 
-{% include thumbnail src='/media/icons/csim.png' title='CSIM Laboratory. See more details about our research group in the website: http://dcm.ffclrp.usp.br/csim'%}
+{% include thumbnail src='/media/icons/csim.png' title='CSIM Laboratory'%}
 
 ## Available Methods
 
-Here is a list of the available methods for ImageJ. If you want use any of these methods, please see the CSIM Laboratory option in the Update manager menu.
+Here is a list of the available methods for ImageJ. If you want use any of these methods, please [enable](/update-sites/following) the *CSIM Laboratory* update site.
 
 ### Anomalous Filters
 
@@ -51,7 +48,7 @@ The ImageJ plugins source codes are available on GitHub repository: {% include g
 
 ## Who we are
 
-We are a computational laboratory dedicated with biomedical image and signal processing and analysis. Our group is held in the Ribeirão Preto city, São Paulo state, Brazil. Our research group works directly with several applications related to image and signal issues, namely registration, tissue segmentation, filtering, analysis and feature extraction. Also, our goal is to improve and create suitable tools for image and signal applications in medical and biological research. Please, see the reference articles cited here in this wiki to see some of our publications. If you want to know more about our group and research opportunities, be free to enter in contact with us in our [website](http://dcm.ffclrp.usp.br/csim)
+We are a computational laboratory dedicated with biomedical image and signal processing and analysis. Our group is held in the Ribeirão Preto city, São Paulo state, Brazil. Our research group works directly with several applications related to image and signal issues, namely registration, tissue segmentation, filtering, analysis and feature extraction. Also, our goal is to improve and create suitable tools for image and signal applications in medical and biological research. Please, see the reference articles cited here in this wiki to see some of our publications. If you want to know more about our group and research opportunities, be free to enter in contact with us. (The group's former website, `dcm.ffclrp.usp.br/csim`, is no longer online.)
 
 ## Publications
 
@@ -67,7 +64,7 @@ Here it will be found some publications of our research group with respect the i
 
 -   Silva, L. E. V. ; Senra Filho, A. C. da S. ; Fazan, V. P. S. ; Felipe, J. C. ; Murta Junior, L. O., 2016. Two-dimensional sample entropy: assessing image texture through irregularity. Biomedical Physics & Engineering Express
 
-### Procedings
+### Proceedings
 
 #### Anomalous Diffusion Filters
 

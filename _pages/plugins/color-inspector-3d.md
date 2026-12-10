@@ -1,15 +1,18 @@
 ---
-mediawiki: Color_Inspector_3D
 title: Color Inspector 3D
+name: Color Inspector 3D
 project: /software/fiji
-categories: [Uncategorized]
+categories: [Color Processing, Visualization]
 artifact: sc.fiji:Color_Inspector_3D
+team-founders: '@kaibarthel'
 ---
 
-[NIH ImageJ documentation](https://imagej.net/ij/plugins/color-inspector.html).
+The **Color Inspector 3D** plugin, available via {% include bc path='Plugins | Color Inspector 3D' %},
+shows the color distribution of an image within a 3D color space.
+It supports several color spaces (including Lab, YCbCr, HMMD, XYZ, Luv and xyY), 3D color histograms, and median cut and Wu color quantization.
+Its rendering is not hardware accelerated.
 
-[Updated link to developer documentation (2021-12-05)](https://home2.htw-berlin.de/~barthel/ImageJ/ColorInspector/HTMLHelp/Darstellungsmodi.htm). 
+See the [ImageJ plugin page](https://imagej.net/ij/plugins/color-inspector.html)
+and the [developer documentation](https://home2.htw-berlin.de/~barthel/ImageJ/ColorInspector/HTMLHelp/Darstellungsmodi.htm) for details.
 
-Not hardware accelerated.
-
-
+See also [Color Histogram](/plugins/color-histogram).

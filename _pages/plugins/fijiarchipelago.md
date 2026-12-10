@@ -1,8 +1,8 @@
 ---
-mediawiki: FijiArchipelago
 title: FijiArchipelago
+name: Fiji Archipelago
 project: /software/fiji
-categories: [TrakEM2]
+categories: [TrakEM2, Automation]
 artifact: sc.fiji:Fiji_Archipelago
 ---
 
@@ -44,9 +44,9 @@ This plugin allows clusterized least-squares and elastic alignment in TrakEM2. R
 
 #### Batch Weka Segmentation
 
-This plugin accelerates image classification with the [ Trainable Weka Segmentation](/plugins/tws) plugin. To use it, create a classifier and save it (ie, a .model file).
+This plugin accelerates image classification with the [Trainable Weka Segmentation](/plugins/tws) plugin. To use it, create a classifier and save it (ie, a .model file).
 
-Run the batch segmentation plugin by selecting {% include bc path="Plugins | Batch | Weka Segmentation 2D" %}.
+Run the batch segmentation plugin by selecting {% include bc path="Plugins | Cluster | Batch | Trainable Segmentation 2D" %}.
 
 This plugin is designed for two-dimensional serial sections.
 
@@ -95,15 +95,15 @@ This will open the cluster node configuration window
 
 This will open a dialog for adding a new cluster node, with the following fields:
 
--   -   Hostname: The hostname or IP address for this host
-    -   User name: The username for this host
-    -   Thread Limit: Allow up to this many processes to be scheduled on this host. If set to 0, this defaults to the number of available cores.
-    -   Remote Fiji Root: The folder containing fiji or ImageJ on this host.
-    -   Remote File Root: The shared network folder relative to this host.
-    -   Shell: SSH Shell or Insecure Socket Shell
-    -   keyfile: Your ssh keyfile, as generated in Linux by ssh-keygen
-    -   executable: either fiji or ImageJ
-    -   ssh-port: the ssh port for this host
+-   Hostname: The hostname or IP address for this host
+-   User name: The username for this host
+-   Thread Limit: Allow up to this many processes to be scheduled on this host. If set to 0, this defaults to the number of available cores.
+-   Remote Fiji Root: The folder containing fiji or ImageJ on this host.
+-   Remote File Root: The shared network folder relative to this host.
+-   Shell: SSH Shell or Insecure Socket Shell
+-   keyfile: Your ssh keyfile, as generated in Linux by ssh-keygen
+-   executable: either fiji or ImageJ
+-   ssh-port: the ssh port for this host
 
 <!-- -->
 
@@ -169,12 +169,12 @@ Select this checkbox if you would like to display debug output on your command l
 
 ## Programmers
 
-The Cluster class provides [ExecutorServices](http://docs.oracle.com/javase/6/docs/api/java/util/concurrent/ExecutorService.html) through Cluster.getService(n). The argument n may be either an int or a float. If an int, any processes submitted to the ExecutorService are assumed to require n number of cores. If a float, processes are assumed to require a fraction n of the available resources of any given computer. For most usage cases, Cluster.getCluster().getService(1) will return the desired service.
+The Cluster class provides [ExecutorServices](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ExecutorService.html) through Cluster.getService(n). The argument n may be either an int or a float. If an int, any processes submitted to the ExecutorService are assumed to require n number of cores. If a float, processes are assumed to require a fraction n of the available resources of any given computer. For most usage cases, Cluster.getCluster().getService(1) will return the desired service.
 
 To make this work, submissions to a Cluster are serialized and transmitted to a remote instance of Fiji. The returned result is serialized remotely, then retrieved by the root node. Any submitted Callable or Runnable must implement Serializable. Failure to do so will result in a NotSerializableException at runtime. A consequence of Serialization is that the deep equality of objects is not preserved. In other words, a Callable that is designed to return an object that has been instantiated prior to submission will effectively return a clone.
 
 While many Clusters may exist on a single root node, only one is "official." This instance is referenced by Cluster.getCluster(). Cluster.activeCluster() indicates whether there is existing active Cluster.
 
-An example may be found in {% include github repo='fiji' branch='master' path='src-plugins/Fiji_Archipelago/src/main/java/edu/utexas/clm/archipelago/example/Cluster_SIFT.java' label='Cluster_SIFT' %}. An example that demonstrates the breakage of deep equality may be found in {% include github repo='fiji' branch='master' path='src-plugins/Fiji_Archipelago/src/main/java/edu/utexas/clm/archipelago/example/Equality_Example.java' label='Equality_Example' %}
+An example may be found in {% include github org='fiji' repo='Fiji_Archipelago' branch='main' path='src/main/java/edu/utexas/clm/archipelago/example/Cluster_SIFT.java' label='Cluster_SIFT' %}. An example that demonstrates the breakage of deep equality may be found in {% include github org='fiji' repo='Fiji_Archipelago' branch='main' path='src/main/java/edu/utexas/clm/archipelago/example/Equality_Example.java' label='Equality_Example' %}
 
  
