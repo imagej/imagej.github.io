@@ -1,20 +1,16 @@
 ---
-mediawiki: TAPAS
 name: "TAPAS"
 title: TAPAS
-categories: [Automation,Analysis,Filtering,Segmentation]
-release-date: "22/06/2020, V0.6.3"
-initial-release-date: "14/08/2019, V0.4"
-dev-status: "stable, active"
-team-founder: "@mcib3d"
-team-maintainer: "@mcib3d"
-update-site: "TAPAS"
+categories: [Automation, Analysis, Filtering, Segmentation]
+website: https://mcib3d.frama.io/tapas-doc/
+source-url: https://github.com/mcib3d/tapas-core
+release-url: /media/plugins/bundle-tapas0.6.3.zip
+release-version: "0.6.3"
+release-date: "2020-06-22"
+team-founders: "@mcib3d"
+team-maintainers: "@mcib3d"
+update-site-unlisted: https://sites.imagej.net/TAPAS/
 ---
-
-{% capture source%}
-{% include github org='mcib3d' repo='tapas-core' %}
-{% endcapture %}
-{% include info-box software='tapas' source=source  %}
 
 ## TAPAS : An integrated tool for batch processing
 
@@ -34,7 +30,7 @@ Thomas Boudier
 
 ## Features
 
-Basically we will propose modules from the [3D\_ImageJ\_Suite](/plugins/3d-imagej-suite), ImageJ/Fiji, along with other modules.
+Basically we will propose modules from the [3D ImageJ Suite](/plugins/3d-imagej-suite), ImageJ/Fiji, along with other modules.
 
 As for stable version 0.5 the following modules are available :
 
@@ -49,36 +45,18 @@ As for stable version 0.5 the following modules are available :
 
 ## Installation
 
--   Install [ImageJ](https://imagej.net/ij/) or [Fiji](http://fiji.sc/).
-
-<!-- -->
-
--   Install [3D\_ImageJ\_Suite](/plugins/3d-imagej-suite). It is also available as a update site in Fiji. **ImageScience** should be installed too, either from [here](http://www.imagescience.org/meijering/software/featurej/) or via the update site in Fiji.
-
-<!-- -->
-
+-   Install [ImageJ](https://imagej.net/ij/) or [Fiji](/software/fiji).
+-   Install [3D ImageJ Suite](/plugins/3d-imagej-suite). It is also available as a update site in Fiji. **ImageScience** should be installed too, either from [here](http://www.imagescience.org/meijering/software/featurej/) or via the update site in Fiji.
 -   Install **Bioformats**, either by downloading [bioformats\_package.jar](https://www.openmicroscopy.org/bio-formats/downloads/) or by enabling the update site in Fiji.
-
-<!-- -->
-
 -   If you have an OMERO server, download [OMERO-insight](https://www.openmicroscopy.org/omero/downloads/), unzip OMERO.insight-ij-xxx.zip into the plugins directory of ImageJ or Fiji. The version number should match the version number of your server. Please do not install OMERO-insight from the Fiji update site.
-
-<!-- -->
-
--   Download ![Bundle tapas0.6.3](/media/plugins/bundle-tapas0.6.3.zip) and unzip it into the ImageJ or Fiji directory.
+-   Download [bundle-tapas0.6.3.zip](/media/plugins/bundle-tapas0.6.3.zip) and unzip it into the ImageJ or Fiji directory.
 
 TAPAS was tested successfully with OMERO.insight 5.5.5 and Bioformats 6.0.1.
 
 ## Usage / Tutorials
 
 -   If you want to process data stored on an Omero server, connect first to your server using **TAPAS Connect** inside the TAPAS menu.
-
-<!-- -->
-
 -   **Create your pipeline** in a text editor, check available tapas modules and how to use it in the documentation provided.
-
-<!-- -->
-
 -   Run *TAPAS OMERO* if you want to process data from Omero or *TAPAS FILES* for data on files.
 
 A list of tutorials :
@@ -98,7 +76,7 @@ The list of available modules is described in [Tapas description0.6.3.pdf](/medi
 
 2018 Whitehead, L., Wimmer, V., Lafouresse, F., Ratnayake, D., Currie, P., Groom, J., Rogers, K. and Boudier, T. Towards an Automated Processing and Analysis System for multi-dimensional light-sheet microscopy big data using ImageJ and OMERO. International Microscopy Congress IMC 19. ([Abstract 1848 thomasboudier.pdf](/media/plugins/abstract-1848-thomasboudier.pdf))
 
-Gilles JF and Boudier T. TAPAS: Towards Automated Processing and Analysis of multi-dimensional bioimage data. F1000Research 2020, 9:1278 [doi](https://doi.org/10.12688/f1000research.26977.1)
+Gilles JF and Boudier T. TAPAS: Towards Automated Processing and Analysis of multi-dimensional bioimage data. F1000Research 2020, 9:1278. {% include citation doi='10.12688/f1000research.26977.1' %}
 
 ## License
 
@@ -108,7 +86,7 @@ Source code is available on **github** : [tapas-core](https://github.com/mcib3d/
 
 ## Change log
 
--   22/06/2020 V0.6.3 : new modules (CLIJFilters, EDT+EVF, localThickness, CloseLabels). Changed ?name? by ?image?. Generic image processing, default is ImagePlus.Folder *attachments* for TAPAS-FILES.
+-   22/06/2020 V0.6.3 : new modules (CLIJFilters, EDT+EVF, localThickness, CloseLabels). Changed "name" by "image". Generic image processing, default is ImagePlus.Folder *attachments* for TAPAS-FILES.
 -   19/09/2019 V0.51 : minor change, new module load attachment from Omero
 -   29/08/2019 V0.5 : stable version. New modules (see list)
 -   06/05/2019 V0.41beta : fix bug in input/output on Windows

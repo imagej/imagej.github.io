@@ -1,21 +1,27 @@
 ---
-mediawiki: Shape_Filter
 name: "Shape Filter Plugin"
 title: Shape Filter
-categories: [Uncategorized]
+categories: [Particle Analysis, Filtering]
 extensions: ["mathjax"]
-artifact: de.biomedical-imaging.ij:ij_shape_filter
-website: https://github.com/thorstenwagner/ij-shape-filter
+source-url: https://github.com/thorstenwagner/ij-shape-filter
+release-url: https://github.com/thorstenwagner/ij-shape-filter/releases/latest
+release-version: "1.4.2"
+release-date: "2016-07-14"
+update-site: "Biomedgroup"
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 doi: 10.5334/jors.ae
 ---
 
 # General Description
 
-The ImageJ Shape Filter Plugin use the [\[ij-blob](https://github.com/thorstenwagner/ij-blob)\] library to characterize and filter objects in binary scenes by its shape. Therefore, several features are calculated as shown below. <img src="/media/plugins/shape-filter-gui.png" title="fig:Shape_Filter_GUI.png" width="200" alt="Shape_Filter_GUI.png" />
+The ImageJ Shape Filter Plugin uses the [IJBlob](/plugins/ij-blob) library to characterize and filter objects in binary scenes by its shape. Therefore, several features are calculated as shown below.
+
+{% include img src="/media/plugins/shape-filter-gui.png" width=200 alt="Shape Filter dialog" %}
 
 If you like to cite the Shape Filter plugin in a scientific publication, please cite:
 
-{% include citation %}
+{% include citation doi='10.5334/jors.ae' %}
 
 ## Shape Features
 
@@ -43,4 +49,4 @@ If you like to cite the Shape Filter plugin in a scientific publication, please 
 
 # Installation
 
-You could simply use our update site "[Biomedgroup](/list-of-update-sites)" to install the shape filter plugin.
+You could simply [enable](/update-sites/following) our update site "Biomedgroup" (`https://sites.imagej.net/Biomedgroup/`) to install the shape filter plugin.

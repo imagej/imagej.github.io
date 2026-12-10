@@ -1,5 +1,4 @@
 ---
-mediawiki: Rand_error
 title: Rand error
 extensions: ["mathjax"]
 ---
@@ -11,9 +10,6 @@ The {% include wikipedia title='Rand index' text='Rand index'%} is defined as a 
 Given two segmentations $$S_1$$ and $$S_2$$ of an image $$I$$ with $$n$$ pixels, we define:
 
 -   $$a$$, the number of pairs of pixels in $$I$$ that are in the same object in $$S_1$$ and in the same object in $$S_2$$ (i.e., they have the same label)
-
-<!-- -->
-
 -   $$b$$, the number of pairs of pixels in $$I$$ that are in different objects in $$S_1$$ and in different objects in $$S_2$$ (i.e., they have different labels)
 
 The Rand index, $$RI$$, is: $$ RI = \frac{a+b}{n \choose 2 }$$
@@ -26,23 +22,25 @@ $$ RE = 1 - RI$$
 
 The [Rand error](/plugins/tws/rand-error) metric is implemented in the [Trainable Weka Segmentation](/plugins/tws) library. Here is an example of how to use it in a [Beanshell script](/scripting/beanshell):
 
-    import trainableSegmentation.metrics.RandError;
-    import ij.IJ;
+```java
+import trainableSegmentation.metrics.RandError;
+import ij.IJ;
 
-    // original labels
-    originalLabels = IJ.openImage("/path/original-labels.tif");
+// original labels
+originalLabels = IJ.openImage("/path/original-labels.tif");
 
-    // proposed (new) labels
-    proposedLabels = IJ.openImage("/path/proposed-labels.tif");
+// proposed (new) labels
+proposedLabels = IJ.openImage("/path/proposed-labels.tif");
 
-    // threshold to binarize labels
-    threshold = 0.5;
+// threshold to binarize labels
+threshold = 0.5;
 
-    metric = new RandError( originalLabels, proposedLabels );
-    randError = metric.getMetricValue( threshold );
+metric = new RandError( originalLabels, proposedLabels );
+randError = metric.getMetricValue( threshold );
 
-    IJ.log("Rand error between source image " + originalLabels.getTitle() + " and target image "
-    + proposedLabels.getTitle() + " = " + randError);
+IJ.log("Rand error between source image " + originalLabels.getTitle() + " and target image "
++ proposedLabels.getTitle() + " = " + randError);
+```
 
 ## See also
 

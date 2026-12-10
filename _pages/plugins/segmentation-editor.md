@@ -1,19 +1,14 @@
 ---
-mediawiki: Segmentation_Editor
 name: "Segmentation Editor"
 title: Segmentation Editor
 categories: [Segmentation]
-website: "http://132.187.25.13/home/?category=Download&page=SegmentationEditor"
-dev-status: "stable"
+artifact: sc.fiji:VIB_
+source-url: https://github.com/fiji/VIB/blob/main/src/main/java/Segmentation_Editor.java
+source-label: Segmentation_Editor.java
+dev-status: Stable
 team-founders: ['@dscho', Francois Kusztos, '@bene51']
-team-maintainer: '@bene51'
+team-maintainers: '@bene51'
 ---
-
-
-{% capture source%}
-{% include github org='fiji' repo='VIB' branch='master' source='Segmentation_Editor.java' %}
-{% endcapture %}
-{% include info-box filename='VIB\_.jar' source=source %}
 
 ## Demo video
 
@@ -23,7 +18,7 @@ Segmentation Editor Demo Screencast (5 min 30 sec):
 
 ## Start
 
-Open the stack containing the structures you want to reconstruct or segment. Go the to the plugins menu and click on "Segmentation Editor". Your stack will be embedded into a segmentation window, and another window opens, which will contain your labels later.
+Open the stack containing the structures you want to reconstruct or segment. Then run {% include bc path='Plugins | Segmentation | Segmentation Editor' %}. Your stack will be embedded into a segmentation window, and another window opens, which will contain your labels later.
 
 ![Segmentation editor 1](/media/plugins/segmentation-editor-1.png)
 
@@ -47,7 +42,7 @@ Now go to the material list, select the material which you want to assign, and c
 
 After finishing, click Ok to close the segmentation window. The labels will remain open. You must store them yourself.
 
-Have also a look at our 3D viewer if you want to see your result in 3D.
+Have also a look at the [3D Viewer](/plugins/3d-viewer) if you want to see your result in 3D.
 
 ![Segmentation editor medulla r labels rotating](/media/plugins/segmentation-editor-medulla-r-labels-rotating.gif)
 

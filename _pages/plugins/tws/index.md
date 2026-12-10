@@ -1,5 +1,4 @@
 ---
-mediawiki: Trainable_Weka_Segmentation
 title: Trainable Weka Segmentation
 project: /software/fiji
 categories: [Segmentation,Machine Learning]
@@ -8,19 +7,19 @@ doi: 10.1093/bioinformatics/btx180
 extensions: ["mathjax"]
 ---
 
-{% include img align="center" name="fig:Trainable Weka Segmentation pipeline overview." src="tws-pipeline" width="600px" %}
+{% include img align="center" src="/media/plugins/tws/tws-pipeline.png" alt="Trainable Weka Segmentation pipeline overview" width="600px" %}
 
- **Trainable**: this plugin can be trained to learn from the user input and perform later the same task in unknown (test) data.
+**Trainable**: this plugin can be trained to learn from the user input and perform later the same task in unknown (test) data.
 
-**Weka**: it makes use of all the powerful tools and classifiers from the latest version of [Weka](http://www.cs.waikato.ac.nz/ml/weka/).
+**Weka**: it makes use of all the powerful tools and classifiers from the latest version of [Weka](https://ml.cms.waikato.ac.nz/weka/).
 
 **Segmentation**: it provides a labeled result based on the training of a chosen classifier.
 
 ## Introduction
 
-The [Trainable Weka Segmentation](/plugins/tws) is a Fiji plugin that combines a collection of machine learning algorithms with a set of selected image features to produce pixel-based segmentations. [Weka](http://www.cs.waikato.ac.nz/ml/weka/) (Waikato Environment for Knowledge Analysis) can itself be called from the plugin. It contains a collection of visualization tools and algorithms for data analysis and predictive modeling, together with graphical user interfaces for easy access to this functionality. As described on their wikipedia site, the advantages of [Weka](http://www.cs.waikato.ac.nz/ml/weka/) include:
+The [Trainable Weka Segmentation](/plugins/tws) is a Fiji plugin that combines a collection of machine learning algorithms with a set of selected image features to produce pixel-based segmentations. [Weka](https://ml.cms.waikato.ac.nz/weka/) (Waikato Environment for Knowledge Analysis) can itself be called from the plugin. It contains a collection of visualization tools and algorithms for data analysis and predictive modeling, together with graphical user interfaces for easy access to this functionality. As described on their wikipedia site, the advantages of [Weka](https://ml.cms.waikato.ac.nz/weka/) include:
 
--   freely availability under the [GNU General Public License](http://www.gnu.org/licenses/gpl.txt)
+-   freely availability under the [GNU General Public License](https://www.gnu.org/licenses/gpl.txt)
 
 <!-- -->
 
@@ -34,7 +33,7 @@ The [Trainable Weka Segmentation](/plugins/tws) is a Fiji plugin that combines a
 
 -   ease of use due to its graphical user interfaces
 
-[Weka](http://www.cs.waikato.ac.nz/ml/weka/) supports several standard {% include wikipedia title='Data mining' text='data mining'%} tasks, more specifically, data preprocessing, {% include wikipedia title='Cluster analysis' text='clustering'%}, {% include wikipedia title='Classification (machine learning)' text='classification'%}, {% include wikipedia title='Regression analysis' text='regression'%}, visualization, and {% include wikipedia title='Feature selection' text='feature selection'%}.
+[Weka](https://ml.cms.waikato.ac.nz/weka/) supports several standard {% include wikipedia title='Data mining' text='data mining'%} tasks, more specifically, data preprocessing, {% include wikipedia title='Cluster analysis' text='clustering'%}, {% include wikipedia title='Classification (machine learning)' text='classification'%}, {% include wikipedia title='Regression analysis' text='regression'%}, visualization, and {% include wikipedia title='Feature selection' text='feature selection'%}.
 
 The main goal of this plugin is to work as a **bridge between the Machine Learning and the Image Processing** fields. It provides the framework to use and, more important, **compare** any available classifier to perform image segmentation based on pixel classification.
 
@@ -42,7 +41,7 @@ The main goal of this plugin is to work as a **bridge between the Machine Learni
 
 {% include thumbnail src='/media/plugins/tws/trainable-weka-segmentation-gui.png' title='Example of the first look of the plugin window when using it on a TEM image'%} [Trainable Weka Segmentation](/plugins/tws) runs on any 2D or 3D image (grayscale or color). To use 2D features, you need to select the menu command {% include bc path='Plugins | Segmentation | Trainable Weka Segmentation'%}. For 3D features, call the plugin under {% include bc path='Plugins | Segmentation | Trainable Weka Segmentation 3D'%}. Both commands will use the same GUI but offer different feature options in their settings.
 
-By default, the plugin starts with two classes, i.e. it will produce **binary pixel classification**. The user can add traces to both classes using the whole set of [tools for ROI](https://imagej.net/ij/docs/guide/userguide-19b.html#toc-Section-19) (region of interest) drawing available in Fiji. That includes rectangular, round rectangular, oval, elliptical, brush polygon and freehand selections. By default, the freehand selection tool (of 1 pixel width) is automatically selected.
+By default, the plugin starts with two classes, i.e. it will produce **binary pixel classification**. The user can add traces to both classes using the whole set of [tools for ROI](https://imagej.net/ij/docs/guide/146-19.html) (region of interest) drawing available in Fiji. That includes rectangular, round rectangular, oval, elliptical, brush polygon and freehand selections. By default, the freehand selection tool (of 1 pixel width) is automatically selected.
 
 The user can pan, zoom in and out, or scroll between slices (if the input image is a stack) in the main canvas as if it were any other Fiji window. On the left side of the canvas there are two panels of buttons, one for the training and one for the general options. On the right side of the image canvas we have a panel with the list of traces for each class and a button to add the current ROI to that specific class. All buttons contain a short explanation of their functionality that is displayed when the cursor lingers over the buttons.
 
@@ -52,7 +51,7 @@ The user can pan, zoom in and out, or scroll between slices (if the input image 
 
 #### Train classifier
 
-This button activates the training process. One trace of two classes is the minimum required to start training. The first time this button is pressed, the features of the input image will be extracted and converted to a set of vectors of float values, which is the format the [Weka](http://www.cs.waikato.ac.nz/ml/weka/) classifiers are expecting. This step can take some time depending on the size of the images, the number of features and the number of cores of the machine where Fiji is running. The feature calculation is done in a completely multi-thread fashion. The features will be only calculated the first time we train after starting the plugin or after changing any of the feature options.
+This button activates the training process. One trace of two classes is the minimum required to start training. The first time this button is pressed, the features of the input image will be extracted and converted to a set of vectors of float values, which is the format the [Weka](https://ml.cms.waikato.ac.nz/weka/) classifiers are expecting. This step can take some time depending on the size of the images, the number of features and the number of cores of the machine where Fiji is running. The feature calculation is done in a completely multi-thread fashion. The features will be only calculated the first time we train after starting the plugin or after changing any of the feature options.
 
 If the training ends correctly, then the displayed image will be completely segmented and the result will be overlaid with the corresponding class colors. Notice that all buttons are now enabled, since all their functionalities are possible after training.
 
@@ -72,7 +71,7 @@ Based on the current classifier, the probability that each pixel belongs to each
 
 #### Plot result
 
-This button calls the [Weka](http://www.cs.waikato.ac.nz/ml/weka/) core to generate the model performance chart, i.e. the {% include wikipedia title='Receiver operating characteristic' text='ROC'%}, {% include wikipedia title='Precision and recall' text='precision/recall'%}, etc. curves based on the training data.
+This button calls the [Weka](https://ml.cms.waikato.ac.nz/weka/) core to generate the model performance chart, i.e. the {% include wikipedia title='Receiver operating characteristic' text='ROC'%}, {% include wikipedia title='Precision and recall' text='precision/recall'%}, etc. curves based on the training data.
 
 These curves allow to visualize the performance of the classifier based on the different thresholds that can be applied to the probability maps.
 
@@ -90,19 +89,19 @@ To convert a **probability map** into a segmentation, you can use the following 
 
 #### Load classifier
 
-Here we can load any previously saved classifier. The plugin will check and adjust the selected features with the attributes of this new classifier. The classifier file format is the one used in [Weka](http://www.cs.waikato.ac.nz/ml/weka/) (.model).
+Here we can load any previously saved classifier. The plugin will check and adjust the selected features with the attributes of this new classifier. The classifier file format is the one used in [Weka](https://ml.cms.waikato.ac.nz/weka/) (.model).
 
 #### Save classifier
 
-It saves the current classifier into a file, under the standard [Weka](http://www.cs.waikato.ac.nz/ml/weka/) format (.model). This allows us to store classifiers and apply them later on different sessions.
+It saves the current classifier into a file, under the standard [Weka](https://ml.cms.waikato.ac.nz/weka/) format (.model). This allows us to store classifiers and apply them later on different sessions.
 
 #### Load data
 
-Here we can load the data (in [Weka](http://www.cs.waikato.ac.nz/ml/weka/) format) from previous traces on the same or other image or stack. Again, the plugin will check and force the consistency between the loaded data and the current image, features and classes. The input file format is the standard [Weka](http://www.cs.waikato.ac.nz/ml/weka/) format: [ARFF](http://weka.wikispaces.com/ARFF+%28stable+version%29).
+Here we can load the data (in [Weka](https://ml.cms.waikato.ac.nz/weka/) format) from previous traces on the same or other image or stack. Again, the plugin will check and force the consistency between the loaded data and the current image, features and classes. The input file format is the standard [Weka](https://ml.cms.waikato.ac.nz/weka/) format: [ARFF](https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/).
 
 #### Save data
 
-With this button we can save the current trace information into a data file that we can handle later with the plugin or the Weka Explorer itself. The plugin will save the feature vectors derived from the pixels belonging to each trace into an [ARFF](http://weka.wikispaces.com/ARFF+%28stable+version%29) file at a location chosen by the user. Notice the traces (regions of interests selected by the user) are not saved but only their corresponding feature vectors. To save the ROIs, you can simply use the \[https://imagej.net/ij/docs/guide/146-30.html#sub:ROI-Manager... ROI Manager\].
+With this button we can save the current trace information into a data file that we can handle later with the plugin or the Weka Explorer itself. The plugin will save the feature vectors derived from the pixels belonging to each trace into an [ARFF](https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/) file at a location chosen by the user. Notice the traces (regions of interests selected by the user) are not saved but only their corresponding feature vectors. To save the ROIs, you can simply use the \[https://imagej.net/ij/docs/guide/146-30.html#sub:ROI-Manager... ROI Manager\].
 
 #### Create new class
 
@@ -149,11 +148,11 @@ a & b\\\\ c & d\\end{array}\\right)$$ are calculated thus:
 Each of the 6 resulting images is a feature. Hence pixels in lines of similarly valued pixels in the image that are different from the average image intensity will stand out in the Z-projections.
 
 -   **Mean, Variance, Median, Minimum, Maximum**: the pixels within a radius of $$\sigma$$ pixels from the target pixel are subjected to the pertinent operation (mean/min etc.) and the target pixel is set to that value.
--   **Anisotropic diffusion**: the [ anisotropic diffusion filtering](/plugins/anisotropic-diffusion-2d) from Fiji with $$20$$ iterations, $$\sigma$$ smoothing per iterations, $$a_{1}=0.10, 0.35$$, $$a_{2}=0.9$$, and an edge threshold set to the membrane size.
+-   **Anisotropic diffusion**: the [anisotropic diffusion filtering](/plugins/anisotropic-diffusion-2d) from Fiji with $$20$$ iterations, $$\sigma$$ smoothing per iterations, $$a_{1}=0.10, 0.35$$, $$a_{2}=0.9$$, and an edge threshold set to the membrane size.
 -   **Bilateral filter**: is very similar to the Mean filter but better preserves edges while averaging/blurring other parts of the image. The filter accomplishes this task by only averaging the values around the current pixel that are close in color value to the current pixel. The 'closeness' of other neighborhood pixels to the current pixels is determined by the specified threshold. I.e. for a value of 10 each pixel that contributes to the current mean have to be within 10 values of the current pixel. In our case, we combine spatial radius of $$5$$ and $$10$$, with a range radius of $$50$$ and $$100$$.
--   **Lipschitz filter**: from [Mikulas Stencel plugin](https://imagej.net/ij/plugins/lipschitz.html). This plugin implements Lipschitz cover of an image that is equivalent to a grayscale opening by a cone. The Lipschitz cover can be applied for the elimination of a slowly varying image background by subtraction of the lower Lipschitz cover (a top-hat procedure). A sequential double scan algorithm is used. We use down and top hats combination, with slope $$s = 5, 10, 15, 20, 25$$.
--   **Kuwahara filter**: another noise-reduction filter that preserves edges. This is a version of the [ Kuwahara filter that uses linear kernels](/plugins/linear-kuwahara) rather than square ones. We use the membrane patch size as kernel size, 30 angles and the three different criteria (Variance, Variance / Mean and Variance / Mean^2).
--   **Gabor filter**: at the moment this option may take some time and memory because it generates a very diverse range of {% include wikipedia title='Gabor filter' text='Gabor filters'%} (**22**). *' This may undergo changes in the future*'. The implementation details are included in this [script](/tutorials/gabor-filter). The Gabor filter is an edge detection and texture filter, which convolves several kernels at different angles with an image. Each point in a kernel is calculated as $$\frac{\cos \left(2\pi f \frac{x_p}{s_x}+\psi \right) e^{-0.5 \left( \frac{x_p^2}{\sigma_x^2} + \frac{y_p^2}{\sigma_y^2} \right)} }{ 2\pi \sigma_x \sigma_y }$$. Gabor filters are band-pass filters and therefore implement a frequency transformation.
+-   **Lipschitz filter**: from [Mikulas Stencel plugin](https://imagej.net/ij/plugins/lipschitz/). This plugin implements Lipschitz cover of an image that is equivalent to a grayscale opening by a cone. The Lipschitz cover can be applied for the elimination of a slowly varying image background by subtraction of the lower Lipschitz cover (a top-hat procedure). A sequential double scan algorithm is used. We use down and top hats combination, with slope $$s = 5, 10, 15, 20, 25$$.
+-   **Kuwahara filter**: another noise-reduction filter that preserves edges. This is a version of the [Kuwahara filter that uses linear kernels](/plugins/linear-kuwahara) rather than square ones. We use the membrane patch size as kernel size, 30 angles and the three different criteria (Variance, Variance / Mean and Variance / Mean^2).
+-   **Gabor filter**: at the moment this option may take some time and memory because it generates a very diverse range of {% include wikipedia title='Gabor filter' text='Gabor filters'%} (**22**). *This may undergo changes in the future*. The implementation details are included in this [script](/tutorials/gabor-filter). The Gabor filter is an edge detection and texture filter, which convolves several kernels at different angles with an image. Each point in a kernel is calculated as $$\frac{\cos \left(2\pi f \frac{x_p}{s_x}+\psi \right) e^{-0.5 \left( \frac{x_p^2}{\sigma_x^2} + \frac{y_p^2}{\sigma_y^2} \right)} }{ 2\pi \sigma_x \sigma_y }$$. Gabor filters are band-pass filters and therefore implement a frequency transformation.
 -   **Derivatives filter**: calculates high order derivatives of the input image ($$\frac{d^4}{dx^2dy^2},\frac{d^6}{dx^3dy^3},\frac{d^8}{dx^4dy^4},\frac{d^{10}}{dx^5dy^5}$$) using [FeatureJ](/plugins/featurej) (it requires enabling the [ImageScience](/libs/imagescience) update site in the updater).
 -   **Laplacian filter**: computes the Laplacian of the input image using [FeatureJ](/plugins/featurej) (it requires enabling the [ImageScience](/libs/imagescience) update site in the updater). It uses smoothing scale $$\sigma$$.
 -   **Structure filter**: calculates for all elements in the input image, the eigenvalues (smallest and largest) of the so-called structure tensor using [FeatureJ](/plugins/featurej) (it requires enabling the [ImageScience](/libs/imagescience) update site in the updater). It uses smoothing scale $$\sigma$$ and integration scales 1 and 3.
@@ -164,7 +163,7 @@ When using grayscale images, the input image will be also included as a feature.
 
 The detailed implementation of these 2D filters can be found in the [source code](https://github.com/fiji/Trainable_Segmentation/blob/-/src/main/java/trainableSegmentation/FeatureStack.java).
 
-**<span style="color:#f80000">NOTE**: The features named *Derivatives*, *Laplacian* and *Structure* belong to the [ImageScience](/libs/imagescience) suite and need to be activated [by enabling the ImageScience update site in the updater](/update-sites/following).
+**NOTE**: The features named *Derivatives*, *Laplacian* and *Structure* belong to the [ImageScience](/libs/imagescience) suite and need to be activated [by enabling the ImageScience update site in the updater](/update-sites/following).
 
 ##### Training features (3D)
 
@@ -190,9 +189,9 @@ The detailed implementation of these 2D filters can be found in the [source code
 
 ##### Classifier options
 
-{% include thumbnail src='/media/plugins/tws/aws-classifier-selection.png' title='Classifier selection in the Trainable Weka Segmentation [Settings dialog](/plugins/tws#settings).'%} The default classifier is [FastRandomForest](https://code.google.com/p/fast-random-forest/), a **multi-threaded** version of {% include wikipedia title='Random forest' text='random forest'%} by [Fran Supek](https://scholar.google.com/citations?user=Rz3rPeUAAAAJ), initialized with 200 trees and 2 random features per node. However the user can select any available classifier in the [Weka](http://www.cs.waikato.ac.nz/ml/weka/) by clicking on "Choose" button. By left-clicking on the classifier text we can also edit the classifier options.
+{% include thumbnail src='/media/plugins/tws/aws-classifier-selection.png' title='Classifier selection in the Trainable Weka Segmentation [Settings dialog](/plugins/tws#settings).'%} The default classifier is [FastRandomForest](https://code.google.com/archive/p/fast-random-forest), a **multi-threaded** version of {% include wikipedia title='Random forest' text='random forest'%} by [Fran Supek](https://scholar.google.com/citations?user=Rz3rPeUAAAAJ), initialized with 200 trees and 2 random features per node. However the user can select any available classifier in the [Weka](https://ml.cms.waikato.ac.nz/weka/) by clicking on "Choose" button. By left-clicking on the classifier text we can also edit the classifier options.
 
-**If you do not find the classifier you want**, you might have to install the Weka package that includes it. For that, you need to launch the Weka GUI Chooser (by clicking on the Weka button of the left panel of the plugin GUI) and use the [ Weka Package Manager](/plugins/tws/how-to-install-new-classifiers) (under {% include bc path='Tools | Package manager'%}). For a step-by-step description on how to install new packages, have a look at this [tutorial](/plugins/tws/how-to-install-new-classifiers).
+**If you do not find the classifier you want**, you might have to install the Weka package that includes it. For that, you need to launch the Weka GUI Chooser (by clicking on the Weka button of the left panel of the plugin GUI) and use the [Weka Package Manager](/plugins/tws/how-to-install-new-classifiers) (under {% include bc path='Tools | Package manager'%}). For a step-by-step description on how to install new packages, have a look at this [tutorial](/plugins/tws/how-to-install-new-classifiers).
 
 ##### Class names
 
@@ -200,7 +199,7 @@ The classes can be renamed using these text boxes.
 
 ##### Balance classes
 
-The classifier uses by the default all the user traces to train. By clicking on this option, we filter first the classes in order to provide a **balanced** distribution of the samples. This implies that the less numerous classes will duplicate some of their samples and the more populated classes will lose some of their samples for the sake of even distribution. This option is strongly recommended if we want to give the same importance to all classes. An alternative is to use the [Weka CostSensitiveClassifier](http://weka.wikispaces.com/CostSensitiveClassifier) and set a corresponding cost matrix.
+The classifier uses by the default all the user traces to train. By clicking on this option, we filter first the classes in order to provide a **balanced** distribution of the samples. This implies that the less numerous classes will duplicate some of their samples and the more populated classes will lose some of their samples for the sake of even distribution. This option is strongly recommended if we want to give the same importance to all classes. An alternative is to use the [Weka CostSensitiveClassifier](https://waikato.github.io/weka-wiki/cost_sensitive_classifier/) and set a corresponding cost matrix.
 
 ##### Save feature stack
 
@@ -212,14 +211,14 @@ This slider sets the opacity of the resulting overlay image. Depending on the im
 
 #### WEKA
 
-The Weka button launches the Weka GUI Chooser, where we can start all the applications available in [Weka](http://www.cs.waikato.ac.nz/ml/weka/):
+The Weka button launches the Weka GUI Chooser, where we can start all the applications available in [Weka](https://ml.cms.waikato.ac.nz/weka/):
 
--   **Explorer**: an environment for exploring data with [Weka](http://www.cs.waikato.ac.nz/ml/weka/).
+-   **Explorer**: an environment for exploring data with [Weka](https://ml.cms.waikato.ac.nz/weka/).
 -   **Experimenter**: an environment for performing experiments and conducting statistical tests between learning schemes.
 -   **KnowledgeFlow**: this environment supports essentially the same functions as the Explorer but with a drag-and-drop interface. One advantage is that it supports incremental learning.
--   **SimpleCLI**: provides a simple command-line interface that allows direct execution of [Weka](http://www.cs.waikato.ac.nz/ml/weka/) commands for operating systems that do not provide their own command line interface.
+-   **SimpleCLI**: provides a simple command-line interface that allows direct execution of [Weka](https://ml.cms.waikato.ac.nz/weka/) commands for operating systems that do not provide their own command line interface.
 
-For a complete step-by-step description on how to compare classifiers for image segmentation using the [Weka](http://www.cs.waikato.ac.nz/ml/weka/) Explorer, have a look at the [Trainable Weka Segmentation - How to compare classifiers](/plugins/tws/how-to-compare-classifiers) tutorial.
+For a complete step-by-step description on how to compare classifiers for image segmentation using the [Weka](https://ml.cms.waikato.ac.nz/weka/) Explorer, have a look at the [Trainable Weka Segmentation - How to compare classifiers](/plugins/tws/how-to-compare-classifiers) tutorial.
 
 ### Labels panel
 On the right side of the GUI, we have one button and one list of traces for each of the classes defined by the user (two by default: class 1 and class 2).
@@ -448,7 +447,7 @@ The plugin GUI is independent from the plugin methods. The methods are implement
 
 For examples on how to use the plugin methods from scripts, have a look at the [Trainable Weka Segmentation scripting](/plugins/tws/scripting) page.
 
-The **[API](http://javadoc.scijava.org/Fiji/?trainableSegmentation/package-summary.html) of the WekaSegmentation** library is available [here](http://javadoc.scijava.org/Fiji/?trainableSegmentation/package-tree.html).
+The **[API](https://javadoc.scijava.org/Fiji/trainableSegmentation/package-summary.html) of the WekaSegmentation** library is available [here](https://javadoc.scijava.org/Fiji/trainableSegmentation/package-tree.html).
 
 ## Versatility
 
@@ -462,13 +461,13 @@ Weka will automatically load plugins installed in `~/wekafiles`. If you already 
 
 ## Weka core version
 
-Since the [3.2.0 release](https://github.com/fiji/Trainable_Segmentation/releases/tag/v3.2.0), [Trainable Weka Segmentation](/plugins/tws) uses Weka 3.9.0+ - development version. If you have problems loading models from previous versions of the plugin/library, most likely you need to recreate the models using the new version (see [note 1 of the Weka official release](http://forums.pentaho.com/showthread.php?204301-New-Weka-3-6-14-3-8-0-and-3-9-0-releases!)).
+Since the [3.2.0 release](https://github.com/fiji/Trainable_Segmentation/releases/tag/v3.2.0), [Trainable Weka Segmentation](/plugins/tws) uses Weka 3.9.0+ - development version. If you have problems loading models from previous versions of the plugin/library, most likely you need to recreate the models using the new version (see note 1 of the official Weka 3.6.14, 3.8.0 and 3.9.0 release announcement).
 
-If you absolutely need to reuse an old model, you can transform it to the new version thanks to a [model migrator tool](http://www.cs.waikato.ac.nz/ml/weka/downloading.html) provided by the Weka developers. For more information, check this [post in the ImageJ forum](http://forum.imagej.net/t/weka-segmentation-error-after-update-29-09-16/2898/24?u=iarganda).
+If you absolutely need to reuse an old model, you can transform it to the new version thanks to a [model migrator tool](https://waikato.github.io/weka-wiki/downloading_weka/) provided by the Weka developers. For more information, check this [post in the Image.sc Forum](https://forum.image.sc/t/weka-segmentation-error-after-update-29-09-16/2898/24).
 
 ## Troubleshooting
 
-For all **questions, suggestions, bug reports and problems** related to the Trainable Weka Segmentation plugin or library, please use the [ImageJ forum](http://forum.imagej.net) and make sure to [check previous posts](http://forum.imagej.net/search?q=weka) that might have been done covering the same topic.
+For all **questions, suggestions, bug reports and problems** related to the Trainable Weka Segmentation plugin or library, please use the [Image.sc Forum](https://forum.image.sc/) and make sure to [check previous posts](https://forum.image.sc/search?q=weka) that might have been done covering the same topic.
 
 ## Citation
 
@@ -476,11 +475,11 @@ Please note that [Trainable Weka Segmentation](/plugins/tws) is based on a publi
 
 {% include citation %}
 
-The [Trainable Weka Segmentation](/plugins/tws) code has its own citable [DOI](http://dx.doi.org/10.5281/zenodo.59290).
+The [Trainable Weka Segmentation](/plugins/tws) code has its own citable [DOI](https://doi.org/10.5281/zenodo.59290).
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 

@@ -1,15 +1,16 @@
 ---
-mediawiki: TraJClassifier
 name: "Trajectory classifier for TrackMate"
 title: TraJClassifier
-categories: [Uncategorized]
-release-date: "v0.8.1 (24 Aug. 2016)"
-dev-status: "active"
-team-founder: "@thorstenwagner"
-team-maintainer: "@thorstenwagner"
+categories: [Tracking, Machine Learning]
+doi: 10.1371/journal.pone.0170165
+source-url: https://github.com/thorstenwagner/ij-trajectory-classifier
+release-url: https://github.com/thorstenwagner/ij-trajectory-classifier/releases/latest
+release-version: "0.8.2"
+release-date: "2016-08-25"
+update-site: "TraJClassifier"
+team-founders: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 ---
-
-{% include info-box filename='ij-trajectory-classifier.jar [\[1](https://github.com/thorstenwagner/ij-trajectory-classifier/releases/latest) \]' source='Github [\[2](https://github.com/thorstenwagner/ij-trajectory-classifier) \]'  %}
 
 ## Purpose
 
@@ -17,7 +18,7 @@ This Fiji plugin loads trajectories from TrackMate (exported via the action "Exp
 
 For detailed information please see:
 
-[Wagner T, Kroll A, Haramagatti CR, Lipinski HG, Wiemann M (2017) Classification and Segmentation of Nanoparticle Diffusion Trajectories in Cellular Micro Environments. PLOS ONE 12(1): e0170165](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0170165)
+[Wagner T, Kroll A, Haramagatti CR, Lipinski HG, Wiemann M (2017) Classification and Segmentation of Nanoparticle Diffusion Trajectories in Cellular Micro Environments. PLOS ONE 12(1): e0170165](https://doi.org/10.1371/journal.pone.0170165)
 
 ## Installation
 
@@ -25,7 +26,7 @@ Simply turn on the [TraJClassifier update site](/update-sites/following).
 
 ## Introduction
 
-Please start by reading the [introduction](https://github.com/thorstenwagner/TraJ/wiki#introduction) of TraJ, because the TraJClassifier is build upon this library. The TraJClassifier was [trained](https://github.com/thorstenwagner/ij-trajectory-classifier/blob/-/src/main/java/de/biomedical_imaging/ij/trajectory_classifier/help/GenerateTrainingSet.java) using [simulated trajectories](https://github.com/thorstenwagner/TraJ/wiki#simulation) of normal diffusion, subdiffusion, confined diffusion and directed motion. For each simulated, we estimated nine features for each trajectory (For more information about these features, go to the [TraJ wiki](https://github.com/thorstenwagner/TraJ/wiki#features)):
+Please start by reading the [introduction](https://github.com/thorstenwagner/TraJ/wiki#introduction) of TraJ, because the TraJClassifier is build upon this library. The TraJClassifier was [trained](https://github.com/thorstenwagner/ij-trajectory-classifier/blob/master/src/main/java/de/biomedical_imaging/ij/trajectory_classifier/help/GenerateTrainingSet.java) using [simulated trajectories](https://github.com/thorstenwagner/TraJ/wiki#simulation) of normal diffusion, subdiffusion, confined diffusion and directed motion. For each simulated, we estimated nine features for each trajectory (For more information about these features, go to the [TraJ wiki](https://github.com/thorstenwagner/TraJ/wiki#features)):
 
 -   Alpha
 -   Asymmetry (Asymmetry3)
@@ -58,17 +59,19 @@ The following figure shows several cells that are gathered within the field of v
 
 More examples could be found in
 
-[Wagner T, Kroll A, Haramagatti CR, Lipinski HG, Wiemann M (2017) Classification and Segmentation of Nanoparticle Diffusion Trajectories in Cellular Micro Environments. PLOS ONE 12(1): e0170165](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0170165)
+[Wagner T, Kroll A, Haramagatti CR, Lipinski HG, Wiemann M (2017) Classification and Segmentation of Nanoparticle Diffusion Trajectories in Cellular Micro Environments. PLOS ONE 12(1): e0170165](https://doi.org/10.1371/journal.pone.0170165)
 
 ## Parameters
 
-<img src="/media/plugins/trajclassifier-gui.png" title="fig:Trajclassifier_gui.png" width="300" alt="Trajclassifier_gui.png" /> **Minimal track length:** Minimal number of positions in a trajectory. It has to be greater than the window size. As the window size should be at least 30, the same is true for the minimal track length.
+<img src="/media/plugins/trajclassifier-gui.png" width="300" alt="TraJClassifier parameters dialog" />
+
+**Minimal track length:** Minimal number of positions in a trajectory. It has to be greater than the window size. As the window size should be at least 30, the same is true for the minimal track length.
 
 **Window size:** The parameter determines how many positions are used in the sliding window.
 
 **Minimal segment size:** After classification of a trajectory it consists of several segments. This parameter determines the minimal segment length. Segments smaller than this length (number of positions) will be removed. It is good rule of thumb to set this parameter to same value as the window size because segments which are smaller than the window size seems to be more error prone.
 
-**Resample rate:** During the local analysis using a sliding window, one trajectory is split into several subtrajectories. In very noisy cases it could make sense to resample the subtrajectories to increase the signal to noise ratio (e.g. if the rate is set to 2, then only every second position is used in the trajectory). However, we believe that a trajectory should contain at least 30 position therefore the ratio of window size and the resample rate should be &gt;= 30.
+**Resample rate:** During the local analysis using a sliding window, one trajectory is split into several subtrajectories. In very noisy cases it could make sense to resample the subtrajectories to increase the signal to noise ratio (e.g. if the rate is set to 2, then only every second position is used in the trajectory). However, we believe that a trajectory should contain at least 30 position therefore the ratio of window size and the resample rate should be ≥ 30.
 
 **Pixel size:** Size of a single pixel in µm. However, if your TrackMate data is already scaled, set it to zero.
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: TrakEM2
 title: TrakEM2
 project: /software/fiji
 categories: [Registration,Segmentation,TrakEM2,Image Annotation,Neuroanatomy]
@@ -54,12 +53,12 @@ See the [launcher](/learn/launcher#java-options) page for more about passing Jav
 What the JVM flags mean:
 
 -   -Xms500g : use an initial heap size of 500 Gb (i.e. start fiji with 500 Gb of RAM preallocated to it)
--   -Xmx500g: use a maximum heap size of 500 Gb. Note it's the same amount as the intial heap size, so that the heap cannot be resized.
+-   -Xmx500g: use a maximum heap size of 500 Gb. Note it's the same amount as the initial heap size, so that the heap cannot be resized.
 -   -XX:+UseG1GC : use the concurrent garbage collector. Clean up unused memory using parallel threads.
 -   -verbose:gc: optional, see when the garbage collector runs.
 -   -XX:+PrintGCDateStamps: see a record of when the GC is run.
 
-With the above settings, we have succesfully registered tens of thousands of sections with millions of images in TrakEM2.
+With the above settings, we have successfully registered tens of thousands of sections with millions of images in TrakEM2.
 
 ## Preparing TrakEM2 for best performance
 
@@ -78,16 +77,16 @@ Right-click on the canvas and choose "Display - Properties...". Then make sure t
 
 -   "enable mipmaps" is not checked, so that it is disabled.
 
-Beware that <b>you will not be able to browse quickly</b> through layers while importing, given that mipmaps will not be generated.
+Beware that **you will not be able to browse quickly** through layers while importing, given that mipmaps will not be generated.
 
-Now to correct the contrast, first <b>re-enable mipmaps</b> by going again to "Display - Properties..." and checking the "enable mipmaps" checkbox. Then you have two general (non-exclusive) options:
+Now to correct the contrast, first **re-enable mipmaps** by going again to "Display - Properties..." and checking the "enable mipmaps" checkbox. Then you have two general (non-exclusive) options:
 
 A. Use the built-in commands from the right-click menu, such as:
 
 -   "Adjust images - Enhance contrast layer-wise"
 -   "Adjust images - Set min and max layer-wise"
 
-B. Create a preprocessor script and set it to all images. For example, a [beanshell](/scripting/beanshell) script to run [CLAHE](/plugins/clahe) on each image. In the script, the <i>patch</i> and <i>imp</i> variables exist automatically, and represent the [Patch](https://fiji.sc/javadoc/ini/trakem2/display/Patch.html) instance and the [ImagePlus](https://javadoc.scijava.org/ImageJ1/ij/ImagePlus.html) instance that the Patch wraps, respectively.
+B. Create a preprocessor script and set it to all images. For example, a [beanshell](/scripting/beanshell) script to run [CLAHE](/plugins/clahe) on each image. In the script, the *patch* and *imp* variables exist automatically, and represent the [Patch](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Patch.html) instance and the [ImagePlus](https://javadoc.scijava.org/ImageJ1/ij/ImagePlus.html) instance that the Patch wraps, respectively.
 
 ``` java
 import ij.IJ;
@@ -97,11 +96,11 @@ IJ.run(imp, "Enhance Local Contrast (CLAHE)", "blocksize=127"
 
 To set the script to all images, save the above to a file named "whatever.bsh" (notice the filename extension ".bsh") and then right-click on the TrakEM2 canvas and choose "Script - Set preprocessor script layer-wise", and choose the whole range of layers. This will set the script to every image of every layer, and trigger mipmap regeneration for every image. When TrakEM2 loads the image, the script will run on the image before TrakEM2 ever sees its contents.
 
-The preprocessor script gives you maximum power: do whatever you want with the image. For example, [ normalize the image](/scripting/jython/examples#correct-illumination-in-a-stack-apply-the-illumination-of-one-slice-to-all-others) relative to a known good mean and standard deviation for your data set.
+The preprocessor script gives you maximum power: do whatever you want with the image. For example, [normalize the image](/scripting/jython/examples#correct-illumination-in-a-stack-apply-the-illumination-of-one-slice-to-all-others) relative to a known good mean and standard deviation for your data set.
 
 ### For regenerating mipmaps the fastest possible
 
-The default generation of mipmaps is done with are averaging, and is pretty fast. Still, you may want to consider parallelizing it: go to "Project - Properties...", and set the mipmap threads to the number of cores in your machine, for example 12.
+The default generation of mipmaps is done with area averaging, and is pretty fast. Still, you may want to consider parallelizing it: go to "Project - Properties...", and set the mipmap threads to the number of cores in your machine, for example 12.
 
 Stop reading if you are satisfied with the default quality of scaled images in TrakEM2.
 
@@ -116,10 +115,10 @@ If your machine has 12 cores, the default settings will use 1 thread for mipmaps
 
 Two strategies are possible for accelerating Gaussian-based generation of mipmaps:
 
--   <b>Strategy A</b>: your data consists of large images (over 4000x4000). Right-click on the TrakEM2 display and choose "Project - Properties...", and set the mipmap threads to 1 (the default). Now, mipmaps will be regenerated for one single image at a time, using 12 threads (given 12 cores) for computing the Gaussians.
--   <b>Strategy B</b>: your data consists of small images (smaller than 4000x4000). Go to the Fiji window and select "Edit - Options - Memory & Threads...", and set the number of threads to 1. Then, go to "Project - Properties...", and set the mipmap threads to 12. Now, mipmaps will be regenerated for 12 images at a time (given 12 cores), using a single thread for each to compute the Gaussians.
+-   **Strategy A**: your data consists of large images (over 4000x4000). Right-click on the TrakEM2 display and choose "Project - Properties...", and set the mipmap threads to 1 (the default). Now, mipmaps will be regenerated for one single image at a time, using 12 threads (given 12 cores) for computing the Gaussians.
+-   **Strategy B**: your data consists of small images (smaller than 4000x4000). Go to the Fiji window and select "Edit - Options - Memory & Threads...", and set the number of threads to 1. Then, go to "Project - Properties...", and set the mipmap threads to 12. Now, mipmaps will be regenerated for 12 images at a time (given 12 cores), using a single thread for each to compute the Gaussians.
 
-Use <b>strategy A</b> as well if your computer has little RAM, or if access to the images is slow and contentious (such as if the data lives in a USB hard drive). That's why the default is one single thread for generating mipmaps.
+Use **strategy A** as well if your computer has little RAM, or if access to the images is slow and contentious (such as if the data lives in a USB hard drive). That's why the default is one single thread for generating mipmaps.
 
 If you change the method for generating mipmaps to a non-Gaussian method, the above situation does not occur. Set the number of threads for regenerating mipmaps to the number of cores, or less if your computer doesn't have much RAM.
 
@@ -129,7 +128,7 @@ Besides choosing an appropriate mipmap generation strategy for large images, mak
 
 What is a bucket in TrakEM2: each layer (each section) has an internal {% include wikipedia title="Quadtree" %} to be able to find an object (e.g. an image) under the mouse, or to be able to quickly find images that overlap with other images. In other words, to be able to perform fast spatial queries such as finding the list of all images that intersect a given rectangle.
 
-If the bucket size is small (the default is 4096 pixels on the side, and a bucket is then a square of 4096x4096 pixels, which could be considered quite small), then in combination with a very large canvas size there will be way too many buckets generated. <b>Will take a lot of time and also consume a lot of memory</b>.
+If the bucket size is small (the default is 4096 pixels on the side, and a bucket is then a square of 4096x4096 pixels, which could be considered quite small), then in combination with a very large canvas size there will be way too many buckets generated. **Will take a lot of time and also consume a lot of memory**.
 
 If your sections only have about 100 images each, and images are somewhat large (say, each has dimensions of 8096x8096 pixels), then set the bucket size to a much larger value than the default, for example to 100000. Effectively there will be only one bucket.
 
@@ -137,7 +136,7 @@ Small buckets make sense when there are many small objects in a layer or many sm
 
 When registering/aligning a collection of 400,000 images spread over 5,000 sections, it makes sense to make the buckets large (like 40960, 10x the default, or even larger than that).
 
-Setting the bucket size to a large value will reduce XML loading time <b>a lot</b>.
+Setting the bucket size to a large value will reduce XML loading time **a lot**.
 
 To set the bucket size, right-click and choose "Display - Properties ..." and write in the bucket size value.
 
@@ -153,12 +152,12 @@ As for a graphics card buy the largest you can afford, both in computing power a
 
 {% include thumbnail src='/media/trakem2-snap.jpg' title='TrakEM2: 359 montages of 13x13 tiles of 2048x2048 pixels each.'%} 
 
-{% include thumbnail src='/media/trakem2-display.png' title='fig:TrakEM2 Display showing 9 images in a layer, where 2 images and one floating text label (set to 30% transparency) are selected (pink and white frames; white is the active one – note the corresponding pink and blue coloration of the object panels on the left). The Navigator (bottom left) paints a red frame to indicate the area currently displayed in the canvas (right).' width='232' alt='TrakEM2 Display showing 9 images in a layer, where 2 images and one floating text label (set to 30% transparency) are selected (pink and white frames; white is the active one – note the corresponding pink and blue coloration of the object panels on the left). The Navigator (bottom left) paints a red frame to indicate the area currently displayed in the canvas (right).' %} 
+{% include thumbnail src='/media/trakem2-display.png' title='TrakEM2 Display showing 9 images in a layer, where 2 images and one floating text label (set to 30% transparency) are selected (pink and white frames; white is the active one – note the corresponding pink and blue coloration of the object panels on the left). The Navigator (bottom left) paints a red frame to indicate the area currently displayed in the canvas (right).' width='232' alt='TrakEM2 Display showing 9 images in a layer, where 2 images and one floating text label (set to 30% transparency) are selected (pink and white frames; white is the active one – note the corresponding pink and blue coloration of the object panels on the left). The Navigator (bottom left) paints a red frame to indicate the area currently displayed in the canvas (right).' %} 
 
 {% include thumbnail src='/media/3d-viewer.jpg' title='3D Viewer: hardware-accelerated 3D visualization of image stacks as volumes, orthoslices and meshes. Above, secondary lineages of <i>Drosophila</i> third instar larval brain segmented in TrakEM2.'%} 
 {% include thumbnail src='/media/plugins/trakem2/trakem2-trees.png' title='The three TrakEM2 trees, as an interface for editing and visualizing the three internal TrakEM2 data structures.'%} 
 {% include thumbnail src='/media/plugins/trakem2/clahe-live-filter.jpg' title='Effect of the [CLAHE](/plugins/clahe) live filter in TrakEM2. Data with high dynamic range is displayed with perceptually boosted local contrast. [CLAHE parameters](/plugins/clahe) are relative to display pixels and, therefore, will not result in an effective bandpass when zooming out largely on statically pre-processed images.'%} 
-{% include thumbnail src='/media/plugins/trakem2/neuronal-arbors-1.png' title='Neuronal arbors reconstructed with TrakEM2 using the [treeline](http://www.ini.uzh.ch/~acardona/trakem2_manual.html#trees) segmentation type.'%} 
+{% include thumbnail src='/media/plugins/trakem2/neuronal-arbors-1.png' title='Neuronal arbors reconstructed with TrakEM2 using the [treeline](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#trees) segmentation type.'%} 
 {% include thumbnail src='/media/plugins/trakem2/trakem2-arealists.png' title='Neuronal arbors from serial section electron microscopy reconstructed with TrakEM2 using the [manually segmentated data set](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data.html).'%} 
 {% include thumbnail src='/media/plugins/trakem2/trakem2-display-2.png' title='[TrakEM2](/plugins/trakem2) showing one section of a serial section transmission electron microscopy (ssTEM) data set, with numerous neuronal arbors reconstructed using [treelines](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#trees) and [connectors](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#connectors) (for synapses).'%} 
 {% include thumbnail src='/media/plugins/trakem2/trakem2-display-segmentations.png' title='Example TrakEM2 segmentations, including Ball, Pipe, Profile, AreaList and floating text labels.'%} 

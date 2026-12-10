@@ -1,21 +1,20 @@
 ---
-mediawiki: Spots_colocalization_(ComDet)
 name: "ComDet"
 title: Spots colocalization (ComDet)
-categories: [Colocalization]
-release-date: "7 April 2020"
-initial-release-date: "23 November 2012"
-website: "https://github.com/ekatrukha/ComDet/wiki"
-dev-status: "stable"
-team-founder: '@ekatrukha'
-team-maintainer: '@ekatrukha'
+categories: [Colocalization, Particle Analysis]
+website: "https://github.com/UU-cellbiology/ComDet/wiki"
+source-url: https://github.com/UU-cellbiology/ComDet
+release-url: https://github.com/UU-cellbiology/ComDet/releases/latest
+release-version: "0.5.6"
+release-date: "2025-06-16"
+dev-status: Stable
+team-founders: '@ekatrukha'
+team-maintainers: '@ekatrukha'
 ---
-
-{% include info-box filename=' [ComDet.jar](https://github.com/ekatrukha/ComDet/blob/-/target/ComDet_-0.5.1.jar?raw=true) + for ImageJ [Jama lib](https://math.nist.gov/javanumerics/jama/Jama-1.0.3.jar)' source=' [github](https://github.com/ekatrukha/ComDet)'  %}
 
 Plugin for finding and/or analyzing colocalization of bright intensity spots (cells, particles, vesicles, comets, dots, etc) in images with heterogeneous background (microscopy, astronomy, engineering, etc).
 
-For help with plugin installation, see [instructions](https://github.com/ekatrukha/ComDet/wiki/How-to-install-plugin).
+For help with plugin installation, see [instructions](https://github.com/UU-cellbiology/ComDet/wiki/How-to-install-plugin).
 
 ## How to use plugin
 
@@ -105,14 +104,12 @@ Columns are:
 5.  *Slice* = corresponding slice number (if z-stack)
 6.  *Frame* = corresponding frame number (if timelapse)
 7.  *xMin*, *yMin*, *xMax*, *yMax* = coordinate of rectangle around spot (in pixels)
-8.  *NArea* = [thresholded area](https://github.com/ekatrukha/ComDet/wiki/How-does-detection-work%3F) of the spot in pixels
-9.  *IntegrIntChX* = for each channel (marked by X number) shows spot's integrated intensity: sum of all pixels intensity inside the [thresholded area](https://github.com/ekatrukha/ComDet/wiki/How-does-detection-work%3F) minus average spot-specific backgrounds. Background value is calculated as the average intensity of pixels along the perimeter of the rectangle.
+8.  *NArea* = [thresholded area](https://github.com/UU-cellbiology/ComDet/wiki/How-does-detection-work%3F) of the spot in pixels
+9.  *IntegrIntChX* = for each channel (marked by X number) shows spot's integrated intensity: sum of all pixels intensity inside the [thresholded area](https://github.com/UU-cellbiology/ComDet/wiki/How-does-detection-work%3F) minus average spot-specific backgrounds. Background value is calculated as the average intensity of pixels along the perimeter of the rectangle.
 10. *ColocChX* = equals to 1, if the spot is colocalized in this channel (marked by X number) and 0 otherwise. Notice, that it is always 1 in the channel, where the particle itself is detected (so it kind of colocalizes with itself). Also keep in mind, that if three particles from three different channels are colocalized, there would be three rows in the Results table.
 11. *ColocIndChX* = corresponds to the unique detection index (last column) in Results table, corresponding to the particle in another channel (if colocalized). Zero otherwise.
 12. *Index* = unique index for each detection.
 
 ## Additional info
 
-For detection explanation, see [How does detection work?](https://github.com/ekatrukha/ComDet/wiki/How-does-detection-work%3F) Also [updates history](https://github.com/ekatrukha/ComDet/wiki/Updates-history) is available.
-
- 
+For detection explanation, see [How does detection work?](https://github.com/UU-cellbiology/ComDet/wiki/How-does-detection-work%3F). Also [updates history](https://github.com/UU-cellbiology/ComDet/wiki/Updates-history) is available.

@@ -1,12 +1,12 @@
 ---
-mediawiki: TopoJ
 title: TopoJ
+name: TopoJ
 project: /software/fiji
-categories: [Tutorials]
+categories: [Analysis, 3D]
 artifact: sc.fiji:TopoJ_
 ---
 
-The TopoJ plugins help you analyze surfaces of bright objects in image stacks. You can load an example via {% include bc path='File | Open Samples | SinteredAlumina (2.6MB)'%}:
+The TopoJ plugins help you analyze surfaces of bright objects in image stacks. You can load an example via {% include bc path='File | Open Samples | Sintered Alumina (2.6MB)'%}:
 
 ![Topoj sintered alumina](/media/plugins/topoj-sintered-alumina.jpg)
 

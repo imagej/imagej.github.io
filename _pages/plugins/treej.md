@@ -1,21 +1,20 @@
 ---
-mediawiki: TreeJ
 name: "TreeJ"
 title: TreeJ
-categories: [Annotation, Analysis]
-initial-release-date: "July, 2016"
+categories: [Image Annotation, Analysis]
+doi: 10.1186/s13007-023-01106-x
+source-url: https://github.com/L-EL/TreeJ
+release-url: https://github.com/L-EL/TreeJ/releases/tag/v1.0.0
+release-version: "1.0.0"
+release-date: "2023-10-25"
+update-site: "TreeJ"
 team-founders:
 - Elise Laruelle | https://github.com/L-EL
 - Philippe Andrey
 - Jean-Christophe Palauqui
 - Alain Trubuil
-team-maintainer: Elise Laruelle | https://github.com/L-EL
+team-maintainers: Elise Laruelle | https://github.com/L-EL
 ---
-
-{% capture source%}
-{% include github org='L-EL' repo='TreeJ' %}
-{% endcapture %}
-{% include info-box filename=' [TreeJ\_-1.0.0-SNAPSHOT.jar](https://github.com/L-EL/TreeJ/raw/master/TreeJ_-1.0.0-SNAPSHOT.jar)' source=source %}
 
 This plugin contains an interface to reconstruct interactively and recursively a cell lineage from a static labeled image. It allows to :
 
@@ -29,9 +28,8 @@ This plugin contains an interface to reconstruct interactively and recursively a
 
 ## Installation
 
-- Download the [.jar](https://github.com/L-EL/TreeJ/releases) and place it in the *Plugins* directory of the ImageJ/Fiji directory
-or 
--   In Fiji, [ add](/update-sites/following#add-update-sites) the TreeJ site to your list of update sites:
+-   Download the [.jar](https://github.com/L-EL/TreeJ/releases) and place it in the `plugins` directory of the ImageJ/Fiji directory, or
+-   In Fiji, [add](/update-sites/following#add-update-sites) the TreeJ site to your list of update sites:
     1.  Select {% include bc path='Help | Update...' %} from the menu to start the [updater](/plugins/updater).
     2.  Click on *Manage update sites*. 
     3.  Activate the TreeJ update site and close the dialog. 
@@ -94,7 +92,7 @@ Validate with the **Unpair** button.
 To saved tree information, two possible formats :
 
 -   **.treeV** home made format, compatible as input of TreeJ. Contains tree and tag information
--   **.tree** [http://evolution.genetics.washington.edu/phylip/newicktree.html newick tree](http://evolution.genetics.washington.edu/phylip/newicktree.html_newick_tree), compatible as input of TreeJ, but contains only the tree information
+-   **.tree** [newick tree](https://evolution.genetics.washington.edu/phylip/newicktree.html), compatible as input of TreeJ, but contains only the tree information
 
 The drawing tree can be exported to a PDF file (named with the input image name) with the **Export to PDF** button.
 
@@ -102,7 +100,7 @@ The drawing tree can be exported to a PDF file (named with the input image name)
 
 #### Example
 
-From a segmented image of an Arabidospsi thaliana embryo of 122 cells (FigA), a cell lineage have been backtracked until the 16 cell stage configuration.
+From a segmented image of an *Arabidopsis thaliana* embryo of 122 cells (FigA), a cell lineage have been backtracked until the 16 cell stage configuration.
 
 -   **Current view** extraction gives the figB, as TreeJ merges sister cells. We see the eight external domains, and there are eight internal domains like shown on the figD (obtain with the external layer and suspensor removing).
 -   For each domain we can reconstruct the lineage and obtain a tree with TreeJ (see Fig right : a tree of an external apical domain).
@@ -113,5 +111,9 @@ From a segmented image of an Arabidospsi thaliana embryo of 122 cells (FigA), a 
 ## Other links
 Visit the [Github](https://github.com/L-EL/TreeJ) to have information on the development of TreeJ.
 
-See the related paper.
+See the [related paper](https://doi.org/10.1186/s13007-023-01106-x).
+
+## Publication
+
+{% include citation %}
 

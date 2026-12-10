@@ -1,15 +1,14 @@
 ---
-mediawiki: Watershed_Algorithm_(ImageJ_plugin)
 name: "Watershed Algorithm"
 title: Watershed Algorithm (ImageJ plugin)
-categories: [Uncategorized]
-release-date: "15 December 2003"
-website: "https://imagej.net/ij/plugins/watershed.html"
-dev-status: "unknown"
-team-founder: 'Christopher Mei'
+categories: [Segmentation]
+release-url: https://imagej.net/ij/plugins/download/jars/Watershed_Algorithm.jar
+release-date: "2003-12-15"
+website: https://imagej.net/ij/plugins/watershed.html
+team-founders: 'Christopher Mei'
 ---
 
-{% include info-box filename=' [Watershed_Algorithm.jar](https://imagej.net/ij/plugins/download/jars/Watershed_Algorithm.jar)' source='included in .jar' category='Segmentation' %}
+The plugin is distributed as [Watershed_Algorithm.jar](https://imagej.net/ij/plugins/download/jars/Watershed_Algorithm.jar), which includes the source code. See the [plugin website](https://imagej.net/ij/plugins/watershed.html) for installation and usage instructions.
 
 This algorithm is an implementation of the watershed immersion algorithm written by Vincent and Soille (1991):
 
@@ -17,4 +16,4 @@ This algorithm is an implementation of the watershed immersion algorithm written
 
 A review of Watershed algorithms can be found here:
 
-{% include citation doi='10.3233/FI-2000-411207' %} ([PDF](http://www.cs.rug.nl/~roe/publications/parwshed.pdf))
+{% include citation doi='10.3233/FI-2000-411207' %}

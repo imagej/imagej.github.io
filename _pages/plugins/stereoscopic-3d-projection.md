@@ -1,7 +1,9 @@
 ---
-mediawiki: Stereoscopic_3D_Projection
 title: Stereoscopic 3D Projection
-categories: [Uncategorized]
+name: Stereoscopic 3D Projection
+categories: [Visualization, 3D]
+source-url: https://github.com/Joe-Napoli/Stereoscopic_3D_Projection
+team-founders: Joe Napoli
 ---
 
 This plugin allows the user to create 3-D anaglyph and Google Cardboard compatible projections from image stacks.

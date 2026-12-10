@@ -1,13 +1,11 @@
 ---
-mediawiki: Trainable_Segmentation_Plugin_(deprecated)
 name: "Trainable Segmentation"
 title: Trainable Segmentation Plugin (deprecated)
-categories: [Segmentation]
-release-date: "January 6, 2012"
-initial-release-date: "March 16, 2010"
-dev-status: "**deprecated**"
+categories: [Segmentation, Machine Learning]
+artifact: sc.fiji:Trainable_Segmentation
+dev-status: Obsolete
 team-founders: ["@vkaynig", "@iarganda", "@acardona"]
-team-maintainer: "@iarganda"
+team-maintainers: "@iarganda"
 source-url: https://github.com/fiji/Trainable_Segmentation
 ---
 
@@ -22,7 +20,7 @@ This manual shows you how to use the **deprecated** Trainable Segmentation plugi
 
 The plugin can be found in the Fiji menu under {% include bc path='Plugins | Segmentation | deprecated | Trainable Segmentation'%}.
 
-### Chose training image
+### Choose training image
 
 First, you have to choose the image you want to train on.
 
@@ -82,11 +80,9 @@ Have fun!
 
 Common problems and solutions:
 
--   *' I don't find the plugin in my Fiji menus!*': Don't worry, depending on your Fiji release, the updater may not offer you this plugin automatically. Just go to {% include bc path='Help | Update Fiji'%}, then click on "Advanced mode", and on the "View Options" box, select "View uninstalled plugins only". Then the Trainable Segmentation plugin should appear and you should be able to install it.
+-   ***I don't find the plugin in my Fiji menus!***: The plugin ships with Fiji as part of the [Trainable Weka Segmentation](/plugins/tws) component, under {% include bc path='Plugins | Segmentation | deprecated | Trainable Segmentation'%}. If it is missing, run {% include bc path='Help | Update...'%} to make sure your Fiji installation is up to date.
 
 ## See Also
 
 -   [Trainable Segmentation Plugin Implementation](/plugins/trainable-segmentation/implementation)
 -   [Scripting the Trainable Segmentation](/plugins/tws/scripting)
-
-  

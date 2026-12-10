@@ -1,16 +1,11 @@
 ---
-mediawiki: Trainable_Segmentation_Plugin_Implementation
 title: Trainable Segmentation Plugin Implementation
 extensions: ["mathjax"]
 ---
 
-<div style="background:#fdd; padding: 10px 10px 0 10px; border: 1px solid black;">
+{% include notice icon="warning" content="**DEPRECATION NOTICE:** This page describes the implementation of the **deprecated** Trainable Segmentation plugin, the previous incarnation of the [Trainable Weka Segmentation](/plugins/tws) plugin and library. We encourage users and developers to work with the more advanced and properly maintained [Trainable Weka Segmentation](/plugins/tws) instead." %}
 
-**DEPRECATION NOTICE:** This page describes the implementation of the **deprecated** Trainable Segmentation plugin, the previous incarnation of the [Trainable Weka Segmentation](/plugins/tws) plugin and library. We encourage users and developers to work with the more advanced and properly maintained [Trainable Weka Segmentation](/plugins/tws) instead.
-
-</div>
-
-This page provides a high level overview of how the **deprecated** [Trainable Segmentation](/plugins/tws) plugin (TSP) works.
+This page provides a high level overview of how the **deprecated** [Trainable Segmentation](/plugins/trainable-segmentation) plugin (TSP) works.
 
 ## Summary
 
@@ -69,10 +64,8 @@ Once the selected features have been calculated for each pixel (each feature sto
 
 ## Classifier
 
-The plugin's classifier is the [Fast Random Forest](http://code.google.com/p/fast-random-forest/) (FRF) algorithm, which is based on the (wait for it) [Random Forest](http://www.springerlink.com/content/u0p06167n6173512/) algorithm. The FRF algorithm is a re-implementation of the RF code as implemented in [Weka](http://www.cs.waikato.ac.nz/ml/weka/).
+The plugin's classifier is the [Fast Random Forest](https://code.google.com/archive/p/fast-random-forest) (FRF) algorithm, which is based on the (wait for it) [Random Forest](https://doi.org/10.1023/A:1010933404324) algorithm. The FRF algorithm is a re-implementation of the RF code as implemented in [Weka](https://ml.cms.waikato.ac.nz/weka/).
 
 The RF algorithm uses numerous (default 200) {% include wikipedia title='Decision tree learning' text='classification trees'%} (CTs) to 'vote' for which class a pixel, with its corresponding set of features, belongs to. The algorithm builds multiple trees from the same dataset by {% include wikipedia title='Bootstrapping %28statistics%29' text='bootstrapping'%} (sampling with replacement).
 
 Once the classifier is built from the user chosen pixels (with their associated feature data)/class assignments and the entire training image or a new image is staged for classification, each pixel is classified by all the trees and is assigned to the class with the highest 'vote.'
-
-  

@@ -1,12 +1,17 @@
 ---
-mediawiki: StackObjectCombiner
 title: StackObjectCombiner
-categories: [Uncategorized]
+name: Stack Object Combiner
+categories: [3D, Segmentation]
+source-url: https://github.com/Tom-TBT/StackObjectCombiner
+release-url: https://github.com/Tom-TBT/StackObjectCombiner/releases/latest
+release-version: "1.1.1"
+release-date: "2016-03-28"
+team-founders: Tom Boissonnet
 ---
 
 ## Stack Object Combiner
 
-Because of the cubic cost of the 3D segmentation (in memory and processing) with [Ilastik](http://ilastik.org/), it is not possible to work on full stacks of EM images in once.  
+Because of the cubic cost of the 3D segmentation (in memory and processing) with [ilastik](https://www.ilastik.org/), it is not possible to work on full stacks of EM images in once.  
 To be fully segmented, the stack need to be cut in parts. But this operation will cut some objects in 2 or more parts, and the objects will lost the coordinate system of the original stack.  
 The purpose of this plugin is to replace the objects in their original position, and provide a tool that will allow a user to merge 3D objects that have been cut.  
 
@@ -20,7 +25,7 @@ This plugin also need the [apache common maths](https://mvnrepository.com/artifa
 
 ## Presentation of the interface
 
-<figure><img src="/media/plugins/soc-window.png" title="SOC_Window.png" width="1000" alt="SOC_Window.png" /><figcaption aria-hidden="true">SOC_Window.png</figcaption></figure>
+{% include img src="/media/plugins/soc-window.png" width=1000 alt="Stack Object Combiner window" %}
 
 Here is the Interface of Stack Object Combiner. The window contain several boxes, that allow you to set the different parameters and that give you an overview of the meshes.  
 
@@ -59,12 +64,12 @@ Here is the description of the parameters:
 -   Tail length: The number of vertices removed from the ends of a linear borders. Due to the distance to the split, some artefact can appear on the end of the linear borders. This parameter help to fix this.
 -   Vertex pairing: The same as the one used in the automatic version.
 
-Once the parameters are set, add the meshes you want to fuse. Select them in the list and click on the "&gt;&gt;&gt;" button. You can also use the shortcut "A" to add a mesh highlighted.  
+Once the parameters are set, add the meshes you want to fuse. Select them in the list and click on the "`>>>`" button. You can also use the shortcut "A" to add a mesh highlighted.  
 Finally click on the "Merge" button or use the shortcut "S".
 
 ## Example
 
-During this example, you can look at the different step with the [3DViewer](https://fiji.sc/3D_Viewer), or with [Blender](https://www.blender.org/).
+During this example, you can look at the different step with the [3D Viewer](/plugins/3d-viewer), or with [Blender](https://www.blender.org/).
 
 1.  Download the meshes of a mitochondria in the shape of a donut divided in 4 parts [MitoDonut Meshes.zip](/media/plugins/mitodonut-meshes.zip)
 2.  Launch the plugin, and give the directory containing the .obj file
@@ -84,6 +89,6 @@ For any suggestions, questions, problems or just to give feedback, please feel f
 
 ## Licence
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

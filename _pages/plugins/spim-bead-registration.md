@@ -1,28 +1,25 @@
 ---
-mediawiki: SPIM_Bead_Registration
 name: "Selective Plane Illumination Microscopy Bead-based Registration"
 title: SPIM Bead Registration
-categories: [Uncategorized]
-release-date: "October 2011"
-initial-release-date: "February 2010"
-website: "http://fly.mpi-cbg.de/~preibisch"
-team-founder: ['@StephanPreibisch', '@axtimwalde', '@dscho', '@tomancak']
-team-maintainer: '@StephanPreibisch'
+categories: [Registration]
+artifact: sc.fiji:SPIM_Registration
+team-founders: ['@StephanPreibisch', '@axtimwalde', '@dscho', '@tomancak']
+team-maintainers: '@StephanPreibisch'
 ---
 
-{% include info-box filename='SPIM\_Registration.jar'  category='SPIM Registration' %}
+{% include notice icon="warning" content="This plugin has been superseded by the [Multiview Reconstruction](/plugins/multiview-reconstruction) plugin, which is more powerful, flexible and completely integrated with the [BigDataViewer](/plugins/bdv)." %}
 
 ## Citation
 
 Please note that the SPIM registration plugin available through Fiji, is based on a publication. If you use it successfully for your research please be so kind to cite our work:
 
--   S. Preibisch, S. Saalfeld, J. Schindelin and P. Tomancak (2010) "Software for bead-based registration of selective plane illumination microscopy data", *Nature Methods*, **7**(6):418-419. [Webpage](http://www.nature.com/nmeth/journal/v7/n6/full/nmeth0610-418.html) [PDF](/media/nmeth0610-418.pdf) [Supplement](/media/nmeth0610-418-s1.pdf)
+-   S. Preibisch, S. Saalfeld, J. Schindelin and P. Tomancak (2010) "Software for bead-based registration of selective plane illumination microscopy data", *Nature Methods*, **7**(6):418-419. [Webpage](https://www.nature.com/articles/nmeth0610-418) [PDF](/media/nmeth0610-418.pdf) [Supplement](/media/nmeth0610-418-s1.pdf)
 
 For technical details about the registration method and SPIM imaging see [SPIM Registration Method](/plugins/spim-registration/method).
 
 ## Introduction
 
-Selective Plane Illumination Microscopy (SPIM, [*Science*, **305**(5686):1007-9](http://www.sciencemag.org/content/305/5686/1007)) allows *in toto* imaging of large specimens by acquiring image stacks from multiple angles. We developed an algorithm for registration of multi-angle SPIM acquisitions using fluorescent beads in rigid mounting medium as fiduciary markers. The beads are matched by invariant, local geometric point descriptors and their displacement is minimized for globally optimal, sample-independent registration. The matching is computed very efficiently using a variation of geometric hashing reducing the matching problem to logarithmic complexity; the computation of the registration for a time point on a single computer takes less time than it takes to acquire the images making it suitable for real-time use. The framework can also be applied to register time-points to each other thus providing optimal alignment of time series.
+Selective Plane Illumination Microscopy (SPIM, [*Science*, **305**(5686):1007-9](https://doi.org/10.1126/science.1100035)) allows *in toto* imaging of large specimens by acquiring image stacks from multiple angles. We developed an algorithm for registration of multi-angle SPIM acquisitions using fluorescent beads in rigid mounting medium as fiduciary markers. The beads are matched by invariant, local geometric point descriptors and their displacement is minimized for globally optimal, sample-independent registration. The matching is computed very efficiently using a variation of geometric hashing reducing the matching problem to logarithmic complexity; the computation of the registration for a time point on a single computer takes less time than it takes to acquire the images making it suitable for real-time use. The framework can also be applied to register time-points to each other thus providing optimal alignment of time series.
 
 The developed bead-based registration framework is able to reconstruct long-term, time-lapse, multi-view acquisitions of developing samples with yet unattainable temporal and spatial resolution allowing new insights into the development of biological specimen.
 
@@ -39,36 +36,21 @@ The typical option is single-channel registration, even if you want to process a
 
 Both options work in the exactly same way and have very similar options. The additional options of multi-channel registration are explained in the last section.
 
-***Important note:** the output of the plugin are not images, but only registration matrices that serve as basis for either the [multi-view fusion plugin](/plugins/multi-view-fusion) or the [multi-view deconvolution plugin](Multi-view_deconvolution_plugin). An overview of the complete registration and fusion process can be found [here](/plugins/spim-registration).*
+***Important note:** the output of the plugin are not images, but only registration matrices that serve as basis for either the [multi-view fusion plugin](/plugins/multi-view-fusion) or the [multi-view deconvolution plugin](/plugins/multi-view-deconvolution). An overview of the complete registration and fusion process can be found [here](/plugins/spim-registration).*
 
 ## How to use the plugin
 
 {% include thumbnail src='/media/plugins/spim-beads-singlechannel.jpg' title='Shows the dialog for the bead-based registration'%}
 
 -   **SPIM data directory**: Fill in the directory name that contains all the image files (or directories with equally sized 2d image planes). You can either drag&drop the directory, browse for it or type the name directly.
-
-<!-- -->
-
 -   **Pattern of SPIM files**: Define the naming convention of the input files by explaining how the angle and the timepoint is encoded into the filename. For example the file names are named in following way  
     *spim\_tl1\_angle0.lsm*, *spim\_tl1\_angle45.lsm* ... *spim\_tl1\_angle270.lsm*  
     *spim\_tl2\_angle0.lsm*, ... *spim\_tl2\_angle270.lsm*  
     *spim\_tl100\_angle0.lsm*, ... *spim\_tl100\_angle270.lsm*.  
     That means the pattern of the file names corresponds to **spim\_tl{t}\_angle{a}.lsm**, where **{t}** is replaced with the current timepoint and **{a}** with the current angle. If the numbers contain leading zeros (e.g. 000, 045, 090, 135 instead of 0, 45, 90, 135), this can be encoded by simply adding more letters to the placeholder, in this case **{aaa}**.
-
-<!-- -->
-
 -   **Timepoints to process**: Define the timepoint(s) that should be processed. You can give single numbers (e.g. 18), enumerate (e.g. 1, 18, 19, 100), define ranges (e.g. 1-18) or combine all of them in any combination wanted (e.g. 1,2,10,20-50).
-
-<!-- -->
-
 -   **Angles to process**: Define the angles (at least 2) that should be processed (for each timepoint if applicable). You can enumerate angles (e.g. 0, 90, 180, 270), define ranges in steps (e.g. 0-270:45 which means use angle 0 to 270 in steps of 45, i.e. 0, 45, 90, 135, 180, 225, 270) or combine all of them in any combination wanted (e.g. 0, 45, 180-270:45).
-
-<!-- -->
-
 -   **Re-use segmented beads**: If beads of all input stacks have been segmented in a previous run, they can be loaded here.
-
-<!-- -->
-
 -   **Bead brightness**: If the beads are not loaded, define their approximate brightness, you have the following options:
     -   *Very weak*: the beads are hardly or not visible relative to the intensity of the imaged specimen
     -   *Weak*: the beads are visible, but not as bright as the sample
@@ -76,28 +58,13 @@ Both options work in the exactly same way and have very similar options. The add
     -   *Strong*: the beads are significantly brighter than the sample (you should consider using differently colored beads)
     -   *Advanced...*: you know the parameters for the difference-of-gaussian detector, most likely from a previous run of the interactive tool. Note that a new window will pop up to query the parameters
     -   *Interactive...*: an interactive tool will allow you to set the approximate parameters for your dataset
-
-<!-- -->
-
 -   **Override file dimensions**: If you know the calibration of your dataset you can enter it here and prevent the plugin from opening the file to determine the calibration that is stored (and which might be incorrect)
-
-<!-- -->
-
 -   **Transformation model**: Choose the transformation model that will be used to align the datasets to each other, you have three choices:
     -   *Translation*: correct for three-dimensional shift
     -   *Rigid*: correct for three-dimensional shift and rotation, this option will additionally output an estimate of the rotation axis and rotation angle for each view
     -   *Affine*: correct for three-dimensional shift, rotation, shearing and anisotropic scaling, this transformation model best describes the degrees of freedom of SPIM registration
-
-<!-- -->
-
 -   **Re-use per timepoint registration**: Loads the registration for each individual timepoint. This is basically only interesting if you perform a timelapse registration (see below).
-
-<!-- -->
-
 -   **Timelapse registration**: Checked if a timelapse registration should be performed. In this case the **pre-registered** individual timepoints are re-registered to one reference timepoint, which results in an aligned time series.
-
-<!-- -->
-
 -   **Select reference timepoint**: The reference timepoint can either be selected automatically based on the quality of the individual timepoint registrations or you can choose it yourself (see section timelapse registration).
 
 ## How timelapse registration works
@@ -120,9 +87,9 @@ Some tips and tricks in the next few paragraphs require to change a static varia
 -   {% include bc path='Language | Beanshell'%}
 -   type the command, e.g.
 
-<!-- -->
-
+    ```java
     System.gc();
+    ```
 
 -   click Run
 
@@ -132,6 +99,8 @@ This just cleans up the RAM, which might be useful. Note that changes that are m
 
 The min and max intensity for each view is determined by looking through all the pixels of the stack and finding the lowest and highest intensity. All intensities are then normalized to \[0...1\] depending on those intensities. If there is a huge difference between different views (maybe because of a piece of dirt only visible in some views), it can be set manually.
 
-    mpicbg.spim.registration.ViewDataBeads.minmaxset = new float[]{ 0, 65535 };
+```java
+mpicbg.spim.registration.ViewDataBeads.minmaxset = new float[]{ 0, 65535 };
+```
 
 This command sets the min and max of all views to 0 and 65535.

@@ -1,17 +1,12 @@
 ---
-mediawiki: StereoMate
 name: "StereoMate"
 title: StereoMate
-categories: [Uncategorized]
+categories: [Analysis, 3D]
 doi: 10.1101/648337
-initial-release-date: "August 2019"
-website: "/ij/plugins/stereomate.html"
-dev-status: "stable"
-team-founder: "@stevenjwest"
-team-maintainer: "@stevenjwest"
+source-url: https://github.com/stevenjwest/StereoMate
+team-founders: "@stevenjwest"
+team-maintainers: "@stevenjwest"
 ---
-
-{% include info-box filename='Stereo\_Mate.jar' source='https://github.com/stevenjwest/StereoMate' %}
 
 ## Purpose
 

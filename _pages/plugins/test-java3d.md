@@ -1,16 +1,13 @@
 ---
-mediawiki: Test_Java3D
 name: "Test Java3D"
 title: Test Java3D
-categories: [Uncategorized]
-release-date: "-"
-initial-release-date: "-"
-dev-status: "stable"
-team-founder: '@bene51'
-team-maintainer: '@bene51'
+categories: [3D, Visualization]
+dev-status: Obsolete
+team-founders: '@bene51'
+team-maintainers: '@bene51'
 ---
 
-{% include info-box filename='http://132.187.25.13/home/imagej/Test\_Java3D.jar' source='http://132.187.25.13/home/imagej/Test\_Java3D.jar'  %}
+{% include notice icon="info" content="The `Test_Java3D.jar` file was formerly downloadable from `132.187.25.13/home/imagej/`, but that server is no longer online." %}
 
 ## Purpose
 
@@ -26,6 +23,4 @@ This plugin uses very basic Java3D features, and thereby provides a way to check
 
 ![Test java3d](/media/plugins/test-java3d.png)
 
-If you encounter problems, you might want to consult the [Java 3D Application Development page](http://wiki.java.net/bin/view/Javadesktop/Java3DApplicationDevelopment). In particular, you might want to restart Fiji with [specific Java 3D properties set](http://wiki.java.net/bin/view/Javadesktop/Java3DApplicationDevelopment#java-3d-system-properties).
-
-
+If you encounter problems, you might want to consult the Java 3D Application Development page of the former java.net wiki (no longer online). In particular, you might want to restart Fiji with specific Java 3D system properties set.

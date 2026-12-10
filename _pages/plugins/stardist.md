@@ -1,5 +1,4 @@
 ---
-mediawiki: StarDist
 name: "StarDist"
 title: StarDist
 categories: [Machine Learning, Segmentation]
@@ -11,14 +10,13 @@ team-maintainers: ['@uschmidt83', '@maweigert']
 source-url: https://github.com/stardist/stardist-imagej
 ---
 
-
 <img src="/media/icons/stardist.jpg" alt="StarDist logo" width="128"/>
 
 ## Overview
 
 This is the ImageJ/Fiji plugin for [StarDist](https://github.com/stardist/stardist), a cell/nuclei detection method for microscopy images with star-convex shape priors. The plugin can be used to apply already trained models to new images. See the [main repository](https://github.com/stardist/stardist) for links to our publications and the full-featured Python package that can also be used to train new models.
 
-If you need any help, please first take a look at the StarDist [documentation](https://github.com/stardist/stardist/blob/-/README.md) and [frequently asked questions (FAQ)](https://stardist.net/docs/faq.html). 
+If you need any help, please first take a look at the StarDist [documentation](https://github.com/stardist/stardist/blob/main/README.md) and [frequently asked questions (FAQ)](https://stardist.net/docs/faq.html). 
 If that doesn't solve your issue, you can browse the existing [`stardist`-tagged forum posts](https://forum.image.sc/tag/stardist) or search the [image.sc forum](https://forum.image.sc/). If you can't find what you're looking for, please create a new topic at [the forum](https://forum.image.sc/) (and use the tag `stardist`).
 If you open a new topic, please provide a clear and concise description to understand and ideally reproduce the issue you're having.
 Please only file an issue [here](https://github.com/stardist/stardist-imagej) for bug reports or if you have technical questions regarding the plugin.
@@ -29,8 +27,8 @@ Please only file an issue [here](https://github.com/stardist/stardist-imagej) fo
 
 ## Installation
 
-1.  Start Fiji (or download and install it from [here](https://fiji.sc) first).
-2.  Select `Help > Update...` from the menu bar.
+1.  Start Fiji (or [download and install it](/software/fiji/downloads) first).
+2.  Select {% include bc path="Help | Update..." %} from the menu bar.
 3.  Click on the button `Manage update sites`.
 4.  Scroll down the list and tick the checkboxes for update sites `CSBDeep`, `StarDist` and `TensorFlow`, then click the `Close` button.  
     (If `StarDist` is missing, click `Update URLs` to refresh the list of update sites.)  
@@ -42,11 +40,11 @@ Please only file an issue [here](https://github.com/stardist/stardist-imagej) fo
 
 ### Plugin
 
-Open the image that should be segmented. Note, that currently only 2D and 2D+time images are supported. Suitable test images can for instance be found at the [Broad Bioimage Benchmark Collection](https://data.broadinstitute.org/bbbc/BBBC008/BBBC008_v1_images.zip)[1]:
+Open the image that should be segmented. Note, that currently only 2D and 2D+time images are supported. Suitable test images can for instance be found at the [Broad Bioimage Benchmark Collection](https://data.broadinstitute.org/bbbc/BBBC008/BBBC008_v1_images.zip)[^1]:
 
 <img src="/media/plugins/stardist-usage-input.png" alt="StarDist input image for segmentation" height="240"/>
 
-Start the plugin from `Plugins > StarDist > StarDist 2D`. The following parameters can be set:
+Start the plugin from {% include bc path="Plugins | StarDist | StarDist 2D" %}. The following parameters can be set:
 
 {::nomarkdown}
 <table>
@@ -62,10 +60,10 @@ Start the plugin from `Plugins > StarDist > StarDist 2D`. The following paramete
             <em>A built-in model</em>. We currently provide:
             <ul>
               <li>
-                <code>Versatile (fluorescent nuclei)</code> and <code>DSB 2018 (from StarDist 2D paper)</code> that were both trained on a subset of the <a href="https://data.broadinstitute.org/bbbc/BBBC038/">DSB 2018 nuclei segmentation challenge dataset</a>.
+                <code>Versatile (fluorescent nuclei)</code> and <code>DSB 2018 (from StarDist 2D paper)</code> that were both trained on a subset of the <a href="https://bbbc.broadinstitute.org/BBBC038">DSB 2018 nuclei segmentation challenge dataset</a>.
               </li>
               <li>
-                <code>Versatile (H&amp;E nuclei)</code> that was trained on images from the <a href="https://monuseg.grand-challenge.org/Data/">MoNuSeg 2018 training data</a> and the <a href="http://cancergenome.nih.gov/">TCGA archive</a>.
+                <code>Versatile (H&amp;E nuclei)</code> that was trained on images from the <a href="https://monuseg.grand-challenge.org/Data/">MoNuSeg 2018 training data</a> and the <a href="https://www.cancer.gov/ccg/research/genome-sequencing/tcga">TCGA archive</a>.
               </li>
             </ul>
           </li>
@@ -104,10 +102,6 @@ Start the plugin from `Plugins > StarDist > StarDist 2D`. The following paramete
         </ul>
       </td>
     </tr>
-    <tr>
-      <td></td>
-      <td></td>
-    </tr>
   </tbody>
 </table>
 {:/}
@@ -128,4 +122,4 @@ Please cite the paper if you are using the plugin in your research:
 
 ## References
 
-[1] Caicedo et al., Nature Methods, 2019
+[^1]: Caicedo et al., Nature Methods, 2019

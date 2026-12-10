@@ -1,16 +1,15 @@
 ---
-mediawiki: Same_Slice_in_Multiple_Images
 title: Same Slice in Multiple Images
 categories: [Scripting,Unmaintained]
 ---
 
 ## Purpose
 
-An example JRuby script, which needs to be customized to be useful to you - the source code is {% include github repo='fiji' branch='master' path='plugins/Examples/Same_Slice_in_Multiple_Images.rb' label='here' %}.
+An example JRuby script, which needs to be customized to be useful to you - the source code is {% include github repo='fiji' path='plugins/Examples/Same_Slice_in_Multiple_Images.rb' label='here' %}.
 
 ## Code
 
-```python
+```ruby
 # This is an example that find all the image.bin.gz files from channel
 # 01 under a directory and makes an image stack of all the slices
 # numbered 23.  If this might be useful to you, copy the file and
@@ -87,5 +86,3 @@ result.show
 ## See also
 
 [JRuby Scripting](/scripting/jruby)
-
-  

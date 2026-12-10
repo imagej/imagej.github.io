@@ -1,27 +1,17 @@
 ---
-mediawiki: Upload_Sample_Image
 name: "Upload Sample Image"
 title: Upload Sample Image
-categories: [Uncategorized]
+categories: [Utilities]
+artifact: net.imagej:imagej-plugins-commands
+source-url: https://github.com/imagej/imagej-plugins-commands/blob/main/src/main/java/net/imagej/plugins/commands/upload/SampleImageUploader.java
 release-date: "2014-07-01"
-initial-release-date: "2009-06-11"
-dev-status: "stable"
-team-founder: '@dscho'
-team-maintainer: '@dscho'
+dev-status: Stable
+team-founders: '@dscho'
+team-maintainers: '@dscho'
 ---
 
-
-{% capture source%}
-{% include github org='imagej' repo='imagej-plugins-commands' branch='master' source='net/imagej/plugins/commands/upload/SampleImageUploader.java' %}
-{% endcapture %}
-{% include info-box source=source  %}
-
-== Upload Sample Image ==
-
-Use the {% include bc path='Help | Upload Sample Image'%} command to upload a file (not just images) meant for the ImageJ developers. You might need to do this e.g. when the file is too large for email attachments, or when you want to accompany a [bug report](/discuss/bugs) with a large image.
+Use the {% include bc path='Help | Upload Sample Image...'%} command to upload a file (not just images) meant for the ImageJ developers. You might need to do this e.g. when the file is too large for email attachments, or when you want to accompany a [bug report](/discuss/bugs) with a large image.
 
 To prevent abuse of this facility, access to the uploaded images is restricted to trusted community admins.
 
-If you upload a sample image and would like it to be deleted, just let us know [on the forum](http://forum.imagej.net/) with a post or private message to an admin.
-
-
+If you upload a sample image and would like it to be deleted, just let us know [on the forum](https://forum.image.sc/) with a post or private message to an admin.

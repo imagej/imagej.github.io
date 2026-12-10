@@ -1,24 +1,19 @@
 ---
-mediawiki: Shape_Index_Map
 name: "Shape Index Map"
 title: Shape Index Map
-categories: [Uncategorized]
-release-date: "18/08/2010"
-initial-release-date: "18/08/2010"
-team-maintainer: "@dscho"
-team-founder: '@dscho'
+categories: [Analysis, Feature Extraction]
+artifact: sc.fiji:Fiji_Plugins
+source-url: https://github.com/fiji/Fiji_Plugins/blob/main/src/main/java/fiji/geom/Shape_Index_Map.java
+source-label: Shape_Index_Map.java
+team-founders: '@dscho'
+team-maintainers: '@dscho'
 ---
-
-
-
-{% capture source%}
-{% include github org='fiji' repo='Fiji_Plugins' branch='master' source='fiji/geom/Shape_Index_Map.java' %}
-{% endcapture %}
-{% include info-box source=source  %}
 
 ## Explanation
 
-The [shape index](http://journals.cambridge.org/action/displayAbstract?fromPage=online&aid=6820324) describes the surface topology of the image interpreted as a [height field](/plugins/3d-surface-plot):
+The **Shape Index Map** plugin ({% include bc path='Analyze | Shape Index Map' %}) computes the shape index of an image.
+
+The shape index describes the surface topology of the image interpreted as a [height field](/plugins/3d-surface-plot):
 
 | shape index | 1   | 0.75 | 0.5   | 0.25         | 0      | -0.25      | -0.5 | -0.75  | -1  |
 |-------------|-----|------|-------|--------------|--------|------------|------|--------|-----|
@@ -33,5 +28,3 @@ The shape index is calculated from the principal curvatures of the Hessian, whic
 With radius 2, this results in the following shape index map (bright spots correspond to caps, dark to cups):
 
 ![Shape index map](/media/plugins/shape-index-map.jpg)
-
-

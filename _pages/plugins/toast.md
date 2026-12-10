@@ -1,6 +1,6 @@
 ---
-mediawiki: ToAST
 title: ToAST
+name: ToAST
 project: /software/fiji
 categories: [Tracking]
 artifact: sc.fiji:ToAST_
@@ -12,7 +12,7 @@ ToAST is a Fiji plugin performing tracking and analysis of motile fluorescent ob
 
 ## Usage
 
-The input for ToAST is a binary image, to create one please go to {% include bc path='Image | Adjust | Threshold'%}, select the level, press "apply". You might need to invert the image to make the background value 255, the object – 0. Use of automated thresolding plugins is also possible.
+The input for ToAST is a binary image, to create one please go to {% include bc path='Image | Adjust | Threshold'%}, select the level, press "apply". You might need to invert the image to make the background value 255, the object – 0. Use of automated thresholding plugins is also possible.
 
 <img src="/media/plugins/toast-1.jpg" alt="Toast 1" width="500"/>
 
@@ -34,6 +34,4 @@ There is an example for ToAST in Fiji: {% include bc path='File | Open Samples |
 
 ## Citation
 
--   Automated classification of *Plasmodium* sporozoite movement patterns reveals a shift towards productive motility during salivary gland infection, Hegge S, Kudryashev M, Smith A, Frischknecht F, *Biotechnology Journal* , 2009, 4, 6 pp: 903-913
-
-  
+{% include citation doi='10.1002/biot.200900007' %}

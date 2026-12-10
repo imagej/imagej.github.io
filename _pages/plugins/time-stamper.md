@@ -1,6 +1,6 @@
 ---
-mediawiki: Time_Stamper
 title: Time Stamper
+name: Time Stamper
 project: /software/fiji
 categories: [Image Annotation]
 artifact: sc.fiji:Time_Stamper
@@ -18,14 +18,10 @@ Options:
 
 -   **Starting Time**
 -   **Interval**
-
-<!-- -->
-
 -   **X Location**
 -   **Y Location**
 -   **Font Size**
 
-  
 The latter three values are determined from a rectangular ROI if a ROI is active upon start of the plugin.
 
 -   **00:00 format**
@@ -34,5 +30,3 @@ The latter three values are determined from a rectangular ROI if a ROI is active
 -   **Anti-aliased text**
 
 ![Time stamper result](/media/plugins/time-stamper-result.png)
-
- 

@@ -1,14 +1,13 @@
 ---
-mediawiki: Scripting_the_Trainable_Weka_Segmentation
 title: Scripting the Trainable Weka Segmentation
 extensions: ["mathjax"]
 ---
 
-[Scripting](/scripting/script-editor) is one of the reasons Fiji is so powerful, and the Trainable Weka Segmentation library (that includes the [ Trainable Weka Segmentation plugin](/plugins/tws)) is one of the best examples for scriptable Fiji components.
+[Scripting](/scripting/script-editor) is one of the reasons Fiji is so powerful, and the Trainable Weka Segmentation library (that includes the [Trainable Weka Segmentation plugin](/plugins/tws)) is one of the best examples for scriptable Fiji components.
 
 # Getting started
 
-The first thing you need to start scripting the Trainable Weka Segmentation is to know which methods you can use. For that, please have a look at the **[API](http://javadoc.imagej.net/Fiji/trainableSegmentation/package-tree.html) of the Trainable Weka Segmentation** library, which is available [here](http://javadoc.imagej.net/Fiji/trainableSegmentation/package-tree.html).
+The first thing you need to start scripting the Trainable Weka Segmentation is to know which methods you can use. For that, please have a look at the **[API](https://javadoc.scijava.org/Fiji/trainableSegmentation/package-tree.html) of the Trainable Weka Segmentation** library, which is available [here](https://javadoc.scijava.org/Fiji/trainableSegmentation/package-tree.html).
 
 Let's go through the basic commands with examples written in **Beanshell**:
 
@@ -29,7 +28,7 @@ input  = IJ.openImage( "input-grayscale-or-color-image.tif" );
 segmentator = new WekaSegmentation( input );
 ```
 
-As it is now, the segmentator has default parameters and default classifier. That means that it will use the same features that are set by default in the [ Trainable Weka Segmentation plugin](/plugins/tws), 2 classes (named "class 1" and "class 2") and a random forest classifier with 200 trees and 2 random features per node. If we are fine with that, we can now add some labels for our training data and train the classifier based on them.
+As it is now, the segmentator has default parameters and default classifier. That means that it will use the same features that are set by default in the [Trainable Weka Segmentation plugin](/plugins/tws), 2 classes (named "class 1" and "class 2") and a random forest classifier with 200 trees and 2 random features per node. If we are fine with that, we can now add some labels for our training data and train the classifier based on them.
 
 ### Adding training samples
 
@@ -75,7 +74,7 @@ numSamples = 1000;
 segmentator.addRandomBalancedBinaryData( input2, labels2, "class 2", "class 1" , numSamples);
 ```
 
-5\) You can use all methods available in the [API](http://javadoc.imagej.net/Fiji/trainableSegmentation/package-tree.html) to add labels from a binary image in many differente ways. Please, have a look at them and decided which one fits better your needs.
+5\) You can use all methods available in the [API](https://javadoc.scijava.org/Fiji/trainableSegmentation/package-tree.html) to add labels from a binary image in many different ways. Please, have a look at them and decided which one fits better your needs.
 
 ### Training classifier
 
@@ -164,7 +163,7 @@ And the apply it to any test image as we did above (see "Applying classifier" se
 
 ### Setting the classifier
 
-By default, the classifier is a multi-threaded implementation of a random forest. You can change it to any other classifier available in the [WEKA API](http://weka.sourceforge.net/doc.dev/weka/classifiers/Classifier.html). For example, we can use SMO:
+By default, the classifier is a multi-threaded implementation of a random forest. You can change it to any other classifier available in the [WEKA API](https://weka.sourceforge.io/doc.dev/weka/classifiers/Classifier.html). For example, we can use SMO:
 
 ```python
 import weka.classifiers.functions.SMO;

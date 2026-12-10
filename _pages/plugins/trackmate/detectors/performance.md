@@ -1,9 +1,8 @@
 ---
-mediawiki: TrackMate_Performance
 title: TrackMate Performance
 ---
 
-<b> This is a very incomplete DRAFT </b>
+{% include warning/wip %}
 
 ## The test machine
 
@@ -64,7 +63,7 @@ Interestingly, the LoG detector seems to become the slowest at intermediate size
 
 We used a 1024x1024 *uint16* image, with 200 gaussian spots, the size of which we varied. The detector was tuned to this radius.
 
-<figure><img src="/media/plugins/trackmate/trackmate-dogandlogtimevsradius2d.png" title="TrackMate_DoGandLoGTimeVsRadius2D.png" width="400" alt="TrackMate_DoGandLoGTimeVsRadius2D.png" /><figcaption aria-hidden="true">TrackMate_DoGandLoGTimeVsRadius2D.png</figcaption></figure>
+<img src="/media/plugins/trackmate/trackmate-dogandlogtimevsradius2d.png" alt="Dogandlogtimevsradius2d" width="400"/>
 
 We find that for the DoG detector, the processing time to increase linearly with the specified radius, following approximately *t (ms) = 20.5 x radius + 260*. As the difference-of-gaussians is calculated in the direct space, a marked increase is expected as there is more pixels to iterate over. Without optimization, we should however have found the time to be increasing with the square of the radius, and find the same dependence that for the image size. Thanks to the clever implementation of gaussian filtering[^1], this is avoided.
 
@@ -89,4 +88,4 @@ This stepwise evolution makes it slightly harder to choose between LoG and DoG d
 
 ## References
 
-[^1]: https://github.com/imagej/imglib/blob/-/algorithms/core/src/main/java/net/imglib2/algorithm/gauss3/Gauss3.java
+[^1]: [Gauss3.java](https://github.com/imglib/imglib2-algorithm/blob/master/src/main/java/net/imglib2/algorithm/gauss3/Gauss3.java) in ImgLib2

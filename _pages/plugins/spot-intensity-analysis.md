@@ -1,23 +1,21 @@
 ---
-mediawiki: Spot_Intensity_Analysis
 name: "Spot Intensity Analysis"
 title: Spot Intensity Analysis
 categories: [Particle Analysis]
-release-date: "2018/01/18 - version 0.3"
-initial-release-date: "2015/09/15"
-team-founder: '@nicost'
-team-maintainer: '@nicost'
+release-version: "0.3"
+release-date: "2018-01-18"
+update-site: "Vale lab plugins"
+team-founders: '@nicost'
+team-maintainers: '@nicost'
 team-contributors: [Ankur Jain]
 source-url: https://github.com/nicost/spotIntensityAnalysis
 ---
-
-
 
 Simple ImageJ/Fiji plugin to plot intensity of a spot over time.
 
 ## Installation
 
-To install this plugin check the "ValelabUtils" [update site](/update-sites/following) in the Fiji updater.
+To install this plugin, [enable](/update-sites/following) the "Vale lab plugins" update site (`https://sites.imagej.net/Nico/`) in the Fiji updater.
 
 ## Usage
 
@@ -31,7 +29,7 @@ If there is significant movement during the time-lapse image, you will first nee
 
 ## Testing
 
-To test the plugin, use the data: {% include bc path="File | Open Samples | Tracks for TrackMate" %}. Convert to 16 bit (Image | Type | 16-bit). In the Spot Intensity Analysis plugin set Time Interval to 1.0, Electrons per ADU to 1.0, Check First n Frames to 10, Spot Radius (pixels) to 3, Noise tolerance to 45, and Background estimation to Median-40. Press OK. You should get a table with 3 rows. Clicking on any of the rows in the table or the red circles in the image should bring up a graph with the intensity profile.
+To test the plugin, use the data: {% include bc path="File | Open Samples | Tracks for TrackMate" %}. Convert to 16 bit ({% include bc path="Image | Type | 16-bit" %}). In the Spot Intensity Analysis plugin set Time Interval to 1.0, Electrons per ADU to 1.0, Check First n Frames to 10, Spot Radius (pixels) to 3, Noise tolerance to 45, and Background estimation to Median-40. Press OK. You should get a table with 3 rows. Clicking on any of the rows in the table or the red circles in the image should bring up a graph with the intensity profile.
 
 ![Spotintensityanalysisscreenshot](/media/plugins/spotintensityanalysisscreenshot.png) ![Spotintensityanalysistable](/media/plugins/spotintensityanalysistable.png)
 
@@ -41,7 +39,7 @@ When the plugin does not work on your stack, or if it only works on the first im
 
 ## History
 
--   2018-01-18 - Version 0.3. Updated to match changes in jfreechart library  
+-   2018-01-18 - Version 0.3. Updated to match changes in jfreechart library
 -   2017-07-04 - Version 0.22. Use Gaussian blur to determine background rather than rolling ball. Use floats rather than longs in calculations to avoid clipping and negative values. Should result in better precision and better background estimate.  
 
  

@@ -1,29 +1,19 @@
 ---
-mediawiki: Transform_Virtual_Stack_Slices
 name: "Transform Virtual Stack Slices"
 title: Transform Virtual Stack Slices
-categories: [Uncategorized]
-release-date: "3.0.0, February 17, 2016"
-initial-release-date: "September 24, 2009"
-dev-status: "stable, active"
+categories: [Registration, Transform]
+artifact: sc.fiji:register_virtual_stack_slices
+source-url: https://github.com/fiji/register_virtual_stack_slices
+dev-status: Stable
 team-founders: ["@iarganda", "@acardona", "@axtimwalde"]
-team-maintainer: "@iarganda"
+team-maintainers: "@iarganda"
 ---
 
-{% capture filename%}
-{% include maven g='sc.fiji' a='register_virtual_stack_slices' %}
-{% endcapture %}
-
-{% capture source%}
-{% include github org='fiji' repo='register_virtual_stack_slices' %}
-{% endcapture %}
-{% include info-box filename=filename source=source  category='Registration, Transform' %}
-
-{\| \|style="vertical-align:top" \| <img src="/media/plugins/transform-virtual-stack-scheme.png" title="fig:Transform Virtual Stack scheme - All images are transformed based on the XML files" width="381" alt="Transform Virtual Stack scheme - All images are transformed based on the XML files" /> \|}
+{% include img src="/media/plugins/transform-virtual-stack-scheme.png" width="381" alt="Transform Virtual Stack scheme" caption="Transform Virtual Stack scheme - All images are transformed based on the XML files" %}
 
 This plugin takes a sequence of image slices stored in a folder, and delivers a list of transformed image slices (with enlarged canvas) applying a list of transforms stored as **.XML** files in another folder.
 
-This is a **complementary plugin** of [Register Virtual Stack Slices](/plugins/register-virtual-stack-slices). It allows reproducing the results of [Register Virtual Stack Slices](/plugins/register-virtual-stack-slices) by loading the corresponding transform files (saved by checking the option [ "Save transforms"](/plugins/register-virtual-stack-slices#save-transforms) in the main dialog).
+This is a **complementary plugin** of [Register Virtual Stack Slices](/plugins/register-virtual-stack-slices). It allows reproducing the results of [Register Virtual Stack Slices](/plugins/register-virtual-stack-slices) by loading the corresponding transform files (saved by checking the option ["Save transforms"](/plugins/register-virtual-stack-slices#save-transforms) in the main dialog).
 
 ## User Manual
 
@@ -35,7 +25,11 @@ This is a **complementary plugin** of [Register Virtual Stack Slices](/plugins/r
 -   **Transform folder**: You have a folder with the transform files (from a [Register Virtual Stack Slices](/plugins/register-virtual-stack-slices) execution).
 -   **Interpolate**: Toggle the interpolation for the result images.
 
-**Step 1**: launch the "Plugins - Transform - Transform Virtual Stack Slices" plugin. {% include thumbnail src='/media/plugins/main-dialog-transform-virtual-stack.png' title='Transform Virtual Stack main dialog'%} **Step 2**: choose the source, output and transform folders:
+**Step 1**: launch the {% include bc path='Plugins | Transform | Transform Virtual Stack Slices' %} plugin.
+
+{% include img src='/media/plugins/main-dialog-transform-virtual-stack.png' alt='Transform Virtual Stack main dialog' %}
+
+**Step 2**: choose the source, output and transform folders:
 
 -   Select a source folder containing the slices, at one slice per image file.
 -   Select the target folder where resulting transformed slices will be automatically stored as TIFF files.
@@ -47,11 +41,11 @@ This is a **complementary plugin** of [Register Virtual Stack Slices](/plugins/r
 
 The latest documentation of the package can be found here:
 
-[https://fiji.sc/javadoc/register_virtual_stack/package-summary.html](https://fiji.sc/javadoc/register_virtual_stack/package-summary.html)
+[https://javadoc.scijava.org/Fiji/register_virtual_stack/package-summary.html](https://javadoc.scijava.org/Fiji/register_virtual_stack/package-summary.html)
 
 ## License
 
-This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([http://www.gnu.org/licenses/gpl.txt](http://www.gnu.org/licenses/gpl.txt)).
+This program is **free software**; you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation ([https://www.gnu.org/licenses/gpl.txt](https://www.gnu.org/licenses/gpl.txt)).
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 

@@ -1,25 +1,17 @@
 ---
-mediawiki: Tutorial_Maker
 name: "Tutorial Maker"
 title: Tutorial Maker
-categories: [Uncategorized]
-release-date: "July 2009"
-initial-release-date: "July 2009"
-dev-status: "beta"
-team-founder: '@dscho'
-team-maintainer: '@dscho'
+categories: [Utilities]
+release-date: "2009-07-21"
+dev-status: Obsolete
+team-founders: '@dscho'
+team-maintainers: '@dscho'
 ---
 
-
-{% capture source%}
-{% include github org='fiji' repo='Tutorial_Maker' %}
-{% endcapture %}
-{% include info-box filename=' [Tutorial\_Maker.jar](http://update.fiji.sc/plugins/Tutorial_Maker.jar-20090721160531)' source=source  %}
+{% include notice icon="warning" content="This plugin is no longer distributed with Fiji. It was written for the old MediaWiki-based version of this wiki, which no longer exists. See the current [editing instructions](/editing) instead." %}
 
 ## Purpose
 
-This plugin makes writing tutorials on this Wiki a breeze.
+This plugin was meant to make writing tutorials on the old Fiji wiki a breeze. It offered a window that stayed on top and allowed immediate and delayed snapshots. The snapshots could then be edited and renamed, the tutorial text written in the editor, and the *complete* tutorial previewed and uploaded to the wiki via the editor's *Wiki* menu.
 
-For details, see the [instructions](/tutorials/make-a-new-tutorial)
-
-
+See also the [announcement](/news/2009-07-22-a-new-plugin-tutorial-maker) from 2009.

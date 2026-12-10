@@ -1,5 +1,4 @@
 ---
-mediawiki: Trainable_Weka_Segmentation_-_How_to_compare_classifiers
 title: Trainable Weka Segmentation - How to compare classifiers
 ---
 
@@ -7,7 +6,7 @@ title: Trainable Weka Segmentation - How to compare classifiers
 
 In this tutorial we describe step by step **how to compare the performance of different classifiers** in the same segmentation problem using the [Trainable Weka Segmentation](/plugins/tws) plugin.
 
-Most of the information contained here has been extracted from the [WEKA manual for version 3.7.3](http://iweb.dl.sourceforge.net/project/weka/documentation/3.7.x/WekaManual-3-7-3.pdf), chapter 6.
+Most of the information contained here has been extracted from the [WEKA manual for version 3.7.3](https://sourceforge.net/projects/weka/files/documentation/3.7.x/WekaManual-3-7-3.pdf/download), chapter 6.
 
 ### Starting the plugin
 
@@ -15,9 +14,11 @@ To get started, open the 2D image or stack you want to work on and launch the [T
 
 <img src="/media/plugins/tws/screenshot-open-aws.png" alt="Opening Trainable Weka Segmentation plugin" width="700"/>
 
-For this tutorial, we used one of the TEM sections from [ Albert Cardona's public data set](/plugins/public-data-sets).
+For this tutorial, we used one of the TEM sections from [Albert Cardona's public data set](/plugins/public-data-sets).
 
-After loading, the main GUI of the plugin will pop up: <img src="/media/plugins/tws/screenshot-aws-startup.png" alt="Trainable Weka Segmentation main GUI" width="700"/>
+After loading, the main GUI of the plugin will pop up:
+
+<img src="/media/plugins/tws/screenshot-aws-startup.png" alt="Trainable Weka Segmentation main GUI" width="700"/>
 
 ### Gathering training samples
 
@@ -90,7 +91,7 @@ After clicking *Open* the file will be displayed in the datasets list. If one se
 
 #### Algorithms
 
-New algorithms can be added via the *Add new...* button. Opening this dialog for the first time, *' ZeroR*' is presented, otherwise the one that was selected last:
+New algorithms can be added via the *Add new...* button. Opening this dialog for the first time, *ZeroR* is presented, otherwise the one that was selected last:
 
 ![WEKA Experimenter select algorithm dialog](/media/plugins/tws/screenshot-aws-tutorial-select-algorithm.png)
 

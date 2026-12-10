@@ -1,5 +1,4 @@
 ---
-mediawiki: Volume_Viewer
 title: Volume Viewer
 project: /software/fiji
 categories: [3D, Visualization]
@@ -10,7 +9,7 @@ artifact: sc.fiji:Volume_Viewer
 
 Non-hardware accelerated volume rendering in different modalities.
 
-Documentation: /ij/plugins/volume-viewer.html
+Documentation: [Volume Viewer](https://imagej.net/ij/plugins/volume-viewer.html) on the ImageJ website.
 
 ## See also
 

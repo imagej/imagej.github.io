@@ -1,16 +1,15 @@
 ---
-mediawiki: ImageJ_Server
 title: ImageJ Server
-categories: [Uncategorized]
-team-founder: 'ImageJ developers'
-team-maintainer: 'ImageJ developers'
+name: ImageJ Server
+categories: [Automation]
+artifact: net.imagej:imagej-server
+update-site: "Server"
+dev-status: Unstable
+team-founders: 'ImageJ developers'
+team-maintainers: 'ImageJ developers'
 ---
 
-
-{% capture source%}
-{% include github org='imagej' repo='imagej-server' %}
-{% endcapture %}
-{% include notice icon="info" content='Plugin' software='ImageJ' name='ImageJ Server' status='Experimental' source=source %}The ImageJ Server is an extension and [update site](/update-sites) for ImageJ that enables ImageJ to act as a {% include wikipedia title='Representational state transfer' text='RESTful'%} image server.
+The ImageJ Server is an extension and [update site](/update-sites) for ImageJ that enables ImageJ to act as a {% include wikipedia title='Representational state transfer' text='RESTful'%} image server.
 
 Client software can:
 
@@ -21,7 +20,7 @@ Client software can:
 
 -   [Enable](/update-sites/following) the Server [update site](/update-sites).
 -   Start the server via the {% include bc path='Plugins | Utilities | Start Server'%} command.
--   Or launch ImageJ in server mode using the `--server` flag.
+-   Or launch Fiji in server mode using the `--server` flag (e.g. `./fiji --server`, adding `--headless` for headless mode).
 
 ## Documentation
 

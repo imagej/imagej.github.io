@@ -1,14 +1,10 @@
 ---
-mediawiki: TrackMate_version_history
 title: TrackMate version history
 ---
 
-<b>This page is deprecated!</b> Starting v5.1.0, please look at the gihub page for TrackMate releases: https://github.com/fiji/plugins/trackmate/releases
+{% include notice icon="warning" content="**This page is deprecated!** Starting v5.1.0, please look at the [GitHub page for TrackMate releases](https://github.com/trackmate-sc/TrackMate/releases)." %}
 
 This page contains the version history for the [TrackMate](/plugins/trackmate) plugin. Bug fixes are not mentioned here, and do not get their own release number.
-
-<div class="nonumtoc">
-</div>
 
 ## 10/05/2012 - v.1.0
 
@@ -16,7 +12,7 @@ Initial release
 
 ## 22/05/2012 - v1.1
 
--   [TrackScheme](/plugins/trackmate/trackscheme) can change of display style.
+-   [TrackScheme](/plugins/trackmate/views/trackscheme) can change of display style.
 -   De-activated folding branches in TrackScheme, as it was non-functional.
 -   Fix bugs when loading invisible tracks.
 
@@ -104,20 +100,20 @@ Initial release
 -   Major **improvement for tracking performance**: The LAP trackers are now based on the [Jonker-Volgenant](http://link.springer.com/article/10.1007%2FBF02278710) solver, which performs better than the Munkres-Kuhn we were using until then. Our initial tests report that this new version runs 2x to 4x faster.
 -   A **major problem was found in the LoG detector**: Because of a severe rounding error, the LoG detector was not behaving as a true LoG detector, which strongly hindered its accuracy and potence. The problem is now fixed and **the accuracy of the detector has vastly improved**. You should now observe much better results when using this detector: less spurious spots, better spot size sensitivity, better sensitivity to faint spots. On its side, the DoG detector now handles spots that lie on the border of the images better. Of course, the results will be different when comparing to v2.1.1.
 -   We also took the chance to rewrite all the detectors from scratch, using the latest development in [ImgLib2](/libs/imglib2). This prompted **major performance improvement for the detection process**.
--   Complete rewrite of the way we handle modules in TrackMate. TrackMate now uses [SciJava](http://www.scijava.org/) and exploit its automatic discovery mechanism for modules. Practically, **it is now very easy to extend TrackMate**, and you do not depend on us anymore at all for anything. We could completely disappear and you would still be able to extend TrackMate so that it suits your need, without requiring any of our help. Several [tutorials](/plugins/trackmate#for-developers-1) describe how to do this. This is made possible thanks to the enormous efforts of the SciJava team. Thanks to them!
--   In [TrackScheme](/plugins/trackmate/trackscheme), the tracks can be navigated through using the keyboard:
+-   Complete rewrite of the way we handle modules in TrackMate. TrackMate now uses [SciJava](http://www.scijava.org/) and exploit its automatic discovery mechanism for modules. Practically, **it is now very easy to extend TrackMate**, and you do not depend on us anymore at all for anything. We could completely disappear and you would still be able to extend TrackMate so that it suits your need, without requiring any of our help. Several [tutorials](/plugins/trackmate/extending) describe how to do this. This is made possible thanks to the enormous efforts of the SciJava team. Thanks to them!
+-   In [TrackScheme](/plugins/trackmate/views/trackscheme), the tracks can be navigated through using the keyboard:
     -   UP: previous spot in time.
     -   DOWN: next spot in time.
     -   LEFT: next sibling within the same track
     -   RIGHT: previous sibling within the same track
     -   PAGE-DOWN: jump to next track, same frame
     -   PAGE-UP: jump to previous track, same frame
--   Major performance improvement when launching [TrackScheme](/plugins/trackmate/trackscheme) on a large models.
--   Major performance improvement when selecting/deselecting in [TrackScheme](/plugins/trackmate/trackscheme)
+-   Major performance improvement when launching [TrackScheme](/plugins/trackmate/views/trackscheme) on a large models.
+-   Major performance improvement when selecting/deselecting in [TrackScheme](/plugins/trackmate/views/trackscheme)
 -   The 3D viewer is now in sync with manual modification. Any edit made to the model is immediately echoed on the 3D viewer. This comes at a price: the 3D viewer cannot be used for very large model in an efficient manner.
 -   The user can now define a *depth of drawing* display setting, that limits the number of Z-slices on which we draw the model. This is useful on very thick samples where the drawing of all the data across all Zs can become confusing.
 -   Minor improvement for the track display on the main view, for large models.
--   Ship a [MATLAB](/scripting/matlab) function to import in [MATLAB](/scripting/matlab) the tracks exported by TrackMate. Check [this](/plugins/trackmate/analyzing-results-with-matlab).
+-   Ship a [MATLAB](/scripting/matlab) function to import in [MATLAB](/scripting/matlab) the tracks exported by TrackMate. Check [this](/plugins/trackmate/interoperability/analyzing-results-with-matlab).
 -   Warn the user if they feed TrackMate with a stack that has no time-points by plenty of Z-slices. This is one of the main reason we get irrelevant bug reports: By default, ImageJ considers that a multi-image file is always made of 1 time-points and many Z-slices. Whereas users mean to feed TrackMate with a movie made of several 2D planes filmed over time. We now warn the user that the dimensionality stored in the image might not be the one they expect.
 -   **Fine tune multithreading**. Before this version, TrackMate was doing multithreading during detection in the following way: We run the detection process on as many frames as we have threads, and each frame is processed using 1 thread. This is suboptimal if we have a large number of threads, but a few number of frames (e.g. 1 frame, 24 threads). This release fixes this: If we have 10 threads and 15 frames to process, we process 10 frames at once, and allocate 1 thread per frame. But if we have 10 threads and 2 frames, we process the 2 frames at once, and allocate 5 threads per frame if we can. For this to work of course, the detector must be multithreaded, which is the case with the ones we ship now.
 -   TrackMate can now load partial TrackMate files, and still display all the information it could retrieve, instead of generating an error and quitting. This is useful if you have file that contains the model section, but not the settings section.
@@ -133,7 +129,7 @@ Initial release
 ## 02-06-2014 - v2.3.0
 
 -   It is possible to manually color spots and edges. The colors attributed are saved and retrieved from XML. To use it, select a few cells in TrackScheme and right-click to make the contextual menu appear:
--   There is now an action to export to [Icy](http://icy.bioimageanalysis.org/) track manager. It generates a XML file that can be opened in the [Icy track manager](http://icy.bioimageanalysis.org/plugin/Track_Manager).
+-   There is now an action to export to [Icy](http://icy.bioimageanalysis.org/) track manager. It generates a XML file that can be opened in the [Icy track manager](https://icy.bioimageanalysis.org/plugin/track-manager/).
 -   Icy XML track files can be opened in TrackMate. Just point the TrackMate loader plugin to such a file, and its type will be detected and it will be opened in TrackMate. We would like to express our thanks to {% include person id='Fab14' %} for his help in developing these two features.
 -   A new action allows merging two TrackMate files into one.
 -   The color scale used to display colored tracks, links and spots can now be manually adjusted. In the display panel of the GUI, double click on the label "color by" and a settings window will open allowing the user to select between manual or automatic scaling. This is great to generate views that are comparable between datasets. This feature is commissioned and offered by Fumio Hayashi, Kobe University.
@@ -209,7 +205,7 @@ TrackMate version bumped by several increments, prompted by the [big update](/ne
 
 ## 26-01-2015 - v2.7.1
 
--   Add a new tracking algorithm: [the linear motion LAP tracker](/plugins/trackmate/algorithms#linear-motion-tracker).
+-   Add a new tracking algorithm: [the linear motion LAP tracker](/plugins/trackmate/trackers/kalman-tracker).
 
 ## 26-01-2015 - v2.7.2
 
@@ -292,8 +288,8 @@ Changes:
 Only a subset of TrackMate features can be used, though. Right now, only the LoG detector and the Simple LAP tracker are used. But for instance, you can call TrackMate with the following syntax:
 
     run('TrackMate', "use_gui=false "
-                            + "save_to=[/Users/tinevez/Desktop/plugins/trackmateSaveTest.xml] "
-                            + "export_to=[/Users/tinevez/Desktop/plugins/trackmateExportTest.xml] "
+                            + "save_to=[/Users/tinevez/Desktop/TrackMateSaveTest.xml] "
+                            + "export_to=[/Users/tinevez/Desktop/TrackMateExportTest.xml] "
                             + "display_results=true "
                             + "radius=2.5 "
                             + "threshold=50.1 "
@@ -302,7 +298,7 @@ Only a subset of TrackMate features can be used, though. Right now, only the LoG
                             + "channel=1 "
                             + "max_frame_gap=0" )
 
-If you need other detectors and trackers, you have to rely on Python for now. [Scripting\_TrackMate](/plugins/trackmate/scripting)
+If you need other detectors and trackers, you have to rely on Python for now. [Scripting TrackMate](/plugins/trackmate/scripting/scripting)
 
 -   Several TrackScheme improvements:
     -   The row and column headers are now properly displayed and resized when zooming.

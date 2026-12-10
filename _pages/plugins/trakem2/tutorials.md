@@ -1,5 +1,4 @@
 ---
-mediawiki: TrakEM2_tutorials
 title: TrakEM2 tutorials
 ---
 
@@ -24,12 +23,12 @@ This is the [basic tutorial for TrakEM2](/plugins/trakem2/basics-tutorial). **If
 
 ## Video tutorial on segmenting/outlining objects over multiple sections in 3D
 
-{% include img src="/media/plugins/trakem2/arealists-brushing.jpg" alt='TrakEM2 brushing ' link='http://www.ini.uzh.ch/~acardona/movies/arealist-create-and-edit.mp4' align='right' width='255'%} This mp4 [video tutorial](http://www.ini.uzh.ch/~acardona/movies/arealist-create-and-edit.mp4) was made by Albert Cardona. To visualize it, you need a mp4 player. It covers:
+{% include img src="/media/plugins/trakem2/arealists-brushing.jpg" alt='TrakEM2 brushing' link='https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/movies/arealist-create-and-edit.mp4' align='right' width='255'%} This mp4 [video tutorial](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/movies/arealist-create-and-edit.mp4) was made by Albert Cardona. To visualize it, you need a mp4 player. It covers:
 
 -   How to use the PEN tool with "area lists" segmentation type (paint an area, flood-fill, erase, flood-erase).
 -   How to use ROIs (selections like polygon and freeroi) to edit "area lists".
 
-See also the list of [key bindings for AreaList](http://www.ini.uzh.ch/~acardona/trakem2_manual.html#edit_arealist).
+See also the list of [key bindings for AreaList](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#edit_arealist).
 
 {% include clear%}
 
@@ -43,7 +42,7 @@ See also the list of [key bindings for AreaList](http://www.ini.uzh.ch/~acardona
 -   Automatically registering sections.
 -   Selecting feature extraction parameters.
 
-See also the feature extraction and alignment [parameters explained](http://www.ini.uzh.ch/~acardona/howto.html#sift_parameters).
+See also the feature extraction and alignment [parameters explained](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/howto.html#sift_parameters).
 
 {% include clear%}
 
@@ -54,14 +53,14 @@ See also the feature extraction and alignment [parameters explained](http://www.
 
 [Tutorial on how to manually segment cells using the 3 segmentation modes](/plugins/trakem2/segmentation-modes-tutorial):
 
-Overlap  
-multiple arealists can coexist in space (the normal mode; arealists are independent).
+Overlap
+: multiple arealists can coexist in space (the normal mode; arealists are independent).
 
-Exclude  
-when painting in an arealist, do not allow paint to occur over any other existing arealist.
+Exclude
+: when painting in an arealist, do not allow paint to occur over any other existing arealist.
 
-Erode  
-when painting in an arealist, paint in the current but erase any other arealist.
+Erode
+: when painting in an arealist, paint in the current but erase any other arealist.
 
 {% include clear%}
 
@@ -88,7 +87,7 @@ In [this video tutorial](/plugins/trakem2/measurements-tutorial) you will learn 
 -   Extract information from TrakEM2 project objects.
 -   Save measurements into files.
 
-See also [AreaList measurements](http://www.ini.uzh.ch/~acardona/trakem2_manual.html#measure_arealist) in the TrakEM2 manual, with figures.
+See also [AreaList measurements](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#measure_arealist) in the TrakEM2 manual, with figures.
 
 {% include clear%}
 
@@ -118,6 +117,6 @@ In the tutorial, the layers are imported following an existing set of layers, i.
 
 -   [TrakEM2 Scripting](/plugins/trakem2/scripting)
 -   [TrakEM2](/plugins/trakem2) wiki page
--   [TrakEM2 web page](http://www.ini.uzh.ch/~acardona/trakem2.html)
+-   [TrakEM2 web page (archived)](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2.html)
 
  

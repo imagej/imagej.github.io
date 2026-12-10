@@ -1,16 +1,15 @@
 ---
-mediawiki: Shape_Smoothing
 name: "Shape Smoothing Plugin"
 title: Shape Smoothing
-categories: [Uncategorized]
-release-date: "v1.2 (06 October 2016)"
-dev-status: "maintaining"
+categories: [Filtering, Mathematical Morphology]
+source-url: https://github.com/thorstenwagner/ij-shape-smoothing
+release-url: https://github.com/thorstenwagner/ij-shape-smoothing/releases/latest
+release-version: "1.2"
+release-date: "2016-10-06"
+update-site: "Biomedgroup"
 team-founders: [Undral Erdenetsogt, "@thorstenwagner"]
-team-maintainer: "@thorstenwagner"
+team-maintainers: "@thorstenwagner"
 ---
-
-
-{% include info-box filename=' [shape-smoothing.jar](https://github.com/thorstenwagner/ij-shape-smoothing/releases/latest)' source=' [Github](https://github.com/thorstenwagner/ij-shape-smoothing)'  %}
 
 # General Purpose
 
@@ -34,7 +33,7 @@ Some theoretical background of FD-filtering: the result of step 1 is a series of
 
 At first users have to choose on how they want to define the smoothing: via relative or absolute number of FDs to be "kept".
 
-**Relative proportion FDs (%):** The relativ number of FDs (relativ to the number of available FDs) will be used for smoothing the contours.
+**Relative proportion FDs (%):** The relative number of FDs (relative to the number of available FDs) will be used for smoothing the contours.
 
 **Absolute number FDs:** The absolute number of FDs will be used for smoothing the contours.
 
@@ -46,16 +45,12 @@ At first users have to choose on how they want to define the smoothing: via rela
 
 # Examples
 
-<div>
-
--   {% include thumbnail src='/media/plugins/shape-smoothing-original-image.png' title='none\|300px\|Original image'%}
--   {% include thumbnail src='/media/plugins/shape-smoothing-smoothed-object.png' title='none\|300px\|Smoothed object (4% of FDs retained)'%}
--   {% include thumbnail src='/media/plugins/shape-smoothing-smoothed-contour.png' title='none\|300px\|Smoothed contour (2% of FDs retained)'%}
-
-</div>
+{% include img src="/media/plugins/shape-smoothing-original-image.png" width=300 caption="Original image" %}
+{% include img src="/media/plugins/shape-smoothing-smoothed-object.png" width=300 caption="Smoothed object (4% of FDs retained)" %}
+{% include img src="/media/plugins/shape-smoothing-smoothed-contour.png" width=300 caption="Smoothed contour (2% of FDs retained)" %}
 
 # Installation
 
-You could simply use our update site [biomedgroup](http://sites.imagej.net/Biomedgroup) to install the plugin.
+You could simply [enable](/update-sites/following) our update site "Biomedgroup" (`https://sites.imagej.net/Biomedgroup/`) to install the plugin.
 
-If you use ImageJ just copy the ij\_shape\_smoothing-1.0.1.jar file in your plugins folder and copy IJBlob and JTransforms jars into the plugins/jars folder.
+If you use ImageJ just copy the `ij_shape_smoothing` jar file in your plugins folder and copy IJBlob and JTransforms jars into the plugins/jars folder.

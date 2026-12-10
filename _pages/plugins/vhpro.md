@@ -1,7 +1,6 @@
 ---
-mediawiki: User:Idavidhf
 title: VHPro
-categories: [Uncategorized]
+categories: [Tracking]
 ---
 
 VHPro is an image-based plugin for relative measurements using custom ROIs.
@@ -14,8 +13,8 @@ VHPro is an image-based plugin for relative measurements using custom ROIs.
 | Installation  | copy `VHPro_.class` to the plugins folder and restart ImageJ. |
 
 This plugin uses ImageJ's particle analyzer to track n-objects, in vertical
-order, through a stack. Imposition of the real time betwen stack frame is
-allowable, also the output results in calibrated or uncalibrated unities.
+order, through a stack. Imposition of the real time between stack frames is
+allowed; the output results can be calibrated or uncalibrated.
 It can be customized to given graphical outputs from the results.
 
 ## See also

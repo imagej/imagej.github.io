@@ -1,12 +1,11 @@
 ---
-mediawiki: Volume_Calculator
 title: Volume Calculator
 project: /software/fiji
 categories: [3D, Analysis]
 artifact: sc.fiji:Volume_Calculator
 ---
 
-{\| \|style="vertical-align:top" \|<img src="/media/plugins/volcal.png" title="fig:Volume Calculator user interface." width="380" alt="Volume Calculator user interface." /> \|}
+{% include img src="/media/plugins/volcal.png" width="380" alt="Volume Calculator user interface" caption="Volume Calculator user interface." %}
 
 ## Introduction
 
@@ -20,7 +19,7 @@ Volume Calculator uses three Fiji plugins:
 
 ## Usage
 
-The section explains how to use Volume Calculator. A Magnetic Resonance Angiogram {% include wikipedia title='Magnetic resonance angiography' text='Magnetic resonance angiography'%}\|(MRA) is used as an example image. This MRA is of the hindlimb vasculature of a mouse and was performed in vivo.
+The section explains how to use Volume Calculator. A {% include wikipedia title='Magnetic resonance angiography' text='Magnetic Resonance Angiogram'%} (MRA) is used as an example image. This MRA is of the hindlimb vasculature of a mouse and was performed in vivo.
 
 ### Image Acquisition
 
@@ -32,21 +31,21 @@ If your image is not binary then it must be thresholded in order for the first s
 
 ### Volume Calculation
 
-The Volume Calculator is located at {% include bc path='Plugins | Analyze'%} in the Fiji menu. When run, it will take the current image as input. Processing begins immediately; its progress is shown in the status bar. After a successful run, the plugin will display the Volume Calculator window (Figure 2.) This window is actually the [3D Viewer](/plugins/3d-viewer) plugin. Volume Calculator has taken its final result - a Java 3D representation of the analyzed image - and asked the [3D Viewer](/plugins/3d-viewer) to display it.
+The Volume Calculator is located at {% include bc path='Plugins | Analyze | Volume Calculator'%} in the Fiji menu. When run, it will take the current image as input. Processing begins immediately; its progress is shown in the status bar. After a successful run, the plugin will display the Volume Calculator window (Figure 2.) This window is actually the [3D Viewer](/plugins/3d-viewer) plugin. Volume Calculator has taken its final result - a Java 3D representation of the analyzed image - and asked the [3D Viewer](/plugins/3d-viewer) to display it.
 
 #### User Interface
 
-{% include thumbnail src='/media/plugins/volcal-3.png' title='Figure 2. Volume Calculator user interface.'%} Because the [3D Viewer](/plugins/3d-viewer) plugin is used for display, its menu is available at the top of the window. Below this menu line is the image area where the image can be manipulated with all of the available 3D Viewer commands. At the bottom of the window is an additional area that Volume Calculator uses to display volume results. It will be discussed in more detail in the next section. Below this area are two check boxes. These check boxes alter the display and behavior of the 3D Viewer. Checking the <i>Bounding Box</i> will cause the 3d Viewer boundary box to be displayed. Checking <i>Key Nav. Only</i> allows you to perform 3d transformations such as rotation with the just the directional keys.
+{% include thumbnail src='/media/plugins/volcal-3.png' title='Figure 2. Volume Calculator user interface.'%} Because the [3D Viewer](/plugins/3d-viewer) plugin is used for display, its menu is available at the top of the window. Below this menu line is the image area where the image can be manipulated with all of the available 3D Viewer commands. At the bottom of the window is an additional area that Volume Calculator uses to display volume results. It will be discussed in more detail in the next section. Below this area are two check boxes. These check boxes alter the display and behavior of the 3D Viewer. Checking the *Bounding Box* will cause the 3d Viewer boundary box to be displayed. Checking *Key Nav. Only* allows you to perform 3d transformations such as rotation with the just the directional keys.
 
 #### Selection
 
 {% include thumbnail src='/media/plugins/volcal-4.png' title='Figure 3. Selection of a line.'%} The selection of the lines (vessel segments in a vasculature) is performed entirely with mouse clicks. For the purpose of selection, lines (segments) are delimited by the end of a line and/or a line branching from it.
 
-Selected lines are shown in the current measurement color; double clicking a line will change the color of that line and measure the volume based its corresponding voxels in the original, thresholded image (Figure 3). The voluem is shown next to the measurement color. The unit of measurement can be seen at the bottom of the image. Volume Calculator will attempt to find unit information in the image. If that is not possible, the unit of measurement is in voxels. Often a measurement will appear to be too short but rotating the image will show that selection stopped at a branch point - possibly very small. The algorithm used to calculate the volume is a variation of dilation (reverse skeletonization) that is bound by the voxels in the original image. Bifurcations and such are dealt with by sharing the voxels at the junctions.
+Selected lines are shown in the current measurement color; double clicking a line will change the color of that line and measure the volume based on its corresponding voxels in the original, thresholded image (Figure 3). The volume is shown next to the measurement color. The unit of measurement can be seen at the bottom of the image. Volume Calculator will attempt to find unit information in the image. If that is not possible, the unit of measurement is in voxels. Often a measurement will appear to be too short but rotating the image will show that selection stopped at a branch point - possibly very small. The algorithm used to calculate the volume is a variation of dilation (reverse skeletonization) that is bound by the voxels in the original image. Bifurcations and such are dealt with by sharing the voxels at the junctions.
 
 The "C" button next to a color is used to reset all of that color's lines to white. The volume is set to zero.
 
-Another form of selection is to click a ponit on a line once and then click another line, elsewhere, once. The Volume Calculator will attempt to find a connected path between the two points. If that is possible, the path is changed to the measurement color and the volume of the entire path is calculated. If there is no connected path, a warning is displayed.
+Another form of selection is to click a point on a line once and then click another line, elsewhere, once. The Volume Calculator will attempt to find a connected path between the two points. If that is possible, the path is changed to the measurement color and the volume of the entire path is calculated. If there is no connected path, a warning is displayed.
 
 #### Grouping Measurements
 

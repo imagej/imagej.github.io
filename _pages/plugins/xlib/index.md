@@ -1,16 +1,15 @@
 ---
-mediawiki: Xlib
 title: Xlib
 categories: [Analysis,Filtering,MATLAB,Particle Analysis,Segmentation,Skeleton]
 name: Xlib
 team-founders: "@bmuench"
 team-leads: "@bmuench"
 team-maintainers: "@bmuench"
-release-date: 6 Dec 2021
+release-date: "2021-12-06"
+update-site: "Xlib"
 source-label: on SWITCHdrive
 source-url: https://drive.switch.ch/index.php/s/WOVSIPMky2JsXsp
 dev-status: Stable
-support-status: maintained actively as of December 2021
 ---
 
 ## Overview of 'Xlib'
@@ -21,7 +20,7 @@ Since the research focus of our group is on 3D imaging, all of our plugins are a
 
 Each one of the new plugins includes a help button where basic remarks about the functionality and a description of the parameters is provided. This feature does not correspond with the ImageJ philosophy assuming the help documentation to be available on the internet only. However, we consider the help button as a handy feature.
 
-The user might be surprised to realize that some of the tools are apparently already existing in other plugins of ImageJ or Fiji. Those tools are for instance ["FFT 2D 3D"](#fft-2d-3d), ["Image Calculator"](#image-calculator), ["Distance Transform"](#distance-transform), ["Transform 2D 3D"](#transform-2d-3d) and others. The reason for this apparent redundancy is that the original tools incorporate major restrictions which are elimintated in the new plugins. Each one of the available tools and its advantage is shortly being presented below.
+The user might be surprised to realize that some of the tools are apparently already existing in other plugins of ImageJ or Fiji. Those tools are for instance ["FFT 2D 3D"](#fft-2d-3d), ["Image Calculator"](#image-calculator), ["Distance Transform"](#distance-transform), ["Transform 2D 3D"](#transform-2d-3d) and others. The reason for this apparent redundancy is that the original tools incorporate major restrictions which are eliminated in the new plugins. Each one of the available tools and its advantage is shortly being presented below.
 
 The following plugins are included:
 
@@ -98,7 +97,7 @@ fclose(fid);
 
 Reading the a DMP image with [MATLAB](/scripting/matlab) can be achieved like this:
 
-```java
+```matlab
 fid=fopen(filename);
 dim=fread(fid,3,'uint16');
 width=dim(1);
@@ -151,7 +150,7 @@ Fuzzy c-means clustering [Bezdek1984] allows a data point to be assigned to more
 Expectation-maximization (EM) clustering [Dempster1977] iteratively finds the maximum likelyhood estimation of a Gaussian distribution fit of the original N-dimensional distribution of pixel values. The EM iteration alternates between performing an expectation (E) step, which creates a function for the expectation of the log-likelihood evaluated using the current estimate for the parameters, and a maximization (M) step, which computes parameters maximizing the expected log-likelihood found on the E step.
 
 {% include notice icon="elki" content="
-The plugin also allows clustering by using [ELKI](https://elki-project.github.io/) (Environment for Developing KDD-Applications Supported by Index-Structures, developed by the [ELKI team](https://elki-project.github.io/team)). ELKI is an open source data mining software written in Java. In addition to multiple features, ELKI offers various ways for clustering. An ELKI wrapper for the clustering of images is included with the [Image Clustering](#image-clustering) plugin. When the respective `elki.jar` bundle is placed in the ImageJ `plugins` directory, image clustering with ELKI is possible. The required specification parameters for the ELKI clustering algorithm together with its parameters can be defined by the user.
+The plugin also allows clustering by using [ELKI](https://elki-project.github.io/) (Environment for Developing KDD-Applications Supported by Index-Structures, developed by the [ELKI team](https://elki-project.github.io/team)). ELKI is an open source data mining software written in Java. In addition to multiple features, ELKI offers various ways for clustering. An ELKI wrapper for the clustering of images is included with the [Cluster Image](#cluster-image) plugin. When the respective `elki.jar` bundle is placed in the ImageJ `plugins` directory, image clustering with ELKI is possible. The required specification parameters for the ELKI clustering algorithm together with its parameters can be defined by the user.
 " %}
 
 {% include img src='xfig6-3-2' caption='Results from clustering of the 15-dimensional image data space displayed in the figure above. First row: k-means for 2 (left), 3, 5 and 16 (right) clusters. Second row: mean shift for the seeking perimeters 100 (left), 70, 60 and 50 (right). Third row: fuzzy c-means clustering for 5 clusters at fuzziness 1.1 (left) and 4.0, 16 clusters at fuzziness 2.0, and its fuzziness membership values (right).'%} As an example, ESEM images of a natural cement analogue (Maqarin, Jordania) is provided in the figure to the upper right. A backscatter electron microscope (BSE) image (top left) and image maps acquired from energy-dispersive X-ray spectroscopy (EDX) at the same location forked into 14 different elements (see figure above) are used as the basis for clustering. Thus together with the BSE image, the clustering is achieved from a 15-dimensional vector space. In the figure below, some results from different clustering algorithms and parameter settings are displayed. The first row shows results from the k-means, the second one from the mean shift, and the third one from fuzzy c-means clustering. K-means clustering (1st row) requires the number of clusters as an input parameter. The results for 2 (left), 3, 5 and 16 (right) clusters are provided. Slightly different results provides mean shift clustering (2nd row) which requires the size of the seeking perimeter as input parameter. It is determined at 100 (left), 70, 60 and at 50 (right). Fuzzy c-means clustering (3rd row) requires the number of clusters and the fuzziness as input parameters. The results are displayed for 5 clusters at fuzziness 1.1 (left) and 4.0, for 16 clusters at fuzziness 2.0, as well as an image showing its fuzziness membership to the cluster with the highest respective ranking at each location (right).
@@ -321,7 +320,7 @@ return new Object[] { m0, out };
 
 performs the same operation as the pixelwise operation `(i0 + i1 + i2) / 3` above.
 
-{% include img align="right" src='xfig6-7-13' caption='left: image i0, right: message box with number of pixel values &gt;= 10' %}
+{% include img align="right" src='xfig6-7-13' caption='left: image i0, right: message box with number of pixel values >= 10' %}
 
 The code fragment 
 
@@ -445,8 +444,8 @@ This plugin supports conventional as well as geometric 2D and 3D median filterin
 
 The example color image (top right) shows multiple noisy phases. Conventional median filtering on each of the R,G,B bands separately yields the top right image. As can be perceived due to the RGB bands, new colors appear that are not present on the original image. Multidimensional geometrical filtering (in the RGB case, 3-dimensional) by using the Weiszfeld algorithm yields the bottom left image. When additionally confining to already existing color vectors only, the bottom right image results.
 
-<!-- -   {% include citation last='Weiszfeld' first='E V' caption='Sur le point pour lequel la somme des distances de n points donnes est minimum' journal='The Tohoku Mathematical Journal' volume='43' pages='355-386' year='1937' %} TODO: online ISSN 1881-2015; but no DOI -->
--   {% include citation doi='DOI:10.1007/s10479-008-0352-z' %}
+-   Weiszfeld, E. V. (1937), "Sur le point pour lequel la somme des distances de n points donnés est minimum", *The Tohoku Mathematical Journal* 43: 355-386.
+-   {% include citation doi='10.1007/s10479-008-0352-z' %}
 
 ### Remove Background
 
@@ -633,19 +632,9 @@ As soon as the plugin is activated, the respective image stack disappears. Likel
 
 As the plugin is activated, the orthogonal slicer acts like a common image stack, that is, any filter operations or plugins can be applied to either a single slice or to the entire volume. One of the restrictions is that overlays cannot be handled with this plugin and like this, selection of ROIs (i.e. with the selection tools) are not supported.
 
-Tip: if you add a shortcut for the "Display Volume" plugin, it is easily possible to switch back and forth from a conventional image stack to an orthogonal slicer and vice verca.
+Tip: if you add a shortcut for the "Display Volume" plugin, it is easily possible to switch back and forth from a conventional image stack to an orthogonal slicer and vice versa.
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>{% include img src='xfig9-1' caption='Orthogonal slicer view of the nanotomographic 3D volume from cement paste as displayed in the section for the <a href="#pore-size-distribution">"Pore Size Distribution"</a> plugin (top).'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include img src='xfig9-1' caption='Orthogonal slicer view of the nanotomographic 3D volume from cement paste as displayed in the section for the <a href="#pore-size-distribution">"Pore Size Distribution"</a> plugin (top).'%}
 
 As an example, the above figure displays the view of the orthogonal slicer applied to the 3D volume displayed in the ["Pore Size Distribution"](#pore-size-distribution) section (top). The red cross-lines of the slicer show the current 3D cursor position which allows interactively focusing any point in the 3D space. The position vector and the associated image value are plotted to the ImageJ window (top).
 

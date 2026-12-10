@@ -1,5 +1,4 @@
 ---
-mediawiki: TrakEM2_TPlugIn
 title: TrakEM2 TPlugIn
 ---
 

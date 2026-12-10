@@ -1,5 +1,4 @@
 ---
-mediawiki: SPIMage_processing_course
 title: SPIMage processing course
 categories: [Uncategorized]
 ---
@@ -8,7 +7,7 @@ categories: [Uncategorized]
 
 ## Hardware requirements
 
-The overview of hardware requirements for SPIMage processing can be found [here](http://openspim.org/Pre-requisites).
+The overview of hardware requirements for SPIMage processing can be found [here](https://openspim.org/Pre-requisites).
 
 ### Standalone
 

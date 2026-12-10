@@ -1,43 +1,30 @@
 ---
-mediawiki: Test_Block_Matching_Parameters
 name: "Test Block Matching Parameters"
 title: Test Block Matching Parameters
-categories: [Uncategorized]
-release-date: "March 27, 2012"
-initial-release-date: "March 27, 2012"
-dev-status: "experimental, active"
-team-founder: "@axtimwalde"
-team-maintainer: "@axtimwalde"
+categories: [Registration]
+release-date: "2012-03-27"
+team-founders: "@axtimwalde"
+team-maintainers: "@axtimwalde"
 ---
-
-{% include info-box source='https://fiji.sc/cgi-bin/gitweb.cgi?p=mpicbg.git;a=tree;f=mpicbg/ij/clahe'  category='Registration' %}
 
 The plugin **Test Block Matching Parameters** is a helper plugin to explore the parameter space for block matching as used in the plugins for [elastic serial section registration](/plugins/elastic-alignment-and-montage). It takes as input a stack of pre-aligned RGB images with background rendered in green (rgb 0,255,0). It then asks for block matching parameters using the same dialog as in the alignment plugins. It will try to match all to all slices of the stack and render a matrix that displays all matching results as a color-coded translation field. That field will have blank entries where the matching result did not pass the filters.
 
 ## What to look for?
 
-Non-systematic random colors  
-are wrong matches and must be removed. Strengthening the filters and increasing the block-size may help.
+Non-systematic random colors
+: are wrong matches and must be removed. Strengthening the filters and increasing the block-size may help.
 
-<!-- -->
+Systematic saturated colors
+: indicate that the search radius is too small, local deformation are larger than what you set.
 
-Systematic saturated colors  
-indicate that the search radius is too small, local deformation are larger than what you set.
+Systematic blackness
+: indicates that the search radius is too large, local deformation is smaller than what you set.
 
-<!-- -->
+Consistently much white gaps even for adjacent sections
+: indicates that the filters may be too strict. Switch off the smoothness filter and trigger the local filters such that only a few randomly colored spots remain in the otherwise smooth field. Then adjust the smoothness filter such that only those spots are removed.
 
-Systematic blackness  
-indicates that the search radius is too large, local deformation is smaller than what you set.
-
-<!-- -->
-
-Consistently much white gaps even for adjacent sections  
-indicates that the filters may be too strict. Switch off the smoothness filter and trigger the local filters such that only a few randomly colored spots remain in the otherwise smooth field. Then adjust the smoothnes filter such that only those spots are removed.
-
-<!-- -->
-
-Matches only in the middle of the section with a large white border  
-means that your block-size and search radius in combination may be too large. Matching is not performed beyond image borders.
+Matches only in the middle of the section with a large white border
+: means that your block-size and search radius in combination may be too large. Matching is not performed beyond image borders.
 
 ## General comments
 

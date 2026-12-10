@@ -1,27 +1,26 @@
 ---
-mediawiki: TrakEM2_Scripting
 title: TrakEM2 Scripting
 ---
 
 Examples in [Jython](/scripting/jython).
 
-Open the "Plugins - Scripting - Jython Interpreter" (see [Scripting Help](/scripting)) and make sure there is a TrakEM2 project open, with a display open. Then type or paste the examples below.
+Open the {% include bc path="Plugins | Scripting | Script Interpreter" %} and select Python (Jython) as the language (see [Scripting Help](/scripting)) and make sure there is a TrakEM2 project open, with a display open. Then type or paste the examples below.
 
-Or open a new [Script Editor](/scripting/script-editor) window with "File - New - Script", then paste the example, select the "Language - Python", and push the "Run" button.
+Or open a new [Script Editor](/scripting/script-editor) window with {% include bc path="File | New | Script..." %}, then paste the example, select {% include bc path="Language | Python (Jython)" %}, and push the "Run" button.
 
 # Introduction to scripting TrakEM2
 
 Some basics:
 
--   The canvas into which images are dragged and visualized is part of a [Display](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Display.html) object. The latter has methods to access its [Selection](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Selection.html), as well as the [Layer](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Layer.html) and [LayerSet](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/LayerSet.html) that the Display is viewing.
--   The Layer contains 2D objects like [Patch](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Patch.html) (each Patch wraps an image) and [DLabel](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/DLabel.html) (floating text).
--   The LayerSet contains 3D objects like [AreaList](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/AreaList.html), [Pipe](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Pipe.html), [Polyline](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Polyline.html), [Ball](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Ball.html), [Dissector](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Dissector.html), [Treeline](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Treeline.html) and [Stack](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Stack.html) (the latter wraps an ij.ImagePlus that contains an ij.ImageStack).
+-   The canvas into which images are dragged and visualized is part of a [Display](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Display.html) object. The latter has methods to access its [Selection](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Selection.html), as well as the [Layer](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html) and [LayerSet](https://javadoc.scijava.org/Fiji/ini/trakem2/display/LayerSet.html) that the Display is viewing.
+-   The Layer contains 2D objects like [Patch](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Patch.html) (each Patch wraps an image) and [DLabel](https://javadoc.scijava.org/Fiji/ini/trakem2/display/DLabel.html) (floating text).
+-   The LayerSet contains 3D objects like [AreaList](https://javadoc.scijava.org/Fiji/ini/trakem2/display/AreaList.html), [Pipe](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Pipe.html), [Polyline](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Polyline.html), [Ball](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Ball.html), [Dissector](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Dissector.html), [Treeline](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Treeline.html) and [Stack](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Stack.html) (the latter wraps an ij.ImagePlus that contains an ij.ImageStack).
 
 Both Layer and LayerSet are in a way containers. The LayerSet contains as well a list of Layer. The Display merely views the data in a LayerSet, one Layer at a time.
 
-See a [TrakEM2 class diagram](http://www.ini.uzh.ch/~acardona/img/trakem2_datastructure_diagram.svg) for a complete list.
+See a [TrakEM2 class diagram](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/img/trakem2_datastructure_diagram.svg) for a complete list.
 
-See also the complete [TrakEM2 API documentation](http://www.ini.uzh.ch/~acardona/api)
+See also the complete [TrakEM2 API documentation](https://javadoc.scijava.org/Fiji/ini/trakem2/package-summary.html).
 
 To run a script, follow instructions as indicated in the [Scripting Help](/scripting).
 
@@ -44,7 +43,7 @@ To run a script, follow instructions as indicated in the [Scripting Help](/scrip
 
 ### Access the Layer and Selection of a Display
 
-The 'front' is the last activated display window. If there's only one display window, then that is 'front'. To access the front display, we call static function <i>getFront()</i> in namespace <i>[Display](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Display.html)</i>:
+The 'front' is the last activated display window. If there's only one display window, then that is 'front'. To access the front display, we call static function *getFront()* in namespace *[Display](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Display.html)*:
 
 ```python
 >>> front = Display.getFront()
@@ -59,7 +58,7 @@ The 'front' is the last activated display window. If there's only one display wi
 
 In Jython, 1 is True and 0 is False
 
-The most interesting data members of a [Display](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Display.html), as seen above, are mainly the [Layer](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Layer.html) and the [Selection](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Selection.html).
+The most interesting data members of a [Display](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Display.html), as seen above, are mainly the [Layer](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html) and the [Selection](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Selection.html).
 
 ### Lock all selected objects
 
@@ -70,7 +69,7 @@ for d in Display.getFront().getSelected():
 
 ### Obtain a collection of selected images
 
-The [Selection](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Selection.html) object of a [Display](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Display.html) can return a number of collections with any selected objects in it, for example of type [Patch](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Patch.html) (those that wrap an image). All you need to do is to call <i>[getSelected](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Selection.html#getSelected(java.lang.Class>))</i with the name of the class to filter for:
+The [Selection](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Selection.html) object of a [Display](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Display.html) can return a number of collections with any selected objects in it, for example of type [Patch](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Patch.html) (those that wrap an image). All you need to do is to call *[getSelected](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Selection.html#getSelected(java.lang.Class))* with the name of the class to filter for:
 
 ```python
 for d in Display.getSelected(Patch):
@@ -105,9 +104,9 @@ for layer in Display.getFront().getLayerSet().getLayers():
 
 ### Setting and getting member objects in jython
 
-In Jython as in Python, member objects have automatically <i>get</i> and <i>set</i> functions.
+In Jython as in Python, member objects have automatically *get* and *set* functions.
 
-For example, although a [Displayable](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Displayable.html) has a private <i>String title</i> member, this is valid python code for getting and setting the title of a Displayable like a Patch:
+For example, although a [Displayable](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Displayable.html) has a private *String title* member, this is valid python code for getting and setting the title of a Displayable like a Patch:
 
 ```python
 >>> p = Display.getFront().getActive()
@@ -153,7 +152,7 @@ AffineTransform[[1.0, 0.0, 474.0], [0.0, 1.0, 567.0]]
 java.awt.Rectangle[x=474,y=567,width=2048,height=2048]
 ```
 
-The affine transform cannot be set, because it's a final member. But itself the value may be edited via <i>setAffineTransform</i>:
+The affine transform cannot be set, because it's a final member. But itself the value may be edited via *setAffineTransform*:
 
 ```python
 >>> from java.awt.geom import AffineTransform
@@ -165,7 +164,7 @@ The affine transform cannot be set, because it's a final member. But itself the 
 
 Be careful: java's AffineTranform does concatenations and not pre-concatenations (order matters in matrix multiplication).
 
-In most occasions, what you want can be accomplished with <i>[preTransform](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Displayable.html#preTransform(java.awt.geom.AffineTransform,%20boolean>))</i, such as translating an image:
+In most occasions, what you want can be accomplished with *[preTransform](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Displayable.html#preTransform(java.awt.geom.AffineTransform,boolean))*, such as translating an image:
 
 ```python
 >>> from java.awt.geom import AffineTransform
@@ -174,9 +173,9 @@ In most occasions, what you want can be accomplished with <i>[preTransform](http
 >>> p.preTransform(aff, True)
 ```
 
-More convenient are the methods <i>scale</i>, <i>translate</i>, <i>rotate</i> and particularly <i>preTransform</i>, for the manipulation of a [Displayable](http://www.ini.uzh.ch/~acardona/api/ini/trakem2/display/Displayable.html)'s affine transform (see [AffineTransform](http://java.sun.com/javase/6/docs/api/java/awt/geom/AffineTransform.html)) and that of its linked Displayables (any transform propagates to the linked ones).
+More convenient are the methods *scale*, *translate*, *rotate* and particularly *preTransform*, for the manipulation of a [Displayable](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Displayable.html)'s affine transform (see [AffineTransform](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/geom/AffineTransform.html)) and that of its linked Displayables (any transform propagates to the linked ones).
 
-If you change the affine transform of a Displayable directly (by calling <i>getAffineTransform()</i> and then manipulating it), keep in mind that you will most likely screw up the internal cached maps for fast location of the Displayable object. To solve that, be sure to call <i>updateBucket()</i> on the affected Displayable object.
+If you change the affine transform of a Displayable directly (by calling *getAffineTransform()* and then manipulating it), keep in mind that you will most likely screw up the internal cached maps for fast location of the Displayable object. To solve that, be sure to call *updateBucket()* on the affected Displayable object.
 
 ### Import images, montage them, blend them and save as .xml
 
@@ -189,9 +188,9 @@ Notice that, for this script to work for you, you will have to edit two lines:
 1. The source `folder` where images are to be found.
 2. The `pattern` to match, which dictates which image goes to which layer.
 
-Be sure as well to create as many layers as you need. If you don't know, use the <i>getLayer</i> method on the <i>layerset</i> variable, which has the ability to create a new layer when asked to get one for a Z for which a layer doesn't exist yet.
+Be sure as well to create as many layers as you need. If you don't know, use the *getLayer* method on the *layerset* variable, which has the ability to create a new layer when asked to get one for a Z for which a layer doesn't exist yet.
 
-Documentation you may want to look at: [Project.newFSProject](https://fiji.sc/javadoc/ini/trakem2/Project.html#newFSProject(java.lang.String,%20ini.trakem2.tree.TemplateThing,%20java.lang.String>)), \[<https://fiji.sc/javadoc/ini/trakem2/display/Patch.html#createPatch(ini.trakem2.Project,%20java.lang.String>) Patch.createPatch\], \[<https://fiji.sc/javadoc/ini/trakem2/display/Layer.html#add(ini.trakem2.display.Displayable) Layer.add\], [Align](https://fiji.sc/javadoc/mpicbg/trakem2/align/Align.html), [AlignTask](https://fiji.sc/javadoc/mpicbg/trakem2/align/AlignTask.html),
+Documentation you may want to look at: [Project.newFSProject](https://javadoc.scijava.org/Fiji/ini/trakem2/Project.html#newFSProject(java.lang.String,ini.trakem2.tree.TemplateThing,java.lang.String)), [Patch.createPatch](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Patch.html#createPatch(ini.trakem2.Project,java.lang.String)), [Layer.add](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html#add(ini.trakem2.display.Displayable)), [Align](https://javadoc.scijava.org/Fiji/mpicbg/trakem2/align/Align.html), [AlignTask](https://javadoc.scijava.org/Fiji/mpicbg/trakem2/align/AlignTask.html),
 
 ```python
 # Albert Cardona 2011-06-05
@@ -239,9 +238,9 @@ param = Align.ParamOptimize()  # which extends Align.Param
 param.sift.maxOctaveSize = 512
 #  ... above, adjust other parameters as necessary
 # See:
-#    features: https://fiji.sc/javadoc/mpicbg/trakem2/align/Align.Param.html
-#    transformation models: https://fiji.sc/javadoc/mpicbg/trakem2/align/Align.ParamOptimize.html
-#    sift: https://fiji.sc/javadoc/mpicbg/imagefeatures/FloatArray2DSIFT.Param.html
+#    features: https://javadoc.scijava.org/Fiji/mpicbg/trakem2/align/Align.Param.html
+#    transformation models: https://javadoc.scijava.org/Fiji/mpicbg/trakem2/align/Align.ParamOptimize.html
+#    sift: https://javadoc.scijava.org/Fiji/mpicbg/imagefeatures/FloatArray2DSIFT.Param.html
 AlignTask.montageLayers(param, layerset.getLayers(), False, False, False, False)
 
 # 5. Resize width and height of the world to fit the montages
@@ -281,7 +280,7 @@ Display.repaint()
 
 Save the above into a file named "reset\_affine\_transforms.py" under plugins directory or subdirectory to run it directly from the menus, or copy-paste it into the Jython Interpreter.
 
-See also: the different methods for manipulating the affine transform of a [Displayable object](http://t2.ini.uzh.ch/api/ini/trakem2/display/displayable.html) like a Patch.
+See also: the different methods for manipulating the affine transform of a [Displayable object](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Displayable.html) like a Patch.
 
 And a WARNING: if you modify the AffineTransform of a Patch and don't call then any of the Displayable methods for doing so as well (like we did above: the script calls "Displayable.translate"), then you must update the bucket yourself:
 
@@ -541,22 +540,14 @@ merge_layers()
 
 ### Measure the minimal distance from each ball to a surface defined by a profile list
 
-Suppose for example that, using a [Ball object](http://t2.ini.uzh.ch/trakem2_manual.html#balls), you have clicked on each vesicle of a synaptic terminal. And that, using a [profile list](http://t2.ini.uzh.ch/trakem2_manual.html#profiles), you have traced the surface area of a synapse.
+Suppose for example that, using a [Ball object](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#balls), you have clicked on each vesicle of a synaptic terminal. And that, using a [profile list](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/trakem2_manual.html#profiles), you have traced the surface area of a synapse.
 
-{::nomarkdown}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        <p>style="vertical-align:top" |{% include thumbnail src='/media/plugins/trakem2/synaptic-surface-and-vesicles.jpg' title='313|3D view of a synaptic surface and its vesicles'%}</p>
-      </td>
-      <td>
-        <p>style="vertical-align:top" |{% include thumbnail src='/media/plugins/trakem2/synaptic-surface-and-vesicles-measurements.png' title='323|Synaptic vesicle measurements of the minimal distance from each vesicle to the synaptic surface'%}</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-{:/}
+{% include gallery content=
+"
+/media/plugins/trakem2/synaptic-surface-and-vesicles.jpg | 3D view of a synaptic surface and its vesicles
+/media/plugins/trakem2/synaptic-surface-and-vesicles-measurements.png | Synaptic vesicle measurements of the minimal distance from each vesicle to the synaptic surface
+"
+%}
 
 Using the following script, we generate a surface from the profile list, and then measure, for each synaptic vesicle, its minimal distance to the synaptic surface.
 
@@ -654,9 +645,9 @@ print mean, stdDev, median
 
 ### Calibrating and setting the Z dimension
 
-Each [Layer](https://fiji.sc/javadoc/ini/trakem2/display/Layer.html) stores a Z coordinate and a thickness value with <i>double</i> precision. The Z coordinate is in pixels.
+Each [Layer](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html) stores a Z coordinate and a thickness value with *double* precision. The Z coordinate is in pixels.
 
-How to compute the Z coordinate of a [Layer](https://fiji.sc/javadoc/ini/trakem2/display/Layer.html): suppose that the calibration specifies 4x4x50 nm. This means 4 nm/px in the X axis, 4 nm/px in the Y axis, and 50 nm/px in the Z axis. It is assumed that you set this values by right-clicking on the canvas window and choosing "Display - Calibration...", which opens the familiar ImageJ dialog for image calibration.
+How to compute the Z coordinate of a [Layer](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html): suppose that the calibration specifies 4x4x50 nm. This means 4 nm/px in the X axis, 4 nm/px in the Y axis, and 50 nm/px in the Z axis. It is assumed that you set this values by right-clicking on the canvas window and choosing "Display - Calibration...", which opens the familiar ImageJ dialog for image calibration.
 
 Then you have to compute the thickness of a section relative to X axis coordinates. To do so:
 
@@ -666,9 +657,9 @@ In our example of 4x4x50 nm/px:
 
 `layer thickness = 50 / 4 = 12.5`
 
-Then we must set this thickness to every section. This consists of the following steps to be done on the <i>Layer Tree</i> This is the tree that lists the layers in the TrakEM2 window):
+Then we must set this thickness to every section. This consists of the following steps to be done on the *Layer Tree* This is the tree that lists the layers in the TrakEM2 window):
 
-1. Right-click on the "Top Level \[Layer Set\]" node of the <i>Layer Tree</i>.
+1. Right-click on the "Top Level \[Layer Set\]" node of the *Layer Tree*.
 
 `   Then choose "Reset layer Z and thickness".`
 
@@ -696,13 +687,13 @@ layerset.getProject().getLayerTree().updateUILater()
 
 # Interacting with Treeline, AreaTree and Connector
 
-All three types: "treeline", "areatree", and "connector" are expressed by homonimous classes that inherit from the abstract class [ini.trakem2.display.Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html).
+All three types: "treeline", "areatree", and "connector" are expressed by homonymous classes that inherit from the abstract class [ini.trakem2.display.Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html).
 
-A [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) is a [Displayable](https://fiji.sc/javadoc/ini/trakem2/display/Displayable.html) and hence presents properties such as title, alpha, color, locked, visible ... which are accessible with their homonimous set and get methods (e.g. <I>setAlpha(0.8f);</i>, <i>getAlpha();</i> etc.)
+A [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) is a [Displayable](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Displayable.html) and hence presents properties such as title, alpha, color, locked, visible ... which are accessible with their homonimous set and get methods (e.g. <I>setAlpha(0.8f);</i>, *getAlpha();* etc.)
 
-The [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) consists of a root [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html) and public methods to access it and modify it.
+The [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) consists of a root [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html) and public methods to access it and modify it.
 
-The root [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html) gives access to the rest of the nodes of the [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html). From the canvas, a user would push 'r' on a selected Treeline, AreaTree or Connector to bring the field of view to where the root node is. From code, we would call:
+The root [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html) gives access to the rest of the nodes of the [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html). From the canvas, a user would push 'r' on a selected Treeline, AreaTree or Connector to bring the field of view to where the root node is. From code, we would call:
 
 ```python
 # Acquire a reference the selected object in the Display
@@ -711,28 +702,28 @@ t = Display.getFront().getActive()
 root = t.getRoot()
 ```
 
-Now that we have a reference to the root [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html), we'll ask it to give us the entire collection of subtree nodes: all nodes in the [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html):
+Now that we have a reference to the root [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html), we'll ask it to give us the entire collection of subtree nodes: all nodes in the [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html):
 
 ```python
 nodes = root.getSubtreeNodes()
 ```
 
-The [NodeCollection](https://fiji.sc/javadoc/ini.trakem2/display/Node.NodeCollection.html) is lazy and doesn't do caching. If you are planning on calling size() on it, and then iterating its nodes, you would end up iterating the whole sequence twice. So let's start by duplicating it:
+The [NodeCollection](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.NodeCollection.html) is lazy and doesn't do caching. If you are planning on calling size() on it, and then iterating its nodes, you would end up iterating the whole sequence twice. So let's start by duplicating it:
 
 ```python
 nodes = [nd for nd in nodes]
 ```
 
-Each [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html) has:
+Each [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html) has:
 
-1.  X, Y coordinates, relative to the local coordinate system of the Tree that contains the [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html).
-2.  A reference to a layer (get it with nd.getLayer()). The [Layer](https://fiji.sc/javadoc/ini/trakem2/display/Layer.html) has a getZ() method to get the Z coordinate (in pixels).
+1.  X, Y coordinates, relative to the local coordinate system of the Tree that contains the [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html).
+2.  A reference to a layer (get it with nd.getLayer()). The [Layer](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Layer.html) has a getZ() method to get the Z coordinate (in pixels).
 3.  A data field, which can be a radius or a java.awt.geom.Area (see below).
 
-Each [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html) contains a [getData()](https://fiji.sc/javadoc/ini/trakem2/display/Node.html#getData()) public method to acquire whatever it is that it has:
+Each [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html) contains a [getData()](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html#getData()) public method to acquire whatever it is that it has:
 
--   Treeline and Connector: its nodes [getData()](https://fiji.sc/javadoc/ini/trakem2/display/Node.html#getData()) return a radius. The default value is zero.
--   AreaTree: its nodes [getData()](https://fiji.sc/javadoc/ini/trakem2/display/Node.html#getData()) return a [java.awt.geom.Area](https://fiji.sc/javadoc/java/awt/geom/Area.html) instance, or null if none yet assigned to it.
+-   Treeline and Connector: its nodes [getData()](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html#getData()) return a radius. The default value is zero.
+-   AreaTree: its nodes [getData()](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html#getData()) return a [java.awt.geom.Area](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/geom/Area.html) instance, or null if none yet assigned to it.
 
 ## Obtaining the X,Y,Z coordinates of all nodes in a Tree
 
@@ -809,9 +800,9 @@ for tag, tagged in sortNodesByTags(tree).iteritems():
 
 The centrality is the measure of how important is a node in tree, according to how many times any possible pair of nodes is linked by a path that passes through that node.
 
-The method we use is [Ulrik Brande](http://www.informatik.uni-konstanz.de/~brandes/)'s fast algorithm for computing betweenness centrality (see the [paper](http://www.google.com/url?sa=t&source=web&cd=1&ved=0CBcQFjAA&url=http%3A%2F%2Fciteseerx.ist.psu.edu%2Fviewdoc%2Fdownload%3Fdoi%3D10.1.1.11.2024%26rep%3Drep1%26type%3Dpdf&ei=krO5TPKvNMXN4AbS4OHdDQ&usg=AFQjCNELHtt9Gb5KHMzRCeTsqI1uDoqxew)).
+The method we use is Ulrik Brandes's fast algorithm for computing betweenness centrality (see the [paper](https://doi.org/10.1080/0022250X.2001.9990249)).
 
-The method [computeCentrality()](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html#computeCentrality()) of class [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) returns as a [Map](https://fiji.sc/javadoc/java/util/Map.html) of [Node](https://fiji.sc/javadoc/ini/trakem2/display/Node.html) instance vs. its centrality value:
+The method [computeCentrality()](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html#computeCentrality()) of class [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) returns as a [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) of [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Node.html) instance vs. its centrality value:
 
 ```python
 from ini.trakem2.display import Display
@@ -862,7 +853,7 @@ Display3D.show(tree.getProject().findProjectThing(tree))
 
 ## Compute the degree of every node
 
-The degree of a node is the number of parent nodes that separate it from the root node. It's a built-in function in [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) (and also in [Node](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html)):
+The degree of a node is the number of parent nodes that separate it from the root node. It's a built-in function in [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) (and also in [Node](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html)):
 
 In the following example, we colorize the tree based on the degree of the node: the closer to the root, the hotest:
 
@@ -899,7 +890,7 @@ Display3D.show(tree.getProject().findProjectThing(tree))
 
 ## Find branch nodes or end nodes
 
-The [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) class offers methods to obtain the list of all branch points, end points, or both:
+The [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) class offers methods to obtain the list of all branch points, end points, or both:
 
 ```python
 from ini.trakem2.display import Display
@@ -950,7 +941,7 @@ print "branch nodes:", len(branchNodes)
 print "slab nodes:", len(rest)
 ```
 
-Keep in mind that the <i>root</i> node will be listed among the nodes above, so it's not counted as an end node (unless it doesn't have any children, e.g. when the tree consists of only the root node).
+Keep in mind that the *root* node will be listed among the nodes above, so it's not counted as an end node (unless it doesn't have any children, e.g. when the tree consists of only the root node).
 
 ## Find out at which nodes the tree is connected to other trees, via Connector
 
@@ -995,11 +986,11 @@ for node, targets in outgoing.iteritems():
   print node, " connects to", len(targets)
 ```
 
-Similarly, we could compute the incomming connections. There is a convenience method [findConnectors()](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html#findConnectors()) in class [Tree](https://fiji.sc/javadoc/ini/trakem2/display/Tree.html) to return two lists: that of the outgoing and that of the incomming Connector instances. From these, one can easily get the connectivity graph, which you may also get by right-clicking on a Display and going for "Export - Connectivity graph...".
+Similarly, we could compute the incoming connections. There is a convenience method [findConnectors()](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html#findConnectors()) in class [Tree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.html) to return two lists: that of the outgoing and that of the incomming Connector instances. From these, one can easily get the connectivity graph, which you may also get by right-clicking on a Display and going for "Export - Connectivity graph...".
 
 ## How to find out the network of all arbors, related via Connector instances
 
-The easiest way is to iterate all connectors and find out which objects they are relating. A [Connector](https://fiji.sc/javadoc/ini/trakem2/display/Connector.html) object has an origin (the root node) and any number of targets (all children nodes of the root node). Each node has a radius; any other object in the TrakEM2 project that intersects with the world coordinates of that radius will be considered associated as an origin or a target.
+The easiest way is to iterate all connectors and find out which objects they are relating. A [Connector](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Connector.html) object has an origin (the root node) and any number of targets (all children nodes of the root node). Each node has a radius; any other object in the TrakEM2 project that intersects with the world coordinates of that radius will be considered associated as an origin or a target.
 
 ```python
 from ini.trakem2.display import Display, Connector, Tree
@@ -1029,7 +1020,7 @@ for origin,targets in graph.iteritems():
   print origin.id, "=>", tids
 ```
 
-Notice how about we called <i>getOrigins(Tree)</i> and <i>getTargets(Tree)</i>, which filters all potential origins and targets (Patch--an image--, AreaList, etc.) so that only Tree instances will be present in the lists.
+Notice how about we called *getOrigins(Tree)* and *getTargets(Tree)*, which filters all potential origins and targets (Patch--an image--, AreaList, etc.) so that only Tree instances will be present in the lists.
 
 **NOTE**: you may also want to use the "Export - NeuroML" menu command, in the right-click popup menu.
 
@@ -1180,7 +1171,7 @@ t = TextWindow("Balls CSV", csv, 400, 400)
 
 # Generate 3D meshes
 
-In TrakEM2, 3D meshes are generated as a list of [Point3f](http://javadoc.imagej.net/Java3D/index.html?org/scijava/vecmath/Point3f.html) for each object. Then the list is wrapped into any of the subclasses of [CustomMesh](https://fiji.sc/javadoc/customnode/CustomMesh.html) of the 3D Viewer library, such as a [CustomTriangleMesh](https://fiji.sc/javadoc/customnode/CustomTriangleMesh.html) or a [CustomLineMesh](https://fiji.sc/javadoc/customnode/CustomLineMesh.html). Then these mesh objects are encapsulated into a [Content](https://javadoc.scijava.org/ImageJ1/ij3d/Content.html) object and added to an instance of the [Image3DUniverse](https://javadoc.scijava.org/ImageJ1/ij3d/Image3DUniverse.html), which is the main window of the 3D Viewer.
+In TrakEM2, 3D meshes are generated as a list of [Point3f](https://javadoc.scijava.org/Fiji/org/scijava/vecmath/Point3f.html) for each object. Then the list is wrapped into any of the subclasses of [CustomMesh](https://javadoc.scijava.org/Fiji/customnode/CustomMesh.html) of the 3D Viewer library, such as a [CustomTriangleMesh](https://javadoc.scijava.org/Fiji/customnode/CustomTriangleMesh.html) or a [CustomLineMesh](https://javadoc.scijava.org/Fiji/customnode/CustomLineMesh.html). Then these mesh objects are encapsulated into a [Content](https://javadoc.scijava.org/Fiji/ij3d/Content.html) object and added to an instance of the [Image3DUniverse](https://javadoc.scijava.org/Fiji/ij3d/Image3DUniverse.html), which is the main window of the 3D Viewer.
 
 Of course, via scripting many of these steps may be skipped. Below are several examples on how to generate meshes programmatically and save them in [Wavefront](http://www.martinreddy.net/gfx/3d/OBJ.spec) format.
 
@@ -1188,9 +1179,9 @@ Of course, via scripting many of these steps may be skipped. Below are several e
 
 This script illustrates how to bypass the 3D Viewer to generate meshes from an AreaList and then export the data in Wavefront format. The script exports an AreaList that has been selected in the front Display.
 
-To export all selected objects, loop through the <i>Display.getSelected()</i>.
+To export all selected objects, loop through the *Display.getSelected()*.
 
-To export all arealists, loop through <i>Display.getFront().getLayerSet().getZDisplayables(AreaList)</i>.
+To export all arealists, loop through *Display.getFront().getLayerSet().getZDisplayables(AreaList)*.
 
 ```python
 from ini.trakem2.display import Display
@@ -1234,7 +1225,7 @@ Just like for an AreaList (see above), but extract the triangles with:
 triangles = areatree.generateMesh(1, resample).verts
 ```
 
-The [AreaTree](https://fiji.sc/javadoc/ini/trakem2/display/AreaTree.html)'s generateMesh returns a [MeshData](https://fiji.sc/javadoc/ini/trakem2/display/Tree.MeshData.html) object with the list of vertices and the list of colors of each vertex. The <i>generateTriangles</i> method of an [AreaTree](https://fiji.sc/javadoc/ini/trakem2/display/AreaTree.html) returns a list of [Point3f](http://javadoc.imagej.net/Java3D/index.html?org/scijava/vecmath/Point3f.html) that are ready for creating a [CustomLineMesh](https://fiji.sc/javadoc/customnode/CustomLineMesh.html) (in PAIRWISE mode) to represent the skeleton.
+The [AreaTree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/AreaTree.html)'s generateMesh returns a [MeshData](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Tree.MeshData.html) object with the list of vertices and the list of colors of each vertex. The *generateTriangles* method of an [AreaTree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/AreaTree.html) returns a list of [Point3f](https://javadoc.scijava.org/Fiji/org/scijava/vecmath/Point3f.html) that are ready for creating a [CustomLineMesh](https://javadoc.scijava.org/Fiji/customnode/CustomLineMesh.html) (in PAIRWISE mode) to represent the skeleton.
 
 # Save the project while running a task
 
@@ -1252,7 +1243,7 @@ Display.getFront().getProject().adjustProperties()
 
 In the above dialog, you will be able to set the autosaving interval (see the bottom text field of the dialog that opens). The interval defaults to zero (meaning never). Set it for example to 30 (once every half hour).
 
-Of course it may be easier to set that autosaving interval <b>before</b> running the long task!
+Of course it may be easier to set that autosaving interval **before** running the long task!
 
 # Create a TrakEM2 project for fast visualization, without mipmaps
 
@@ -1300,7 +1291,7 @@ print "done!"
 
 From the right-click menu, one may choose "Export - Make flat image", which opens a dialog that lets one choose between 8-bit and RGB. These snapshots are created from the mipmaps, which are all 8-bit or RGB images.
 
-On occasions, one wants to create a flattened montage of images in their original bit depth, such as 16-bit or 32-bit. For this purpose, the static function [Patch.makeFlatImage](https://fiji.sc/javadoc/ini/trakem2/display/Patch.html#makeFlatImage(int,%20ini.trakem2.display.Layer,%20java.awt.Rectangle,%20double,%20java.util.Collection,%20java.awt.Color,%20boolean)) exists.
+On occasions, one wants to create a flattened montage of images in their original bit depth, such as 16-bit or 32-bit. For this purpose, the static function [Patch.makeFlatImage](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Patch.html#makeFlatImage(int,ini.trakem2.display.Layer,java.awt.Rectangle,double,java.util.Collection,java.awt.Color,boolean)) exists.
 
 Here is an example that, for a given Layer and set of selected Patch instances (image tiles) in it, it makes a 16-bit flat montage image and returns it as an ImageJ's ImageProcessor, at 50% the original scale.
 
@@ -1377,14 +1368,14 @@ else:
 
 ## TrakEM2 tutorials
 
--   TrakEM2 [how to](http://www.ini.uzh.ch/~acardona/howto.html), with java code examples.
+-   TrakEM2 [how to](https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/howto.html), with java code examples.
 -   TrakEM2 [video tutorials](/plugins/trakem2/tutorials).
 
 ## Jython scripting
 
 -   [Jython Scripting](/scripting/jython) in fiji.
 -   [Jython webpage](http://www.jython.org).
--   [Fiji scripting tutorial](http://www.ini.uzh.ch/~acardona/fiji-tutorial) in Jython.
+-   [Fiji scripting tutorial](/scripting/jython/examples) in Jython.
 
 ## Jython scripts for TrakEM2
 
@@ -1394,4 +1385,4 @@ All the following are included in Fiji's `plugins/Examples/plugins/trakem2_Examp
 -   {% include github repo='fiji' branch='master' path='plugins/Examples/plugins/trakem2_Example_Scripts/T2_set_all_transforms_to_identity.py' label='Set all transforms to identity' %} for TrakEM2 objects.
 -   {% include github repo='fiji' branch='master' path='plugins/Examples/plugins/trakem2_Example_Scripts/T2_Select_All.py' label='Select All' %} objects in TrakEM2.
 -   {% include github repo='fiji' branch='master' path='plugins/Examples/plugins/trakem2_Example_Scripts/Measure_AreaLists.py' label='Measure AreaList' %} in TrakEM2.
--   A [collection of scripts for TrakEM2](https://github.com/acardona/Fiji-TrakEM2-scripts/tree/-/plugins/trakem2), hosted by github. Mostly related to inspecting and analyzing [Treeline](https://fiji.sc/javadoc/ini/trakem2/display/Treeline.html), [AreaTree](https://fiji.sc/javadoc/ini/trakem2/display/AreaTree.html) and [Connector](https://fiji.sc/javadoc/ini/trakem2/display/Connector.html) instances, when used for neural circuit reconstruction.
+-   A [collection of scripts for TrakEM2](https://github.com/acardona/Fiji-TrakEM2-scripts/tree/master/TrakEM2), hosted by github. Mostly related to inspecting and analyzing [Treeline](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Treeline.html), [AreaTree](https://javadoc.scijava.org/Fiji/ini/trakem2/display/AreaTree.html) and [Connector](https://javadoc.scijava.org/Fiji/ini/trakem2/display/Connector.html) instances, when used for neural circuit reconstruction.

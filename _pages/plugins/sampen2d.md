@@ -1,26 +1,19 @@
 ---
-mediawiki: SampEn2D
 name: "Two-dimensional Sample Entropy (SampEn2D) PlugIn"
 title: SampEn2D
-categories: [Pattern Recognition]
+categories: [Analysis, Feature Extraction]
 doi:
 - 10.1088/2057-1976/2/4/045002
 - 10.1109/EMBC.2014.6944339
-release-date: "June 23<sup>rd</sup>, 2016"
-initial-release-date: "June 23<sup>rd</sup>, 2016"
-dev-status: "experimental, active"
-team-founder: "@acsenrafilho"
-team-maintainer: "@acsenrafilho"
+source-url: https://github.com/CSIM-Toolkits/ImageJ/tree/master/plugins/SampleEntropy-2D
+release-date: "2016-06-23"
+team-founders: "@acsenrafilho"
+team-maintainers: "@acsenrafilho"
 ---
-
-{% capture source%}
-{% include github org='CSIM-Toolkits' repo='ImageJ/tree/master/plugins/SampleEntropy-2D' label='GitHub CSIM-ImageJ SampEn2D repository' %}
-{% endcapture %}
-{% include info-box source=source  %}
 
 ## Two-dimensional Sample Entropy
 
-A PlugIn for the two-dimensional Sample Entroy method, which the algorithm was published at Biomedical Physics & Engineering Express article [weblink](http://dx.doi.org/10.1088/2057-1976/2/4/045002).
+A PlugIn for the two-dimensional Sample Entropy method, which the algorithm was published at Biomedical Physics & Engineering Express article [weblink](https://doi.org/10.1088/2057-1976/2/4/045002).
 
 ## Description
 
@@ -30,7 +23,7 @@ The extension of SampEn for a two-dimensional method was developed so as to main
 
 {% include thumbnail src='/media/plugins/sampen2d-gui.png' title='SampEn2D GUI.'%}
 
-Basically, the common parameters that are used for adjust the SampEn2D method are the m and r. The m parameters is responsible to set the window size that is used to search the matching patterns all over the image. The r parameters is the tolerance parameter, i.e. as r rises the matching criteria became more permissive. Also, the r parameter is given is relationship with the stantard variation (SD) given by the image pixels intensity, where it is set by the percentual allowance over the image SD. Usually, the pair (m,r) is set with the values m=1 and r=0.1, but the correct parameter adjust is crucial to each application. See the [journal article](http://dx.doi.org/10.1088/2057-1976/2/4/045002) and [conference report](http://dx.doi.org/10.1109/EMBC.2014.6944339) to have an starting point to correctly choose those parameters.
+Basically, the common parameters that are used for adjust the SampEn2D method are the m and r. The m parameters is responsible to set the window size that is used to search the matching patterns all over the image. The r parameters is the tolerance parameter, i.e. as r rises the matching criteria became more permissive. Also, the r parameter is given is relationship with the stantard variation (SD) given by the image pixels intensity, where it is set by the percentual allowance over the image SD. Usually, the pair (m,r) is set with the values m=1 and r=0.1, but the correct parameter adjust is crucial to each application. See the [journal article](https://doi.org/10.1088/2057-1976/2/4/045002) and [conference report](https://doi.org/10.1109/EMBC.2014.6944339) to have an starting point to correctly choose those parameters.
 
 ## Indicated Usage
 
@@ -41,7 +34,4 @@ Some studies were already made with different image set. At this moment, the Sam
 Here is a list of paper related with the SampEn2D method. Please, cite our method if you use it in your own research.
 
 -   Silva, L.E.V. et al., 2016. Two-dimensional sample entropy: assessing image texture through irregularity. Biomedical Physics & Engineering Express, 2(4), p.45002. DOI: 10.1088/2057-1976/2/4/045002.
-
-<!-- -->
-
 -   Silva, L.E.V. da et al., 2014. Two-dimensional sample entropy analysis of rat sural nerve aging. In Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE, pp. 3345–3348. DOI: 10.1109/EMBC.2014.6944339

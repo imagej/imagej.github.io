@@ -1,6 +1,6 @@
 ---
-mediawiki: Statistical_Region_Merging
 title: Statistical Region Merging
+name: Statistical Region Merging
 project: /software/fiji
 categories: [Tutorials,Segmentation]
 artifact: sc.fiji:Statistical_Region_Merging
@@ -13,7 +13,7 @@ The idea is to start with one region per pixel and then applying a statistical t
 
 ## Tutorial
 
-For the moment, the plugin handles only grayscale images:
+The plugin is available via {% include bc path='Plugins | Segmentation | Statistical Region Merging' %}. For the moment, the plugin handles only grayscale images:
 
 ![Statistical region merging boats](/media/plugins/statistical-region-merging-boats.jpg)
 

@@ -1,5 +1,4 @@
 ---
-mediawiki: Getting_started_with_TrackMate
 title: Getting started with TrackMate
 ---
 
@@ -7,7 +6,7 @@ title: Getting started with TrackMate
 
 This tutorial is the starting point for [TrackMate](/plugins/trackmate) users. It explains how it works by walking you through a simple case, using an easy image.
 
-The [TrackMate](/plugins/trackmate) plugin provides a way to semi-automatically segment spots or roughly spherical objects from a 2D or 3D image, and track them over time. It follows the classical scheme, where the segmentation step and the particle-linking steps are separated. Therefore each step is handled in the user interface by a specific panel, and you will go back in forth through them. Also, TrackMate has a fishing net with small holes: it will find as much spots as it can, even the ones you are not interested. So there is a step to filter them out before tracking. In these views, TrackMate resembles a bit to the Spot Segmentation Wizard of [Imaris™](http://www.bitplane.com/go/products/imaris).
+The [TrackMate](/plugins/trackmate) plugin provides a way to semi-automatically segment spots or roughly spherical objects from a 2D or 3D image, and track them over time. It follows the classical scheme, where the segmentation step and the particle-linking steps are separated. Therefore each step is handled in the user interface by a specific panel, and you will go back in forth through them. Also, TrackMate has a fishing net with small holes: it will find as much spots as it can, even the ones you are not interested. So there is a step to filter them out before tracking. In these views, TrackMate resembles a bit to the Spot Segmentation Wizard of [Imaris™](https://imaris.oxinst.com/).
 
 ## The test image
 
@@ -198,14 +197,11 @@ The next panel let you choose amongst available particle-linking algorithms, or 
 
 The apparent profusion of choices should not disorient you, for it just that: an appearance. We chose to focus on the Linear Assignment Problem (LAP) in the framework first developed by Jaqaman *et al.*[^2].
 
-The first two LAP trackers are based on LAP, with important differences from the original paper described [here](/plugins/trackmate/algorithms#main-differences-with-the-jaqaman-paper) . We focused on this method for it gave us a lot of flexibility and it can be configured easily to handle most cases. You can tune it to allow *splitting events*, where a track splits in two, for instance following a cell that encounters mitosis. *Merging events* are handled too in the same way, though my small culture prevents me from quoting a relevant biological case obvious as the previous one. More importantly are *gap-closing* events, where a spot disappear for one frame (because it moves out of focus, because segmentation fails, ...) but the track manages to recuperates and connect with reappearing spots later.
+The first two LAP trackers are based on LAP, with important differences from the original paper described [here](/plugins/trackmate/trackers/lap-trackers#main-differences-with-the-jaqaman-paper) . We focused on this method for it gave us a lot of flexibility and it can be configured easily to handle most cases. You can tune it to allow *splitting events*, where a track splits in two, for instance following a cell that encounters mitosis. *Merging events* are handled too in the same way, though my small culture prevents me from quoting a relevant biological case obvious as the previous one. More importantly are *gap-closing* events, where a spot disappear for one frame (because it moves out of focus, because segmentation fails, ...) but the track manages to recuperates and connect with reappearing spots later.
 
 These LAP algorithm exists in TrackMate in two flavors: a simple one and a not simple one. There are again the same, but the simple ones propose fewer configuration options and a thus more concise configuration panel. In short:
 
 -   The simple one only allows to deal with gap-closing events, and prevent splitting and merging events to be detected. Also, the costs to link two spots are computed solely based on their respective distance.
-
-<!-- -->
-
 -   The not simple one allows to detect any kind of event, so if you need to build tracks that are splitting or merging, you must go for this one. If you want to forbid the detection of gap-closing events, you want to use it as well. Also, you can alter the cost calculation to disfavor the linking of spots that have very different feature values.
 
 There is also a 3rd tracker, the {% include wikipedia title='Nearest neighbor search' text='Nearest neighbor search'%} tracker. This is the most simple tracker you can build, and it is mostly here for demonstration purposes. Each spot in one frame is linked to another one in the next frame, disregarding any other spot, thus achieving only a very local optimum. You can set a maximal linking distance to prevent the results to be totally pathological, but this is as far as it goes. It may be of use for very large and easy datasets: its memory consumption is very limited (at maximum only two frames need to be in memory) and is quick (the nearest neighbor search is performed using {% include wikipedia title='Kd tree' text='Kd-trees'%}).
@@ -221,13 +217,7 @@ Right now, in our first trial, let us pick the **Simple fast LAP tracker**.
 As promised, there is only three configuration fields.
 
 -   The first one defines the maximal allowed linking distance. This value limits the spatial search range for candidate matching spots. If you know the maximal displacement of your object between two frame, you can put this value here. Theoretically, a too large value will demand more computation time. In our case, seeing the size of the dataset, this does not matter at all. This distance must be expressed in physical units, but again, you don't see it there for there is no spatial calibration on our image.
-
-<!-- -->
-
 -   The second field defines the maximal distance for gap-closing. Two track segments will not be bridged if the last spot of the first segment is further away than the first spot of the second segment. In our dummy example stack, there is spot disappearance at the frame number 45, top left. So the spot on frame 44 and the spot on frame 46 must not be separated by more than the distance you set there to have a chance to be linked.
-
-<!-- -->
-
 -   The third field also deal with the detection of gap-closing events, and sets the maximal *frame interval* between two spots to be bridged. Careful, the time is set in frame interval, here we do not want the physical time. In our case, since the only disappearance event we have last one frame, we can simply put this value to 2 frames duration. But actually it does not matter, as you can see by experimenting.
 
 Press **Next** to start the tracking computation.
@@ -290,7 +280,7 @@ Here, we have a total of 4 tracks. The two immobile spots of the bottom left con
 
 We are now close to the end of a typical workflow for a tracking problem. The panel you see now is the one that recapitulates display option. You can set spot color by feature, hide them, show their name, etc... Find out what they do, display options are pretty much self-explanatory.
 
-The [TrackScheme](/plugins/trackmate/trackscheme) button launches a module that allow manually editing tracks, and performing analysis on them. It is the subject of another tutorial.
+The [TrackScheme](/plugins/trackmate/views/trackscheme) button launches a module that allow manually editing tracks, and performing analysis on them. It is the subject of another tutorial.
 
 If you press **Next**, you will see that there is still two panels after this one. The first one allows to plot any kind of feature as a function of another one. TrackMate deals with 3 kind of features: spot, link and track feature, depending on where it makes sense to compute them. For instance, instantaneous velocity is computed over a link (between two spots linked in a track), so you will find it on the **Links** tab. The **+** and **-** buttons allow you add several features on the Y-axis, and they will be pooled on the same graph or not, depending on the dimensionality of the features.
 
@@ -309,12 +299,12 @@ That is the end of this introductory tutorial. As you can see, it is quite long.
 
 Now that you know how the plugin works, you should be able to reach the end result in less than 30 seconds...
 
-{% include person id='tinevez' %} ([talk](User_talk_JeanYvesTinevez)) 04:18, 1 August 2013 (CDT)
+{% include person id='tinevez' %}, 1 August 2013
 
 ## References
 
 [^1]: David G. Lowe, "Distinctive image features from scale-invariant keypoints", International Journal of Computer Vision, 60, 2 (2004), pp. 91-110.
 
-[^2]: [Jaqaman et al., "Robust single-particle tracking in live-cell time-lapse sequences", Nat Methods. 2008 Aug;5(8):695-702.](http://www.nature.com/nmeth/journal/v5/n8/full/nmeth.1237.html)
+[^2]: [Jaqaman et al., "Robust single-particle tracking in live-cell time-lapse sequences", Nat Methods. 2008 Aug;5(8):695-702.](https://doi.org/10.1038/nmeth.1237)
 
-[^3]: There is some theoretical grounds for that, if you are investigating Brownian motion. See the [page](/plugins/trackmate/algorithms#cost-calculation--brownian-motion) that details the segmenters and trackers for information.
+[^3]: There is some theoretical grounds for that, if you are investigating Brownian motion. See the [page](/plugins/trackmate/trackers/lap-trackers#cost-calculation--brownian-motion) that details the segmenters and trackers for information.

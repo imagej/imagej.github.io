@@ -1,5 +1,4 @@
 ---
-mediawiki: Topology_preserving_warping_error
 title: Topology preserving warping error
 extensions: ["mathjax"]
 ---
@@ -33,7 +32,7 @@ In other words, the warping error between two segmentations is the **minimum mea
 
 ### Topological constraints
 
-{% include thumbnail src='/media/plugins/tws/simple-points-example.png' title='Label relaxation is only allowed at simple points. The black pixels in the top circle and the white pixels in the bottom circle are not simple points, because flipping them would cause a merger or a split. Figure courtesy of [Viren Jain](http://www.hhmi.org/research/fellows/jain_bio.html).'%} To impose topological constraints on the warping, we use concepts from {% include wikipedia title='Digital topology' text='digital topology'%}, a field that extends the concepts of continuous-space topology to digital images. One of the most fundamental principles of this field is that complementary definitions of adjacency must be used for foreground ("1") and background ("0") pixels, so that a digital analog of the {% include wikipedia title='Jordan Curve Theorem' text='Jordan Curve Theorem'%} holds. We use the 4-adjacency for foreground and the 8-adjacency for background, and calculate {% include wikipedia title='Connected-component labeling' text='connected components'%} based on these adjacencies.
+{% include thumbnail src='/media/plugins/tws/simple-points-example.png' title='Label relaxation is only allowed at simple points. The black pixels in the top circle and the white pixels in the bottom circle are not simple points, because flipping them would cause a merger or a split. Figure courtesy of Viren Jain.'%} To impose topological constraints on the warping, we use concepts from {% include wikipedia title='Digital topology' text='digital topology'%}, a field that extends the concepts of continuous-space topology to digital images. One of the most fundamental principles of this field is that complementary definitions of adjacency must be used for foreground ("1") and background ("0") pixels, so that a digital analog of the {% include wikipedia title='Jordan Curve Theorem' text='Jordan Curve Theorem'%} holds. We use the 4-adjacency for foreground and the 8-adjacency for background, and calculate {% include wikipedia title='Connected-component labeling' text='connected components'%} based on these adjacencies.
 
 A major practical goal of digital topology is to identify methods of altering the *geometry* of objects within a digital image without altering any topological properties of the image. A **simple point** is defined as a **location in a binary image at which the pixel can be flipped to its complementary value without changing any topological properties** of the image. These properties include, for example, the number of $$\kappa$$-connected components of the foreground and the number of $$\bar{\kappa}$$-connected components of the background.
 
@@ -56,33 +55,21 @@ There are many ways to define the **mask**, depending on the exact nature of the
 
 ### Descent algorithm for warping
 
-{% include thumbnail src='/media/plugins/tws/warping-error-animation.gif' title='Example of the topology-preserving warping of one (binary) source image onto a target one.'%} As described by the authors, there is not an efficient algorithm for finding the global minimum in Eq. (1), and indeed this is likely to be an {% include wikipedia title='NP-hard' text='NP-hard'%} problem. However, there is a very simple descent algorithm for finding local minima. During warping, we are allowed to flip simple points of *L* that lie inside the mask *M*, i.e., points in the set $$simple(L) \cap M$$. Flipping any such pixel *j* of *L* satisfying $$ \mid t_j - l_j \mid &gt; 0.5 $$ produces a new warping with smaller error. The descent algorithm greedily picks the pixel for which this error reduction is the largest, breaking ties randomly.
+{% include thumbnail src='/media/plugins/tws/warping-error-animation.gif' title='Example of the topology-preserving warping of one (binary) source image onto a target one.'%} As described by the authors, there is not an efficient algorithm for finding the global minimum in Eq. (1), and indeed this is likely to be an {% include wikipedia title='NP-hard' text='NP-hard'%} problem. However, there is a very simple descent algorithm for finding local minima. During warping, we are allowed to flip simple points of *L* that lie inside the mask *M*, i.e., points in the set $$simple(L) \cap M$$. Flipping any such pixel *j* of *L* satisfying $$ \mid t_j - l_j \mid > 0.5 $$ produces a new warping with smaller error. The descent algorithm greedily picks the pixel for which this error reduction is the largest, breaking ties randomly.
 
 Descent algorithm for warping the binary image *L*<sup>\*</sup> onto the binary image *T*, under geometric constraints set by the mask image *M*:
 
-  
 $$warp(L^* \in B,T \in A,M \in B)$$
 
-$$L$$ := $$L^*$$
-
-do
-
-  
-$$S := simple(L) \cap M$$
-
-$$i := argmax_{j \in S} \mid t_j - l_j \mid$$ , breaking ties randomly
-
-if $$\mid t_i - l_i \mid &gt; 0.5$$
-
-  
-$$l_i := 1 - l_i$$
-
-else
-
-  
-return $$L$$
-
-end
+-   $$L := L^*$$
+-   do
+    -   $$S := simple(L) \cap M$$
+    -   $$i := argmax_{j \in S} \mid t_j - l_j \mid$$, breaking ties randomly
+    -   if $$\mid t_i - l_i \mid > 0.5$$
+        -   $$l_i := 1 - l_i$$
+    -   else
+        -   return $$L$$
+-   end
 
 Since $$\parallel T-L \parallel ^2$$ is decreasing, the algorithm is guaranteed to converge to a local minimum of the warping error. How problematic is the lack of an efficient algorithm for finding a global minimum? It does not seem a problem in practice. The warpings found by this descent algorithm look reasonable to the eye. In spite of the random choice of flipped pixels, the results are highly reproducible in practice.
 
@@ -98,7 +85,7 @@ The **warping error** can be distinguished from the [Rand error](/plugins/tws/ra
 
 The warping error metric is implemented for 2D images in the [Trainable Weka Segmentation](/plugins/tws) library. Here is an example of how to use it in a [Beanshell script](/scripting/beanshell):
 
-```python
+```java
 import trainableSegmentation.metrics.WarpingError;
 import ij.IJ;
 

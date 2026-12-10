@@ -1,15 +1,13 @@
 ---
-mediawiki: Robust_clump_splitting
 name: "Robust Clump Splitting"
 title: Robust clump splitting
-categories: [Uncategorized]
+categories: [Segmentation]
 extensions: ["mathjax"]
-release-date: "v1.0.0 (04 Sep 2016)"
-dev-status: "active"
+source-url: https://github.com/thorstenwagner/ij-robust-split
+release-version: "1.0.0"
+release-date: "2016-09-04"
 team-founders: ["@LouiseBloch", "@thorstenwagner"]
-team-maintainer: "@LouiseBloch"
-artifact: de.biomedical-imaging.ij:ij_robust_split
-website: https://github.com/thorstenwagner/ij-robust-split
+team-maintainers: ["@LouiseBloch", "@thorstenwagner"]
 dois:
 - 10.1016/j.patcog.2005.11.014
 - 10.1016/j.patcog.2012.09.008
@@ -26,7 +24,7 @@ and
 
 {% include citation doi="10.1109/ICIP.2011.6116627" %}
 
-The plugin provides an alternative to the ImageJ "build-in"-[watershed](https://imagej.net/ij/docs/guide/146-29.html#sub:Watershed)-plugin. It does not perform better results on regular round clumps. Especially for big clumps with image disturbances and many holes in the clump the results of the watershed plugins are much more robust and it does not depends on so many parameters. For elongated indididual objects, the plugin can produce better results than the watershed.
+The plugin provides an alternative to the [watershed](https://imagej.net/ij/docs/guide/146-29.html#sub:Watershed) function built into ImageJ. It does not perform better results on regular round clumps. Especially for big clumps with image disturbances and many holes in the clump the results of the watershed plugins are much more robust and it does not depends on so many parameters. For elongated indididual objects, the plugin can produce better results than the watershed.
 
 It depends on the [IJ-Blob](/plugins/ij-blob) library, the [Vecmath](https://github.com/hharrison/vecmath) library, the [LIBSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) library and the [JavaML](http://java-ml.sourceforge.net/) library.
 

@@ -1,29 +1,24 @@
 ---
-mediawiki: Saim
 name: "SAIM (Scanning Angle Interference Microscopy)"
-title: Saim
+title: SAIM
 categories: [Analysis, Microscopy]
-release-date: "2016/09/28"
-initial-release-date: "2015/11/20"
-team-founder: '@nicost'
-team-maintainer: '@nicost'
+source-url: https://github.com/nicost/saimAnalysis
+release-version: "1.1.0"
+release-date: "2026-01-28"
+update-site: "Vale lab plugins"
+team-founders: '@nicost'
+team-maintainers: '@nicost'
 ---
 
-
-{% capture source%}
-{% include github org='nicost' repo='saimAnalysis' %}
-{% endcapture %}
-{% include info-box source=source  category='Techniques' %}
-
-# ImageJ/Fiji plugin to to analyze Scanning Angle Interference Microscope Data.
+# ImageJ/Fiji plugin to analyze Scanning Angle Interference Microscope Data.
 
 ## Installation
 
-To install this plugin check the "ValelabUtils" update site in the Fiji updater. Please note that the plugin was updated 1/28/2026 to version 1.10.0 to work with recent Fiji versions.
+To install this plugin, [enable](/update-sites/following) the "Vale lab plugins" update site (`https://sites.imagej.net/Nico/`) in the Fiji updater. Please note that the plugin was updated 1/28/2026 to version 1.1.0 to work with recent Fiji versions.
 
 ## Description
 
-SAIM (Scanning Angle Interference Microscopy) is a technique to measure the distance of fluorescent dyes to the surface at nm resolution. To use it, one needs to place the sample on a silicon chip (that acts as a mirror) with a solicon oxide (glass) spacer). The reflection of coherent excitation light will interfere with the incoming beam and set up a standing wave pattern, resulting in fluorescence intensity that varies with distance to the surface. By varying the angle of incidence, the standing wave pattern changes in predictable ways, and a series of images at different angles can be used to deduce the height of fluorescence molecules, independent of their intensity. This technique is very well described by [Paszek et al.](http://www.nature.com/nmeth/journal/v9/n8/abs/nmeth.2077.html), and this plugin uses the equations from the Paszek et al. paper with a few [SAIM Math.pdf](/media/plugins/saim-math.pdf) extensions. A thorough description can be found in [our manuscript](http://www.nature.com/nmeth/journal/v13/n11/full/nmeth.4030.html) or in [the preprint version on BiorXiv](http://biorxiv.org/content/early/2016/04/26/050468). . If you use this plugin, please do cite that paper.
+SAIM (Scanning Angle Interference Microscopy) is a technique to measure the distance of fluorescent dyes to the surface at nm resolution. To use it, one needs to place the sample on a silicon chip (that acts as a mirror) with a solicon oxide (glass) spacer). The reflection of coherent excitation light will interfere with the incoming beam and set up a standing wave pattern, resulting in fluorescence intensity that varies with distance to the surface. By varying the angle of incidence, the standing wave pattern changes in predictable ways, and a series of images at different angles can be used to deduce the height of fluorescence molecules, independent of their intensity. This technique is very well described by [Paszek et al.](http://www.nature.com/nmeth/journal/v9/n8/abs/nmeth.2077.html), and this plugin uses the equations from the Paszek et al. paper with a few [SAIM Math.pdf](/media/plugins/saim-math.pdf) extensions. A thorough description can be found in [our manuscript](http://www.nature.com/nmeth/journal/v13/n11/full/nmeth.4030.html) or in [the preprint version on bioRxiv](https://www.biorxiv.org/content/early/2016/04/26/050468). If you use this plugin, please do cite that paper.
 
 This plugin consists of three parts. "Saim Plot" plots theoretical predictions for the intensity distribution as a function of height.
 
@@ -41,27 +36,25 @@ Saim Fit will fit each pixel in the input stack and output a stack with 4 images
 
 To call the Saim analysis code in a macro, use the "Fit\_Macro" plugin. Macros can look like:
 
-run("Fit\_Macro", "wavelength=488 sample=1.32 oxide=1900 first=-42 step=1 a=3 heights=28.0 ");
+```javascript
+run("Fit_Macro", "wavelength=488 sample=1.32 oxide=1900 first=-42 step=1 a=3 heights=28.0 ");
+```
 
 ## Example Data
 
 These datasets were obtained by imaging a phospho-lipid bilayer stained with DiO (488), DiI(561), and DiD(640nm) (data acquired by Kate Carbone). The parameters shown below were used for analysis.
 
-[488 data set](http://valelab.ucsf.edu/~nstuurman/SAIM/160302_bilayer1_cal2_pos1_488-crop.tif)
+The 488, 561 and 640 data sets were formerly downloadable from `valelab.ucsf.edu`, but that server is no longer online.
 
-[561 data set](http://valelab.ucsf.edu/~nstuurman/SAIM/160302_bilayer2_cal2_pos3_561-crop.tif)
-
-[640 data set](http://valelab.ucsf.edu/~nstuurman/SAIM/160302_bilayer2_cal2_pos3_640-crop.tif)
-
-<img src="/media/plugins/488-fit-parameters.png" title="fig:488_fit_parameters.png" width="271" alt="488_fit_parameters.png" /><img src="/media/plugins/561-fit-parameters.png" title="fig:561_fit_parameters.png" width="271" alt="561_fit_parameters.png" /><img src="/media/plugins/640-fit-parameters.png" title="fig:640_fit_parameters.png" width="271" alt="640_fit_parameters.png" />
+<img src="/media/plugins/488-fit-parameters.png" width="271" alt="Fit parameters for the 488 data set" /><img src="/media/plugins/561-fit-parameters.png" width="271" alt="Fit parameters for the 561 data set" /><img src="/media/plugins/640-fit-parameters.png" width="271" alt="Fit parameters for the 640 data set" />
 
 Some of the single pixels fits we obtained look as follows:
 
-<figure><img src="/media/plugins/example-single-pixel-fits.png" title="Example_single_pixel_fits.png" width="799" alt="Example_single_pixel_fits.png" /><figcaption aria-hidden="true">Example_single_pixel_fits.png</figcaption></figure>
+<img src="/media/plugins/example-single-pixel-fits.png" width="799" alt="Example single pixel fits" />
 
 ## History
 
--   1.10.0 (2026-01-28): Updated dependencies to work with recent Fiji versions (all issues due to JFreeChart)
+-   1.1.0 (2026-01-28): Updated dependencies to work with recent Fiji versions (all issues due to JFreeChart)
 -   1.0.8 (2016-09-28): Added Fit\_Macro, a blocking version of the Fit plugin that can be called from a macro
 -   1.0.7 (2016-04-22): Fixed bug that caused most pixels not to be fit
 -   1.0.6 (2016-04-21): Added capability to export data and predictions from Inspect module.

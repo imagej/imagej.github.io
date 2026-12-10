@@ -1,5 +1,4 @@
 ---
-mediawiki: Trainable_Weka_Segmentation_-_How_to_install_new_classifiers
 title: Trainable Weka Segmentation - How to install new classifiers
 ---
 
@@ -7,7 +6,7 @@ title: Trainable Weka Segmentation - How to install new classifiers
 
 From version 3.7.2, Weka has a **package manager** (understanding package not in the java sense but as a bundle of additional functionality, separate from that supplied in the main weka.jar file). Many learning algorithms and tools that were present in earlier versions of Weka have become separate packages from version 3.7.2 and need to be installed via the package manager.
 
-In this tutorial we describe step by step **how to add new classifiers** to the [Trainable Weka Segmentation](/plugins/tws) plugin using the [Weka package manager](http://weka.wikispaces.com/How+do+I+use+the+package+manager%3F).
+In this tutorial we describe step by step **how to add new classifiers** to the [Trainable Weka Segmentation](/plugins/tws) plugin using the [Weka package manager](https://waikato.github.io/weka-wiki/packages/manager/).
 
 ### Calling the package manager
 
@@ -33,7 +32,7 @@ This will open the Weka Package Manager window:
 
 Once the package manager is open, we can select any "package" from the displayed list to install it or to remove it from our working Weka toolbox.
 
-In this tutorial we show how to install a new classifier, in particular the *ClassificationViaClustering* classifier. For that reason, we scroll down until we find the packaged called "classificationViaClustering" and click on "/downloads":
+In this tutorial we show how to install a new classifier, in particular the *ClassificationViaClustering* classifier. For that reason, we scroll down until we find the package called "classificationViaClustering" and click on "Install":
 
 <img src="/media/plugins/tws/weka-package-manager-classificationviaclustering.png" alt="Weka package manager classificationviaclustering" width="700"/>
 
