@@ -139,7 +139,7 @@ Once you have your pom.xml file configured, you can add a new Java class file to
 
 ### Further readings
 
--   Learn more about [ImageJ/SciJava dependencies](/develop/maven#how-to-find-a-dependencys-groupidartifactidversion-gav)
+-   Learn more about [ImageJ/SciJava dependencies](https://scijava.org/build/maven/#finding-a-dependency)
 -   [ImageJ Maven FAQ](/develop/maven-faq)
 
 ## Building and testing your project

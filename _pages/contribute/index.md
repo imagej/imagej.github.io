@@ -33,7 +33,7 @@ We are all busy, and it can be hard to make time to contribute to an open-source
 
 * Tackle open issues&mdash;see the [wish list](/develop/wish-list) page.
 
-* Take responsibility for one or more plugins by adopting a [team role](/contribute/governance#scijava-team-roles):
+* Take responsibility for one or more plugins by adopting a [team role](https://scijava.org/team/roles/):
   * *Support* - Respond to support requests on public channels such as this forum.
   * *Reviewer* - Look over and approve GitHub pull requests when they come in for your component(s).
   * *Debugger* - Investigate and debug problems with your component(s) when they are reported.

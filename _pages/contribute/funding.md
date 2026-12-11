@@ -7,7 +7,7 @@ nav-links: true
 {% include notice icon="info" content='This page describes *how* [SciJava](/libs/scijava) projects are funded.
 
 -   For information on who *contributes* to these projects, see [Contributors](/people).
--   For information on who *maintains* these projects, see [Governance](/contribute/governance).
+-   For information on who *maintains* these projects, see [Governance](https://scijava.org/team/governance/).
 -   For information on *citing* these projects, see [Citing](/contribute/citing).' %}
 
 
@@ -25,27 +25,9 @@ In 2020, the [Center for Open Bioimage Analysis](/orgs/coba) (COBA) was establis
 
 The ImageJ2 project as a whole is maintained by {% include person id='ctrueden' %} of the [Eliceiri/LOCI lab](/orgs/loci), currently supported by CZI as an [Imaging Software Fellow](https://www.chanzuckerberg.com/newsroom/czi-announces-support-for-open-source-software-efforts-to-improve-biomedical-imaging).
 
-## SCIFIO
+## SciJava, ImgLib2 and SCIFIO
 
-[SCIFIO](/libs/scifio) was funded by the [National Science Foundation](http://nsf.gov/), award number [1148362](http://www.nsf.gov/awardsearch/showAward?AWD_ID=1148362). It was initially developed by {% include person id='hinerm' %} and {% include person id='ctrueden' %} of the [Eliceiri/LOCI lab](/orgs/loci).
-
-SCIFIO's development is now funded indirectly by various institutions as part of their respective research and development goals. SCIFIO as a whole is organized and maintained as part of the ImageJ2 effort by {% include person id='ctrueden' %} of the [Eliceiri/LOCI lab](/orgs/loci).
-
-## ImgLib2
-
-The [ImgLib2](/libs/imglib2) project was developed by {% include person id='axtimwalde' %}, {% include person id='StephanPreibisch' %} and {% include person id='tpietzsch' %} of the [Tomancak lab](https://mpi-cbg.de/research/research-groups/pavel-tomancak.html) at [MPI-CBG](https://mpi-cbg.de/).
-
-The ImgLib2 project as a whole is organized and maintained by {% include person id='tpietzsch' %} of MPI-CBG, {% include person id='axtimwalde' %} of Janelia Research Campus, and {% include person id='ctrueden' %} of the [Eliceiri/LOCI lab](/orgs/loci).
-
-[ImgLib2](/libs/imglib2) is currently funded by [Bundesministerium für Bildung und Forschung (BMBF)](https://bmbf.de/) grant 031L0102.
-
-[ImgLib2](/libs/imglib2) is also funded indirectly by the various involved software efforts, including the [Tomancak](https://www.mpi-cbg.de/tomancak), [Jug](https://www.mpi-cbg.de/jug) and [Saalfeld](https://www.janelia.org/lab/saalfeld-lab) labs as well as the [Eliceiri/LOCI lab](/orgs/loci).
-
-## SciJava
-
-Core [SciJava](/libs/scijava) libraries are funded indirectly by the various involved software efforts, including [ImageJ2](/software/imagej2), [KNIME](/software/knime), [OMERO](/software/omero) and [CellProfiler](/software/cellprofiler).
-
-The SciJava project as a whole is organized and maintained by {% include person id='ctrueden' %} of the [Eliceiri/LOCI lab](/orgs/loci), currently supported by CZI as an [Imaging Software Fellow](https://www.chanzuckerberg.com/newsroom/czi-announces-support-for-open-source-software-efforts-to-improve-biomedical-imaging).
+Funding for the [SciJava](/libs/scijava), [ImgLib2](/libs/imglib2), and [SCIFIO](/libs/scifio) libraries is documented on scijava.org: see [Funding](https://scijava.org/about/funding/).
 
 ## Fiji
 
