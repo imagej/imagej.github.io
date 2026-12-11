@@ -67,20 +67,20 @@ This sections offers older downloads of Fiji, preserved just prior to introducin
       <td style="text-align: center">2026 Nov 12</td>
       <td style="text-align: center">8</td>
       <td style="text-align: center">
-        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-win64-jdk.zip' %}
+        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/stable/fiji-stable-win64-jdk.zip' %}
       </td>
       <td style="text-align: center">
-        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-win32-jdk.zip' %}
+        {% include icon name='Windows' size='24px' link='https://downloads.imagej.net/fiji/stable/fiji-stable-win32-jdk.zip' %}
       </td>
       <td style="text-align: center">
-        {% include icon name='MacOS' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-macosx-jdk.zip' %}
+        {% include icon name='MacOS' size='24px' link='https://downloads.imagej.net/fiji/stable/fiji-stable-macosx-jdk.zip' %}
       </td>
       <td style="text-align: center">
-        {% include icon name='Linux' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-linux64-jdk.zip' %}
+        {% include icon name='Linux' size='24px' link='https://downloads.imagej.net/fiji/stable/fiji-stable-linux64-jdk.zip' %}
       </td>
       <td style="text-align: center">-</td>
       <td style="text-align: center">
-        {% include icon name='Fiji' size='24px' link='https://downloads.imagej.net/fiji/archive/stable/fiji-stable-portable-nojava.zip' %}
+        {% include icon name='Fiji' size='24px' link='https://downloads.imagej.net/fiji/stable/fiji-stable-portable-nojava.zip' %}
       </td>
       <td>The final version of Fiji using Java 8 (a.k.a. "Fiji Stable").</td>
     </tr>
