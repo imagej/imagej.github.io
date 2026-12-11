@@ -26,6 +26,8 @@ The plugin needs a VolkCell API key. Create a free account at [www.volkcell.com]
 2. Run {% include bc path='Plugins|VolkCell|Count cells in current image' %} and choose **Auto**, **Cells in suspension** or **Adherent cells**.
 3. The count and any warnings appear in a result window and the Log, and each counted cell is added to the ROI Manager.
 
+VolkCell's cell counter also works in a web browser, without Fiji: [www.volkcell.com/cell-counter](https://www.volkcell.com/cell-counter).
+
 ## What is sent
 
 Only the plane on screen, as a TIFF. 8-bit and 16-bit values are sent unchanged and colour images as RGB, with the pixel size if the image has one. Selections, contrast settings, other planes, channels and the image title are not sent.
