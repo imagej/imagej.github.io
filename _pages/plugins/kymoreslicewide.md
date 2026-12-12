@@ -6,11 +6,12 @@ release-date: "1 April 2017"
 initial-release-date: "24 September 2014"
 website: "https://github.com/ekatrukha/KymoResliceWide/wiki"
 dev-status: "stable"
+source-url: "https://github.com/ekatrukha/KymoResliceWide"
+release-version: "KymoResliceWide_.jar"
+release-url: "https://github.com/ekatrukha/KymoResliceWide/blob/-/KymoResliceWide_.jar?raw=true"
 team-founders: ['@ekatrukha', Laurie Young]
 team-maintainer: '@ekatrukha'
 ---
-
-{% include info-box filename=' [KymoResliceWide\_.jar](https://github.com/ekatrukha/KymoResliceWide/blob/-/KymoResliceWide_.jar?raw=true)' source=' [github](https://github.com/ekatrukha/KymoResliceWide)'  %}
 
 This plugin builds [kymographs](/tutorials/generate-and-exploit-kymographs) using straight line, polyline or freehand selection of variable thickness (and using either average or maximum intensity across the line), working also on Hyper-/RGB stacks. So it is extended implementation of ImageJ's *Reslice* function. Here are some thought on "[Why another kymograph plugin?](http://katpyxa.info/feedbacks/?p=26)".
 

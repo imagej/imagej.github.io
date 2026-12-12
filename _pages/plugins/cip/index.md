@@ -1,14 +1,13 @@
 ---
 title: CIP
 name: "CIP"
-categories: [Uncategorized]
+categories: [Scripting]
 initial-release-date: "January 2018"
 update-site: "CIP"
+source-url: "https://github.com/benoalo/CIP"
 team-founder: "@benoalo"
 team-maintainer: "@benoalo"
 ---
-
-{% include info-box filename='CIP update site' source='https://github.com/benoalo/CIP' category='Scripting' %}
 
 {% include img src="/media/cip-basic-concept.png" width="600" caption="**Figure 1**: CIP is a simple toolbox to learn and prototype image analysis workflow in ImageJ. It hides ImageJ complexity while making it easy to combine ImageJ packages for more specific tasks." %}
 

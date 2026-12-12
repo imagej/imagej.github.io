@@ -166,32 +166,6 @@ table .img {
   top: 0.25em;
 }
 
-/* info-box */
-
-.table-info {
-  border: 0px solid #aaa;
-}
-
-.table-info td {
-  margin: auto;
-  vertical-align: middle;
-}
-
-.table-info p {
-  margin: 0;
-}
-
-.table-info ul {
-  list-style: disc;
-  margin: 0;
-  padding-left: 2em;
-}
-
-table.info-notice {
-  background: var(--color-info-notice-bg);
-  border-left: 10px solid var(--color-info-notice-border);
-}
-
 /* key */
 
 .ctlcmd {

@@ -6,10 +6,9 @@ categories: [Import-Export]
 nav-links: true
 initial-release-date: "Dec. 9, 2015: First version Ver.1.1.1"
 release-date: "Feb. 6, 2026: Ver.2.6.3"
+source-label: 'Bundled in Evident_Viewer.jar; native library not provided'
 team-maintainer: 'EVIDENT CORPORATION (GLOB-SM-imagejplugin at evidentscientific.com)'
 ---
-
-{% include info-box source='The source code of plugin is in Evident_Viewer.jar. The source code of native library is not provided.' %}
 
 This plugin can load EVIDENT vsi/oir/omp2info file formats and show some meta data.
 

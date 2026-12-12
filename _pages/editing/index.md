@@ -271,7 +271,6 @@ The following tables list all of this site's general-purpose includes:
 | Include                                      | What needs to happen               |
 |----------------------------------------------|------------------------------------|
 | thumbnail                                    | Merge with img include             |
-| [info-box](notices#info-box)                 | Delete after migrating to statbox  |
 | clear                                        | Delete after purging all floats    |
 {:.skinny}
 

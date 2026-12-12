@@ -326,6 +326,9 @@ also allows you to potentially use syntax highlighting to futher improve readabi
 
 ### Old info-box tables
 
+{% include notice icon="info" content="This task is complete: every page now uses the
+[statbox](/editing/statbox), and the `info-box` include has been removed." %}
+
 We are retiring the `include info-box` in favor of using the wiki's `statbox`
 feature. Unfortunately, the statbox is not documented well enough yet on the
 wiki&mdash;although the [include itself describes it, including all supported
