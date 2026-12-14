@@ -37,6 +37,28 @@ After restart, run CPC from:
 Plugins > CPC
 ```
 
+## Count object centres inside another label
+
+Use the two labelled stacks in the [practice dataset](https://github.com/Jay2owe/CPC/blob/main/demo/README.md). Keep their original IDs.
+
+1. Open **Plugins > CPC > Centre-Particle Coincidence**.
+2. Select the two open label images as A and B.
+3. Choose both directions and an empty auto-save folder. Run and inspect the summary.
+
+Direction selects whose centres are tested. A centre hit counts once regardless of the number of overlapping voxels.
+
+### Read and save results
+
+Open CPC/Objects/CPC_Summary.csv for pairwise totals. Use the corresponding per-object CSV to identify which centres hit a target. Match IDs to source labels.
+
+### Worked example
+
+In the supplied example, 3 of 4 A centres fall in B (75%). Only 1 of 4 B centres falls in A (25%). Check the hit rows in each direction.
+
+If a visually overlapping object is missed, inspect the centre position. Partial overlap alone need not include the centre.
+
+[Open the separate automation guide](https://github.com/Jay2owe/CPC/blob/main/docs/FIJI.md#automation). [Run a practice analysis and export results as CSV](https://github.com/Jay2owe/CPC/blob/main/docs/Analysis.md).
+
 ## What CPC Does
 
 CPC compares segmented objects across channels. For each object in a source label image, it reads the target label image at the source object's centroid position. If that position falls inside a target object, CPC reports the source object as coincident with that target object.

@@ -40,6 +40,28 @@ After restart, run the command from:
 Analyze > 3D Objects Counter+
 ```
 
+## Count and measure connected objects
+
+Open an 8-bit stack with bright foreground on a dark background. Set voxel spacing in Image > Properties.
+
+1. Open **Analyze > 3D Objects Counter+**.
+2. Adjust the threshold on the preview and set size limits to include the objects of interest.
+3. Select Objects and the measurement table. Run and compare the numbers on the map with the rows.
+
+A threshold defines foreground. Size filters remove connected components. Redirect measures another aligned image while keeping these shapes.
+
+### Read and save results
+
+Objects shows full shapes. Centroids marks geometric centres. Centers of mass weights coordinates by intensity. Save the label map as TIFF to preserve numeric IDs. In a folder run, use batch_manifest.csv to check failures and batch_objects.csv for individual measurements.
+
+### Worked example
+
+Draw two separate filled white squares on black, away from the border. With threshold 128 and permissive filters expect two labels. Connecting them with a white line should produce one.
+
+If labels look identical, inspect pixel values. The solid display can hide different IDs.
+
+[Open the separate automation guide](https://github.com/Jay2owe/3DObjectsCounterPlus/blob/main/docs/FIJI.md#automation). [Run a practice analysis and export results as CSV](https://github.com/Jay2owe/3DObjectsCounterPlus/blob/main/docs/Analysis.md).
+
 ## Main Workflow
 
 Open a 3D stack, then run **Analyze > 3D Objects Counter+**. The dialog opens with the title `3D Objects Counter+`.

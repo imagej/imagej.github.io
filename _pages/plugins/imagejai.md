@@ -33,6 +33,28 @@ model through Ollama. Model access is configured separately from the plugin.
 Fiji must run Java 11 or newer. The embedded assistant runs from the plugin
 JAR. The optional console requires internet access for its first setup.
 
+## Turn an image-processing request into repeatable steps
+
+Use a public sample image. Check the folder privacy setting and model destination before sharing image information with an assistant.
+
+1. Open **Plugins > AI Assistant**.
+2. Choose a configured provider under Settings > Models & Agents.
+3. Ask for one change at a time. Inspect the proposed action and the active window before continuing.
+
+Standard is the initial privacy setting. Pseudonymised masks supported identifiers. On-premises limits the available providers. Use an approved local setup for restricted material.
+
+### Read and save results
+
+Inspect the changed image and any Results table separately. Save a copy as TIFF and export measurements from the Results window. Save the session macro for repeat processing.
+
+### Worked example
+
+Open Fiji's Blobs sample. Ask 'Apply a Gaussian blur with sigma 3'. Compare the softened edges against an untouched copy and inspect the recorded blur setting.
+
+If a provider disappears, check folder privacy and local availability before changing any privacy controls.
+
+[Open the separate automation guide](https://github.com/Jay2owe/ImageJAI/blob/main/docs/FIJI.md#automation). [Run a practice analysis and export results as CSV](https://github.com/Jay2owe/ImageJAI/blob/main/docs/Analysis.md).
+
 ## Standalone console setup
 
 In the assistant, open **Settings > Models & Agents**, find **ImageJ-AI Console**

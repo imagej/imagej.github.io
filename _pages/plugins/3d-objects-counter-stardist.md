@@ -38,6 +38,28 @@ StarDist detection requires TrackMate, TrackMate-StarDist, StarDist, CSBDeep, an
 
 A completely missing runtime is about 159 MB. Conflicting JARs are renamed with a dated `.disabled` suffix rather than deleted, and Fiji is not restarted automatically.
 
+## Separate touching nuclei through a stack
+
+Open a fluorescence Z-stack. Check voxel spacing in Image > Properties before measuring volume.
+
+1. Open **Analyze > 3D Objects Counter - StarDist**.
+2. Select the detection channel and Fluorescence nuclei (default).
+3. Preview individual slices, then inspect the linked objects in the stack. Enable label saving to reuse the segmentation.
+
+Probability filters weak detections. Overlap controls competing detections within a slice. Linking joins detections across slices. Minimum slices removes short tracks.
+
+### Read and save results
+
+Use the object number to match measurements to the labelled voxels. Count each linked object once across Z. Save the label image as TIFF and the measurements from the table with File > Save As.
+
+### Worked example
+
+Try a stack with a single nucleus visible on three consecutive slices. Inspect its label on each slice. A successful link yields one object with the same ID across all three.
+
+If one nucleus has multiple IDs, check slice detections before increasing the linking distance. A larger distance can also join neighbours.
+
+[Open the separate automation guide](https://github.com/Jay2owe/3DObjectsCounter-StarDist/blob/main/docs/FIJI.md#automation). [Run a practice analysis and export results as CSV](https://github.com/Jay2owe/3DObjectsCounter-StarDist/blob/main/docs/Analysis.md).
+
 ## How the 3D objects are built
 
 The Fiji StarDist detector is two-dimensional. This plugin therefore runs StarDist independently on every Z slice and uses TrackMate's LAP tracker to link detections through Z. Each linked chain becomes one labelled 3D object whose measurements are calculated from the resulting 3D label image.
