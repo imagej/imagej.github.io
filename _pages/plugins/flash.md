@@ -4,8 +4,8 @@ description: Batch fluorescence microscopy analysis in Fiji with guided project 
 categories: [Analysis, Automation, Colocalization, Segmentation, Statistics]
 source-url: https://github.com/Jay2owe/FLASH
 update-site: FLASH
-release-version: 5.0.0
-release-date: 2026-07-20
+release-version: 5.4.0
+release-date: 2026-12-14
 dev-status: Active
 support-status: Active
 team-maintainers: '@Jay2owe'
@@ -34,6 +34,70 @@ To install it:
 5. Apply changes and restart Fiji.
 
 Open the pipeline with {% include bc path="Plugins|FLASH" %}. The installation also adds {% include bc path="Plugins|FLASH Runs..." %} for run history and {% include bc path="Help|About FLASH" %}.
+
+## Measure fluorescence on practice images
+
+### Prepare your data
+
+[Download the repository ZIP](https://github.com/Jay2owe/FLASH/archive/refs/heads/master.zip) and extract it. Open [demo/data](https://github.com/Jay2owe/FLASH/tree/master/demo/data) to locate the twelve simulated TIFF stacks. Select only the TIFFs for analysis. Leave `pixel_truth.csv` aside for checking the answers. Put the project output in a separate empty folder.
+
+Each file represents one subject, with five depth slices and two channels. Channel 1 is a simulated nuclear stain (DAPI) and channel 2 is Signal. Each pixel covers one square micrometre. The slices are two micrometres apart. Confirm those values in **Image > Properties** if you are checking an individual stack.
+
+### Run in Fiji
+
+1. Open **Plugins > FLASH**. Choose **+ New project**, give it a name and choose an empty **Output root**. Add the twelve TIFFs and choose **Save & Open**.
+2. Choose **Clear Recipe**. Select **Set Up Configuration** and **Fluorescence Intensity Analysis**. Leave the presentation and object analysis modules off. Choose **Check my data**, then **Run**.
+3. In setup, name the channels **DAPI** and **Signal** in that order. Use all five slices. For the raw measurements, leave deconvolution off and keep the input pixels unchanged.
+4. With no saved regions, choose **Analyse Full Images**. Use **ROI mean - all channels**. A region of interest (ROI) here covers the entire plane. Complete the intensity run.
+5. Open the output folder and find the Signal table below. Check the unfiltered column first. The practice macro also fixes the filter steps so the filtered and unfiltered measurements agree.
+
+### Settings
+
+| Question | Choose | What changes |
+|---|---|---|
+| How strong is the signal across each whole region? | ROI mean - all channels | Every measured channel uses the whole region. |
+| How much of the region is positive? | Area fraction (% positive) | Thresholds define the positive pixels. Check the mask before comparing conditions. |
+| Where are bright spots? | Threshold puncta only | Applies thresholds to punctate channels and keeps cellular channels as whole-region measurements. |
+| How much signal is inside a neuronal mask? | NeuN-restricted signal | Restricts other channels to pixels positive for the NeuN marker. |
+| How do I use only left-side regions? | Hemisphere-LH-only ROI measurement | Selects region sets with LH in their name. |
+
+For a different question, start with **Quick cell count** for objects or **Standard 3D + Intensity** for both. Check which modules the recipe selected. **Presentation** and **Make Representative Image Figure** are separate from measuring intensity.
+
+### Read and save results
+
+Open the project output folder. The tables are already saved as comma-separated values (CSV). Open them in a spreadsheet and import the subject column as text.
+
+| Location under `FLASH/Results/` | How to use it |
+|---|---|
+| `Tables/Intensity/DAPI.csv` | Look up the nuclear stain measurement. |
+| `Tables/Intensity/Signal.csv` | Look up the second channel for the same subject and slice. |
+| `Run Records/` | Check settings for a run. Open **Plugins > FLASH Runs...** to browse the history. |
+| `Tables/Project Summary/` | Find combined tables after running **Combine results per condition / animal**. |
+
+For this practice run, each channel has 60 rows. The five slices from each subject are repeated measurements. There are twelve subjects in total.
+
+| Column | Meaning |
+|---|---|
+| `Animal Name` | Subject identifier, including the `Simulated-` prefix. |
+| `z` | Slice number starting at 1. Match this and the subject across channels. |
+| `IntDen_Unfiltered` | Mean unfiltered intensity times the measured area. This uses the original pixels. |
+| `IntDen` | Integrated intensity after the chosen filtering, across the region. |
+| `%Area` | Area fraction reported for the filtered region. Check the threshold settings when interpreting it. |
+| `IntDen_binarized` | Raw signal inside the threshold mask, when enabled. |
+| `%Area_binarized` | Area fraction reported for the binary measurement, when enabled. |
+
+### Worked example
+
+Open `Signal.csv`, filter **Animal Name** to **Simulated-A01** and **z** to **1**. Compare with [the supplied answers](https://github.com/Jay2owe/FLASH/blob/master/demo/data/pixel_truth.csv) using **A01**, **Signal**, **1**.
+
+| Channel | Slice | Expected unfiltered integrated intensity |
+|---|---:|---:|
+| DAPI | 1 | 96,946 |
+| Signal | 1 | 94,937 |
+
+The Signal plane has 64 × 64 pixels. Divide 94,937 by 4,096 to get a mean of about 23.18 intensity units. On these images each pixel covers one square micrometre, so the pixel sum equals integrated intensity numerically. On your own images divide by the calibrated area. Slice spacing does not enter a single-plane area calculation.
+
+[Illustrated instructions for each task](https://github.com/Jay2owe/FLASH/blob/master/docs/Workflows.md) include setup, image preparation, object analysis, statistics and spreadsheet export.
 
 ## Projects and Main Window
 
@@ -293,6 +357,17 @@ FLASH opens even when optional dependencies are missing. Features that need them
 The main-window **Dependencies** button opens **Pipeline Dependencies**, which checks each runtime and identifies the affected features. Depending on the selected workflow, optional runtimes can include Bio-Formats, 3D Objects Counter, 3D Objects Counter+, mcib3d, StarDist/TrackMate, TensorFlow native libraries, Cellpose, Apache POI, JTS, Coloc 2, deconvolution engines, PSF Generator, and supporting image-processing libraries.
 
 ## Macro and Headless Use
+
+FLASH 5.4.0 adds a [Java and Groovy project pipeline](https://github.com/Jay2owe/FLASH/blob/master/docs/Pipeline.md), [whole-image measurements](https://github.com/Jay2owe/FLASH/blob/master/docs/Intensity-API.md) and [3D object measurements](https://github.com/Jay2owe/FLASH/blob/master/docs/Objects-API.md).
+
+[Run the complete practice macro](https://github.com/Jay2owe/FLASH/blob/master/demo/README.md#run-in-fiji) to copy the artificial inputs and create two intensity tables.
+
+For an existing configured project, open **Plugins > New > Macro**, paste this code and choose **Run**. Select the project root containing the FLASH folder. This example uses the project's saved settings.
+
+```java
+project = getDirectory("Choose a configured FLASH project");
+run("FLASH", "dir=[" + project + "] run_intensity parallel=false threads=1 no_aggregate");
+```
 
 FLASH can be driven from ImageJ macros and headless workflows after a project configuration exists. For example:
 

@@ -35,6 +35,32 @@ To install it:
 
 Run the plugin from {% include bc path="Plugins|Figure Panel Builder" %}.
 
+## Make a figure with comparable panels
+
+Prepare two images with the same channels and known calibration. Use a separate export folder.
+
+1. Open **Plugins > Figure Panel Builder**.
+2. Load the folder and check the proposed labels.
+3. Select both images, set channel colours and lock comparable ranges. Arrange the panels, preview and export.
+
+![Channel selection and display controls](https://raw.githubusercontent.com/Jay2owe/FigurePanelBuilder/main/docs/gui-screenshots/03_step2_channels.png)
+
+Channel selection and display controls.
+
+Shared display ranges let you compare brightness. Check clipping before adding annotations. Use Quick Grid for a simple arrangement.
+
+### Read and save results
+
+Open figure.png for review or figure.svg for layout work. In Supporting files, manifest.csv records sources and ranges, selection.csv explains selection and panels contains channel TIFFs.
+
+### Worked example
+
+Place two copies of one image side by side with identical ranges. They should look alike. Compare their manifest entries before applying the same settings to two samples.
+
+If one panel looks brighter, check that channel order and display limits match before interpreting it.
+
+[Open the separate automation guide](https://github.com/Jay2owe/FigurePanelBuilder/blob/main/docs/FIJI.md#automation). [Run a practice analysis and export results as CSV](https://github.com/Jay2owe/FigurePanelBuilder/blob/main/docs/Analysis.md).
+
 ## Guided Workflow
 
 The **Figure Panel Builder** window can switch to full-screen mode and keeps completed stages available for review. Its stages are **Images**, **Channels**, **Choose images**, **Layout**, and **Export**.
