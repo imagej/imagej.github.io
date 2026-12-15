@@ -4,8 +4,8 @@ description: Build comparable publication figures from multi-channel microscopy 
 categories: [Visualization, Analysis, Automation]
 source-url: https://github.com/Jay2owe/FigurePanelBuilder
 update-site: FigurePanelBuilder
-release-version: 0.1.0
-release-date: 2026-08-06
+release-version: 0.4.0
+release-date: 2026-11-18
 dev-status: Active
 support-status: Active
 team-maintainers: '@Jay2owe'
@@ -16,6 +16,8 @@ license-label: BSD-3-Clause
 Figure Panel Builder is an ImageJ/Fiji plugin for assembling publication figures from folders of multi-channel microscopy images. It keeps channel appearance comparable by applying one locked display range per channel across every compared image, guides the choice of an exact representative section for each group, and records the metadata and rendering decisions used to build the figure.
 
 The plugin combines image discovery, editable experimental labels, representative-section guidance, section-level cross-group comparison, layout and annotation editing, and publication export in one five-stage workflow. A separate **Quick grid** route is available when every discovered image should be arranged without representative selection.
+
+For scripts and notebooks, [FigurePanelBuilder on PyPI](https://pypi.org/project/FigurePanelBuilder/) works directly with TIFF files and NumPy arrays without Fiji. The [Python guide](https://github.com/Jay2owe/FigurePanelBuilder/blob/main/docs/Python.md) shows how to try synthetic images, extract measurements and export panels. Use the Fiji plugin below for the interactive layout editor, Bio-Formats containers and saved Fiji projects.
 
 ## Installation
 
