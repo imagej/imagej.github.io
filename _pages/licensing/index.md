@@ -6,12 +6,12 @@ section: Contribute:Licensing
 
 {% include notice icon="info" content="This page describes the *legal* structure of [SciJava](/libs/scijava) projects.
 
--   For information on their *technical* structure, see [Architecture](/develop/architecture).
--   For information on their *social* structure, see [Governance](/contribute/governance)." %}
+-   For information on their *technical* structure, see [Architecture](https://scijava.org/components/stack/).
+-   For information on their *social* structure, see [Governance](https://scijava.org/team/governance/)." %}
 
 The [ImageJ2](/software/imagej2) project, and related projects in the
 [SciJava](/libs/scijava) component collection, are licensed as
-[open source](/licensing/open-source) software (OSS) projects.
+[open source](https://scijava.org/team/open-source/) software (OSS) projects.
 
 For an introduction to OSS licensing, see
 [http://choosealicense.com/](http://choosealicense.com/).
@@ -101,7 +101,7 @@ The following table summarizes the dominant license of each project's components
       <td>✅</td>
     </tr>
     <tr>
-      <th colspan=14 style="text-align: center"><a href="/develop/architecture">ImageJ2 software stack</a></th>
+      <th colspan=14 style="text-align: center"><a href="https://scijava.org/components/stack/">ImageJ2 software stack</a></th>
     </tr>
     <tr>
       <td><img src="/media/icons/scijava.png" alt="SciJava" width="48"></td>

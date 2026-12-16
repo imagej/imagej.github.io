@@ -25,7 +25,7 @@ First, you have to [download and build Fiji](/software/fiji/building-from-source
 
 ## Building Fiji
 
-Fiji is organized into a set of [Maven](/develop/maven) projects. For convenience and speed, there is [SciJava](/libs/scijava)'s minimal Maven-lookalike [MiniMaven](/develop/minimaven) to build Fiji, but it is recommended to use an [Integrated Development Environment](/develop/ides), or at least real Maven.
+Fiji is organized into a set of [Maven](/develop/maven) projects. For convenience and speed, there is [SciJava](/libs/scijava)'s minimal Maven-lookalike [MiniMaven](https://github.com/scijava/minimaven#readme) to build Fiji, but it is recommended to use an [Integrated Development Environment](/develop/ides), or at least real Maven.
 
 For details, please see [Downloading and Building Fiji From Source](/software/fiji/building-from-source). See also the [Supported Compilers](/develop/supported-compilers) page for more information.
 

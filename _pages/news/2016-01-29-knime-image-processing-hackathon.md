@@ -147,7 +147,7 @@ PlotData=
     -   Added a View marker interface to ImgLib2, to facilitate "lightweight" ops ({% include github org='imglib' repo='imglib2' pr='116' label='view-marker' %})
     -   Helped clean up {% include person id='tibuch' %}'s Ops Views PR ({% include github org='imagej' repo='imagej-ops' pr='168' label='views' %})
     -   Helped {% include person id='hinerm' %} a bit with the Renjin script language ([1](https://github.com/scijava/scripting-renjin/compare/8c65d9ae8ca30ffe3c6b3e70e1dd88222e07a52c%5E...f6fffb4117bed4c37811fa64a114145ce0b5c938))
-    -   Helped {% include person id='fjug' %} and {% include person id='tpietzsch' %} establish [Jenkins](/develop/jenkins) jobs for [MPI-CBG projects](http://jenkins.imagej.net/view/MPI-CBG/)
+    -   Helped {% include person id='fjug' %} and {% include person id='tpietzsch' %} establish [Jenkins](https://scijava.org/build/ci-and-releasing/) jobs for [MPI-CBG projects](http://jenkins.imagej.net/view/MPI-CBG/)
 
 <!-- -->
 

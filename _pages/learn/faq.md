@@ -202,7 +202,7 @@ Doing this is not recommended:
 
 -   Fiji plugin authors test their plugins in Fiji, not plain [ImageJ](/software/imagej).
 -   An increasing number of plugins use features of [ImageJ2](/software/imagej2), which are not available in the original [ImageJ](/software/imagej).
--   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](https://scijava.org/build/versioning/) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](/contribute/governance) have already solved this problem for the [Fiji](/software/fiji) distribution.
+-   If you install multiple plugins with complex dependency chains in this manner, you may have dependency [version](https://scijava.org/build/versioning/) conflicts. For things to work, you will need to ensure that all the library versions are compatible. The [Fiji maintainers](https://scijava.org/team/governance/#scijava-software-stack) have already solved this problem for the [Fiji](/software/fiji) distribution.
 
 So you could save yourself a lot of pain by using Fiji instead.
 
@@ -244,7 +244,7 @@ For details, please refer to our page on [Maven](/develop/maven).
 
 ## What is MiniMaven and why did you create it?
 
-Please refer to the [MiniMaven](/develop/minimaven) and [Supported Compilers](/develop/supported-compilers) pages for an explanation.
+Please refer to the [MiniMaven](https://github.com/scijava/minimaven#readme) and [Supported Compilers](/develop/supported-compilers) pages for an explanation.
 
 ## How do I create a new ImageJ plugin using Maven?
 
@@ -269,10 +269,10 @@ Over the years we evolved a development style as follows:
 
 This development style has been adopted by the [ImageJ2 team](/people), with two additions (making the fall-out step much smaller):
 
--   tests are added as automated regression tests (to be run by the [continuous integration](/develop/ci) whenever new changes were pushed) whenever possible.
+-   tests are added as automated regression tests (to be run by the [continuous integration](https://scijava.org/build/ci-and-releasing/) whenever new changes were pushed) whenever possible.
 -   merges are usually done with `--no-ff`, so that even fast-forwarding branches (i.e. rebased on top of *master*) will get a merge commit in which the branch is described more broadly.
 
-See also [coding style](/develop/coding-style).
+See also [coding style](https://scijava.org/team/coding-style/).
 
 ## Class loading issue in 3-rd party libraries (e.g. JPPF)
 
@@ -329,13 +329,13 @@ If your software is written in Java, we recommend using [Maven](/develop/maven) 
 
 If your software is written in another language such as C or Python, there are [many ways to integrate Java functionality](http://loci.wisc.edu/bio-formats/interfacing-non-java-code). You must choose which one is best for your particular requirements.
 
-To facilitate some use cases, we provide a script for generating a combined bundle of all ImageJ-related JARs in a single [uber-JAR](/develop/uber-jars) library. To use, check out the ImageJ [source code](/develop/source) and execute:
+To facilitate some use cases, we provide a script for generating a combined bundle of all ImageJ-related JARs in a single [uber-JAR](https://scijava.org/build/uber-jars/) library. To use, check out the ImageJ [source code](/develop/source) and execute:
 
 > `mvn -Pdeps package`
 
 For convenience, we provide a build of this combined JAR file (with suffix `-all`) from the latest DEVELOPMENT, UNSTABLE version of ImageJ. This build includes the latest changes on the {% include github repo='imagej' label='master branch of the source repository' %}. It has not been thoroughly tested and may contain new bugs.
 
-In some cases, use of this JAR file is appropriate and convenient; for example, [CellProfiler](http://cellprofiler.org/) uses it to integrate with ImageJ. However, you should consider carefully what would be best for your project; see the [Uber-JAR](/develop/uber-jars) page for further information.
+In some cases, use of this JAR file is appropriate and convenient; for example, [CellProfiler](http://cellprofiler.org/) uses it to integrate with ImageJ. However, you should consider carefully what would be best for your project; see the [Uber-JAR](https://scijava.org/build/uber-jars/) page for further information.
 
 ## Does ImageJ work on mobile devices such as Android?
 
@@ -407,7 +407,7 @@ Please see [Report a Bug](/discuss/bugs)' %}. While private mail might seem more
 
 ## I reported an issue, but it is still not fixed! Why not?
 
-[ImageJ](/software/imagej) and its [variants](/learn/flavors) are [open source](/licensing/open-source) community projects. The list of [contributors](/people) is large but many of the people involved are not paid to work on it. We greatly value community contributions and assistance.
+[ImageJ](/software/imagej) and its [variants](/learn/flavors) are [open source](https://scijava.org/team/open-source/) community projects. The list of [contributors](/people) is large but many of the people involved are not paid to work on it. We greatly value community contributions and assistance.
 
 There are not many professional developers whose formal jobs include responding to and addressing bug reports. These developers are not paid *solely* to fix bugs—rather, they are working to solve scientific problems and to advance the software's capabilities. And their attention is spread thin across many projects: [ImageJ](https://github.com/imagej), [Fiji](https://github.com/fiji), [SCIFIO](https://github.com/scifio), [SciJava](https://github.com/scijava), [LOCI](https://github.com/uw-loci), [OME](https://github.com/openmicroscopy), [ImgLib2](https://github.com/imglib), [OpenSPIM](https://github.com/openspim), and others.
 
@@ -461,7 +461,7 @@ A shorter term pragmatic solution would be an ImageJ web client that connects to
 
 ## Why is open software vital to science?
 
-See the [Open Source](/licensing/open-source) page!
+See the [Open Source](https://scijava.org/team/open-source/) page!
 
 ## Is Java still free and open source? I heard Oracle is charging for Java now!
 

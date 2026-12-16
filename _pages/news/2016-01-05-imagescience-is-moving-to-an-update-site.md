@@ -19,7 +19,7 @@ There is also a fifth plugin, [NeuronJ](/plugins/neuronj), which is now part of 
 
 The main reasons for the switch are:
 
--   To give Erik more control over the [development lifecycle](/develop/releasing) ([versioning](/develop/versioning), [releases](/develop/releasing), etc.).
+-   To give Erik more control over the [development lifecycle](https://scijava.org/build/lifecycle/) ([versioning](https://scijava.org/build/versioning/), [releases](https://scijava.org/build/lifecycle/), etc.).
 -   To avoid a licensing conflict between Fiji's [GPL](/licensing/gpl) license and [ImageScience's proprietary one](http://www.imagescience.org/meijering/software/imagescience/).
 
 ## How does this affect users?

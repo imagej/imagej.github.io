@@ -20,7 +20,7 @@ See the [Fiji downloads](/software/fiji/downloads) page for older versions.
 
 ## License
 
-Fiji is released as [open source](/licensing/open-source) under the [GNU General Public License](/licensing/gpl).
+Fiji is released as [open source](https://scijava.org/team/open-source/) under the [GNU General Public License](/licensing/gpl).
 
 Fiji builds on top of the [ImageJ2](/software/imagej2) core, which is licensed under the permissive [BSD 2-Clause license](/licensing/bsd).
 
@@ -40,7 +40,7 @@ Fiji is supported by several laboratories and institutions:
 -   The [Tomancak](/people/tomancak) lab at [MPI-CBG](/orgs/mpi-cbg) and the [CSBD](/orgs/csbd).
 -   Individuals at [many other institutions worldwide](/people).
 
-Fiji is an [open source](/licensing/open-source) project, so everybody is welcome to contribute with plugins, patches, bug reports, tutorials, documentation, and artwork.
+Fiji is an [open source](https://scijava.org/team/open-source/) project, so everybody is welcome to contribute with plugins, patches, bug reports, tutorials, documentation, and artwork.
 
 If you'd like to share an idea or project, please [share them with the community](/discuss).
 

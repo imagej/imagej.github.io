@@ -11,7 +11,7 @@ team-maintainers: "Insight Software Consortium | https://itk.org/"
 forum-tag: itk
 ---
 
-The Insight Toolkit (ITK) is a cross-platform, [open-source](/licensing/open-source) application development framework widely used for the development of image [segmentation](/imaging/segmentation) and image registration programs.
+The Insight Toolkit (ITK) is a cross-platform, [open-source](https://scijava.org/team/open-source/) application development framework widely used for the development of image [segmentation](/imaging/segmentation) and image registration programs.
 
 # ITK integration with ImageJ
 

@@ -10,10 +10,10 @@ If you create a useful extension of ImageJ—e.g., a [plugin](/plugins), [script
     -   A\) [create your own update site](/update-sites/setup); or
     -   B\) [bundle your plugin with Fiji](/contribute/fiji).
 2.  Sharing the extension's **source code**:
-    -   Make your project [open source](/licensing/open-source).
+    -   Make your project [open source](https://scijava.org/team/open-source/).
     -   Host it on [GitHub](/develop/github).
-    -   Use [Maven](/develop/maven) to build and SemVer for [versioning](/develop/versioning).
-    -   Use [GitHub Actions](/develop/github-actions) for continuous integration and artifact deployment to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
+    -   Use [Maven](/develop/maven) to build and SemVer for [versioning](https://scijava.org/build/versioning/).
+    -   Use [GitHub Actions](https://scijava.org/build/ci-and-releasing/) for continuous integration and artifact deployment to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 3.  **Documenting** how the extension works:
     -   Create a page here on the [ImageJ Wiki](/).
 
@@ -58,10 +58,10 @@ Tag the `@fiji` team in an [ImageJ Forum](/discuss) post to initiate a request.
 
 **Benefits:**
 * Your extension is available with Fiji out of the box.
-* A [Fiji maintainer](/contribute/governance) will help you to manage your project.
+* A [Fiji maintainer](https://scijava.org/team/governance/#scijava-software-stack) will help you to manage your project.
 * You can lean on existing tools and documentation to maintain [reproducibility](https://scijava.org/build/reproducible-builds/) of your project.
 * Your project will always be compatible with the latest Fiji distribution.
-* [GitHub Actions](/develop/github-actions) automatically tests your project for errors, deploying successful builds to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
+* [GitHub Actions](https://scijava.org/build/ci-and-releasing/) automatically tests your project for errors, deploying successful builds to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/).
 
 **Caveats:**
 You must abide by the [Fiji contribution requirements](/contribute/fiji), and rely on a Fiji maintainer (for now) to upload new versions for you.
@@ -75,7 +75,7 @@ There are many code-hosting sites to choose from, such as GitLab, BitBucket, and
 The ImageJ and Fiji projects use GitHub because it has the most critical mass. Maybe someday, GitHub will [stop being so awesome](https://en.wikipedia.org/wiki/Enshittification) and we will be forced to migrate everything to somewhere more open like [Codeberg](https://codeberg.org/). But for now, GitHub is an incredible service, and everything being backed by [Git](/develop/git) means that we could migrate if necessary.
 " %}
 
-If you want to facilitate good science, please [share your source code](/licensing/open-source). Otherwise, your extension is a black box and its results are not verifiable.
+If you want to facilitate good science, please [share your source code](https://scijava.org/team/open-source/). Otherwise, your extension is a black box and its results are not verifiable.
 
 ### Steps
 
@@ -83,7 +83,7 @@ If you want to facilitate good science, please [share your source code](/licensi
 2. [Create a new repository](https://help.github.com/articles/create-a-repo) for your project.
 3. [Push your code](https://help.github.com/articles/pushing-to-a-remote) there.
 4. [Learn Git](/develop/git) to manage your code effectively.
-5. Optionally, if your extension is [distributed with Fiji](/contribute/fiji), you can transfer your repository to the `fiji` organization on GitHub, so that [Fiji maintainers](/contribute/governance) help you to manage your project more easily.
+5. Optionally, if your extension is [distributed with Fiji](/contribute/fiji), you can transfer your repository to the `fiji` organization on GitHub, so that [Fiji maintainers](https://scijava.org/team/governance/#scijava-software-stack) help you to manage your project more easily.
 
 ### Advantages
 

@@ -96,7 +96,7 @@ public class My_Plugin implements PlugIn {
 
 The {% include github org='imagej' repo='example-legacy-plugin' label='example-legacy-plugin project' %} provides a working example, and documentation, illustrating how an ImageJ plugin should be structured from a "best practices in Maven" point of view.
 
-Using this project requires a basic understanding of [Git](/develop/git) and [Maven](/develop/maven); thus if you are already familiar with the ImageJ 1.x API, this is a reasonable starting point to learn the [project management](/develop/project-management) tools used in [ImageJ2 development](/develop/plugins).
+Using this project requires a basic understanding of [Git](/develop/git) and [Maven](/develop/maven); thus if you are already familiar with the ImageJ 1.x API, this is a reasonable starting point to learn the [project management](/develop/#key-developer-tools) tools used in [ImageJ2 development](/develop/plugins).
 
 # Basic workflow
 
@@ -401,6 +401,6 @@ See guides on:
 
 -   [Developing in Eclipse](/develop/eclipse)
 -   [Plugin distribution](/contribute/distributing)
--   [Development lifecycle](/develop/releasing)
+-   [Development lifecycle](https://scijava.org/build/lifecycle/)
 -   [Debugging practice](/develop/debugging-exercises)
 -   [ImageJ1-ImageJ2 cheat sheet](/develop/ij1-ij2-cheat-sheet)

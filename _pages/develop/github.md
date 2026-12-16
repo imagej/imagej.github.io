@@ -3,7 +3,7 @@ title: GitHub
 section: Extend:Development:Tools
 ---
 
-In the [ImageJ](/software/imagej) and related [SciJava](/libs/scijava) projects, we make extensive use of [GitHub](https://github.com/), a website that hosts [open source](/licensing/open-source) projects for free.
+In the [ImageJ](/software/imagej) and related [SciJava](/libs/scijava) projects, we make extensive use of [GitHub](https://github.com/), a website that hosts [open source](https://scijava.org/team/open-source/) projects for free.
 
 Here are a few tips how to interact via GitHub more effectively:
 
@@ -36,7 +36,7 @@ Sometimes, a commit will mix whitespace changes with other changes, making the f
 
 # Editing files
 
-If you want to modify some file's contents and you are certain that the changes do not need to be tested locally, you can press the `Edit` button on the upper right corner after navigating to the file in question (in case you don't have *Push* permission on the repository in question, this will *fork* the project at the same time). This will let you edit the file online and commit the changes after providing a commit message (you should still try to write a [meaningful commit message](/develop/coding-style#scm-history), of course).
+If you want to modify some file's contents and you are certain that the changes do not need to be tested locally, you can press the `Edit` button on the upper right corner after navigating to the file in question (in case you don't have *Push* permission on the repository in question, this will *fork* the project at the same time). This will let you edit the file online and commit the changes after providing a commit message (you should still try to write a [meaningful commit message](https://scijava.org/team/working-together/#commits-and-history), of course).
 
 # Working with Pull Requests
 

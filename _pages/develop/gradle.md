@@ -9,7 +9,7 @@ title: Gradle
 
 ## Deploying on Scijava Maven using Gradle and GitHub actions
 
-Any maven project depending on [`pom-scijava`](https://github.com/scijava/pom-scijava) can be deployed on scijava maven pretty easily using [`scijava-scripts`](https://github.com/scijava/scijava-scripts). See [Maven](/develop/maven) and [GitHub actions](/develop/github-actions) for more information.
+Any maven project depending on [`pom-scijava`](https://github.com/scijava/pom-scijava) can be deployed on scijava maven pretty easily using [`scijava-scripts`](https://github.com/scijava/scijava-scripts). See [Maven](/develop/maven) and [GitHub actions](https://scijava.org/build/ci-and-releasing/) for more information.
 
 If, for some reason, you have a gradle managed project instead of a maven project (for a QuPath extension for instance), it's nonetheless possible to upload it to scijava maven, with some limitations.
 
@@ -18,7 +18,7 @@ If, for some reason, you have a gradle managed project instead of a maven projec
 ### Requirements for maven deployment
 Suppose that you have a gradle project with minimal dependencies and you want to upload the resulting built jar to scijava maven. First you need to host your project on github, and your github organisation needs to be allowed to deploy on scijava maven:
 
--   Host your [open-source](/licensing/open-source) project on [GitHub](/develop/github).
+-   Host your [open-source](https://scijava.org/team/open-source/) project on [GitHub](/develop/github).
 -   Contact a SciJava admin (@ctrueden, @hinerm, @tpietzsch) on the [Image.sc Zulip](https://imagesc.zulipchat.com/) or the [Image.sc Forum](http://forum.image.sc/) and request that they add the authentication secrets for deployment to your organization.
 
 

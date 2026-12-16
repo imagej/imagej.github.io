@@ -16,7 +16,7 @@ For instructions on plugin development for the original [ImageJ](/software/image
 
 ## Requirements
 
-As ImageJ2 is built using the [SciJava principles of project management](/develop/project-management), this guide assumes a basic familiarity with these topics and tools, especially:
+As ImageJ2 is built using the [SciJava principles of project management](/develop/#key-developer-tools), this guide assumes a basic familiarity with these topics and tools, especially:
 
 |   |   |
 |---|---|
@@ -234,7 +234,7 @@ These projects are examples of specific *use cases* within the ImageJ API.
 
 ### General guidelines
 
-ImageJ adheres to [interface-driven design](/develop/coding-style#interface-driven-design). From a practical point of view, this means:
+ImageJ adheres to [interface-driven design](https://scijava.org/team/coding-style/#interface-driven-design). From a practical point of view, this means:
 
 If you are **creating** a new plugin type...
 
@@ -286,7 +286,7 @@ There are further guides available dedicated to developing particular types of p
 Once you have completed plugins and want to get them out to users, you can familiarize yourself with the articles on:
 
 -   [Plugin distribution](/contribute/distributing)
--   [The development lifecycle](/develop/releasing)
+-   [The development lifecycle](https://scijava.org/build/lifecycle/)
 -   [Core contribution requirements](/contribute/fiji)
 
 As always, if you ever need assistance, [just ask](/discuss)!

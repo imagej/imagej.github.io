@@ -7,7 +7,7 @@ nav-links: true
 {% include notice icon="info" content='This page describes how to *cite* [ImageJ](/software/imagej) and related projects.
 
 -   For information on who *contributes* to these projects, see [Contributors](/people).
--   For information on who *maintains* these projects, see [Governance](/contribute/governance).
+-   For information on who *maintains* these projects, see [Governance](https://scijava.org/team/governance/).
 -   For information on how these projects are *funded*, see [Funding](/contribute/funding).' %}
 
 ## Guidelines

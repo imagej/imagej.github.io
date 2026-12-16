@@ -6,7 +6,7 @@ nav-links: true
 
 {% include notice icon="osi-symbol" content="The [ImageJ](/software/imagej)
   project, and related projects in the [SciJava](/libs/scijava)
-  software ecosystem, are [open source](/licensing/open-source) software
+  software ecosystem, are [open source](https://scijava.org/team/open-source/) software
   projects. See the [Licensing](/licensing) page for details." %}
 
 Everybody is welcome to [contribute](/contribute) with [plugins](/plugins),
@@ -56,7 +56,7 @@ We strive for ***centralized documentation and online resources***. Creating you
 
 Submit patches to [ImageJ2](/software/imagej2) via [pull requests](https://help.github.com/articles/using-pull-requests/) against [ImageJ2's source on GitHub](https://github.com/imagej).
 
-Note that since ImageJ2 has a modular [architecture](/develop/architecture), it is possible that your change would be more applicable to one of the supporting technologies such as [ImgLib2](https://github.com/imglib), [SCIFIO](https://github.com/scifio) or [SciJava](https://github.com/scijava).
+Note that since ImageJ2 has a modular [architecture](https://scijava.org/components/stack/), it is possible that your change would be more applicable to one of the supporting technologies such as [ImgLib2](https://github.com/imglib), [SCIFIO](https://github.com/scifio) or [SciJava](https://github.com/scijava).
 
 ### ImageJ
 

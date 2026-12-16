@@ -49,7 +49,7 @@ table.help-me-decide li {
   </ul></td>
   <td><ul>
     <li><a href="https://imagej.net/presentations/2017-02-16-imagej2-neubias/#/24">More powerful</a></li>
-    <li>Robust <a href="/develop/architecture">software architecture</a></li>
+    <li>Robust <a href="https://scijava.org/components/stack/">software architecture</a></li>
     <li>Advanced <a href="/scripting">scripting</a> features</li>
     <li><a href="/licensing">Licensed as permissive open source</a></li>
     <li><a href="/libs/imagej-legacy">Backwards compatible with the original ImageJ</a></li>

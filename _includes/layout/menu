@@ -101,11 +101,10 @@
             {% include menu/section-end %} <!-- Extend/Scripting -->
 
             {% include menu/section title="Development" link="/develop" %}
-              <li><a href="/develop/philosophy">Philosophy</a></li>
-              <li><a href="/develop/architecture">Architecture</a></li>
+              <li><a href="https://scijava.org/team/philosophy/">Philosophy</a></li>
+              <li><a href="https://scijava.org/components/stack/">Architecture</a></li>
               <li><a href="/develop/source">Source code</a></li>
-              <li><a href="/develop/project-management">Project management</a></li>
-              <li><a href="/develop/coding-style">Coding style</a></li>
+              <li><a href="https://scijava.org/team/coding-style/">Coding style</a></li>
               <li><a href="/develop/javadoc">Using Javadoc</a></li>
               <li><a href="/develop/debugging">Debugging</a></li>
               <li><a href="/develop/wish-list">Wish list</a></li>
@@ -113,7 +112,7 @@
               {% include menu/section title="Tools" %}
                 <li><a href="/develop/github">GitHub</a></li>
                 <li><a href="/develop/maven">Maven</a></li>
-                <li><a href="/develop/ci">CI/CD</a></li>
+                <li><a href="https://scijava.org/build/ci-and-releasing/">CI/CD</a></li>
                 <li><a href="/develop/dotfiles">Dotfiles</a></li>
 
                 {% include menu/section title="IDEs" link="/develop/ides" %}
@@ -127,7 +126,7 @@
               {% include menu/section title="Guides" %}
                 <li><a href="/develop/plugins">Writing plugins</a></li>
                 <li><a href="/develop/improving-the-code">Contributing to a plugin</a></li>
-                <li><a href="/develop/releasing">Development lifecycle</a></li>
+                <li><a href="https://scijava.org/build/lifecycle/">Development lifecycle</a></li>
                 <li><a href="/develop/building-a-pom">Building a POM</a></li>
                 <li><a href="/develop/debugging-exercises">Hands-on debugging</a></li>
                 <li><a href="/develop/writing-ops">Adding new ops</a></li>
@@ -136,9 +135,9 @@
                 <li><a href="/develop/tips">Tips for developers</a></li>
                 <li><a href="/develop/cpp-tips">Tips for C++ developers</a></li>
                 <li><a href="/develop/ij1-plugins">ImageJ 1.x plugins</a></li>
-                <li><a href="/develop/versioning">Versioning</a></li>
+                <li><a href="https://scijava.org/build/versioning/">Versioning</a></li>
                 <li><a href="/develop/logging">Logging</a></li>
-                <li><a href="/develop/uber-jars">Uber-JARs</a></li>
+                <li><a href="https://scijava.org/build/uber-jars/">Uber-JARs</a></li>
               {% include menu/section-end %} <!-- Extend/Development/Guides -->
 
               {% include menu/section title="Git" link="/develop/git" %}
@@ -161,12 +160,12 @@
             <li><a href="/contribute/citing">Citing</a></li>
             <li><a href="/people">Contributors</a></li>
             <li><a href="/orgs">Organizations</a></li>
-            <li><a href="/contribute/governance">Governance</a></li>
+            <li><a href="https://scijava.org/team/governance/">Governance</a></li>
             <li><a href="/contribute/funding">Funding</a></li>
             <li><a href="/contribute/fiji">Contributing to Fiji</a></li>
 
             {% include menu/section title="Licensing" link="/licensing" %}
-              {% include menu/section title="Open Source" link="/licensing/open-source" %}
+              {% include menu/section title="Open Source" link="https://scijava.org/team/open-source/" %}
                 <li><a href="/licensing/apache">Apache</a></li>
                 <li><a href="/licensing/bsd">BSD</a></li>
                 <li><a href="/licensing/epl">EPL</a></li>

@@ -17,7 +17,11 @@ It is also a collection of foundational software libraries, upon which
 of the ImageJ ecosystem, including core ImageJ2 libraries, are built according
 to SciJava development practices.
 
-SciJava is documented on its own website, [scijava.org](https://scijava.org/):
+SciJava is documented on its own website:
+
+{% include link-banner url="https://scijava.org/" %}
+
+Good places to start:
 
 -   [What SciJava is](https://scijava.org/), and who builds on it.
 -   [Components](https://scijava.org/components/): the SciJava libraries, tools, and build infrastructure.

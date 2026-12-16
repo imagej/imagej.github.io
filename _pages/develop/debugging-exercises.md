@@ -11,7 +11,7 @@ If you are a *user* looking to troubleshoot issues, see the [Troubleshooting](/l
 
 ## Requirements
 
-As Fiji is built using the [SciJava principles of project management](/develop/project-management), this guide assumes a basic familiarity with these topics and tools, especially:
+As Fiji is built using the [SciJava principles of project management](/develop/#key-developer-tools), this guide assumes a basic familiarity with these topics and tools, especially:
 
 -   [Git](/develop/git)
 -   [Maven](/develop/maven)
@@ -282,7 +282,7 @@ Since we already followed these best practices, we can now finally debug our plu
 
 -   Practice using [git bisect](https://git-scm.com/docs/git-bisect) to locate historical breakages
 
-Debugging code directly via the techniques we've discussed thus far is not always practical. If the code is excessively complex, or the problem subtle, it may not be practical to try and step through code execution - you may not even be sure where to start. Keeping code well-structured and well-documented can help here, but we have another resource to draw on: the history of changes to our code, via git commits - assuming [appropriate development practices](/develop/releasing) are used. Identifying the breaking change gives us more information to use in our diagnosis (and in some cases, can be fixed with a simple [git revert](https://git-scm.com/docs/git-revert)\]).
+Debugging code directly via the techniques we've discussed thus far is not always practical. If the code is excessively complex, or the problem subtle, it may not be practical to try and step through code execution - you may not even be sure where to start. Keeping code well-structured and well-documented can help here, but we have another resource to draw on: the history of changes to our code, via git commits - assuming [appropriate development practices](https://scijava.org/team/working-together/#commits-and-history) are used. Identifying the breaking change gives us more information to use in our diagnosis (and in some cases, can be fixed with a simple [git revert](https://git-scm.com/docs/git-revert)\]).
 
 So, the first thing we'll do is run the `E5HistoricalHysteria` class and verify that it fails. For this exercise we have some additional information: this class used to run successfully, and a [tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) was made at that point.
 
@@ -333,7 +333,7 @@ Date:   Fri Nov 20 13:46:34 2015 -0600
 
 #### Takeaways
 
--   Use *all* resources available when debugging - even the git history can be useful (assuming it's [well-maintained](/develop/releasing)!)
+-   Use *all* resources available when debugging - even the git history can be useful (assuming it's [well-maintained](https://scijava.org/team/working-together/#commits-and-history)!)
 
 ### Exercise 6: Print stack trace
 

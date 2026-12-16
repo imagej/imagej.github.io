@@ -16,14 +16,14 @@ There was a big focus this time on machine learning, particularly deep learning 
 
 ### Curtis Rueden
 
--   Worked with {% include person id='stelfrich' %} on automating releases of [SciJava components](https://scijava.org/components/stack/#terms) via [Travis CI](/develop/travis) ([1](https://github.com/scijava/scijava-scripts/compare/0235621...f5965c3), {% include github org='scijava' repo='pom-scijava-base' commit='869206b008592b6849731fe5050817f888ae8a14' label='2' %}, {% include github org='scijvaa' repo='pom-scijava-base' commit='7ec8e5fbabe0d64350cc6b6de92861a3cd89b828' label='3' %}).
+-   Worked with {% include person id='stelfrich' %} on automating releases of [SciJava components](https://scijava.org/components/stack/#terms) via [Travis CI](https://scijava.org/build/ci-and-releasing/) ([1](https://github.com/scijava/scijava-scripts/compare/0235621...f5965c3), {% include github org='scijava' repo='pom-scijava-base' commit='869206b008592b6849731fe5050817f888ae8a14' label='2' %}, {% include github org='scijvaa' repo='pom-scijava-base' commit='7ec8e5fbabe0d64350cc6b6de92861a3cd89b828' label='3' %}).
 -   Assisted {% include person id='stelfrich' %} in improvements to the `imagej-maven-plugin` ({% include github org='imagej' repo='imagej-maven-plugin' pr='24' label='1' %})
 -   Reviewed and merged {% include person id='maarzt' %}'s initial revamp of the SciJava log framework ({% include github org='scijava' repo='scijava-common' pr='272' label='1' %}, {% include github org='scijava' repo='scijava-ui-swing' pr='25' label='2' %}).
 -   Reviewed and merged {% include person id='imagejan' %}'s work adding a SciJava widget for `File[]` inputs ({% include github org='scijava' repo='scijava-common' pr='286' label='1' %}, {% include github org='scijava' repo='scijava-ui-swing' pr='27' label='2' %}, {% include github org='imagej' repo='imagej-legacy' pr='165' label='3' %}).
 -   With {% include person id='imagejan' %}, began work on several related SciJava scripting enhancements ([1](https://github.com/scijava/scijava-common/issues/261#issuecomment-331487719)).
 -   Helped {% include person id='HedgehogCode' %} and {% include person id='frauzufall' %} with ImageJ/TensorFlow integration and API improvements (PR(s) to `imagej/imagej-tensorflow` forthcoming).
 -   With {% include person id='dietzc' %}, continued work on the next-generation SciJava Struct API, including an overhauled widget framework and Swing widget implementations (as of this writing, on an unstable branch of `scijava/scijava-ops` repository; see [here](https://github.com/scijava/scijava-common/issues/42#issuecomment-332658377) for a written update with illustration of progress).
--   Helped {% include person id='chaubold' %} set up his {% include github org='ilastik' repo='ilastik4ij' label='shiny new Ilastik-ImageJ integration' %} with [Travis CI](/develop/travis) and deploy it to the ImageJ Maven repository.
+-   Helped {% include person id='chaubold' %} set up his {% include github org='ilastik' repo='ilastik4ij' label='shiny new Ilastik-ImageJ integration' %} with [Travis CI](https://scijava.org/build/ci-and-releasing/) and deploy it to the ImageJ Maven repository.
 
 ### Florian Jug
 

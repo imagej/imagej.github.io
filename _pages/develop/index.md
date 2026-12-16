@@ -174,22 +174,22 @@ ImageJ2 is divided into three parts---ImageJ2, ImgLib2, and SciJava---with respo
 </div>
 {:/}
 
-For full details on the technical structure of ImageJ2, see the [Architecture](architecture) page.
+For full details on the technical structure of ImageJ2, see the [Architecture](https://scijava.org/components/stack/) page.
 
 ## Key developer tools
 
 There are four indispensable software development tools on which ImageJ2 relies:
 
-| {% include icon name='GitHub' %}  | [GitHub](github)   | A website which hosts all the [source code](source) and [issue trackers](project-management#issue-tracking). GitHub is the ImageJ community's nexus of online collaboration (i.e., "social coding"). |
+| {% include icon name='GitHub' %}  | [GitHub](github)   | A website which hosts all the [source code](source) and [issue trackers](https://scijava.org/team/issues-and-milestones/). GitHub is the ImageJ community's nexus of online collaboration (i.e., "social coding"). |
 | {% include icon name='Git' %}     | [Git](git)         | A first-class {% include wikipedia title='Distributed version control' text='distributed'%} {% include wikipedia title='Version control' text='version control'%} system. Git saves "snapshots" of the source code, keeping a history of changes. |
 | {% include icon name='Maven' %}   | [Maven](maven)     | A {% include wikipedia title='Build automation' text='build automation'%} tool with great dependency management. Maven converts source code into program binaries, and much more. |
 | {% include icon name='Eclipse' %} | [Eclipse](eclipse) | An [integrated development environment](ides) (IDE) used by many developers in this community. Eclipse makes it much easier to explore and edit the source code.<br>Although: ImageJ and friends can be developed using [*any* IDE](ides) which supports [Maven](maven). |
 
-See the [Project management](project-management) page for further details.
+To learn how the project uses these tools, see [Working together](https://scijava.org/team/working-together/), [CI and release scripts](https://scijava.org/build/ci-and-releasing/), and [Release lifecycle](https://scijava.org/build/lifecycle/) on scijava.org.
 
 ## Source code
 
-[ImageJ2](/software/imagej2) and related [SciJava](/libs/scijava) software projects are [open source](/licensing/open-source). The code is organized into [well-separated](architecture#modularity) projects.
+[ImageJ2](/software/imagej2) and related [SciJava](/libs/scijava) software projects are [open source](https://scijava.org/team/open-source/). The code is organized into [well-separated](https://scijava.org/components/stack/#design-principles) projects.
 
 See the [source code](source) page for further details.
 

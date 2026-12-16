@@ -5,7 +5,7 @@ section: Contribute:Licensing:Open Source
 
 {% include notice icon="info" content='For a summary of [SciJava](/libs/scijava) licensing, see the [Licensing](/licensing) page.' %}
 
-The **Eclipse Public License** (EPL) is a free, [open source](/licensing/open-source)
+The **Eclipse Public License** (EPL) is a free, [open source](https://scijava.org/team/open-source/)
 software license. It is considered to be a
 **{% include wikipedia title='Copyleft#Strong_and_weak_copyleft' text='weak copyleft' %}** license,
 designed to be business-friendly while retaining some reciprocity conditions.

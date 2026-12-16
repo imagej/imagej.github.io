@@ -1153,6 +1153,15 @@ ul.major-icons li .icon:before {
   color: var(--color-link-hover);
 }
 
+/* Mark menu links that leave this site. */
+.menu a[href^="http"]::after {
+  content: "\f35d";
+  font-family: "Font Awesome 5 Free";
+  font-size: 0.65em;
+  font-weight: 900;
+  margin-left: 0.4em;
+}
+
 /* Table */
 
 table {

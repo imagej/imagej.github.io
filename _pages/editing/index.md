@@ -21,6 +21,14 @@ An admin will review your pull request, merge it, and add you as a collaborator.
 
 You can also manually create [forks](https://docs.github.com/en/get-started/quickstart/fork-a-repo) at any time, and are welcome to continue using the Pull Request mechanism if you prefer.
 
+# What belongs on this wiki
+
+This wiki covers ImageJ, Fiji, their plugins, and related bioimage tools.
+Documentation that is more general than ImageJ&mdash;how the
+[SciJava](/libs/scijava) software stack is designed, built, released, and
+governed&mdash;belongs on [scijava.org](https://scijava.org/) instead. Link to
+that site rather than repeating its content here.
+
 # Creating a new page
 
 Let's dive in to how to create a new page on the site.

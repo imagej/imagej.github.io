@@ -5,7 +5,7 @@ section: Contribute
 
 {% include notice icon="info" content='This page describes who *contributes* to ImageJ and [SciJava](/libs/scijava) projects.
 
--   For information on who *maintains* these projects, see [Governance](/contribute/governance).
+-   For information on who *maintains* these projects, see [Governance](https://scijava.org/team/governance/).
 -   For information on how ImageJ projects are *funded*, see [Funding](/contribute/funding).
 -   For information on *citing* these projects, see [Citing](/contribute/citing).' %}
 

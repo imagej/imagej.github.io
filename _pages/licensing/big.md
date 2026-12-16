@@ -43,7 +43,7 @@ Until April 2023, these components were licensed under proprietary terms, incomp
 > listed at https://bigwww.epfl.ch/algorithms.html since you have our
 > consent.
 
-Fortunately, the plugins have since been updated to use an [open-source](https://imagej.net/licensing/open-source) license: the [GPLv3](/licensing/gpl#gnu-general-public-license-v3):
+Fortunately, the plugins have since been updated to use an [open-source](https://scijava.org/team/open-source/) license: the [GPLv3](/licensing/gpl#gnu-general-public-license-v3):
 
 > Date: Mon, 3 Apr 2023 10:54:54 +0000
 > From: Michaël Unser  

@@ -31,7 +31,7 @@ All source code is on [GitHub](/develop/github).
 | ![Scifio](/media/icons/scifio.png){:width="28"}  | [SCIFIO](https://github.com/scifio)   | Extensible image file I/O                                       |
 | ![Fiji](/media/icons/fiji.png){:width="28"}    | [Fiji](https://github.com/fiji)       | A "batteries-included" distribution of ImageJ and ImageJ2       |
 
-See the [Architecture](/develop/architecture) page for more information about the relationship between these projects.
+See the [Architecture](https://scijava.org/components/stack/) page for more information about the relationship between these projects.
 
 ## What is the license?
 

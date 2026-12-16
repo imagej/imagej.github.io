@@ -6,7 +6,7 @@ update-site: AxoNet
 doi: 10.48550/arXiv.1908.02919
 ---
 
-AxoNet is an [open-source](/licensing/open-source) plugin
+AxoNet is an [open-source](https://scijava.org/team/open-source/) plugin
 for axon counting using deep learning.
 
 The [AxoNet](https://github.com/ethier-lab/axonet-fiji) plugin enables AxoNet

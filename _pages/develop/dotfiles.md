@@ -3,7 +3,7 @@ title: Dotfiles
 section: Extend:Development:Tools
 ---
 
-There are several [dotfiles](https://dotfiles.github.io/) repositories filled with command line configuration goodness for the different [layers](/develop/architecture) of the [SciJava](/libs/scijava) component collection.
+There are several [dotfiles](https://dotfiles.github.io/) repositories filled with command line configuration goodness for the different [layers](https://scijava.org/components/stack/) of the [SciJava](/libs/scijava) component collection.
 
 ## Repositories
 

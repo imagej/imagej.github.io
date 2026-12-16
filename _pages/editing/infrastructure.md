@@ -42,7 +42,7 @@ Three different tools are called "search". Knowing which is which avoids editing
 | System | Repository | What it is |
 |---|---|---|
 | [search.imagej.net](https://search.imagej.net/) | [imagej/search](https://github.com/imagej/search) | Static web portal, served by GitHub Pages, that queries ImageJ and SciJava documentation, GitHub code, and Javadoc. |
-| `search.image.sc` | [uw-loci/search-image-sc](https://github.com/uw-loci/search-image-sc) | Typesense backend, hosted by LOCI, that powers the imagej.net search bar. |
+| `search.image.sc` | [uw-loci/search-image-sc](https://github.com/uw-loci/search-image-sc) | Typesense backend, hosted by LOCI, that powers the imagej.net search bar. Its results include pages from [scijava.org](https://scijava.org/). |
 | In-app search | [scijava/scijava-search](https://github.com/scijava/scijava-search) | SciJava library providing the search bar inside desktop applications such as Fiji. |
 
 ### search.image.sc (Typesense)

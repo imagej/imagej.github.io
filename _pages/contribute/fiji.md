@@ -26,7 +26,7 @@ A key principle of the Fiji project is:
 >
 > \- African proverb
 
-There are many corollaries to this wisdom, the most prominent: if you write software in your endeavor to discover new insights, [Open Source](/licensing/open-source) is the way that brings you farthest. Withholding the source code—like any other method to obstruct other researchers' work, e.g. refusing to share materials and methods—will [invariably have the opposite effect](/licensing/closed-source) in the long run. Likewise, working with interested parties to improve one's project will invariably lead to a much better and stronger result.
+There are many corollaries to this wisdom, the most prominent: if you write software in your endeavor to discover new insights, [Open Source](https://scijava.org/team/open-source/) is the way that brings you farthest. Withholding the source code—like any other method to obstruct other researchers' work, e.g. refusing to share materials and methods—will [invariably have the opposite effect](/licensing/closed-source) in the long run. Likewise, working with interested parties to improve one's project will invariably lead to a much better and stronger result.
 
 As such, components distributed with Fiji must be licensed in a way [compatible with the GNU General Public License](https://www.gnu.org/licenses/license-list.html).
 
@@ -36,7 +36,7 @@ Core Fiji development takes place on [GitHub](/develop/github). This ensures con
 
 There are two possibilities for where to host your project:
 
-1.  **Standard.** Repository is hosted in the [fiji organization](https://github.com/fiji), or a descendant organization (e.g., [trakem2](https://github.com/trakem2)). [Fiji maintainers](/contribute/governance) help maintain the project.
+1.  **Standard.** Repository is hosted in the [fiji organization](https://github.com/fiji), or a descendant organization (e.g., [trakem2](https://github.com/trakem2)). [Fiji maintainers](https://scijava.org/team/governance/#scijava-software-stack) help maintain the project.
 2.  **External.** Repository is hosted in a GitHub organization you control. You alone maintain the project (though Fiji maintainers may submit PRs to help).
 
 ### Standard projects
@@ -49,10 +49,10 @@ The following criteria apply to projects hosted in the [fiji organization](https
     -   With the standard Maven directory layout
     -   Extending the [pom-scijava parent POM](https://scijava.org/components/stack/#organizations)
 -   Components use the groupId `sc.fiji`.
--   Components are [versioned according to SemVer](/develop/versioning).
+-   Components are [versioned according to SemVer](https://scijava.org/build/versioning/).
 -   The project uses [GitHub Issues](https://scijava.org/team/issues-and-milestones/) for issue tracking.
 -   The project has a dedicated page here on the ImageJ wiki.
--   The [Fiji maintainers](/contribute/governance) may make commits and [release new versions](/develop/releasing) of the component as needed, so that Fiji as a whole continues to work as intended.
+-   The [Fiji maintainers](https://scijava.org/team/governance/#scijava-software-stack) may make commits and [release new versions](https://scijava.org/build/lifecycle/) of the component as needed, so that Fiji as a whole continues to work as intended.
 -   The `master` branch is considered *release ready* at all times, meaning it compiles with passing tests, and is ready for downstream consumption.
 
 ### External projects
@@ -61,13 +61,13 @@ Projects that reside outside the [fiji organization](https://github.com/fiji) ar
 
 ## Continuous integration: GitHub Actions
 
-To verify that the Fiji components build without problems, and that all regression tests pass, every Fiji project's source code repository is connected to a [GitHub Actions](/develop/github-actions) job that builds and tests the source code, and deploys the [Maven artifacts](#maven-artifacts), whenever a new revision is made available.
+To verify that the Fiji components build without problems, and that all regression tests pass, every Fiji project's source code repository is connected to a [GitHub Actions](https://scijava.org/build/ci-and-releasing/) job that builds and tests the source code, and deploys the [Maven artifacts](#maven-artifacts), whenever a new revision is made available.
 
-Have a look at the [GitHub Actions](/develop/github-actions) page for instructions on setting it up.
+Have a look at [Setting up CI for a repository](https://scijava.org/build/ci-and-releasing/#setting-up-ci-for-a-repository) for instructions.
 
 ## Versioning and dependency convergence
 
-Most Fiji projects use the [SemVer versioning scheme](/develop/versioning): a standard to encourage API consistency without obstructing API improvements.
+Most Fiji projects use the [SemVer versioning scheme](https://scijava.org/build/versioning/): a standard to encourage API consistency without obstructing API improvements.
 
 The minimum requirement for core Fiji projects is to abide by the **MAJOR** digit portion of [SemVer](http://semver.org/)—i.e., if the first digit of the version string increases, it means that the new version is *not* backwards compatible with the old version. Conversely, if any later digit of the version string increases, it means that the new version *is* backwards compatible.
 
@@ -98,7 +98,7 @@ Furthermore, for backwards-compatibility a version can be automatically deduced:
 
 -   The minimum requirement for core Fiji projects is to use a build system (e.g., [Maven](/develop/maven) or Gradle) that automatically deploys required artifacts to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/), such that they can be consumed by downstream code, including other Fiji projects. Required artifacts to deploy include the main JAR and POM files, `-tests` JAR, `-sources` JAR and `-javadoc` JAR.
 -   To facilitate this, most Fiji projects inherit a common Maven configuration from the [pom-fiji](https://github.com/fiji/pom-fiji) parent project. This configuration ensures that not only the compiled *.jar* files are deployed, but also the Javadocs and the sources. Therefore, it is strongly encouraged to extend this parent; see the [Maven component structure](https://scijava.org/components/stack/#organizations) section for details.
--   All of Fiji's components are deployed by [CI/CD](/develop/ci) to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/) or to [OSS Sonatype](http://oss.sonatype.org/). That way, all Fiji components can be added easily as dependencies to downstream projects.
+-   All of Fiji's components are deployed by [CI/CD](https://scijava.org/build/ci-and-releasing/) to the [SciJava Maven repository](https://scijava.org/build/maven-and-repos/) or to [OSS Sonatype](http://oss.sonatype.org/). That way, all Fiji components can be added easily as dependencies to downstream projects.
 -   All Fiji components are declared in the toplevel [fiji](https://github.com/fiji/fiji) project's POM as dependencies, and declared in the [pom-fiji](https://github.com/fiji/pom-fiji) parent as *managed dependencies*, as part of Fiji's [Bill of Materials](https://scijava.org/build/parent-poms/).
 
 # Guidelines
@@ -109,7 +109,7 @@ The following guidelines are less technical and more philosophical, but represen
 
 Developers of Fiji components should invite others to contribute. That entails welcoming developers, acknowledging and working on pull requests, encouraging improvements, working together, enhancing upon each others' work, share insights, etc.
 
-To leverage the power of [open source](/licensing/open-source), the default for discussions should be to use [public channels](/discuss/#ways-to-get-help). In other words, the question to ask should be "Is there any good reason why this conversation should be private?" instead of the opposite.
+To leverage the power of [open source](https://scijava.org/team/open-source/), the default for discussions should be to use [public channels](/discuss/#ways-to-get-help). In other words, the question to ask should be "Is there any good reason why this conversation should be private?" instead of the opposite.
 
 ## Active bug management
 

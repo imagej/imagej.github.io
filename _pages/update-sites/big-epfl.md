@@ -3,7 +3,7 @@ title: Update Site › BIG-EPFL
 section: Extend:Update Sites
 ---
 
-{% include notice icon='osi-symbol' content="Be aware that the BIG-EPFL plugins are not [open source](/licensing/open-source)." %}
+{% include notice icon='osi-symbol' content="Be aware that the BIG-EPFL plugins are not [open source](https://scijava.org/team/open-source/)." %}
 
 This page documents the [BIG-EPFL update site](http://sites.imagej.net/BIG-EPFL/), which provides plugins from [EPFL's Biomedical Imaging Group (BIG)](/licensing/big). See also [list of update sites](/list-of-update-sites).
 

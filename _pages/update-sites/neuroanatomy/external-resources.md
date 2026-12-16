@@ -2,7 +2,7 @@
 title: Neuroanatomy ›External Resources
 ---
 
-This page lists [Open Source](/licensing/open-source) resources that complement ImageJ tools for neuronatomy, including [SNT](/plugins/snt), [NeuronJ](/plugins/neuronj), and [TrakEM2](/plugins/trakem2).
+This page lists [Open Source](https://scijava.org/team/open-source/) resources that complement ImageJ tools for neuronatomy, including [SNT](/plugins/snt), [NeuronJ](/plugins/neuronj), and [TrakEM2](/plugins/trakem2).
 
 ## Online Tools
 

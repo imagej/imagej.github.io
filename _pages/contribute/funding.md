@@ -27,7 +27,9 @@ The ImageJ2 project as a whole is maintained by {% include person id='ctrueden' 
 
 ## SciJava, ImgLib2 and SCIFIO
 
-Funding for the [SciJava](/libs/scijava), [ImgLib2](/libs/imglib2), and [SCIFIO](/libs/scifio) libraries is documented on scijava.org: see [Funding](https://scijava.org/about/funding/).
+Funding for the [SciJava](/libs/scijava), [ImgLib2](/libs/imglib2), and [SCIFIO](/libs/scifio) libraries is documented on scijava.org:
+
+{% include link-banner url="https://scijava.org/about/funding/" %}
 
 ## Fiji
 

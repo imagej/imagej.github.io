@@ -70,7 +70,7 @@ The following software component libraries form the core of ImageJ2:
 -   [ImageJ Legacy](/libs/imagej-legacy) - Provides complete backwards compatibility with the original ImageJ.
 -   [SciJava Common](/libs/scijava#scijava-common) - The core frameworks for plugins, modules and the application itself.
 
-See the [Architecture](/develop/architecture) page for further details.
+See the [Architecture](https://scijava.org/components/stack/) page for further details.
 
 ## Rationale
 

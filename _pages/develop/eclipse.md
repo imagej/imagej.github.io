@@ -168,7 +168,7 @@ If you're having trouble, how to import and build your Maven + Eclipse project, 
       <td style="text-align: right">{% include key keys='CtlCmd|Shift|F' %}</td>
       <td>
         Format code<br>
-        (BUT make sure you set the <a href="/develop/coding-style#eclipse-code-style-profiles">coding style</a>)
+        (BUT make sure you set the <a href="https://scijava.org/team/coding-style/#formatting">coding style</a>)
       </td>
     </tr>
     <tr>
