@@ -1,6 +1,6 @@
 ---
 title: Canon CR3 Sensor Importer
-description: Open Canon CR3 files in Fiji as native Bayer samples, a 16-bit RGB composite or the camera's JPEG preview.
+description: Open Canon CR3 and CR2 files in Fiji as native Bayer samples, a 16-bit RGB composite or the camera's JPEG preview.
 categories: [Import-Export]
 name: Canon CR3 Sensor Importer
 source-url: https://github.com/carstenartur/Photographer/tree/main/cr3-imagej
@@ -13,9 +13,11 @@ update-site: Canon CR3 Sensor Importer
 ---
 
 Canon CR3 Sensor Importer opens supported Canon RAW and C-RAW files in
-[Fiji](/software/fiji). Version 0.1.8 provides two commands under **File › Import**.
+[Fiji](/software/fiji). The CR3 commands are under **File › Import**.
 Choose **CR3 Sensor Data...** to measure the original Bayer samples or
 **CR3 Color Image...** to open a developed image with three 16-bit color channels.
+In 0.1.13, **CR2 Sensor Data...** and **CR2 Color Image...** also
+open [supported CR2 layouts](https://github.com/carstenartur/Photographer/blob/main/docs/cr3/cr2.md).
 The plugin is part of [Photographer](https://github.com/carstenartur/Photographer).
 
 ## Choosing an output
@@ -26,7 +28,9 @@ The plugin is part of [Photographer](https://github.com/carstenartur/Photographe
 | --- | --- | --- |
 | **Sensor mosaic** | **File › Import › CR3 Sensor Data...** | One Bayer sample per pixel in an unsigned 16-bit image, including the masked sensor margins. Useful for inspecting the decoded sensor values. |
 | **Developed RGB** | **File › Import › CR3 Color Image...** | An sRGB composite with three unsigned 16-bit channels, cropped to the active area and oriented using EXIF metadata. Color rendering is experimental. |
-| **Camera JPEG** | Run the [Groovy example](#opening-the-camera-jpeg) with **Develop RAW to 16-bit RGB** cleared. | The camera's embedded color preview, when present. |
+| **CR2 mosaic** | **File › Import › CR2 Sensor Data...** | Original sensor codes in one unsigned 16-bit plane. |
+| **CR2 linear RGB** | **File › Import › CR2 Color Image...** | Three linear 16-bit channels in sensor orientation. Linear values can appear darker than sRGB. |
+| **CR3 camera JPEG** | Run the [Groovy example](#opening-the-camera-jpeg) with **Develop RAW to 16-bit RGB** cleared. | The camera's embedded color preview, when present. |
 
 </div>
 
@@ -36,6 +40,12 @@ to grayscale. For the verified 14-bit layouts, a sample such as `2048` remains
 `2048`; 16-bit storage does not add sensor precision or scale the values to fill
 the 16-bit range. With C-RAW, these are the samples reconstructed from the
 lossy compressed capture.
+
+From 0.1.13 the CR3 color command uses the camera pipeline for upright primary
+images with supported calibration and built-in lens settings. Colors and tone
+can differ from earlier releases. Rotated or mirrored files retain EXIF
+orientation via the existing development path. External Lensfun profiles
+also retain explicit development. Use the sensor command for measurements.
 
 ## Installation
 
@@ -210,3 +220,8 @@ compare full-image fingerprints for four sensor images and four color composites
 with the ImageIO references and include two constrained-heap imports. The separate
 [complete-import measurements](https://github.com/carstenartur/Photographer/blob/main/docs/cr3/optimization-2026-11-19/README.md)
 time ImageIO reads. Opening and rendering Fiji windows are outside those timings.
+
+The [fresh RGB16 benchmark](https://github.com/carstenartur/Photographer/blob/main/docs/cr3-benchmarking.md)
+measures the headless CR3 color command through completion of the ImageJ
+composite. The JMH runs exclude window display. Benchmark heap settings
+do not change Fiji's own configuration.
