@@ -55,12 +55,11 @@ The generic {% include bc path="File|Import|Raw..." %} command reads pixel array
 using dimensions, data type and offsets supplied by the user. It does not
 decode a compressed camera format such as Canon CR3.
 
-For supported Canon CR3 RAW and C-RAW files, the
-[Canon CR3 Sensor Importer](/plugins/canon-cr3-sensor-importer) provides a Fiji
-command for importing Bayer samples in native sensor units into a 16-bit image.
-Its guide includes installation, a sample image, metadata and a separate script
-for opening an embedded JPEG or developing RGB. Check the guide's tested camera
-configurations and Java requirements before installing.
+[RAW Importer (CR2/CR3)](/plugins/canon-cr3-sensor-importer) opens supported
+Canon CR2 and CR3 files in Fiji with Java 21 or later. Choose the sensor
+command for original Bayer samples in a 16-bit image or the color command
+for a three-channel composite (linear RGB16 for CR2, sRGB16 for CR3).
+The guide covers installation, tested cameras and CR3 RAW and C-RAW support.
 
 ## Saving and exporting
 
