@@ -1,19 +1,19 @@
 ---
-title: Canon CR3 Sensor Importer
+title: RAW Importer (CR2/CR3)
 description: Open Canon CR3 and CR2 files in Fiji as native Bayer samples, a 16-bit RGB composite or the camera's JPEG preview.
 categories: [Import-Export]
-name: Canon CR3 Sensor Importer
+name: RAW Importer (CR2/CR3)
 source-url: https://github.com/carstenartur/Photographer/tree/main/cr3-imagej
 license-label: MIT
 license-url: https://github.com/carstenartur/Photographer/blob/main/LICENSE
 release-url: https://github.com/carstenartur/Photographer/releases/latest
 release-version: latest
 team-maintainers: 'Carsten Hammer | https://github.com/carstenartur'
-update-site: Canon CR3 Sensor Importer
+update-site: RAW Importer (CR2/CR3)
 ---
 
-Canon CR3 Sensor Importer opens supported Canon RAW and C-RAW files in
-[Fiji](/software/fiji). The CR3 commands are under **File › Import**.
+RAW Importer (CR2/CR3) opens supported Canon CR2 and CR3 files in
+[Fiji](/software/fiji). The commands are under **File › Import**.
 Choose **CR3 Sensor Data...** to measure the original Bayer samples or
 **CR3 Color Image...** to open a developed image with three 16-bit color channels.
 In 0.1.13, **CR2 Sensor Data...** and **CR2 Color Image...** also
@@ -53,12 +53,13 @@ Use **Fiji with Java 21 or later**. [Fiji Latest](/software/fiji/downloads) is t
 appropriate starting point; the Java 8 runtime bundled with Fiji Stable cannot
 load this plugin.
 
-1. Choose **Help › Update... › Manage update sites**.
-2. Enable **Canon CR3 Sensor Importer** in the list.
-3. Close the site manager, apply changes and restart Fiji.
+If you already use **Canon CR3 Sensor Importer**, keep that entry and run
+**Help › Update...**. The update URL and macro commands are unchanged.
 
-If the entry is not listed, choose **Add Unlisted Site**, use the same name and
-enter this URL:
+1. Choose **Help › Update... › Manage update sites**.
+2. Enable **RAW Importer (CR2/CR3)**. If the site is missing, choose
+   **Add Unlisted Site** and enter this name and the URL below.
+3. Close the site manager, apply changes and restart Fiji.
 
 ```text
 https://carstenartur.github.io/Photographer/fiji/cr3/
