@@ -31,7 +31,7 @@ Add the 4d-Tools update site using the Fiji update sites manager. After updating
 A "4d" submenu will be added to the "Import" menu in Fiji. Four items will be available in this submenu:
 1. **Classic 4d AVI to Hyperstack:** Imports a 4d AVI video as a  Virtual Hyperstack. It looks for a plain text file with the same root name as video. If none is found the macro will ask for the number of focal planes.
 2. **Classic 4d Movie to Hyperstack:** Imports a 4d Quicktime .MOV or an MPEG4 .MP4 video as a 4d Virtual Hyperstack using FFMpeg. It looks for a plain text file with the same root name as the video. If none is found the macro will ask for the number of focal planes. FFmpeg is very versatile in terms of video formats; it is particularly valuable for classic Quicktime movies.
-3. **Classic 4d Viewer to Hyperstack:** Imports classic 4d Viewer data (a folder of .MOV or .mov files) as a 4d Virtual Hyperstack using the Bio-Formats Importer built into Fiji (if the original data was saved in Motion JPEG B format) or as a RAM-resident 4d Hyperstack using Ffmpeg (if another codec was used; a limitation of hyperstacks in ImageJ requires focal planes to be loaded into RAM prior to concatenation in this case). NOTE: this script only displays the movie data; displaying annotation/overlay information is not supported.
+3. **Classic 4d Viewer to Hyperstack:** Imports classic 4d Viewer data (a folder of .MOV or .mov files) as a 4d Virtual Hyperstack. NOTE: this script only displays the movie data; displaying annotation/overlay information is not supported.
 4. **PE AVIs to Hyperstack:** Imports a series of AVIs exported from the old Perkin-Elmer UltraView LCI software into Fiji. The PE software didn't pad the numbers in filenames with leading zeroes. Unless this is done prior to import misordering of images will occur. There are many platform-specific file renaming applications that will do this. For PE AVIs one easy way to pad filenames in Fiji is the [Pad Image Names macro tool](https://dev.mri.cnrs.fr/projects/imagej-macros/wiki/Pad_Image_Names).
 5. **PE TIFFs to Hyperstack:** Imports a TIFF data series generated using the old Perkin-Elmer UltraView LCI software into Fiji. This is actually just a wrapper for the [Bio-Formats Importer](https://imagej.net/formats/bio-formats) plugin with a couple of paramaters set via script.
 7. **Imaris to Hyperstack:** Imports the highest-resolution dataset in an Imaris .IMS file (a variant of the HDF5 format) as a Virtual Hyperstack using the Bio-Formats Importer built into Fiji.
@@ -58,8 +58,8 @@ A "4d" submenu will be added to the "Import" menu in Fiji. Four items will be av
 ### Classic 4d Viewer to Hyperstack
 
 1. Select menu {% include bc path="Import|4d|Classic 4d Viewer to Hyperstack" %}.
-2. Specify the 4D Format File or a focal plane movie.
-3. If the dataset was originally saved using the Motion JPEGB codec, it will be loaded as a Virtual Hyperstack via Bio-Formats. If the data was saved in a format not readable by Bio-Formats, it will be loaded into RAM using FFmpeg and built-in concatenation routines within Fiji/ImageJ. A warning about the RAM penalty will appear before proceeding.
+2. Specify the directory containing the dataset.
+3. The dataset will be loaded as a Virtual Hyperstack.
 4. A window with the focal plane and time point information should be visible.
 NOTE: this script only loads the movie data; annotation/overlay information is not supported.
 
